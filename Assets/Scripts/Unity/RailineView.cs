@@ -41,7 +41,7 @@ namespace Railine
         void Awake()
         {
             menuLang = PlayerPrefs.GetString("railine-menu-language-v1", "en");
-            dark = PlayerPrefs.GetInt("railine-dark", 0) == 1;
+            dark = PlayerPrefs.GetInt("railine-dark", 1) == 1;
             try { if (File.Exists(SavePath)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath)); } catch (Exception) { saved = null; }
             g = new Game(saved);
             g.paused = true;
@@ -86,17 +86,42 @@ namespace Railine
             k = k0 = Math.Min(cw / (Data.MapW + 50), ch / (Data.MapH + 47));
             ox = mapR.x + (cw - Data.MapW * k) / 2; oy = mapR.y + (ch - Data.MapH * k) / 2 + 10 * k;
         }
+        // Yerleşim: tüm pencere genişliği; başlık, HUD kartları, araç çubuğu + harita | yan panel (haritayla aynı yükseklik)
+        Rect hdrR, hudR, tbR, panelR, tutR; bool wideL, lastTut;
         void Layout()
         {
-            if (Screen.width == lastW && Screen.height == lastH) return;
-            bool wide = Screen.width > 820;
-            float pw = wide ? PanelW : 0;
-            mapR = wide ? new Rect(0, HudH, Screen.width - pw, Screen.height - HudH) : new Rect(0, HudH, Screen.width, Screen.height * .55f - HudH);
+            bool tutOn = g != null && g.tu < g.TS().Length && !inMenu;
+            if (Screen.width == lastW && Screen.height == lastH && tutOn == lastTut) return;
+            wideL = Screen.width > 900;
+            float W = Mathf.Min(Screen.width, 2400f), pad = Mathf.Clamp(Screen.width * .015f, 10f, 28f);
+            float x0 = (Screen.width - W) / 2f + pad, w = W - 2 * pad;
+            hdrR = new Rect(x0, 10, w, 36);
+            hudR = new Rect(x0, 52, w, wideL ? 56f : 122f);
+            float top = hudR.yMax + 12f;
+            tbR = new Rect(x0, top, w, 36);
+            float mt = top + 44f;
+            if (wideL)
+            {
+                float gap = 14f, rw = Mathf.Clamp(w * .27f, 380f, 520f), lw = w - gap - rw;
+                float reserve = tutOn ? 150f : 0f;
+                float mh = Screen.height - mt - 16f - reserve;
+                mapR = new Rect(x0, mt, lw, Mathf.Max(240f, mh));
+                tbR.width = lw;
+                panelR = new Rect(x0 + lw + gap, top, rw, mapR.yMax - top);
+                tutR = new Rect(x0, mapR.yMax + 10f, lw, reserve > 0 ? reserve - 10f : 0f);
+            }
+            else
+            {
+                float mh = Mathf.Max(200f, Screen.height * .42f);
+                mapR = new Rect(x0, mt, w, mh);
+                panelR = new Rect(x0, mapR.yMax + 10f, w, Mathf.Max(120f, Screen.height - mapR.yMax - 20f));
+                tutR = new Rect(0, 0, 0, 0);
+            }
             cw = mapR.width; ch = mapR.height;
             bool first = lastW == 0; bool atFit = first || Math.Abs(k - k0) < 1e-9;
             double old = k0; k0 = Math.Min(cw / (Data.MapW + 50), ch / (Data.MapH + 47));
             if (atFit || old <= 0) Fit();
-            lastW = Screen.width; lastH = Screen.height;
+            lastW = Screen.width; lastH = Screen.height; lastTut = tutOn;
         }
         void ZoomAt(double f, float x, float y)
         {
@@ -542,12 +567,13 @@ namespace Railine
             if (ev.type == EventType.Repaint)
             {
                 float t = Time.realtimeSinceStartup;
+                GUI.color = PageBg; GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
                 GlBegin(); DrawMapShapes(t); GlEnd();
                 DrawMapLabels(t);
             }
+            DrawMapMasks();
             DrawHud(); DrawMapOverlays();
-            if (Screen.width > 820) DrawPanel(new Rect(Screen.width - PanelW, HudH, PanelW, Screen.height - HudH));
-            else DrawPanel(new Rect(0, Screen.height * .55f, Screen.width, Screen.height * .45f));
+            DrawPanel(panelR);
             DrawToast();
             if (inMenu) DrawMenu();
             else MapInput();

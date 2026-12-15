@@ -8,10 +8,62 @@ namespace Railine
 {
     public partial class RailineView
     {
-        // ---- Stil ----
+        // ---- Stil (HTML'deki CSS değişkenleri: --bg --ink --mut --card --line --acc --gold) ----
         GUIStyle sBox, sItem, sBtn, sBtnOn, sGhost, sGhostOn, sDanger, sSmall, sBold, sTab, sTabOn, sHud, sHudBig, sPanel, sTitle, sTutBox, sToast;
-        bool stylesDark; bool stylesInit;
+        GUIStyle sCard14, sCard18, sIb, sTb, sTbOn, sTabBar, sReset, sPillAcc, sPillDark, sPillRed, sBrand, sMapFrame, sMapFrameRm, sHudSmall, sHudVal, sHudGold, sHudClock, sTutTitle, sTutText, sToggle, sMenuBrand, sMenuSub, sMenuFoot, sSetTitle;
+        bool stylesDark; bool stylesInit; Font uiFont;
+        Color PageBg { get { return dark ? C("#08121d") : C("#eef2f6"); } }
         Texture2D Tx(Color c) { var t = new Texture2D(1, 1); t.SetPixel(0, 0, c); t.Apply(); t.hideFlags = HideFlags.HideAndDontSave; return t; }
+
+        // Yuvarlak köşeli 9-dilimli doku (dolgu + kenarlık + köşe dışı rengi)
+        readonly Dictionary<string, Texture2D> rrc = new Dictionary<string, Texture2D>();
+        Texture2D RR(Color fill, Color border, Color outside, int r, float bw)
+        {
+            string key = ColorUtility.ToHtmlStringRGBA(fill) + ColorUtility.ToHtmlStringRGBA(border) + ColorUtility.ToHtmlStringRGBA(outside) + r + "_" + bw;
+            Texture2D t; if (rrc.TryGetValue(key, out t) && t != null) return t;
+            int n = 2 * r + 2; t = new Texture2D(n, n, TextureFormat.RGBA32, false);
+            t.wrapMode = TextureWrapMode.Clamp; t.filterMode = FilterMode.Bilinear; t.hideFlags = HideFlags.HideAndDontSave;
+            if (outside.a < .01f) outside = new Color(border.r, border.g, border.b, 0f);
+            if (fill.a < .01f) fill = new Color(border.r, border.g, border.b, 0f);
+            float half = n / 2f; var px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float qx = Mathf.Abs(x + .5f - half) - (half - r), qy = Mathf.Abs(y + .5f - half) - (half - r);
+                    float d = new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qy, 0f)).magnitude + Mathf.Min(Mathf.Max(qx, qy), 0f) - r;
+                    float covO = Mathf.Clamp01(.5f - d), covI = Mathf.Clamp01(.5f - (d + bw));
+                    Color c = Color.Lerp(outside, border, covO);
+                    px[y * n + x] = Color.Lerp(c, fill, covI);
+                }
+            t.SetPixels(px); t.Apply(); rrc[key] = t; return t;
+        }
+        Texture2D TopLine(Color line)
+        {
+            string key = "tl" + ColorUtility.ToHtmlStringRGBA(line); Texture2D t; if (rrc.TryGetValue(key, out t) && t != null) return t;
+            t = new Texture2D(1, 3, TextureFormat.RGBA32, false); t.filterMode = FilterMode.Point; t.wrapMode = TextureWrapMode.Clamp; t.hideFlags = HideFlags.HideAndDontSave;
+            t.SetPixels(new[] { new Color(line.r, line.g, line.b, 0f), new Color(line.r, line.g, line.b, 0f), line }); t.Apply(); rrc[key] = t; return t;
+        }
+        readonly Dictionary<string, GUIStyle> cardCache = new Dictionary<string, GUIStyle>();
+        GUIStyle CardS(Color fill, Color border, int r, int pad, float bw = 1f)
+        {
+            string key = ColorUtility.ToHtmlStringRGBA(fill) + ColorUtility.ToHtmlStringRGBA(border) + r + "_" + pad + "_" + bw; GUIStyle st;
+            if (cardCache.TryGetValue(key, out st)) return st;
+            st = new GUIStyle(GUI.skin.box); st.normal.background = RR(fill, border, Color.clear, r, bw);
+            st.border = new RectOffset(r, r, r, r); st.padding = new RectOffset(pad, pad, pad, pad); st.margin = new RectOffset(0, 0, 0, 0);
+            st.alignment = TextAnchor.UpperLeft; st.wordWrap = true; st.font = uiFont; cardCache[key] = st; return st;
+        }
+        // Yuvarlak düğme stili (hover'da hafif aydınlanır)
+        GUIStyle RB(Color fill, Color border, Color fg, int fs, FontStyle fst, int r, float bw, int padX = 14, int padY = 6)
+        {
+            var s = new GUIStyle(GUI.skin.button);
+            Color hf = fill.a < .05f ? new Color(fg.r, fg.g, fg.b, .10f) : Color.Lerp(fill, Color.white, .12f);
+            var n = RR(fill, border, Color.clear, r, bw); var h = RR(hf, border, Color.clear, r, bw);
+            s.normal.background = n; s.hover.background = h; s.active.background = h; s.focused.background = n;
+            s.normal.textColor = fg; s.hover.textColor = fg; s.active.textColor = fg; s.focused.textColor = fg;
+            s.fontSize = fs; s.fontStyle = fst; s.font = uiFont; s.alignment = TextAnchor.MiddleCenter;
+            s.border = new RectOffset(r, r, r, r); s.padding = new RectOffset(padX, padX, padY, padY); s.margin = new RectOffset(2, 2, 2, 2);
+            return s;
+        }
         GUIStyle Mk(Color bg, Color fg, int fs = 13, FontStyle fst = FontStyle.Normal, TextAnchor an = TextAnchor.MiddleCenter, int pad = 8)
         {
             var s = new GUIStyle(GUI.skin.button); var t = Tx(bg);
@@ -20,24 +72,63 @@ namespace Railine
             s.fontSize = fs; s.fontStyle = fst; s.alignment = an; s.padding = new RectOffset(pad, pad, 5, 5); s.margin = new RectOffset(2, 2, 2, 2); s.border = new RectOffset(0, 0, 0, 0);
             return s;
         }
+        GUIStyle LabelS(int fs, Color col, FontStyle fst = FontStyle.Normal, TextAnchor an = TextAnchor.UpperLeft, bool wrap = true)
+        {
+            var s = new GUIStyle(GUI.skin.label); s.fontSize = fs; s.fontStyle = fst; s.normal.textColor = col; s.alignment = an; s.wordWrap = wrap; s.font = uiFont; s.margin = new RectOffset(2, 2, 1, 1); return s;
+        }
         void InitStyles()
         {
             if (stylesInit && stylesDark == dark) return; stylesInit = true; stylesDark = dark;
-            Color bg = dark ? C("#0d1b2a") : C("#ffffff"), card = dark ? C("#13283d") : C("#f2f5f9"), ink = dark ? C("#e9f0f7") : C("#0b1b2b"), acc = dark ? C("#4f74ff") : C("#2b59ff"), mut = dark ? C("#9bb0c4") : C("#5b6b7c");
-            sPanel = new GUIStyle(GUI.skin.box); sPanel.normal.background = Tx(bg); sPanel.border = new RectOffset(0, 0, 0, 0);
-            sItem = new GUIStyle(GUI.skin.box); sItem.normal.background = Tx(card); sItem.padding = new RectOffset(8, 8, 6, 6); sItem.margin = new RectOffset(2, 2, 3, 3); sItem.border = new RectOffset(0, 0, 0, 0);
-            sBox = new GUIStyle(sItem); sBox.normal.background = Tx(dark ? C("#16304a") : C("#e7edf5"));
-            sBtn = Mk(acc, Color.white); sBtnOn = Mk(dark ? C("#ffb02e") : C("#e07a00"), Color.white, 13, FontStyle.Bold);
-            sGhost = Mk(dark ? C("#1d3550") : C("#dfe6ee"), ink, 12); sGhostOn = Mk(acc, Color.white, 12, FontStyle.Bold);
-            sDanger = Mk(dark ? C("#6b2326") : C("#f7d6d7"), dark ? C("#ffd0d2") : C("#a11a1e"), 12);
-            sSmall = new GUIStyle(GUI.skin.label); sSmall.fontSize = 12; sSmall.normal.textColor = mut; sSmall.wordWrap = true; sSmall.margin = new RectOffset(2, 2, 1, 1);
-            sBold = new GUIStyle(sSmall); sBold.fontSize = 14; sBold.fontStyle = FontStyle.Bold; sBold.normal.textColor = ink;
-            sTitle = new GUIStyle(sBold); sTitle.fontSize = 18;
-            sTab = Mk(card, ink, 12); sTabOn = Mk(acc, Color.white, 12, FontStyle.Bold);
-            sHud = new GUIStyle(GUI.skin.label); sHud.fontSize = 11; sHud.normal.textColor = mut; sHud.alignment = TextAnchor.LowerLeft;
-            sHudBig = new GUIStyle(sHud); sHudBig.fontSize = 17; sHudBig.fontStyle = FontStyle.Bold; sHudBig.normal.textColor = ink; sHudBig.alignment = TextAnchor.UpperLeft;
-            sTutBox = new GUIStyle(GUI.skin.box); sTutBox.normal.background = Tx(dark ? C("#13283d") : C("#ffffff")); sTutBox.padding = new RectOffset(12, 12, 8, 8); sTutBox.alignment = TextAnchor.UpperLeft; sTutBox.wordWrap = true;
-            sToast = new GUIStyle(GUI.skin.box); sToast.normal.background = Tx(dark ? C("#e9f0f7") : C("#0b1b2b")); sToast.normal.textColor = dark ? C("#0b1b2b") : Color.white; sToast.fontSize = 14; sToast.alignment = TextAnchor.MiddleCenter; sToast.wordWrap = true; sToast.padding = new RectOffset(16, 16, 8, 8);
+            if (uiFont == null) uiFont = Font.CreateDynamicFontFromOSFont(new[] { "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", "Arial" }, 14);
+            cardCache.Clear();
+            Color bg = PageBg, ink = dark ? C("#e9f0f7") : C("#0b1b2b"), mut = dark ? C("#8fa3b8") : C("#5a6b7d"), card = dark ? C("#0f1e2e") : Color.white;
+            Color line = dark ? C("#1d3045") : C("#d9e1e9"), acc = dark ? C("#7c98ff") : C("#2b59ff"), gold = dark ? C("#ffb02e") : C("#c98400");
+            Color orange = C("#e07a00"), red = C("#e5484d");
+
+            sCard14 = CardS(card, line, 14, 0); sCard18 = CardS(card, line, 18, 0); sPanel = sCard18;
+            sItem = new GUIStyle(GUI.skin.box); sItem.normal.background = TopLine(line); sItem.border = new RectOffset(0, 0, 1, 0);
+            sItem.padding = new RectOffset(2, 2, 9, 9); sItem.margin = new RectOffset(0, 0, 0, 0); sItem.font = uiFont;
+            sBox = new GUIStyle(sItem); sBox.normal.background = RR(new Color(1f, .176f, .176f, .13f), Color.clear, Color.clear, 6, 0f); sBox.border = new RectOffset(6, 6, 6, 6); sBox.padding = new RectOffset(6, 6, 9, 9);
+
+            sBtn = RB(acc, Color.clear, Color.white, 12, FontStyle.Bold, 15, 0f, 12, 7);
+            sBtnOn = RB(orange, orange, Color.white, 12, FontStyle.Bold, 15, 1f, 9, 6);
+            sGhost = RB(Color.clear, line, mut, 12, FontStyle.Bold, 15, 1f, 9, 6);
+            sGhostOn = RB(acc, acc, Color.white, 12, FontStyle.Bold, 15, 1f, 9, 6);
+            sDanger = RB(Color.clear, red, red, 12, FontStyle.Bold, 15, 1f, 9, 6);
+            sIb = RB(card, line, ink, 13, FontStyle.Bold, 17, 1f, 14, 7);
+            sTb = RB(card, line, ink, 13, FontStyle.Bold, 10, 1f, 12, 0);
+            sTbOn = RB(acc, acc, Color.white, 13, FontStyle.Bold, 10, 1f, 12, 0);
+            sReset = RB(Color.clear, line, mut, 12, FontStyle.Normal, 10, 1f, 8, 8);
+
+            sTabBar = CardS(bg, Color.clear, 16, 4, 0f);
+            sTab = RB(Color.clear, Color.clear, mut, 12, FontStyle.Bold, 14, 0f, 10, 7);
+            sTabOn = RB(ink, ink, bg, 12, FontStyle.Bold, 14, 0f, 10, 7);
+
+            sSmall = LabelS(12, mut); sBold = LabelS(14, ink, FontStyle.Bold); sTitle = LabelS(18, ink, FontStyle.Bold);
+            sBrand = LabelS(22, ink, FontStyle.Bold, TextAnchor.MiddleLeft, false);
+            sHudSmall = LabelS(12, mut, FontStyle.Normal, TextAnchor.UpperLeft, false);
+            sHudVal = LabelS(19, ink, FontStyle.Bold, TextAnchor.UpperLeft, false);
+            sHudGold = LabelS(19, gold, FontStyle.Bold, TextAnchor.UpperLeft, false);
+            sHudClock = LabelS(15, ink, FontStyle.Bold, TextAnchor.UpperLeft, false);
+            sHud = sHudSmall; sHudBig = sHudVal;
+
+            sTutBox = CardS(card, acc, 14, 14);
+            sTutTitle = LabelS(13, acc, FontStyle.Bold); sTutText = LabelS(14, ink);
+            sToast = CardS(ink, Color.clear, 18, 12, 0f); sToast.normal.textColor = bg; sToast.fontSize = 14; sToast.alignment = TextAnchor.MiddleCenter; sToast.wordWrap = false;
+            sPillAcc = CardS(acc, Color.clear, 14, 12, 0f); sPillAcc.normal.textColor = Color.white; sPillAcc.fontSize = 13; sPillAcc.fontStyle = FontStyle.Bold; sPillAcc.alignment = TextAnchor.MiddleCenter; sPillAcc.wordWrap = false; sPillAcc.padding = new RectOffset(14, 14, 5, 5);
+            sPillDark = CardS(C("#0b1b2b"), Color.clear, 14, 12, 0f); sPillDark.normal.textColor = Color.white; sPillDark.fontSize = 13; sPillDark.fontStyle = FontStyle.Bold; sPillDark.alignment = TextAnchor.MiddleCenter; sPillDark.wordWrap = false; sPillDark.padding = new RectOffset(14, 14, 5, 5);
+            sPillRed = CardS(C("#b4232a"), Color.clear, 13, 12, 0f); sPillRed.normal.textColor = Color.white; sPillRed.fontSize = 12; sPillRed.fontStyle = FontStyle.Bold; sPillRed.alignment = TextAnchor.MiddleCenter; sPillRed.wordWrap = false; sPillRed.padding = new RectOffset(12, 12, 4, 4);
+            sMapFrame = new GUIStyle(GUI.skin.box); sMapFrame.normal.background = RR(Color.clear, line, bg, 18, 1f); sMapFrame.border = new RectOffset(18, 18, 18, 18); sMapFrame.padding = new RectOffset(0, 0, 0, 0); sMapFrame.margin = new RectOffset(0, 0, 0, 0);
+            sMapFrameRm = new GUIStyle(sMapFrame); sMapFrameRm.normal.background = RR(Color.clear, acc, bg, 18, 3f);
+
+            sToggle = new GUIStyle(GUI.skin.toggle); sToggle.font = uiFont; sToggle.fontSize = 14; sToggle.normal.textColor = Color.white; sToggle.onNormal.textColor = Color.white; sToggle.hover.textColor = Color.white; sToggle.onHover.textColor = Color.white;
+            sMenuBrand = LabelS(56, Color.white, FontStyle.Bold, TextAnchor.MiddleCenter, false);
+            sMenuSub = LabelS(12, C("#a9bdd2"), FontStyle.Normal, TextAnchor.MiddleCenter, false);
+            sMenuFoot = LabelS(11, C("#8196ad"), FontStyle.Normal, TextAnchor.MiddleCenter, false);
+            sSetTitle = LabelS(22, Color.white, FontStyle.Bold, TextAnchor.MiddleLeft, false);
+
+            var sb = GUI.skin.verticalScrollbar; sb.normal.background = RR(new Color(line.r, line.g, line.b, .35f), Color.clear, Color.clear, 4, 0f); sb.border = new RectOffset(4, 4, 4, 4); sb.fixedWidth = 8; sb.margin = new RectOffset(4, 0, 0, 0);
+            var th = GUI.skin.verticalScrollbarThumb; th.normal.background = RR(dark ? C("#3a5775") : C("#b9c6d4"), Color.clear, Color.clear, 4, 0f); th.hover.background = th.normal.background; th.active.background = th.normal.background; th.border = new RectOffset(4, 4, 4, 4); th.fixedWidth = 8;
         }
 
         // ---- Ertelenmiş eylemler ----
@@ -109,76 +200,110 @@ namespace Railine
         }
         string CleanName(string s) { return (s ?? "").Replace("<", "").Replace(">", "").Replace("\"", "").Replace("&", ""); }
 
-        // ---- HUD ----
+        // ---- HUD (başlık + istatistik kartları) ----
         void DrawHud()
         {
-            GUI.Box(new Rect(0, 0, Screen.width, HudH), GUIContent.none, sPanel);
-            float x = 10; float cwid = Screen.width > 820 ? 150 : 100;
-            Action<string, string, float> stat = (lab, val, w) => { GUI.Label(new Rect(x, 4, w, 16), lab, sHud); GUI.Label(new Rect(x, 22, w, 28), val, sHudBig); x += w + 6; };
-            stat("Bakiye", Game.Fmt(g.money), cwid);
-            stat("Net kazanç / sn", Game.Fmt(g.NetPerSec()), cwid);
-            stat("Taşınan yolcu", Game.N0(g.delivered), cwid * .9f);
-            stat("Tren", g.trains.Count.ToString(), 50);
-            stat("Bağlı il", g.lv.Count(v => v > 0) + " / " + g.D.Count, 80);
-            stat("Saat · tarih", g.ClockStr(), 190);
-            float bx = Screen.width - (Screen.width > 820 ? PanelW : 0) - 330; if (bx < x) bx = x;
-            var bar = new Rect(Mathf.Max(x, Screen.width - 340), 8, 332, 44);
-            GUILayout.BeginArea(bar); GUILayout.BeginHorizontal();
-            if (Btn(g.paused ? "▶ Devam" : "⏸ Duraklat", sGhost)) Do(() => SetPause(!g.paused));
-            if (Btn("⏩ " + g.speed + "×", sGhost)) Do(() => g.speed = g.speed >= 8 ? 1 : g.speed * 2);
-            if (Btn(g.muted != 0 ? "♪ Kapalı" : "♪ Açık", sGhost)) Do(() => { g.muted ^= 1; if (music != null) music.Muted = g.muted != 0; g.NeedSave = true; });
-            if (Btn("☰", sGhost, true, GUILayout.Width(34))) Do(() => { inMenu = true; inSettings = false; g.paused = true; });
+            GUI.Label(new Rect(hdrR.x, hdrR.y, 220, hdrR.height), "RAILINE", sBrand);
+            GUILayout.BeginArea(hdrR); GUILayout.BeginHorizontal(); GUILayout.FlexibleSpace();
+            if (Btn(g.paused ? "▶ Devam" : "⏸ Duraklat", sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
+            if (Btn("⏩ " + g.speed + "×", sIb, true, GUILayout.Height(34))) Do(() => g.speed = g.speed >= 8 ? 1 : g.speed * 2);
+            if (Btn(g.muted != 0 ? "♪ Müzik kapalı" : "♪ Müzik açık", sIb, true, GUILayout.Height(34))) Do(() => { g.muted ^= 1; if (music != null) music.Muted = g.muted != 0; g.NeedSave = true; });
+            if (Btn("☰", sIb, true, GUILayout.Height(34), GUILayout.Width(40))) Do(() => { inMenu = true; inSettings = false; g.paused = true; });
             GUILayout.EndHorizontal(); GUILayout.EndArea();
+
+            string[] lab = { "Bakiye", "Net kazanç / sn", "Taşınan yolcu", "Tren", "Bağlı il", "Saat · tarih" };
+            string[] val = { Game.Fmt(g.money), Game.Fmt(g.NetPerSec()), Game.N0(g.delivered), g.trains.Count.ToString(), g.lv.Count(v => v > 0) + " / " + g.D.Count, g.ClockStr() };
+            const float gap = 10f, rowH = 56f;
+            float clkW = Mathf.Max(210f, (hudR.width - 5 * gap) / 6f), oW = (hudR.width - clkW - 5 * gap) / 5f, colW3 = (hudR.width - 2 * gap) / 3f, x = hudR.x;
+            for (int i = 0; i < 6; i++)
+            {
+                Rect rc;
+                if (wideL) { float w = i == 5 ? clkW : oW; rc = new Rect(x, hudR.y, w, rowH); x += w + gap; }
+                else rc = new Rect(hudR.x + (i % 3) * (colW3 + gap), hudR.y + (i / 3) * (rowH + gap), colW3, rowH);
+                GUI.Box(rc, GUIContent.none, sCard14);
+                GUI.Label(new Rect(rc.x + 14, rc.y + 6, rc.width - 20, 18), lab[i], sHudSmall);
+                GUI.Label(new Rect(rc.x + 14, rc.y + (i == 5 ? 26 : 22), rc.width - 18, 30), val[i], i == 0 ? sHudGold : (i == 5 ? sHudClock : sHudVal));
+            }
         }
 
-        // ---- Harita üstü araçlar ----
+        Rect PillRect(string txt, GUIStyle st, float x, float y) { var sz = st.CalcSize(new GUIContent(txt)); return new Rect(x, y, sz.x, Mathf.Max(sz.y, 26f)); }
+        GUIStyle SwatchS(Color col, bool on)
+        {
+            var sw = new GUIStyle(GUI.skin.button); var tx = RR(col, on ? (dark ? C("#7c98ff") : C("#2b59ff")) : (dark ? C("#1d3045") : C("#d9e1e9")), Color.clear, 11, 2f);
+            sw.normal.background = tx; sw.hover.background = tx; sw.active.background = tx; sw.focused.background = tx; sw.border = new RectOffset(11, 11, 11, 11); sw.margin = new RectOffset(2, 2, 2, 2); sw.padding = new RectOffset(0, 0, 0, 0);
+            return sw;
+        }
+
+        // ---- Harita üstü araç çubuğu ve rozetler ----
         void DrawMapOverlays()
         {
-            var r = new Rect(mapR.x + 8, mapR.y + 6, Mathf.Min(mapR.width - 16, 760), 40);
-            GUILayout.BeginArea(r); GUILayout.BeginHorizontal();
-            if (Btn("＋", sGhost, true, GUILayout.Width(34))) Do(() => ZoomAt(1.5, mapR.center.x, mapR.center.y));
-            if (Btn("－", sGhost, true, GUILayout.Width(34))) Do(() => ZoomAt(1 / 1.5, mapR.center.x, mapR.center.y));
-            if (Btn("⌂ Sığdır", sGhost)) Do(() => Fit());
-            if (Btn("Ray çiz: " + (dm ? "Açık" : "Kapalı"), dm ? sGhostOn : sGhost)) Do(() => SetDm(!dm));
-            if (dm && Btn("✕ İptal", sDanger)) Do(() => SetDm(false));
+            GUILayout.BeginArea(tbR); GUILayout.BeginHorizontal();
+            if (Btn("+", sTb, true, GUILayout.Width(38), GUILayout.Height(36))) Do(() => ZoomAt(1.5, mapR.center.x, mapR.center.y));
+            if (Btn("-", sTb, true, GUILayout.Width(38), GUILayout.Height(36))) Do(() => ZoomAt(1 / 1.5, mapR.center.x, mapR.center.y));
+            if (Btn("⌂ Sığdır", sTb, true, GUILayout.Height(36))) Do(() => Fit());
+            if (Btn("Ray çiz: " + (dm ? "Açık" : "Kapalı"), dm ? sTbOn : sTb, true, GUILayout.Height(36))) Do(() => SetDm(!dm));
+            if (dm && Btn("✕ İptal", sDanger, true, GUILayout.Height(36))) Do(() => SetDm(false));
             if (dm)
             {
                 string[] bn = { "Normal", "Hızlı tren", "Maglev" };
-                for (int q = 0; q < 3; q++) { int qq = q; if (Btn(bn[q], g.bt == q ? sGhostOn : sGhost)) Do(() => g.bt = qq); }
-                if (g.bt == 0) for (int q = 0; q < Game.RCc.Length; q++) { int qq = q; var col = Game.RCc[q] == null ? Color.gray : C(Game.RCc[q]); if (GUILayout.Button(new GUIContent(g.rcIdx == q ? "●" : " ", Game.RCn[q]), Mk(col, g.rcIdx == q ? Color.black : col, 12, FontStyle.Bold, TextAnchor.MiddleCenter, 2), GUILayout.Width(24))) Do(() => g.rcIdx = qq); }
+                for (int q = 0; q < 3; q++) { int qq = q; if (Btn(bn[q], g.bt == q ? sTbOn : sTb, true, GUILayout.Height(36))) Do(() => g.bt = qq); }
+                if (g.bt == 0) for (int q = 0; q < Game.RCc.Length; q++) { int qq = q; var col = Game.RCc[q] == null ? Color.gray : C(Game.RCc[q]); if (GUILayout.Button(new GUIContent("", Game.RCn[q]), SwatchS(col, g.rcIdx == q), GUILayout.Width(26), GUILayout.Height(26))) Do(() => g.rcIdx = qq); }
             }
             GUILayout.EndHorizontal(); GUILayout.EndArea();
 
-            string rm = dm ? (sel < 0 ? "Ray çiz modu açık · ilk şehri seç" : g.D[sel].n + " → ikinci şehri seç") : "";
-            if (rm != "") { var cs = new GUIStyle(sToast); GUI.Box(new Rect(mapR.center.x - 170, mapR.y + 50, 340, 30), rm, cs); }
-            if (g.paused && !inMenu) GUI.Box(new Rect(mapR.center.x - 70, mapR.y + 84, 140, 28), "⏸ Duraklatıldı", sToast);
-
-            // olaylar
-            if (g.EV.Count > 0)
+            if (dm)
             {
-                float yy = mapR.yMax - 8;
-                foreach (var e in g.EV.AsEnumerable().Reverse().Take(4)) { yy -= 24; GUI.Box(new Rect(mapR.x + 8, yy, Mathf.Min(520, mapR.width - 16), 22), e.msg, new GUIStyle(sTutBox) { fontSize = 12, padding = new RectOffset(8, 8, 2, 2), alignment = TextAnchor.MiddleLeft }); }
+                string rm = sel < 0 ? "Ray çiz modu açık · ilk şehri seç" : g.D[sel].n + " → ikinci şehri seç";
+                GUI.Box(PillRect(rm, sPillAcc, mapR.x + 10, mapR.y + 10), rm, sPillAcc);
             }
-            // eğitim
+            if (g.paused && !inMenu) { string ps = "⏸ Duraklatıldı"; var pr = PillRect(ps, sPillDark, 0, mapR.y + 12); pr.x = mapR.center.x - pr.width / 2; GUI.Box(pr, ps, sPillDark); }
+
+            // olaylar: haritanın sağ üstünde kırmızı hap rozetler
+            float yy = mapR.y + 10;
+            foreach (var e in g.EV.AsEnumerable().Reverse().Take(4))
+            {
+                var pr = PillRect(e.msg, sPillRed, 0, yy); pr.width = Mathf.Min(pr.width, mapR.width * .6f); pr.x = mapR.xMax - 10 - pr.width;
+                GUI.Box(pr, e.msg, sPillRed); yy += pr.height + 6;
+            }
+            // eğitim: geniş ekranda haritanın altında
             var TS = g.TS();
             if (g.tu < TS.Length && !inMenu)
             {
-                var s = TS[g.tu]; float tw0 = Mathf.Min(540, mapR.width - 16); float h = 30 + sSmall.CalcHeight(new GUIContent(s[1]), tw0 - 24) + (s[2] != null ? 38 : 0);
-                var tr_ = new Rect(mapR.x + 8, mapR.yMax - h - 8 - (g.EV.Count > 0 ? Mathf.Min(4, g.EV.Count) * 24 : 0), tw0, h);
+                var s = TS[g.tu]; bool below = wideL && tutR.height > 100f;
+                float tw0 = below ? tutR.width : Mathf.Min(540f, mapR.width - 16f);
+                float h = 28f + sTutTitle.CalcHeight(new GUIContent("1/1"), tw0) + sTutText.CalcHeight(new GUIContent(s[1]), tw0 - 28f) + (s[2] != null ? 40f : 4f);
+                var tr_ = below ? new Rect(tutR.x, tutR.y, tw0, h) : new Rect(mapR.x + 8, mapR.yMax - h - 8, tw0, h);
                 GUILayout.BeginArea(tr_, sTutBox);
-                GUILayout.Label((g.tu + 1) + "/" + TS.Length + " · " + s[0], sBold); GUILayout.Label(s[1], sSmall);
-                if (s[2] != null && Btn(s[2], sBtn)) Do(() => { g.tu++; g.NeedSave = true; });
+                GUILayout.Label((g.tu + 1) + "/" + TS.Length + " · " + s[0], sTutTitle); GUILayout.Label(s[1], sTutText);
+                if (s[2] != null) { GUILayout.Space(4); GUILayout.BeginHorizontal(); if (Btn(s[2], sBtn, true, GUILayout.Height(30), GUILayout.ExpandWidth(false))) Do(() => { g.tu++; g.NeedSave = true; }); GUILayout.EndHorizontal(); }
                 GUILayout.EndArea();
             }
         }
 
+        // ---- Haritanın dışını kapat + yuvarlak çerçeve ----
+        void DrawMapMasks()
+        {
+            var wt = Texture2D.whiteTexture; GUI.color = PageBg;
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, mapR.y), wt);
+            GUI.DrawTexture(new Rect(0, mapR.yMax, Screen.width, Screen.height - mapR.yMax), wt);
+            GUI.DrawTexture(new Rect(0, mapR.y, mapR.x, mapR.height), wt);
+            GUI.DrawTexture(new Rect(mapR.xMax, mapR.y, Screen.width - mapR.xMax, mapR.height), wt);
+            GUI.color = Color.white;
+            GUI.Box(mapR, GUIContent.none, dm ? sMapFrameRm : sMapFrame);
+        }
+
+        // ---- Toast: 0.25 sn'de solup yukarı kayarak belirir ----
+        float toastA; string toastShown = "";
         void DrawToast()
         {
-            if (Time.realtimeSinceStartup < g.ToastUntil && g.ToastText != "")
-            {
-                float w = Mathf.Min(620, Screen.width - 40); var sz = sToast.CalcHeight(new GUIContent(g.ToastText), w - 32) + 4;
-                GUI.Box(new Rect((Screen.width - w) / 2, Screen.height - sz - 26, w, sz), g.ToastText, sToast);
-            }
+            bool on = Time.realtimeSinceStartup < g.ToastUntil && !string.IsNullOrEmpty(g.ToastText);
+            if (on) toastShown = g.ToastText;
+            if (Event.current.type == EventType.Repaint) toastA = Mathf.MoveTowards(toastA, on ? 1f : 0f, Time.unscaledDeltaTime / .25f);
+            if (toastA <= .002f || toastShown == "") return;
+            var sz = sToast.CalcSize(new GUIContent(toastShown)); float w = Mathf.Min(Screen.width - 40f, sz.x + 6f), h = Mathf.Max(sz.y, 38f);
+            GUI.color = new Color(1, 1, 1, toastA);
+            GUI.Box(new Rect((Screen.width - w) / 2f, Screen.height - h - 24f + 20f * (1f - toastA), w, h), toastShown, sToast);
+            GUI.color = Color.white;
         }
 
         // ---- Yan panel ----
@@ -186,22 +311,31 @@ namespace Railine
         static readonly string[] TabNames = { "Şehirler", "Raylar", "Trenler", "Turistik", "Yük", "Talep", "Rapor", "Başarımlar" };
         void DrawPanel(Rect r)
         {
-            GUI.Box(r, GUIContent.none, sPanel);
-            GUILayout.BeginArea(new Rect(r.x + 6, r.y + 6, r.width - 12, r.height - 12));
+            GUI.Box(r, GUIContent.none, sCard18);
+            GUILayout.BeginArea(new Rect(r.x + 12, r.y + 12, r.width - 24, r.height - 24));
+            GUILayout.BeginVertical(sTabBar);
             for (int row = 0; row < 2; row++)
             {
                 GUILayout.BeginHorizontal();
-                for (int q = row * 4; q < row * 4 + 4; q++) { int t = TabOrder[q]; if (Btn(TabNames[q], tab == t ? sTabOn : sTab)) { int tt = t; Do(() => { tab = tt; scroll = Vector2.zero; if (tt == 3) g.Adv(3); }); } }
+                for (int q = row * 4; q < row * 4 + 4; q++) { int t = TabOrder[q]; if (Btn(TabNames[q], tab == t ? sTabOn : sTab, true, GUILayout.Height(30))) { int tt = t; Do(() => { tab = tt; scroll = Vector2.zero; if (tt == 3) g.Adv(3); }); } }
                 GUILayout.EndHorizontal();
             }
-            scroll = GUILayout.BeginScrollView(scroll);
+            GUILayout.EndVertical();
+            GUILayout.Space(8);
+            scroll = GUILayout.BeginScrollView(scroll, false, false, GUIStyle.none, GUI.skin.verticalScrollbar);
             switch (tab)
             {
-                case 0: TabTrains(); break; case 1: TabCities(); break; case 2: TabRails(); break; case 3: TabDemand(); break;
-                case 4: TabReport(); break; case 5: TabFreight(); break; case 6: TabTour(); break; case 7: TabAch(); break;
+                case 0: TabTrains(); break;
+                case 1: TabCities(); break;
+                case 2: TabRails(); break;
+                case 3: TabDemand(); break;
+                case 4: TabReport(); break;
+                case 5: TabFreight(); break;
+                case 6: TabTour(); break;
+                case 7: TabAch(); break;
             }
             GUILayout.Space(10);
-            if (Btn(resetConfirm ? "Emin misin? Tekrar dokun" : "Oyunu sıfırla", sDanger)) Do(() => { if (!resetConfirm) { resetConfirm = true; resetT = Time.realtimeSinceStartup + 3; } else { resetConfirm = false; StartNew(); } });
+            if (Btn(resetConfirm ? "Emin misin? Tekrar dokun" : "Oyunu sıfırla", sReset, true, GUILayout.Height(32))) Do(() => { if (!resetConfirm) { resetConfirm = true; resetT = Time.realtimeSinceStartup + 3; } else { resetConfirm = false; StartNew(); } });
             GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
@@ -516,36 +650,74 @@ namespace Railine
             {"tr", new[]{"Devam Et","Yeni Oyun","Ayarlar","Çıkış","Demiryolu Ağı Simülatörü","AĞINI KUR · ÜLKEYİ BİRLEŞTİR","Dil","Geri","Oyundan çıkmak için oyun penceresini kapatabilirsin.","Koyu tema"}}
         };
         bool gameStarted; bool newConfirm;
+        Texture2D menuBg;
+        Texture2D MenuBg()
+        {
+            if (menuBg != null) return menuBg;
+            int n = 128; menuBg = new Texture2D(n, n, TextureFormat.RGBA32, false); menuBg.wrapMode = TextureWrapMode.Clamp; menuBg.filterMode = FilterMode.Bilinear; menuBg.hideFlags = HideFlags.HideAndDontSave;
+            Color c0 = C("#203d60"), c1 = C("#101f33"), c2 = C("#08121d"); var px = new Color[n * n];
+            for (int y = 0; y < n; y++) for (int x = 0; x < n; x++)
+            {
+                float u = (x + .5f) / n, vc = 1f - (y + .5f) / n;
+                float d = Mathf.Sqrt(Mathf.Pow((u - .5f) / 2.06f, 2) + Mathf.Pow((vc - .2f) / .825f, 2));
+                px[y * n + x] = d < .48f ? Color.Lerp(c0, c1, d / .48f) : Color.Lerp(c1, c2, Mathf.Clamp01((d - .48f) / .52f));
+            }
+            menuBg.SetPixels(px); menuBg.Apply(); return menuBg;
+        }
+        readonly Dictionary<string, float> hov = new Dictionary<string, float>();
+        // Menü düğmesi: üzerine gelince 0.15 sn'de 2px yukarı kalkar ve parlar
+        bool MBtn(Rect r, string txt, bool primary, bool enabled = true)
+        {
+            float a; hov.TryGetValue(txt, out a);
+            bool over = enabled && r.Contains(Event.current.mousePosition);
+            if (Event.current.type == EventType.Repaint) a = Mathf.MoveTowards(a, over ? 1f : 0f, Time.unscaledDeltaTime / .15f);
+            hov[txt] = a; float q = Mathf.Round(a * 5f) / 5f;
+            var rr = new Rect(r.x, r.y - 2f * a, r.width, r.height);
+            Color fill = primary ? Color.Lerp(C("#3868ed"), C("#4777ff"), q) : Color.Lerp(new Color(1, 1, 1, .043f), new Color(1, 1, 1, .094f), q);
+            Color bor = primary ? C("#6387ff") : Color.Lerp(new Color(1, 1, 1, .14f), new Color(.545f, .682f, 1f, .53f), q);
+            if (primary && enabled) GUI.Box(new Rect(rr.x + 3, rr.y + 7, rr.width - 6, rr.height), GUIContent.none, CardS(new Color(.14f, .33f, .85f, .28f), Color.clear, 12, 0, 0f));
+            var st = RB(fill, bor, C("#eaf1fa"), 15, FontStyle.Bold, 12, 1f, 10, 10);
+            if (primary) { st.normal.textColor = Color.white; st.hover.textColor = Color.white; st.active.textColor = Color.white; }
+            bool prev = GUI.enabled; GUI.enabled = prev && enabled; bool res = GUI.Button(rr, txt, st); GUI.enabled = prev; return res;
+        }
         void DrawMenu()
         {
             var T = MenuT.ContainsKey(menuLang) ? MenuT[menuLang] : MenuT["en"];
-            GUI.color = new Color(0, 0, 0, .65f); GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
-            float w = 360, h = 340; var r = new Rect((Screen.width - w) / 2, (Screen.height - h) / 2, w, h);
-            GUILayout.BeginArea(r, sTutBox);
-            var big = new GUIStyle(sTitle) { fontSize = 34, alignment = TextAnchor.MiddleCenter };
-            GUILayout.Label("RAILINE", big); GUILayout.Label(T[4], new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter });
-            GUILayout.Space(12);
-            if (!inSettings)
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), MenuBg(), ScaleMode.StretchToFill);
+            float cwid = Mathf.Min(440f, Screen.width - 48f), chei = Mathf.Min(485f, Screen.height - 24f);
+            var card = new Rect((Screen.width - cwid) / 2f, (Screen.height - chei) / 2f, cwid, chei);
+            GUI.Box(new Rect(card.x + 10, card.y + 22, card.width - 20, card.height), GUIContent.none, CardS(new Color(0, 0, 0, .22f), Color.clear, 24, 0, 0f));
+            GUI.Box(new Rect(card.x + 4, card.y + 12, card.width - 8, card.height), GUIContent.none, CardS(new Color(0, 0, 0, .16f), Color.clear, 24, 0, 0f));
+            GUI.Box(card, GUIContent.none, CardS(C("#132438"), new Color(1, 1, 1, .14f), 24, 0, 1f));
+            float y = card.y + 40f, bx = card.x + 36f, bw = card.width - 72f;
+            GUI.Label(new Rect(card.x, y, card.width, 72), "R\u200AA\u200AI\u200AL\u200AI\u200AN\u200AE", sMenuBrand); y += 72f + 4f;
+            string sub = menuLang == "tr" ? T[4].ToUpper(new System.Globalization.CultureInfo("tr-TR")) : T[4].ToUpperInvariant();
+            GUI.Label(new Rect(card.x, y, card.width, 18), sub, sMenuSub); y += 18f + 26f;
+            bool canCont = saved != null || gameStarted;
+            if (MBtn(new Rect(bx, y, bw, 48), T[0], true, canCont)) Do(() => { inMenu = false; g.paused = false; gameStarted = true; lastW = 0; }); y += 59f;
+            string nt = newConfirm ? (menuLang == "tr" ? "Mevcut kayıt silinecek: tekrar bas" : "This replaces your save: press again") : T[1];
+            if (MBtn(new Rect(bx, y, bw, 48), nt, false)) Do(() => { if ((saved != null || gameStarted) && !newConfirm) newConfirm = true; else { newConfirm = false; StartNew(); gameStarted = true; } }); y += 59f;
+            if (MBtn(new Rect(bx, y, bw, 48), T[2], false)) Do(() => inSettings = true); y += 59f;
+            if (MBtn(new Rect(bx, y, bw, 48), T[3], false)) Do(() => { g.Toast(T[8]); Application.Quit(); }); y += 59f;
+            GUI.Label(new Rect(card.x, y + 8f, card.width, 16), T[5], sMenuFoot);
+
+            if (inSettings)
             {
-                bool canCont = saved != null || gameStarted;
-                if (Btn(T[0], sBtn, canCont, GUILayout.Height(38))) Do(() => { inMenu = false; g.paused = false; gameStarted = true; lastW = 0; });
-                if (Btn(newConfirm ? (menuLang == "tr" ? "Mevcut kayıt silinecek: tekrar bas" : "This replaces your save: press again") : T[1], sGhost, true, GUILayout.Height(38)))
-                    Do(() => { if ((saved != null || gameStarted) && !newConfirm) newConfirm = true; else { newConfirm = false; StartNew(); gameStarted = true; } });
-                if (Btn(T[2], sGhost, true, GUILayout.Height(38))) Do(() => inSettings = true);
-                if (Btn(T[3], sGhost, true, GUILayout.Height(38))) Do(() => { g.Toast(T[8]); Application.Quit(); });
+                GUI.color = new Color(.008f, .031f, .071f, .73f); GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
+                float sw = Mathf.Min(390f, Screen.width - 40f), sh = 300f; var sc = new Rect((Screen.width - sw) / 2f, (Screen.height - sh) / 2f, sw, sh);
+                GUI.Box(new Rect(sc.x + 6, sc.y + 16, sc.width - 12, sc.height), GUIContent.none, CardS(new Color(0, 0, 0, .25f), Color.clear, 20, 0, 0f));
+                GUI.Box(sc, GUIContent.none, CardS(C("#13263b"), new Color(1, 1, 1, .15f), 20, 0, 1f));
+                float sy = sc.y + 26f, sx = sc.x + 28f, sww = sc.width - 56f;
+                GUI.Label(new Rect(sx, sy, sww, 30), T[2], sSetTitle); sy += 30f + 16f;
+                GUI.Label(new Rect(sx, sy, sww, 18), T[6], LabelS(13, C("#b8c8d9"), FontStyle.Normal, TextAnchor.UpperLeft, false)); sy += 22f;
+                float hw = (sww - 8f) / 2f;
+                if (MBtn(new Rect(sx, sy, hw, 40), "English", menuLang == "en")) Do(() => { menuLang = "en"; PlayerPrefs.SetString("railine-menu-language-v1", "en"); });
+                if (MBtn(new Rect(sx + hw + 8f, sy, hw, 40), "Türkçe", menuLang == "tr")) Do(() => { menuLang = "tr"; PlayerPrefs.SetString("railine-menu-language-v1", "tr"); });
+                sy += 54f;
+                bool dk = GUI.Toggle(new Rect(sx, sy, sww, 24), dark, T[9], sToggle); if (dk != dark) { dark = dk; PlayerPrefs.SetInt("railine-dark", dk ? 1 : 0); }
+                sy += 40f;
+                if (MBtn(new Rect(sx, sy, sww, 46), T[7], true)) Do(() => inSettings = false);
             }
-            else
-            {
-                GUILayout.Label(T[6], sBold);
-                GUILayout.BeginHorizontal();
-                if (Btn("English", menuLang == "en" ? sGhostOn : sGhost)) Do(() => { menuLang = "en"; PlayerPrefs.SetString("railine-menu-language-v1", "en"); });
-                if (Btn("Türkçe", menuLang == "tr" ? sGhostOn : sGhost)) Do(() => { menuLang = "tr"; PlayerPrefs.SetString("railine-menu-language-v1", "tr"); });
-                GUILayout.EndHorizontal();
-                bool dk = GUILayout.Toggle(dark, T[9]); if (dk != dark) { dark = dk; PlayerPrefs.SetInt("railine-dark", dk ? 1 : 0); }
-                if (Btn(T[7], sBtn, true, GUILayout.Height(34))) Do(() => inSettings = false);
-            }
-            GUILayout.FlexibleSpace(); GUILayout.Label(T[5], new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, fontSize = 10 });
-            GUILayout.EndArea();
         }
     }
 }
