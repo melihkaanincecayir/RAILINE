@@ -1,0 +1,1 @@
+Unity Editor içinde File > New Scene oluşturup sahneye boş GameObject ekleyin. Adını RailineBootstrap yapıp RailineBootstrap.cs bileşenini ekleyin. Play'e basınca prototip arayüzü ve 81 şehir noktası otomatik oluşturulur.

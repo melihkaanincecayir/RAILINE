@@ -1,0 +1,428 @@
+// RAILINE çekirdek oyun mantığı (HTML prototipinin C# karşılığı). Unity'ye bağımlı değildir.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Railine
+{
+    public partial class Game
+    {
+        // ---- Sabitler ----
+        public const double SC = .4;
+        public static readonly double FM = (2.0 / 3) / SC;
+        public static readonly double FARE = .02 * FM;
+        public static readonly double GMS = SC * 60;
+
+        public static readonly TInfo[] TT = new TInfo[]
+        {
+            new TInfo{n="Buharlı",cap=20,sp=50,cost=200,ox=.3,col="#ff6b4a"},
+            new TInfo{n="Dizel",cap=45,sp=80,cost=1000,ox=.55,col="#ffb020"},
+            new TInfo{n="Elektrikli",cap=90,sp=120,cost=5000,ox=.7,col="#3b82f6"},
+            new TInfo{n="Hızlı Tren",cap=160,sp=250,cost=25000,ox=1,col="#10b981"},
+            new TInfo{n="Maglev",cap=300,sp=400,cost=100000,ox=1.8,col="#c77dff"}
+        };
+        public static readonly TInfo[] FR;
+        public static readonly TInfo[] TLOCO = new TInfo[]
+        {
+            new TInfo{n="Buharlı",sp=50,ox=.45,col="#e11d48",cost=.8},
+            new TInfo{n="Dizel",sp=80,ox=.7,col="#e11d48",cost=1},
+            new TInfo{n="Elektrikli",sp=120,ox=.8,col="#be185d",cost=1.8}
+        };
+        public class CfgDef { public string n; public int S, Z, c; }
+        public static readonly CfgDef[] TCFG = new CfgDef[]
+        {
+            new CfgDef{n="Koltuklu",S=30,Z=0,c=800},
+            new CfgDef{n="Yataklı",S=0,Z=20,c=1500},
+            new CfgDef{n="Yataklı + Koltuklu",S=30,Z=20,c=2200}
+        };
+        public static readonly string[] RCn = { "Otomatik", "Gri", "Beyaz", "Sarı", "Turuncu", "Yeşil", "Mavi" };
+        public static readonly string[] RCc = { null, "#8b97a4", "#ffffff", "#f5c518", "#ff8a1f", "#22c55e", "#3b82f6" };
+        public static readonly int[] RQT = { 0, 0, 1, 2, 3 };
+        public static readonly string[] RQN = { "Normal hat", "Elektrikli (elektrifikasyonlu) hat", "Hızlı tren hattı", "Maglev hattı" };
+        public static readonly string[] BTN = { "normal hat", "hızlı tren hattı", "maglev hattı" };
+        public static readonly string[] KN = { "Anahat", "Yüksek hızlı", "Maglev" };
+        public static readonly string[] KC = { "#8b97a4", "#e5484d", "#a855f7" };
+        public static readonly string[] RND = { "grev", "sinyal", "heyelan", "ariza", "elektrik", "sicak", "festival" };
+        public static readonly string[] MON = "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık".Split(',');
+        public static readonly int[] DEF = { 360, 480, 600, 720, 840, 960, 1080, 1200, 1320 };
+
+        static Game()
+        {
+            FR = Data.FreightTypes.Select(f => new TInfo { n = f.n, cap = f.cap, sp = f.sp, cost = f.cost, ox = f.ox, col = f.col }).ToArray();
+        }
+
+        // ---- Durum ----
+        public List<City> D = new List<City>();
+        public double[] POP;
+        public int[] S0;
+        public City AK;
+        public double[] cost;
+        public List<Edge> E = new List<Edge>();
+        public SortedDictionary<int, int>[] eid;
+        public SortedDictionary<int, List<int>>[] eidT;
+        public int[] lv, plat;
+        public double[] w;
+        public double[][] wq, stk;
+        public double[][] ND;
+        public double[] WTs; public double[][] WTw;
+        public List<Train> trains = new List<Train>();
+        public Stats ST = new Stats();
+        public HashSet<string> AU = new HashSet<string>();
+        public List<Quest> QS = new List<Quest>();
+        public List<Ev> EV = new List<Ev>();
+        public List<Req> REQ = new List<Req>();
+        public List<double[]> hist = new List<double[]>();
+        public List<Floater> fl = new List<Floater>();
+        public double money, delivered, gT, ftons, tourists;
+        public int tu, muted;
+        public bool paused = true;
+        public int speed = 1, bt, rcIdx;
+        public double Now;                  // gerçek zaman (sn), görünüm tarafından her karede yazılır
+        public string ToastText = ""; public double ToastUntil;
+        public string cfm; double cfmUntil;
+        public bool NeedSave;
+        public PForm F = new PForm(); public TForm TF = new TForm(); public FForm FF = new FForm(); public RForm RB = new RForm();
+        public HashSet<int> PORT, TOUR, EAST;
+        public CargoDef[] CG; public int[][] CGfi, CGti;
+        public Geo geo;
+        public Random rng = new Random();
+        int rid, lastDay = -1, ckc; double costAcc;
+
+        public int Ix(string n) { return D.FindIndex(d => d.n == n); }
+        public static double JsRound(double x) { return Math.Floor(x + 0.5); }
+        public static double Nice(double x) { double m = Math.Pow(10, Math.Max(0, Math.Floor(Math.Log10(x)) - 1)); return JsRound(x / m) * m; }
+        public static string Fmt(double n) { return "₺" + Grp(Math.Floor(n)); }
+        public static string Grp(double n)
+        {
+            bool neg = n < 0; string d = ((long)Math.Abs(n)).ToString(); var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < d.Length; i++) { if (i > 0 && (d.Length - i) % 3 == 0) sb.Append('.'); sb.Append(d[i]); }
+            return (neg ? "-" : "") + sb;
+        }
+        public static string Pad(int n) { return n.ToString().PadLeft(2, '0'); }
+        public static string FmtT(int m) { return Pad(m / 60) + ":" + Pad(m % 60); }
+        public static string FmtDur(double m)
+        {
+            m = Math.Max(0, JsRound(m)); int mi = (int)m;
+            if (mi < 60) return mi + " dk";
+            int h = mi / 60; if (h < 24) return h + " sa" + (mi % 60 != 0 ? " " + mi % 60 + " dk" : "");
+            return (h / 24) + " gün" + (h % 24 != 0 ? " " + h % 24 + " sa" : "");
+        }
+        public static double Hy(City a, City b) { return Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y)); }
+        public static string Ek(int a, int b) { return Math.Min(a, b) + "_" + Math.Max(a, b); }
+
+        public double Gm() { return gT * GMS + 360; }
+        public DateTime Gdt() { return new DateTime(2000, 3, 1, 0, 0, 0, DateTimeKind.Utc).AddMinutes(Gm()); }
+        public int Month0 { get { return Gdt().Month - 1; } }
+        public string ClockStr()
+        {
+            var d = Gdt(); int mo = d.Month - 1;
+            string ic = mo >= 11 || mo <= 1 ? "❄" : mo <= 4 ? "✿" : mo <= 7 ? "☀" : "❋";
+            return ic + " " + Pad(d.Hour) + ":" + Pad(d.Minute) + " · " + d.Day + " " + MON[mo] + " " + d.Year;
+        }
+
+        public double Pf(int i) { return .35 + .5 * Math.Sqrt(POP[i] / 1000); }
+        public int Cap(int i) { return (int)JsRound((D[i].h ? 1.5 : 1) * 60 * Math.Pow(lv[i], 2) * Pf(i)); }
+        public double Spawn(int i) { return (D[i].h ? 1.5 : 1) * 1.2 * Math.Pow(lv[i], 1.5) * Pf(i); }
+        public static double Upc(int l) { return Nice(120 * Math.Pow(2.1, l - 1)); }
+        public int CapAt(int i, int l) { return (int)JsRound((D[i].h ? 1.5 : 1) * 60 * l * l * Pf(i)); }
+        public double SpawnAt(int i, int l) { return (D[i].h ? 1.5 : 1) * 1.2 * Math.Pow(l, 1.5) * Pf(i); }
+        public double Pcost(int i) { return Nice(300 * Math.Pow(1.8, plat[i] - 1)); }
+        public int Owned(int ty) { return trains.Count(t => t.kind == 'p' && t.ty == ty); }
+        public double Price(int ty) { return Nice(TT[ty].cost * Math.Pow(1.15, trains.Count(t => t.ty == ty && t.kind == 'p'))); }
+        // JS'te owned() tüm trenleri sayıyordu (kind ayırt etmeden): birebir davranış için:
+        public int OwnedJs(int ty) { return trains.Count(t => t.ty == ty); }
+        public double PriceJs(int ty) { return Nice(TT[ty].cost * Math.Pow(1.15, OwnedJs(ty))); }
+
+        public TInfo TY(Train t) { return t.kind == 'f' ? FR[t.ty] : t.kind == 't' ? t.spec : TT[t.ty]; }
+
+        // ---- Başlatma ----
+        public Game(SaveData sv)
+        {
+            foreach (var s in Data.Cities.Split('|'))
+            {
+                var a = s.Split(',');
+                D.Add(new City
+                {
+                    n = a[0],
+                    X = (double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture) - Data.Lon0) * Data.Kx,
+                    Y = (Data.Lat0 - double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)) * Data.Ky
+                });
+            }
+            POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            var hubs = new HashSet<string>(Data.Hubs);
+            foreach (var d in D) d.h = hubs.Contains(d.n);
+            int N = D.Count;
+            S0 = Data.StartCities.Select(Ix).ToArray();
+            AK = D[Ix(Data.StartRef)];
+            cost = new double[N];
+            for (int i = 0; i < N; i++) cost[i] = S0.Contains(i) ? 0 : Nice((D[i].h ? 400 : 120) * (1 + Hy(D[i], AK) / 400));
+            eid = new SortedDictionary<int, int>[N]; eidT = new SortedDictionary<int, List<int>>[N];
+            for (int i = 0; i < N; i++) { eid[i] = new SortedDictionary<int, int>(); eidT[i] = new SortedDictionary<int, List<int>>(); }
+            lv = new int[N]; for (int i = 0; i < N; i++) lv[i] = S0.Contains(i) ? 1 : 0;
+            w = new double[N];
+            wq = new double[N][]; stk = new double[N][];
+            for (int i = 0; i < N; i++) { wq[i] = new double[N]; stk[i] = new double[3]; }
+            plat = new int[N]; for (int i = 0; i < N; i++) plat[i] = D[i].h ? 2 : 1;
+            money = Data.StartMoney;
+            PORT = new HashSet<int>(Data.Ports.Select(Ix)); TOUR = new HashSet<int>(Data.SeasonTour.Select(Ix)); EAST = new HashSet<int>(Data.SeasonEast.Select(Ix));
+            CG = Data.Cargo; CGfi = CG.Select(c => c.from.Select(Ix).ToArray()).ToArray(); CGti = CG.Select(c => c.to.Select(Ix).ToArray()).ToArray();
+            geo = new Geo(this);
+            F.a = S0[0]; F.b = S0[S0.Length - 1];
+            TF.a = S0[0]; TF.b = S0[S0.Length - 1];
+            FF.home = S0[0];
+            RB.a = S0[S0.Length - 1]; RB.b = S0[0];
+            for (int i = 0; i < 20; i++) { }
+            ApplySave(sv);
+            CalcND();
+            if (sv != null && sv.tr != null) foreach (var s in sv.tr) LoadTrain(s);
+            BuildAch();
+        }
+
+        // ---- Ray/yol yardımcıları ----
+        public static bool ClsOk(Edge e, int rq)
+        {
+            return rq < 0 || (rq == 0 ? e.kl == 0 : rq == 1 ? (e.kl == 0 && e.el) : rq == 2 ? e.kl == 1 : e.kl == 2);
+        }
+        public int EAt(int a, int b, int rq)
+        {
+            List<int> L;
+            if (b < 0 || b >= D.Count || !eidT[a].TryGetValue(b, out L)) return -1;
+            foreach (int i in L) if (E[i].done && ClsOk(E[i], rq)) return i;
+            return -1;
+        }
+        public int ReqT(Train t) { return t.kind == 'f' ? new[] { 0, 1, 0 }[t.ty] : t.kind == 't' ? (t.ty == 2 ? 1 : 0) : RQT[t.ty]; }
+
+        public int AddE(int a, int b, int kl, string col, double bs, double be, int el, double eb, double ee, List<P2> pts)
+        {
+            var pp = pts ?? new List<P2>();
+            var e = new Edge
+            {
+                a = a, b = b, pts = pp, kl = kl, col = col, rev = 0, t0 = gT, bs = bs, be = be, done = be < 0, el = el != 0, eb = eb, ee = ee,
+                km = (int)JsRound(Geo.PLen(new P2(D[a].X, D[a].Y), pp, new P2(D[b].X, D[b].Y)) * 1.15)
+            };
+            E.Add(e); int i = E.Count - 1;
+            if (!eid[a].ContainsKey(b)) { eid[a][b] = i; eid[b][a] = i; }
+            List<int> L;
+            if (!eidT[a].TryGetValue(b, out L)) { L = new List<int>(); eidT[a][b] = L; eidT[b][a] = L; }
+            L.Add(i);
+            return i;
+        }
+
+        public void RebuildEid()
+        {
+            foreach (var o in eid) o.Clear(); foreach (var o in eidT) o.Clear();
+            var T = E.ToList(); E.Clear();
+            foreach (var e in T)
+            {
+                E.Add(e); int i = E.Count - 1;
+                if (!eid[e.a].ContainsKey(e.b)) { eid[e.a][e.b] = i; eid[e.b][e.a] = i; }
+                List<int> L;
+                if (!eidT[e.a].TryGetValue(e.b, out L)) { L = new List<int>(); eidT[e.a][e.b] = L; eidT[e.b][e.a] = L; }
+                L.Add(i);
+            }
+        }
+
+        public List<int> PathF(int a, int b, int rq)
+        {
+            int N = D.Count; var d = new double[N]; var pv = new int[N]; var dn = new bool[N];
+            for (int i = 0; i < N; i++) { d[i] = 1e9; pv[i] = -1; }
+            d[a] = 0;
+            for (;;)
+            {
+                int u = -1;
+                for (int i = 0; i < N; i++) if (!dn[i] && d[i] < 1e9 && (u < 0 || d[i] < d[u])) u = i;
+                if (u < 0 || u == b) break;
+                dn[u] = true;
+                foreach (var kv in eidT[u])
+                {
+                    int j = kv.Key;
+                    foreach (int ei in kv.Value)
+                    {
+                        var e = E[ei];
+                        if (e.done && lv[e.a] > 0 && lv[e.b] > 0 && ClsOk(e, rq) && d[u] + e.km < d[j]) { d[j] = d[u] + e.km; pv[j] = u; }
+                    }
+                }
+            }
+            if (a == b || pv[b] < 0) return null;
+            var p = new List<int>(); p.Add(b);
+            while (p[0] != a) p.Insert(0, pv[p[0]]);
+            return p;
+        }
+
+        public void CalcND()
+        {
+            int N = D.Count;
+            ND = new double[N][];
+            for (int i = 0; i < N; i++) { ND[i] = new double[N]; for (int j = 0; j < N; j++) ND[i][j] = 1e9; ND[i][i] = 0; }
+            foreach (var e in E) { if (!e.done) continue; double v = Math.Min(ND[e.a][e.b], e.km); ND[e.a][e.b] = v; ND[e.b][e.a] = v; }
+            for (int m = 0; m < N; m++) for (int i = 0; i < N; i++)
+                {
+                    double dd = ND[i][m]; if (dd >= 1e9) continue;
+                    for (int j = 0; j < N; j++) { double v = dd + ND[m][j]; if (v < ND[i][j]) ND[i][j] = v; }
+                }
+            WTs = new double[N]; WTw = new double[N][];
+            for (int i = 0; i < N; i++)
+            {
+                var ws = new double[N]; double sm = 0;
+                if (lv[i] > 0) for (int j = 0; j < N; j++) if (j != i && lv[j] > 0 && ND[i][j] < 1e8) { ws[j] = POP[j] / (1 + Hy(D[i], D[j]) / 200); sm += ws[j]; }
+                WTw[i] = ws; WTs[i] = sm;
+            }
+        }
+
+        public int Klen(int a, int b) { return (int)JsRound(geo.LandPath(a, b).Len * 1.15); }
+        public double Rcost(int a, int b, int k) { return Nice(Klen(a, b) * .8 * new[] { 1, 3.5, 9 }[k]); }
+        public double Bdur(int a, int b, int k) { return Math.Max(30, JsRound(Klen(a, b) / 10.0 * 60 * new[] { 1, 1.5, 2.2 }[k])); }
+        public static double RailKm(Edge e) { return e.km; }
+        public double EInv(Edge e) { return Rcost(e.a, e.b, e.kl) + (e.el || e.HasEE ? Nice(e.km * .5) : 0); }
+        public string Rn(int i) { return D[E[i].a].n + " – " + D[E[i].b].n; }
+        public bool OpenE(int r) { return lv[E[r].a] > 0 && lv[E[r].b] > 0 && E[r].done; }
+
+        public void Toast(string t) { ToastText = t; ToastUntil = Now + 2.2; }
+        public bool Ask(string k, string m)
+        {
+            if (cfm == k) { cfm = null; return true; }
+            cfm = k; Toast(m); cfmUntil = Now + 3; return false;
+        }
+        public void TickAsk() { if (cfm != null && Now > cfmUntil) cfm = null; }
+        public void Struct() { CalcND(); NeedSave = true; }
+
+        // ---- Oyuncu eylemleri ----
+        public void Unlock(int i)
+        {
+            if (money < cost[i]) { Toast(D[i].n + " için " + Fmt(cost[i]) + " gerekli"); return; }
+            money -= cost[i]; lv[i] = 1; ST.unl++; Toast(D[i].n + " bağlandı!");
+            if (tu == 5) Adv(5);
+            Struct();
+        }
+        public void Upgrade(int i)
+        {
+            double c = Upc(lv[i]);
+            if (lv[i] >= 8 || money < c) return;
+            money -= c; lv[i]++; ST.up++; Struct();
+        }
+        public void PlatUp(int i)
+        {
+            if (plat[i] >= 6 || money < Pcost(i)) return;
+            money -= Pcost(i); plat[i]++; ST.plats++; Toast(D[i].n + ": " + plat[i] + " peron"); Struct();
+        }
+        public void HubT(int i)
+        {
+            var d = D[i];
+            if (d.h) { d.h = false; Toast(d.n + " artık hub değil"); }
+            else
+            {
+                if (D.Count(x => x.h) >= Data.MaxHubs) { Toast("En fazla " + Data.MaxHubs + " hub olabilir"); return; }
+                d.h = true; ST.hubs++; Toast(d.n + " hub oldu!");
+            }
+            Struct();
+        }
+        public void Elec(int i)
+        {
+            var e = E[i]; double c = Nice(e.km * .5);
+            if (!e.done || e.kl != 0 || e.el || e.HasEE || money < c) return;
+            money -= c; e.eb = Gm(); e.ee = Gm() + Math.Max(30, JsRound(e.km / 20.0 * 60));
+            Toast(Rn(i) + ": elektrifikasyon başladı · " + FmtDur(e.ee - e.eb)); Struct();
+        }
+
+        // Ray inşası. false dönerse seçili şehir korunmaz (JS'teki build() == false durumu).
+        public bool Build(int a, int b)
+        {
+            if (a == b || lv[a] == 0 || lv[b] == 0) return true;
+            int k = bt;
+            List<int> L;
+            if (eidT[a].TryGetValue(b, out L) && L.Any(i => E[i].kl == k)) { Toast("Bu iki şehir arasında zaten " + BTN[k] + " var"); return true; }
+            var cp = PathF(a, b, new[] { 0, 2, 3 }[k]);
+            if (cp != null && !Ask("b" + a + "_" + b + "_" + k, "Zaten " + string.Join(", ", cp.Skip(1).Take(cp.Count - 2).Select(c => D[c].n)) + " üzerinden " + BTN[k] + " ile bağlı. Yine de doğrudan hat çekmek için tekrar bas")) return false;
+            double c2 = Rcost(a, b, k);
+            if (money < c2) { Toast("Ray için " + Fmt(c2) + " gerekli"); return true; }
+            money -= c2;
+            double du = Bdur(a, b, k); var lp = geo.LandPath(a, b);
+            Edge ex = (eidT[a].TryGetValue(b, out L) && L.Count > 0) ? E[L[0]] : null;
+            List<P2> pts;
+            if (ex != null) { pts = new List<P2>(ex.pts); if (ex.a != a) pts.Reverse(); } else pts = lp.Pts;
+            AddE(a, b, k, k == 0 ? RCc[rcIdx] : null, Gm(), Gm() + du, 0, -1, -1, new List<P2>(pts));
+            Toast(D[a].n + " – " + D[b].n + " (" + BTN[k] + ") inşaatı başladı · " + FmtDur(du) + (pts.Count > 0 ? " · ray kıyıdan/sınırdan dolaşıyor" : ""));
+            Adv(1); Struct(); return true;
+        }
+
+        public bool Uses(Train t, Edge e)
+        {
+            if (!ClsOk(e, ReqT(t))) return false;
+            for (int q = 1; q < t.P.Count; q++)
+            {
+                int c = t.P[q];
+                if ((t.P[q - 1] == e.a && c == e.b) || (t.P[q - 1] == e.b && c == e.a)) return true;
+            }
+            return false;
+        }
+
+        public int selE = -1, selT = -1;
+        public void DelE(int i)
+        {
+            var e = E[i]; int n = trains.Count(t => Uses(t, e)); double rf = e.done ? JsRound(EInv(e) / 2) : EInv(e);
+            if (!Ask("e" + i, n > 0 ? "Bu rayı kullanan " + n + " tren de silinecek. Onaylamak için tekrar bas" : "Silmek için tekrar bas · iade " + Fmt(rf))) return;
+            trains = trains.Where(t => !Uses(t, e)).ToList();
+            E.RemoveAt(i); RebuildEid(); money += rf; selE = -1; selT = -1; F.edit = -1; F.on = null;
+            Toast("Ray silindi · iade " + Fmt(rf)); Struct();
+        }
+        public void DelT(int ti)
+        {
+            var t = trains[ti]; double rf = Nice(TT[t.ty].cost / 2);
+            if (!Ask("t" + ti, "Silmek için tekrar bas · iade " + Fmt(rf))) return;
+            trains.RemoveAt(ti); money += rf; selT = -1; F.edit = -1; F.on = null;
+            Toast(t.name + " satıldı · iade " + Fmt(rf)); Struct();
+        }
+        public void EditT(int ti)
+        {
+            var t = trains[ti]; F.edit = ti; F.a = t.P[0]; F.b = t.P[t.P.Count - 1]; F.name = t.name; F.ty = t.ty; F.sched = new List<int>(t.sched);
+            F.on = new HashSet<int>(); for (int q = 0; q < t.P.Count; q++) if (t.st[q]) F.on.Add(t.P[q]);
+            selT = ti; selE = -1;
+        }
+        public string DefName() { return D[F.a].n + "–" + D[F.b].n + " Ekspresi"; }
+
+        public void Buy()
+        {
+            var P = PathF(F.a, F.b, RQT[F.ty]); double p = PriceJs(F.ty);
+            if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
+            if (money < p) return;
+            money -= p;
+            string nm = (F.name ?? "").Trim(); if (nm == "") nm = DefName();
+            var on = F.on ?? new HashSet<int>();
+            var st = P.Select((c, i) => i == 0 || i == P.Count - 1 || on.Contains(c)).ToList();
+            var sc = F.ty >= 3 ? F.sched.Where(x => x >= 360).ToList() : F.sched;
+            trains.Add(MkT(F.ty, nm, P, st, sc, 'p', 0, null));
+            F.name = ""; ST.trainsBought++; Toast(nm + " yola çıktı!"); Adv(2); Struct();
+        }
+
+        public void SaveT()
+        {
+            if (F.edit < 0 || F.edit >= trains.Count) return;
+            var t = trains[F.edit]; var P = PathF(F.a, F.b, RQT[F.ty]);
+            if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
+            int nt = F.ty; double dif = nt != t.ty ? PriceJs(nt) - Nice(TT[t.ty].cost / 2) : 0;
+            if (money < dif) { Toast("Bu değişiklik için " + Fmt(dif) + " gerekli"); return; }
+            money -= dif; t.ty = nt;
+            string nm = (F.name ?? "").Trim(); if (nm != "") t.name = nm;
+            t.P = P; var on = F.on ?? new HashSet<int>();
+            t.st = P.Select((c, i) => i == 0 || i == P.Count - 1 || on.Contains(c)).ToList();
+            t.K = new List<double> { 0 };
+            for (int i = 1; i < P.Count; i++) t.K.Add(t.K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
+            t.sched = (F.ty >= 3 ? F.sched.Where(x => x >= 360) : F.sched).OrderBy(x => x).ToList();
+            t.idx = 0; t.dir = 1; t.p = 0; t.state = TState.Wait; t.dwell = .3; t.g = new List<Pax>(); t.hold = false;
+            Arrive(t); F.edit = -1; F.name = ""; F.on = null; Toast(t.name + " güncellendi"); Struct();
+        }
+        public void AddTime(int mm)
+        {
+            if (F.ty >= 3 && mm < 360) { Toast("Hızlı tren ve maglev 00:00–06:00 arası çalışmaz; saat 06:00 veya sonrası olmalı"); return; }
+            if (!F.sched.Contains(mm)) { F.sched.Add(mm); F.sched.Sort(); }
+        }
+
+        // ---- Sürüş eğrisi için ortak ----
+        public double NextDep(IList<int> sc, double? from = null)
+        {
+            double m = from ?? Gm(); double best = double.MaxValue;
+            foreach (int x in sc) { double a = Math.Floor(m / 1440) * 1440 + x; if (a < m) a += 1440; if (a < best) best = a; }
+            return best;
+        }
+    }
+}

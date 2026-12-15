@@ -1,0 +1,488 @@
+[
+  {
+    "name": "Adana",
+    "longitude": 35.32,
+    "latitude": 37.0,
+    "population": 2270
+  },
+  {
+    "name": "Adıyaman",
+    "longitude": 38.28,
+    "latitude": 37.76,
+    "population": 635
+  },
+  {
+    "name": "Afyonkarahisar",
+    "longitude": 30.54,
+    "latitude": 38.76,
+    "population": 745
+  },
+  {
+    "name": "Ağrı",
+    "longitude": 43.05,
+    "latitude": 39.72,
+    "population": 510
+  },
+  {
+    "name": "Aksaray",
+    "longitude": 34.03,
+    "latitude": 38.37,
+    "population": 430
+  },
+  {
+    "name": "Amasya",
+    "longitude": 35.83,
+    "latitude": 40.65,
+    "population": 335
+  },
+  {
+    "name": "Ankara",
+    "longitude": 32.85,
+    "latitude": 39.93,
+    "population": 5800
+  },
+  {
+    "name": "Antalya",
+    "longitude": 30.71,
+    "latitude": 36.9,
+    "population": 2700
+  },
+  {
+    "name": "Ardahan",
+    "longitude": 42.7,
+    "latitude": 41.11,
+    "population": 95
+  },
+  {
+    "name": "Artvin",
+    "longitude": 41.82,
+    "latitude": 41.18,
+    "population": 170
+  },
+  {
+    "name": "Aydın",
+    "longitude": 27.84,
+    "latitude": 37.85,
+    "population": 1130
+  },
+  {
+    "name": "Balıkesir",
+    "longitude": 27.89,
+    "latitude": 39.65,
+    "population": 1260
+  },
+  {
+    "name": "Bartın",
+    "longitude": 32.34,
+    "latitude": 41.64,
+    "population": 200
+  },
+  {
+    "name": "Batman",
+    "longitude": 41.13,
+    "latitude": 37.88,
+    "population": 640
+  },
+  {
+    "name": "Bayburt",
+    "longitude": 40.23,
+    "latitude": 40.26,
+    "population": 85
+  },
+  {
+    "name": "Bilecik",
+    "longitude": 29.98,
+    "latitude": 40.15,
+    "population": 225
+  },
+  {
+    "name": "Bingöl",
+    "longitude": 40.5,
+    "latitude": 38.88,
+    "population": 285
+  },
+  {
+    "name": "Bitlis",
+    "longitude": 42.12,
+    "latitude": 38.4,
+    "population": 350
+  },
+  {
+    "name": "Bolu",
+    "longitude": 31.61,
+    "latitude": 40.73,
+    "population": 320
+  },
+  {
+    "name": "Burdur",
+    "longitude": 30.29,
+    "latitude": 37.72,
+    "population": 270
+  },
+  {
+    "name": "Bursa",
+    "longitude": 29.06,
+    "latitude": 40.18,
+    "population": 3220
+  },
+  {
+    "name": "Çanakkale",
+    "longitude": 26.41,
+    "latitude": 40.15,
+    "population": 570
+  },
+  {
+    "name": "Çankırı",
+    "longitude": 33.62,
+    "latitude": 40.6,
+    "population": 195
+  },
+  {
+    "name": "Çorum",
+    "longitude": 34.95,
+    "latitude": 40.55,
+    "population": 530
+  },
+  {
+    "name": "Denizli",
+    "longitude": 29.09,
+    "latitude": 37.78,
+    "population": 1060
+  },
+  {
+    "name": "Diyarbakır",
+    "longitude": 40.22,
+    "latitude": 37.91,
+    "population": 1810
+  },
+  {
+    "name": "Düzce",
+    "longitude": 31.16,
+    "latitude": 40.84,
+    "population": 410
+  },
+  {
+    "name": "Edirne",
+    "longitude": 26.56,
+    "latitude": 41.68,
+    "population": 410
+  },
+  {
+    "name": "Elazığ",
+    "longitude": 39.22,
+    "latitude": 38.67,
+    "population": 590
+  },
+  {
+    "name": "Erzincan",
+    "longitude": 39.49,
+    "latitude": 39.75,
+    "population": 240
+  },
+  {
+    "name": "Erzurum",
+    "longitude": 41.27,
+    "latitude": 39.9,
+    "population": 740
+  },
+  {
+    "name": "Eskişehir",
+    "longitude": 30.52,
+    "latitude": 39.78,
+    "population": 910
+  },
+  {
+    "name": "Gaziantep",
+    "longitude": 37.38,
+    "latitude": 37.07,
+    "population": 2150
+  },
+  {
+    "name": "Giresun",
+    "longitude": 38.39,
+    "latitude": 40.91,
+    "population": 450
+  },
+  {
+    "name": "Gümüşhane",
+    "longitude": 39.48,
+    "latitude": 40.46,
+    "population": 140
+  },
+  {
+    "name": "Hakkari",
+    "longitude": 43.74,
+    "latitude": 37.58,
+    "population": 280
+  },
+  {
+    "name": "Hatay",
+    "longitude": 36.16,
+    "latitude": 36.4,
+    "population": 1660
+  },
+  {
+    "name": "Iğdır",
+    "longitude": 44.04,
+    "latitude": 39.92,
+    "population": 205
+  },
+  {
+    "name": "Isparta",
+    "longitude": 30.55,
+    "latitude": 37.76,
+    "population": 440
+  },
+  {
+    "name": "İstanbul",
+    "longitude": 28.98,
+    "latitude": 41.01,
+    "population": 15650
+  },
+  {
+    "name": "İzmir",
+    "longitude": 27.14,
+    "latitude": 38.42,
+    "population": 4480
+  },
+  {
+    "name": "Kahramanmaraş",
+    "longitude": 36.94,
+    "latitude": 37.58,
+    "population": 1170
+  },
+  {
+    "name": "Karabük",
+    "longitude": 32.62,
+    "latitude": 41.2,
+    "population": 250
+  },
+  {
+    "name": "Karaman",
+    "longitude": 33.22,
+    "latitude": 37.18,
+    "population": 255
+  },
+  {
+    "name": "Kars",
+    "longitude": 43.09,
+    "latitude": 40.6,
+    "population": 285
+  },
+  {
+    "name": "Kastamonu",
+    "longitude": 33.78,
+    "latitude": 41.38,
+    "population": 380
+  },
+  {
+    "name": "Kayseri",
+    "longitude": 35.48,
+    "latitude": 38.73,
+    "population": 1440
+  },
+  {
+    "name": "Kırıkkale",
+    "longitude": 33.51,
+    "latitude": 39.85,
+    "population": 280
+  },
+  {
+    "name": "Kırklareli",
+    "longitude": 27.22,
+    "latitude": 41.74,
+    "population": 365
+  },
+  {
+    "name": "Kırşehir",
+    "longitude": 34.16,
+    "latitude": 39.15,
+    "population": 245
+  },
+  {
+    "name": "Kilis",
+    "longitude": 37.12,
+    "latitude": 36.72,
+    "population": 145
+  },
+  {
+    "name": "Kocaeli",
+    "longitude": 29.92,
+    "latitude": 40.77,
+    "population": 2100
+  },
+  {
+    "name": "Konya",
+    "longitude": 32.48,
+    "latitude": 37.87,
+    "population": 2300
+  },
+  {
+    "name": "Kütahya",
+    "longitude": 29.98,
+    "latitude": 39.42,
+    "population": 580
+  },
+  {
+    "name": "Malatya",
+    "longitude": 38.31,
+    "latitude": 38.35,
+    "population": 810
+  },
+  {
+    "name": "Manisa",
+    "longitude": 27.43,
+    "latitude": 38.61,
+    "population": 1470
+  },
+  {
+    "name": "Mardin",
+    "longitude": 40.74,
+    "latitude": 37.31,
+    "population": 870
+  },
+  {
+    "name": "Mersin",
+    "longitude": 34.64,
+    "latitude": 36.8,
+    "population": 1920
+  },
+  {
+    "name": "Muğla",
+    "longitude": 28.36,
+    "latitude": 37.22,
+    "population": 1050
+  },
+  {
+    "name": "Muş",
+    "longitude": 41.49,
+    "latitude": 38.74,
+    "population": 410
+  },
+  {
+    "name": "Nevşehir",
+    "longitude": 34.71,
+    "latitude": 38.62,
+    "population": 310
+  },
+  {
+    "name": "Niğde",
+    "longitude": 34.68,
+    "latitude": 37.97,
+    "population": 370
+  },
+  {
+    "name": "Ordu",
+    "longitude": 37.88,
+    "latitude": 40.98,
+    "population": 760
+  },
+  {
+    "name": "Osmaniye",
+    "longitude": 36.25,
+    "latitude": 37.07,
+    "population": 560
+  },
+  {
+    "name": "Rize",
+    "longitude": 40.52,
+    "latitude": 41.02,
+    "population": 345
+  },
+  {
+    "name": "Sakarya",
+    "longitude": 30.4,
+    "latitude": 40.76,
+    "population": 1100
+  },
+  {
+    "name": "Samsun",
+    "longitude": 36.33,
+    "latitude": 41.29,
+    "population": 1380
+  },
+  {
+    "name": "Siirt",
+    "longitude": 41.94,
+    "latitude": 37.93,
+    "population": 330
+  },
+  {
+    "name": "Sinop",
+    "longitude": 35.15,
+    "latitude": 42.03,
+    "population": 220
+  },
+  {
+    "name": "Sivas",
+    "longitude": 37.02,
+    "latitude": 39.75,
+    "population": 640
+  },
+  {
+    "name": "Şanlıurfa",
+    "longitude": 38.79,
+    "latitude": 37.16,
+    "population": 2150
+  },
+  {
+    "name": "Şırnak",
+    "longitude": 42.46,
+    "latitude": 37.52,
+    "population": 570
+  },
+  {
+    "name": "Tekirdağ",
+    "longitude": 27.51,
+    "latitude": 40.98,
+    "population": 1170
+  },
+  {
+    "name": "Tokat",
+    "longitude": 36.55,
+    "latitude": 40.31,
+    "population": 600
+  },
+  {
+    "name": "Trabzon",
+    "longitude": 39.72,
+    "latitude": 41.0,
+    "population": 820
+  },
+  {
+    "name": "Tunceli",
+    "longitude": 39.55,
+    "latitude": 39.11,
+    "population": 85
+  },
+  {
+    "name": "Uşak",
+    "longitude": 29.41,
+    "latitude": 38.68,
+    "population": 370
+  },
+  {
+    "name": "Van",
+    "longitude": 43.38,
+    "latitude": 38.49,
+    "population": 1130
+  },
+  {
+    "name": "Yalova",
+    "longitude": 29.27,
+    "latitude": 40.65,
+    "population": 290
+  },
+  {
+    "name": "Yozgat",
+    "longitude": 34.81,
+    "latitude": 39.82,
+    "population": 420
+  },
+  {
+    "name": "Zonguldak",
+    "longitude": 31.8,
+    "latitude": 41.45,
+    "population": 590
+  }
+]
