@@ -453,12 +453,33 @@ namespace Railine
                     caption = "Talep sekmesinde yolcu hedeflerini gör";
                     break;
                 case 5:
-                    city = g.Ix(Data.TutUnlock);
-                    caption = Data.TutUnlock + " şehrini açmayı dene";
+                    // Şehir geliştirmesi ve zaman kontrollerini sırayla vurgula.
+                    if (((int)(Time.realtimeSinceStartup / 3.0f) % 2) == 0)
+                    {
+                        city = g.Ix(Data.TutUnlock);
+                        caption = Data.TutUnlock + " şehrini açmayı dene";
+                    }
+                    else
+                    {
+                        target = new Vector2(hdrR.xMax - 194f, hdrR.y + 18f);
+                        caption = "1× / 2× / 4× / 8× hızını buradan seç";
+                    }
                     break;
                 case 6:
-                    target = new Vector2(hdrR.xMax - 194f, hdrR.y + 18f);
-                    caption = "Oyun hızını buradan değiştir";
+                    if (openDropdown == "panel-tabs")
+                    {
+                        // Dropdown açıkken ok, Yük ve Turistik seçenekleri arasında
+                        // sırayla geçerek hangi menünün seçileceğini gösterir.
+                        bool showFreight = ((int)(Time.realtimeSinceStartup / 2.8f) % 2) == 0;
+                        int row = showFreight ? 4 : 3; // TabOrder: Yük=4, Turistik=3
+                        target = new Vector2(panelR.center.x, panelR.y + 12f + 46f + row * 34f + 17f);
+                        caption = showFreight ? "Yük sekmesini seç" : "Turistik sekmesini seç";
+                    }
+                    else
+                    {
+                        target = new Vector2(panelR.center.x, panelR.y + 35f);
+                        caption = "Yük ve Turistik menülerine buradan ulaş";
+                    }
                     break;
             }
 
