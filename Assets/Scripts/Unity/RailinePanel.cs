@@ -14,6 +14,7 @@ namespace Railine
         GUIStyle sStopOff, sStopOn, sNameCard, sNameField, sNameIcon, sNameHint;
         GUIStyle sFreightCard, sFreightCardOn, sFreightPick, sFreightPickOn;
         GUIStyle sFreightBadgeIdle, sFreightBadgeSelected, sFreightBadgeBusy;
+        GUIStyle sContractButton, sContractButtonOn, sContractTitle, sContractMeta;
         string openDropdown = "";
         Vector2 dropdownScroll;
         Rect tutorialOverlayRect;
@@ -148,6 +149,26 @@ namespace Railine
             sFreightBadgeIdle.fixedHeight = 24f;
             sFreightBadgeSelected.fixedHeight = 24f;
             sFreightBadgeBusy.fixedHeight = 24f;
+
+            // Yük sözleşmeleri: tüm satır bir buton; seçili sözleşme mavi ve belirgin.
+            sContractButton = RB(dark ? C("#0d1c2a") : C("#f6f9fc"),
+                                 dark ? C("#294158") : C("#d6e0ea"),
+                                 dark ? C("#e7eff8") : C("#263c52"), 13, FontStyle.Normal, 12, 1f, 12, 8);
+            sContractButton.alignment = TextAnchor.UpperLeft;
+            sContractButton.wordWrap = true;
+            sContractButton.padding = new RectOffset(14, 12, 8, 8);
+            sContractButton.margin = new RectOffset(0, 0, 3, 3);
+            sContractButton.fixedHeight = 78f;
+            sContractButtonOn = RB(dark ? C("#173d5b") : C("#e4f0ff"),
+                                   dark ? C("#6b9bc5") : C("#6a98c7"),
+                                   dark ? C("#f7fbff") : C("#173b5d"), 13, FontStyle.Bold, 12, 2f, 12, 8);
+            sContractButtonOn.alignment = TextAnchor.UpperLeft;
+            sContractButtonOn.wordWrap = true;
+            sContractButtonOn.padding = new RectOffset(14, 12, 8, 8);
+            sContractButtonOn.margin = new RectOffset(0, 0, 3, 3);
+            sContractButtonOn.fixedHeight = 78f;
+            sContractTitle = LabelS(13, dark ? C("#f0f5fb") : C("#213b54"), FontStyle.Bold, TextAnchor.MiddleLeft, false);
+            sContractMeta = LabelS(11, dark ? C("#b8cadb") : C("#61758a"), FontStyle.Normal, TextAnchor.MiddleLeft, false);
 
             // Tren adı alanı: ayrı kart, simgeli giriş yüzeyi ve kısa açıklama.
             sNameCard = CardS(dark ? C("#0c1a29") : C("#f3f7fb"),
@@ -855,14 +876,41 @@ namespace Railine
             if (g.REQ.Count == 0) GUILayout.Label("Şu an yük talebi yok. Üretici şehirleri ağa bağladıkça yeni talepler oluşur.", sSmall);
             foreach (var r in g.REQ)
             {
-                int rid = r.id; var cg = g.CG[r.ci];
-                GUILayout.BeginVertical(r.id == FF.req ? sBox : sItem);
-                GUILayout.BeginHorizontal(); Swatch(C(cg.col));
+                int rid = r.id;
+                var cg = g.CG[r.ci];
+                bool selectedContract = FF.req == rid;
                 string contractName = r.tier == 1 ? "⚡ ACİL" : r.tier == 2 ? "↗ UZUN MESAFE" : "STANDART";
-                if (GUILayout.Button(contractName + "  ·  " + cg.n + " · " + r.tons + " t → " + g.D[r.to].n + (g.PORT.Contains(r.to) ? " ⚓" : ""), sBold)) Do(() => FF.req = rid);
-                GUILayout.EndHorizontal();
-                GUILayout.Label((r.tier == 1 ? "1 gün içinde teslim · zamanında +%90" : r.tier == 2 ? "5 gün içinde teslim · zamanında +%75" : "3 gün içinde teslim · zamanında +%40") + " · Kalan: " + Math.Max(0, (r.exp - g.Gm()) / 1440).ToString("0.0") + " gün", sSmall);
-                GUILayout.EndVertical();
+                string routeName = cg.n + "  ·  " + r.tons + " t  →  " + g.D[r.to].n + (g.PORT.Contains(r.to) ? "  ⚓" : "");
+                string deadline = r.tier == 1 ? "1 gün içinde teslim  ·  zamanında +%90"
+                                : r.tier == 2 ? "5 gün içinde teslim  ·  zamanında +%75"
+                                : "3 gün içinde teslim  ·  zamanında +%40";
+                string remaining = "Kalan süre: " + Math.Max(0, (r.exp - g.Gm()) / 1440).ToString("0.0") + " gün";
+
+                // Başlığın tamamı buton alanıdır; yalnızca yazıya değil kartın her yerine tıklanabilir.
+                Rect contractRect = GUILayoutUtility.GetRect(1f, 78f,
+                    GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                    GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)));
+                if (GUI.Button(contractRect, GUIContent.none,
+                    selectedContract ? sContractButtonOn : sContractButton))
+                    Do(() => FF.req = rid);
+
+                Color stripe = r.tier == 1 ? C("#e5ad36")
+                             : r.tier == 2 ? C("#9b8be8")
+                             : C("#4388d8");
+                GUI.color = stripe;
+                GUI.DrawTexture(new Rect(contractRect.x + 5f, contractRect.y + 9f, 4f, contractRect.height - 18f), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+
+                GUI.Label(new Rect(contractRect.x + 16f, contractRect.y + 7f,
+                    contractRect.width - 116f, 20f), contractName, sContractMeta);
+                if (selectedContract)
+                    GUI.Label(new Rect(contractRect.xMax - 98f, contractRect.y + 5f, 88f, 23f),
+                        "✓ SEÇİLDİ", sFreightBadgeSelected);
+
+                GUI.Label(new Rect(contractRect.x + 16f, contractRect.y + 28f,
+                    contractRect.width - 28f, 22f), routeName, sContractTitle);
+                GUI.Label(new Rect(contractRect.x + 16f, contractRect.y + 51f,
+                    contractRect.width - 28f, 18f), deadline + "  ·  " + remaining, sContractMeta);
             }
             GUILayout.Space(8);
             GUILayout.Label("YÜK TRENİ SEÇİMİ", sBold);
