@@ -250,13 +250,15 @@ namespace Railine
                     "Yük, turistik hatlar ve hedefler",
                     "Temel yolcu ağını kurduktan sonra diğer oyun sistemlerini kullanabilirsin.\n\n" +
                     "YÜK TAŞIMACILIĞI\n" +
-                    "• “Yük” bölümündeki taleplerden birini seç. Üretici şehirde yeterli stok ve talebin istediği varış şehri için uygun bağlantı bulunmalı.\n" +
-                    "• Çıkış şehrini seç. Satın aldığın yük trenlerinin kartında görünen “Yük trenini seç” düğmesine bas; seçili trenin düğmesi işaretlenir. Sonra “Gönder” düğmesine bas. Yük trenleri 00:00–06:00 arasında kalkar; zamanında teslimat ek ödül kazandırır.\n\n" +
+                    "• “Yük & Lojistik” bölümündeki taleplerden birini seç. Standart sözleşmeler 3 gün, acil sözleşmeler 1 gün, uzun mesafe sözleşmeleri 5 gün içinde teslim edilmelidir.\n" +
+                    "• Acil sözleşmeler zamanında teslimde +%90, uzun mesafe sözleşmeleri +%75 ödül verir; gecikme durumunda özel sözleşme geliri azalır. Üretici şehirde yeterli stok ve varış şehri için uygun bağlantı bulunmalı.\n" +
+                    "• Çıkış şehrini seç. Boşta yük trenini belirleyip “Gönder” düğmesine bas. Yük trenleri 00:00–06:00 arasında kalkar.\n\n" +
                     "TURİSTİK SEFERLER\n" +
                     "• “Turistik” bölümünün üstündeki “Yeni turistik hat oluştur” alanı yeni hat kurmak içindir. Lokomotifi, vagon düzenini, kalkış-varış şehirlerini, ara durakları ve sefer saatlerini seçip oluştur düğmesine bas.\n" +
                     "• Alt taraftaki “Mevcut hatlar” bölümü daha önce oluşturduğun turistik trenleri listeler. Buradan bir hattı seçebilir, düzenleyebilir veya kaldırabilirsin. Turistik trenler hızlı tren/Maglev hattına giremez.\n\n" +
                     "BAŞARIMLAR VE GÖREVLER\n" +
-                    "• “Başarımlar” bölümünde hedefleri, ilerlemeyi ve ödülleri gör. “Rapor” bölümünü düzenli kontrol ederek ağını büyüt.",
+                    "• “Olay Merkezi” bölümünde grev, arıza, sinyal, heyelan, elektrik ve hava olaylarına ücretli müdahaleyle hemen çözüm bulabilirsin. Müdahale maliyetini onaylamadan önce kontrol et.\n" +
+                    "• “Hedefler” bölümünde başarımları, ilerlemeyi ve ödülleri gör. “Performans” bölümünü düzenli kontrol ederek ağını büyüt.",
                     "Bitir", null
                 }
             };
