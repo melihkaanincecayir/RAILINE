@@ -12,6 +12,8 @@ namespace Railine
         GUIStyle sBox, sItem, sBtn, sBtnOn, sGhost, sGhostOn, sDanger, sSmall, sBold, sTab, sTabOn, sHud, sHudBig, sPanel, sTitle, sTutBox, sToast;
         GUIStyle sCard14, sCard18, sIb, sTb, sTbOn, sTabBar, sReset, sPillAcc, sPillDark, sPillRed, sBrand, sMapFrame, sMapFrameRm, sHudSmall, sHudVal, sHudGold, sHudClock, sTutTitle, sTutText, sToggle, sMenuBrand, sMenuSub, sMenuFoot, sSetTitle, sDrop, sDropOn, sDropItem, sDropBox, sSectionDrop, sSectionDropOn;
         GUIStyle sStopOff, sStopOn, sNameCard, sNameField, sNameIcon, sNameHint;
+        GUIStyle sFreightCard, sFreightCardOn, sFreightPick, sFreightPickOn;
+        GUIStyle sFreightBadgeIdle, sFreightBadgeSelected, sFreightBadgeBusy;
         string openDropdown = "";
         Vector2 dropdownScroll;
         Rect tutorialOverlayRect;
@@ -122,6 +124,30 @@ namespace Railine
             sStopOff.alignment = TextAnchor.MiddleLeft; sStopOn.alignment = TextAnchor.MiddleLeft;
             sStopOff.fixedHeight = 38f; sStopOn.fixedHeight = 38f;
             sStopOff.margin = new RectOffset(0, 0, 3, 3); sStopOn.margin = new RectOffset(0, 0, 3, 3);
+
+            // Yük treni seçimi: seçili kart mavi kenarlıkla ayrılır, durum etiketi renk ve metinle gösterilir.
+            sFreightCard = CardS(dark ? C("#0d1b2a") : C("#f7f9fc"),
+                                 dark ? C("#294158") : C("#d8e1ea"), 13, 8, 1f);
+            sFreightCardOn = CardS(dark ? C("#122d45") : C("#e8f2ff"),
+                                   dark ? C("#6e9bc4") : C("#6d9bcf"), 13, 8, 2f);
+            sFreightPick = RB(dark ? C("#1a344d") : C("#edf3f9"),
+                              dark ? C("#385a78") : C("#c7d5e3"),
+                              dark ? C("#e3edf7") : C("#27425c"), 13, FontStyle.Bold, 10, 1f, 12, 6);
+            sFreightPickOn = RB(dark ? C("#245783") : C("#2e6094"),
+                                dark ? C("#77a8d5") : C("#2e6094"),
+                                Color.white, 13, FontStyle.Bold, 10, 1.2f, 12, 6);
+            sFreightBadgeIdle = RB(dark ? C("#173b32") : C("#e4f5ec"),
+                                   dark ? C("#3e816b") : C("#acd6c1"),
+                                   dark ? C("#a9efcf") : C("#236649"), 11, FontStyle.Bold, 9, 1f, 7, 4);
+            sFreightBadgeSelected = RB(dark ? C("#244f78") : C("#dcecff"),
+                                       dark ? C("#79a9d5") : C("#9bbce0"),
+                                       dark ? C("#f3f8ff") : C("#194c7b"), 11, FontStyle.Bold, 9, 1f, 7, 4);
+            sFreightBadgeBusy = RB(dark ? C("#273444") : C("#e8edf2"),
+                                   dark ? C("#485c70") : C("#c5d0db"),
+                                   dark ? C("#bdc9d6") : C("#65778a"), 11, FontStyle.Bold, 9, 1f, 7, 4);
+            sFreightBadgeIdle.fixedHeight = 24f;
+            sFreightBadgeSelected.fixedHeight = 24f;
+            sFreightBadgeBusy.fixedHeight = 24f;
 
             // Tren adı alanı: ayrı kart, simgeli giriş yüzeyi ve kısa açıklama.
             sNameCard = CardS(dark ? C("#0c1a29") : C("#f3f7fb"),
@@ -816,8 +842,10 @@ namespace Railine
         void TabFreight()
         {
             var FF = g.FF; var U = UnlockedSorted(); if (U.Count == 0) return;
-            var fr = g.trains.Select((t, i) => new { t, i }).Where(q => q.t.kind == 'f').ToList(); var idle = fr.Where(q => q.t.state == TState.Idle).ToList();
-            if (!idle.Any(q => q.i == FF.tr)) FF.tr = idle.Count > 0 ? idle[0].i : -1;
+            var fr = g.trains.Select((t, i) => new { t, i }).Where(q => q.t.kind == 'f').ToList();
+            var idle = fr.Where(q => q.t.state == TState.Idle && q.t.broken <= g.Gm()).ToList();
+            // Otomatik seçim yapma: oyuncu hangi yük trenini göndereceğini açıkça belirlesin.
+            if (!idle.Any(q => q.i == FF.tr)) FF.tr = -1;
             var sel2 = g.REQ.FirstOrDefault(r => r.id == FF.req);
             var prods = sel2 != null ? g.CGfi[sel2.ci].Where(i => g.lv[i] > 0 && i != sel2.to && g.ND[i][sel2.to] < 1e8).ToList() : new List<int>();
             if (sel2 != null && !prods.Contains(FF.orig)) FF.orig = prods.Count > 0 ? prods[0] : -1;
@@ -836,17 +864,107 @@ namespace Railine
                 GUILayout.Label((r.tier == 1 ? "1 gün içinde teslim · zamanında +%90" : r.tier == 2 ? "5 gün içinde teslim · zamanında +%75" : "3 gün içinde teslim · zamanında +%40") + " · Kalan: " + Math.Max(0, (r.exp - g.Gm()) / 1440).ToString("0.0") + " gün", sSmall);
                 GUILayout.EndVertical();
             }
+            GUILayout.Space(8);
+            GUILayout.Label("YÜK TRENİ SEÇİMİ", sBold);
+            GUILayout.Label("Gönderim için boşta olan trenlerden birini seç. Seçimin mavi kart ve ✓ işaretiyle gösterilir.", sSmall);
+            if (fr.Count == 0)
+            {
+                GUILayout.BeginVertical(sFreightCard);
+                GUILayout.Label("Henüz yük trenin yok.", sBold);
+                GUILayout.Label("Aşağıdaki satın alma bölümünden ilk yük trenini alabilirsin.", sSmall);
+                GUILayout.EndVertical();
+            }
+            else
+            {
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("Filodaki yük treni: " + fr.Count, sSmall);
+                GUILayout.FlexibleSpace();
+                GUILayout.Label("Boşta: " + idle.Count, sSmall);
+                GUILayout.EndHorizontal();
+
+                foreach (var q in fr)
+                {
+                    var train = q.t;
+                    int trainIndex = q.i;
+                    bool broken = train.broken > g.Gm();
+                    bool available = train.state == TState.Idle && !broken;
+                    bool selected = FF.tr == trainIndex && available;
+                    string status = selected ? "✓ SEÇİLDİ"
+                                  : broken ? "ARIZALI"
+                                  : train.state == TState.Idle ? "BOŞTA"
+                                  : train.state == TState.Queue ? "PERONDA"
+                                  : train.hold ? "KALKIŞ BEKLİYOR"
+                                  : "SEFERDE";
+                    GUIStyle badge = selected ? sFreightBadgeSelected
+                                    : available ? sFreightBadgeIdle
+                                    : sFreightBadgeBusy;
+
+                    GUILayout.BeginVertical(selected ? sFreightCardOn : sFreightCard);
+                    GUILayout.BeginHorizontal();
+                    Swatch(C(Game.FR[train.ty].col), 18f);
+                    GUILayout.BeginVertical();
+                    GUILayout.Label(train.name, sBold);
+                    string location = train.P.Count > 0 ? g.D[train.P[0]].n : "Konum bilinmiyor";
+                    string detail = Game.FR[train.ty].n + " · " + Game.FR[train.ty].cap + " t · " + location;
+                    if (train.state != TState.Idle && train.P.Count > 1)
+                        detail += " → " + g.D[train.P[train.P.Count - 1]].n;
+                    GUILayout.Label(detail, sSmall);
+                    GUILayout.EndVertical();
+                    GUILayout.FlexibleSpace();
+                    GUILayout.Label(status, badge, GUILayout.MinWidth(74f));
+                    GUILayout.EndHorizontal();
+
+                    if (available)
+                    {
+                        string buttonText = selected ? "✓  BU TREN SEÇİLDİ" : "＋  BU TRENİ SEÇ";
+                        if (Btn(buttonText, selected ? sFreightPickOn : sFreightPick,
+                            true, GUILayout.ExpandWidth(true), GUILayout.Height(34f)))
+                            Do(() => FF.tr = trainIndex);
+                    }
+                    else
+                    {
+                        string reason = broken ? "Tamir edilene kadar gönderilemez."
+                                      : train.state == TState.Queue ? "Peron kuyruğunda; seferini tamamlaması gerekiyor."
+                                      : train.hold ? "Planlanan kalkış saatini bekliyor."
+                                      : "Bu tren şu anda yük taşıyor.";
+                        GUILayout.Label(reason, sSmall);
+                    }
+                    GUILayout.EndVertical();
+                }
+            }
+
             if (sel2 != null)
             {
                 Func<int, int> st = o => (int)Math.Floor(g.stk[o][sel2.ci]);
-                var t0 = FF.tr >= 0 && FF.tr < g.trains.Count ? g.trains[FF.tr] : null;
+                var t0 = FF.tr >= 0 && FF.tr < g.trains.Count &&
+                         g.trains[FF.tr].kind == 'f' && g.trains[FF.tr].state == TState.Idle &&
+                         g.trains[FF.tr].broken <= g.Gm() ? g.trains[FF.tr] : null;
                 double ld = FF.orig >= 0 && t0 != null ? Math.Min(Game.FR[t0.ty].cap, Math.Min(st(FF.orig), sel2.tons)) : 0;
-                double baseEstimate = FF.orig >= 0 ? Game.Nice(Math.Max(1, ld * g.ND[FF.orig][sel2.to] * g.CG[sel2.ci].rate * Game.FM)) : 0;
+                double baseEstimate = FF.orig >= 0 && t0 != null ? Game.Nice(Math.Max(1, ld * g.ND[FF.orig][sel2.to] * g.CG[sel2.ci].rate * Game.FM)) : 0;
                 double est = Game.Nice(baseEstimate * (sel2.tier == 1 ? 1.90 : sel2.tier == 2 ? 1.75 : 1.40));
-                if (prods.Count > 0) CitySel("Çıkış şehri", FF.orig, prods, v => FF.orig = v); else GUILayout.Label("Bağlı üretici yok", sSmall);
-                if (idle.Count > 0) { var il = idle.Select(q => q.i).ToList(); ListSel("Yük treni seç", FF.tr, il, v => { var q = g.trains[v]; return q.name + " (" + g.D[q.P[0]].n + ") · " + Game.FR[q.ty].cap + " t"; }, v => FF.tr = v); }
-                else GUILayout.Label("Boşta yük treni yok", sSmall);
-                if (Btn("Gönder · " + ld + " t · zamanında " + Game.Fmt(est), sBtn, FF.orig >= 0 && FF.tr >= 0)) Do(() => g.Dispatch());
+                if (prods.Count > 0) CitySel("Çıkış şehri", FF.orig, prods, v => FF.orig = v);
+                else GUILayout.Label("Bağlı üretici şehir yok; bu sözleşmeye çıkış noktası bulunamadı.", sSmall);
+
+                if (t0 != null)
+                {
+                    GUILayout.Label("SEÇİLİ TREN  ·  " + t0.name, sBold);
+                    GUILayout.Label(Game.FR[t0.ty].n + " · Kapasite " + Game.FR[t0.ty].cap + " ton · Yük " + ld + " ton", sSmall);
+                }
+                else if (idle.Count > 0)
+                    GUILayout.Label("Gönderimden önce yukarıdaki kartlardan bir yük treni seç.", sSmall);
+                else if (fr.Count > 0)
+                    GUILayout.Label("Şu anda boşta yük treni yok. Seferdeki trenlerden biri boşaldığında seçebilirsin.", sSmall);
+                else
+                    GUILayout.Label("Gönderim yapabilmek için önce yük treni satın almalısın.", sSmall);
+
+                string dispatchText = t0 == null ? "Önce yük treni seç"
+                                    : FF.orig < 0 ? "Çıkış şehri seç"
+                                    : ld <= 0 ? "Yeterli yük stoku yok"
+                                    : "Gönder  ·  " + ld + " t  ·  zamanında " + Game.Fmt(est);
+                bool canDispatch = t0 != null && FF.orig >= 0 && ld > 0;
+                if (Btn(dispatchText, canDispatch ? sBtn : sGhost, canDispatch,
+                    GUILayout.ExpandWidth(true), GUILayout.Height(40f)))
+                    Do(() => g.Dispatch());
             }
             GUILayout.Space(8); GUILayout.Label("Yük treni satın al", sBold);
             CitySel("Üs şehri", FF.home, U, v => FF.home = v);
@@ -863,17 +981,19 @@ namespace Railine
             foreach (var q in fr)
             {
                 var t = q.t; int ti = q.i;
-                GUILayout.BeginVertical(sItem);
+                bool broken = t.broken > g.Gm();
+                bool available = t.state == TState.Idle && !broken;
+                GUILayout.BeginVertical(sFreightCard);
                 GUILayout.BeginHorizontal();
                 Swatch(C(Game.FR[t.ty].col));
                 GUILayout.Label(t.name, sBold);
-                bool freightIdle = t.state == TState.Idle;
-                string chooseText = FF.tr == ti ? "✓ Seçili" : freightIdle ? "Yük trenini seç" : "Seferde";
-                if (Btn(chooseText, FF.tr == ti ? sBtnOn : sGhost, freightIdle, GUILayout.Width(126f), GUILayout.Height(30f)))
-                    Do(() => FF.tr = ti);
+                GUILayout.FlexibleSpace();
+                GUILayout.Label(broken ? "ARIZALI" : available ? "BOŞTA" : t.hold ? "BEKLİYOR" : "SEFERDE",
+                    broken || !available ? sFreightBadgeBusy : sFreightBadgeIdle, GUILayout.MinWidth(72f));
                 GUILayout.EndHorizontal();
-                GUILayout.Label(Game.FR[t.ty].n + " · " + (freightIdle ? "Boşta · " + g.D[t.P[0]].n : t.hold ? "00:00’da kalkacak" : "Yolda → " + g.D[t.P[t.P.Count - 1]].n), sSmall);
-                if (Btn(g.cfm == "f" + ti ? "Emin misin?" : "Sil", sDanger)) Do(() => g.FDel(ti));
+                GUILayout.Label(Game.FR[t.ty].n + " · " + Game.FR[t.ty].cap + " t", sSmall);
+                if (Btn(g.cfm == "f" + ti ? "Emin misin? · Sil" : "Yük trenini kaldır · " + Game.Fmt(Game.Nice(Game.FR[t.ty].cost / 2)), sDanger))
+                    Do(() => g.FDel(ti));
                 GUILayout.EndVertical();
             }
         }
