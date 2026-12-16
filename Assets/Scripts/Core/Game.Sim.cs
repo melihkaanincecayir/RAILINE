@@ -275,10 +275,19 @@ namespace Railine
                 int jj;
                 if (tier == 2)
                 {
-                    // Uzun mesafe işi, üretici şehirlerden daha uzaktaki erişilebilir hedeflerden seçilir.
-                    var far = candidates.OrderByDescending(x => x.distance).ToList();
-                    int pool = Math.Max(1, (far.Count + 2) / 3);
-                    jj = far[(int)(rng.NextDouble() * pool)].city;
+                    // Uzun mesafe işi en az 300 km uzaktaki erişilebilir hedeflerden seçilir.
+                    var far = candidates.Where(x => x.distance >= 300).OrderByDescending(x => x.distance).ToList();
+                    if (far.Count == 0)
+                    {
+                        // Ağ henüz yeterince geniş değilse kısa bir hatta uzun mesafe etiketi verme.
+                        tier = 0;
+                        jj = candidates[(int)(rng.NextDouble() * candidates.Count)].city;
+                    }
+                    else
+                    {
+                        int pool = Math.Max(1, (far.Count + 2) / 3);
+                        jj = far[(int)(rng.NextDouble() * pool)].city;
+                    }
                 }
                 else jj = candidates[(int)(rng.NextDouble() * candidates.Count)].city;
 
