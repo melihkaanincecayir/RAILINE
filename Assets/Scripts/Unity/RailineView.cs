@@ -1590,7 +1590,6 @@ namespace Railine
             DrawMapMasks();
             DrawHud(); DrawMapOverlays();
             DrawPanel(panelR);
-            DrawTutorialCues();
             DrawToast();
             DrawRayHint();
             RunPending();
