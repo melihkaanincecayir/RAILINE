@@ -10,7 +10,8 @@ namespace Railine
     {
         // ---- Stil (HTML'deki CSS değişkenleri: --bg --ink --mut --card --line --acc --gold) ----
         GUIStyle sBox, sItem, sBtn, sBtnOn, sGhost, sGhostOn, sDanger, sSmall, sBold, sTab, sTabOn, sHud, sHudBig, sPanel, sTitle, sTutBox, sToast;
-        GUIStyle sCard14, sCard18, sIb, sTb, sTbOn, sTabBar, sReset, sPillAcc, sPillDark, sPillRed, sBrand, sMapFrame, sMapFrameRm, sHudSmall, sHudVal, sHudGold, sHudClock, sTutTitle, sTutText, sToggle, sMenuBrand, sMenuSub, sMenuFoot, sSetTitle, sDrop, sDropOn, sDropItem, sDropBox, sSectionDrop, sSectionDropOn, sChoice, sChoiceArrow;
+        GUIStyle sCard14, sCard18, sIb, sTb, sTbOn, sTabBar, sReset, sPillAcc, sPillDark, sPillRed, sBrand, sMapFrame, sMapFrameRm, sHudSmall, sHudVal, sHudGold, sHudClock, sTutTitle, sTutText, sToggle, sMenuBrand, sMenuSub, sMenuFoot, sSetTitle, sDrop, sDropOn, sDropItem, sDropBox, sSectionDrop, sSectionDropOn;
+        GUIStyle sStopOff, sStopOn, sNameCard, sNameField, sNameIcon, sNameHint;
         string openDropdown = "";
         Vector2 dropdownScroll;
         Rect tutorialOverlayRect;
@@ -113,14 +114,41 @@ namespace Railine
             sDropOn = RB(dark ? C("#294766") : C("#e5edfa"), dark ? C("#678bb5") : C("#9db7dc"), dark ? Color.white : C("#1d3d63"), 14, FontStyle.Bold, 12, 1f, 14, 8);
             sDropItem = RB(dark ? C("#102238") : Color.white, line, dark ? C("#e4edf7") : C("#24384d"), 14, FontStyle.Bold, 10, 1f, 12, 7);
             sDropBox = CardS(dark ? C("#0b1a29") : C("#f0f4f8"), line, 12, 5, 1f);
-            // Şehir ve tür seçicileri: solda değer, sağda sabit açılır ok taşıyan ortak alan.
-            sChoice = RB(dark ? C("#142d45") : C("#f8fbff"), dark ? C("#456b91") : C("#a9bfd5"),
-                         dark ? C("#f2f7fd") : C("#19344f"), 15, FontStyle.Bold, 13, 1.5f, 16, 8);
-            sChoice.alignment = TextAnchor.MiddleLeft;
-            sChoice.padding = new RectOffset(16, 44, 8, 8);
-            sChoice.margin = new RectOffset(0, 0, 2, 2);
-            sChoice.wordWrap = false;
-            sChoiceArrow = LabelS(19, dark ? C("#a9c8e5") : C("#496b8c"), FontStyle.Bold, TextAnchor.MiddleCenter, false);
+            // Ara durak seçimleri: seçili satır mavi, seçilmemiş satır sade ve koyu.
+            sStopOff = RB(dark ? C("#102238") : C("#f6f9fc"), line,
+                          dark ? C("#c2d0df") : C("#344a60"), 13, FontStyle.Normal, 11, 1f, 14, 7);
+            sStopOn = RB(dark ? C("#1c4264") : C("#e7f1ff"), dark ? C("#6e9bc4") : C("#85a9d2"),
+                         dark ? C("#f5f9ff") : C("#173a5d"), 13, FontStyle.Bold, 11, 1.2f, 14, 7);
+            sStopOff.alignment = TextAnchor.MiddleLeft; sStopOn.alignment = TextAnchor.MiddleLeft;
+            sStopOff.fixedHeight = 38f; sStopOn.fixedHeight = 38f;
+            sStopOff.margin = new RectOffset(0, 0, 3, 3); sStopOn.margin = new RectOffset(0, 0, 3, 3);
+
+            // Tren adı alanı: ayrı kart, simgeli giriş yüzeyi ve kısa açıklama.
+            sNameCard = CardS(dark ? C("#0c1a29") : C("#f3f7fb"),
+                              dark ? C("#29445f") : C("#d5e0eb"), 13, 9, 1f);
+            sNameField = new GUIStyle(GUI.skin.textField);
+            Texture2D nameNormal = RR(dark ? C("#101f30") : Color.white,
+                                      dark ? C("#36536f") : C("#bccbd9"), Color.clear, 10, 1f);
+            Texture2D nameFocus = RR(dark ? C("#142b41") : C("#fbfdff"),
+                                     dark ? C("#7c9fff") : C("#4778ba"), Color.clear, 10, 1.5f);
+            sNameField.normal.background = nameNormal;
+            sNameField.hover.background = nameFocus;
+            sNameField.focused.background = nameFocus;
+            sNameField.active.background = nameFocus;
+            Color nameInk = dark ? C("#f1f6fc") : C("#172d43");
+            sNameField.normal.textColor = nameInk;
+            sNameField.hover.textColor = nameInk;
+            sNameField.focused.textColor = nameInk;
+            sNameField.font = uiFont; sNameField.fontSize = 15;
+            sNameField.alignment = TextAnchor.MiddleLeft;
+            sNameField.padding = new RectOffset(13, 13, 8, 8);
+            sNameField.margin = new RectOffset(0, 0, 0, 0);
+            sNameField.fixedHeight = 42f;
+            sNameField.border = new RectOffset(10, 10, 10, 10);
+            sNameIcon = RB(dark ? C("#244b70") : C("#e3efff"),
+                           dark ? C("#416b92") : C("#bfd3eb"),
+                           dark ? C("#eaf3ff") : C("#234d78"), 15, FontStyle.Bold, 10, 1f, 5, 5);
+            sNameHint = LabelS(12, dark ? C("#91a8bf") : C("#718399"), FontStyle.Normal);
 
             // Ana panel bölüm seçicisi: form alanlarından belirgin biçimde ayrılan
             // mavi başlık yüzeyi, daha iri punto ve güçlü çerçeve.
@@ -214,37 +242,61 @@ namespace Railine
             else { openDropdown = key; dropdownScroll = Vector2.zero; }
         }
         void CitySel(string label, int cur, List<int> list, Action<int> set) { ListSel(label, cur, list, i => g.D[i].n, set); }
-        void ChoiceButton(string key, string value, string icon, bool enabled = true)
-        {
-            Rect r = GUILayoutUtility.GetRect(1f, 44f, GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
-                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)));
-            bool prev = GUI.enabled; GUI.enabled = prev && enabled;
-            bool clicked = GUI.Button(r, icon + "   " + value, sChoice);
-            GUI.Label(new Rect(r.xMax - 38f, r.y, 30f, r.height), "▾", sChoiceArrow);
-            GUI.enabled = prev;
-            if (clicked) { PlayUiSfx(); ToggleDropdown(key); }
-        }
         void ListSel(string label, int cur, List<int> list, Func<int, string> nm, Action<int> set)
         {
             GUILayout.Label(label, sSmall);
             string key = "list:" + label;
             int pos = list != null ? list.IndexOf(cur) : -1;
             string value = list != null && pos >= 0 ? nm(cur) : "Seçiniz";
-            bool cityLike = label.IndexOf("şehir", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            label == "Nereden" || label == "Nereye" || label == "Üs şehri" || label == "Çıkış şehri";
-            string icon = cityLike ? "⌖" : label.IndexOf("tren", StringComparison.OrdinalIgnoreCase) >= 0 ? "▣" : "◇";
-            ChoiceButton(key, value, icon, list != null && list.Count > 0);
+            if (Btn(value + "   ▾", openDropdown == key ? sDropOn : sDrop, list != null && list.Count > 0,
+                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
+                ToggleDropdown(key);
             DrawOptionDropdown(key, list, cur, nm, set);
         }
         void IntSel(string label, int cur, int min, int max, Func<int, string> nm, Action<int> set)
         {
             GUILayout.Label(label, sSmall);
             string key = "int:" + label;
-            string icon = label.IndexOf("tren", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                          label.IndexOf("lokomotif", StringComparison.OrdinalIgnoreCase) >= 0 ? "▣" : "◇";
-            ChoiceButton(key, nm(cur), icon);
+            if (Btn(nm(cur) + "   ▾", openDropdown == key ? sDropOn : sDrop, true,
+                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
+                ToggleDropdown(key);
             DrawOptionDropdown(key, Enumerable.Range(min, Math.Max(0, max - min + 1)).ToList(), cur, nm, set);
         }
+        bool StopToggle(bool selected, int city)
+        {
+            string mark = selected ? "✓" : "○";
+            string name = g.D[city].n + (g.D[city].h ? "   ★ Hub" : "");
+            return Btn(mark + "   " + name, selected ? sStopOn : sStopOff, true,
+                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38f));
+        }
+
+        bool FormOptionToggle(bool selected, string title, string detail)
+        {
+            string mark = selected ? "✓" : "＋";
+            return Btn(mark + "   " + title + "   ·   " + detail, selected ? sStopOn : sStopOff, true,
+                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38f));
+        }
+
+        string TrainNameField(string controlName, string value, int maxLength)
+        {
+            GUILayout.Label("Tren adı", sSmall);
+            GUILayout.BeginVertical(sNameCard);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("ADI", sNameIcon, GUILayout.Width(42f), GUILayout.Height(42f));
+            GUI.SetNextControlName(controlName);
+            value = GUILayout.TextField(value ?? "", maxLength, sNameField,
+                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 86f)));
+            GUILayout.EndHorizontal();
+            GUILayout.Label("Bu alana trenine özel bir isim verebilirsin. Boş bırakılırsa otomatik adlandırılır.", sNameHint);
+            GUILayout.EndVertical();
+            return CleanName(value);
+        }
+
         string timeStr = "08:00";
         bool ParseTime(string s, out int mm)
         {
@@ -641,18 +693,25 @@ namespace Railine
             if (P != null)
             {
                 double km = 0; for (int i = 1; i < P.Count; i++) km += g.E[g.eid[P[i - 1]][P[i]]].km;
-                GUILayout.Label("Duraklar · " + Math.Round(km) + " km", sSmall);
+                GUILayout.Label("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km", sBold);
+                GUILayout.Label("Ara durak eklemek veya çıkarmak için şehir satırına tıkla.", sSmall);
                 for (int i = 0; i < P.Count; i++)
                 {
                     int c = P[i];
-                    if (i > 0 && i < P.Count - 1) { bool on = F.on != null && F.on.Contains(c); bool nv = GUILayout.Toggle(on, g.D[c].n + (g.D[c].h ? " ★" : "")); if (nv != on && F.on != null) { if (nv) F.on.Add(c); else F.on.Remove(c); } }
-                    else GUILayout.Label(g.D[c].n + " · " + (i > 0 ? "varış" : "kalkış"), sBold);
+                    if (i > 0 && i < P.Count - 1)
+                    {
+                        bool on = F.on != null && F.on.Contains(c);
+                        if (StopToggle(on, c) && F.on != null)
+                        {
+                            if (on) F.on.Remove(c); else F.on.Add(c);
+                        }
+                    }
+                    else GUILayout.Label((i == 0 ? "●  KALKIŞ  ·  " : "◆  VARIŞ  ·  ") + g.D[c].n, sBold);
                 }
             }
             else GUILayout.Label(Pa != null ? "Bu tren tipi için " + Game.RQN[rq] + " gerekli (Raylar sekmesinden inşa et / elektrifiye et)." : "Bu iki şehir arasında açık bir hat yok.", sSmall);
             SchedEditor(F.sched, g.AddTime, x => F.sched.Remove(x), "(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)" + (F.ty >= 3 ? " · hızlı tren ve maglev 00:00–06:00 arası çalışmaz" : ""));
-            GUILayout.Label("Tren adı", sSmall); GUI.SetNextControlName("railine-passenger-train-name");
-            F.name = CleanName(GUILayout.TextField(F.name ?? "", 24));
+            F.name = TrainNameField("railine-passenger-train-name", F.name, 24);
             IntSel("Tren tipi", F.ty, 0, Game.TT.Length - 1, t => Game.TT[t].n + " · " + Game.TT[t].cap + " yolcu · " + Game.TT[t].sp + " km/sa · " + Game.Fmt(g.PriceJs(t)) + (Game.RQT[t] > 0 ? " · " + Game.RQN[Game.RQT[t]] : ""), v => F.ty = v);
             double p = g.PriceJs(F.ty), dif = ed != null && F.ty != ed.ty ? p - Game.Nice(Game.TT[ed.ty].cost / 2) : 0;
             if (ed != null)
@@ -694,24 +753,31 @@ namespace Railine
             string[] rqs = { "normal veya elektrikli hat", "normal veya elektrikli hat", "yalnızca elektrifikasyonlu hat" };
             IntSel("Tren tipi (lokomotif)", TF.ty, 0, 2, t => Game.TLOCO[t].n + " · " + Game.TLOCO[t].sp + " km/sa · " + rqs[t], v => g.TfSet("ty", v));
             IntSel("Vagon düzeni", TF.cfg, 0, 2, c => Game.TCFG[c].n + " (" + (Game.TCFG[c].S + Game.TCFG[c].Z) + " yolcu)", v => g.TfSet("cfg", v));
-            bool eK = GUILayout.Toggle(TF.exK != 0, "+1 koltuklu vagon (+30 yolcu)"); if (eK != (TF.exK != 0)) TF.exK = eK ? 1 : 0;
-            bool eY = GUILayout.Toggle(TF.exY != 0, "+1 yataklı vagon (+20 yolcu)"); if (eY != (TF.exY != 0)) TF.exY = eY ? 1 : 0;
+            if (FormOptionToggle(TF.exK != 0, "+1 koltuklu vagon", "+30 yolcu")) TF.exK = TF.exK != 0 ? 0 : 1;
+            if (FormOptionToggle(TF.exY != 0, "+1 yataklı vagon", "+20 yolcu")) TF.exY = TF.exY != 0 ? 0 : 1;
             GUILayout.Label("Toplam kapasite: " + sp.cap + " yolcu (" + sp.S + " koltuklu · " + sp.Z + " yataklı) · " + sp.sp + " km/sa", sSmall);
             CitySel("Nereden", TF.a, U, v => g.TfSet("a", v)); CitySel("Nereye", TF.b, U, v => g.TfSet("b", v));
             if (P != null)
             {
-                GUILayout.Label("Duraklar · " + Math.Round(km) + " km", sSmall);
+                GUILayout.Label("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km", sBold);
+                GUILayout.Label("Ara durak eklemek veya çıkarmak için şehir satırına tıkla.", sSmall);
                 for (int i = 0; i < P.Count; i++)
                 {
                     int c = P[i];
-                    if (i > 0 && i < P.Count - 1) { bool on = TF.on != null && TF.on.Contains(c); bool nv = GUILayout.Toggle(on, g.D[c].n + (g.D[c].h ? " ★" : "")); if (nv != on && TF.on != null) { if (nv) TF.on.Add(c); else TF.on.Remove(c); } }
-                    else GUILayout.Label(g.D[c].n + " · " + (i > 0 ? "varış" : "kalkış"), sBold);
+                    if (i > 0 && i < P.Count - 1)
+                    {
+                        bool on = TF.on != null && TF.on.Contains(c);
+                        if (StopToggle(on, c) && TF.on != null)
+                        {
+                            if (on) TF.on.Remove(c); else TF.on.Add(c);
+                        }
+                    }
+                    else GUILayout.Label((i == 0 ? "●  KALKIŞ  ·  " : "◆  VARIŞ  ·  ") + g.D[c].n, sBold);
                 }
             }
             else GUILayout.Label("Bu tren tipi için " + (TF.ty == 2 ? "elektrifikasyonlu" : "normal veya elektrikli") + " hatta bu iki şehir arasında yol yok (hat tamamlanmış olmalı).", sSmall);
             SchedEditor(TF.sched, g.TAddTime, v => TF.sched.Remove(v), "(boş: 06:00–24:00 arası turist birikince kalkar)");
-            GUILayout.Label("Tren adı", sSmall); GUI.SetNextControlName("railine-tourist-train-name");
-            TF.name = CleanName(GUILayout.TextField(TF.name ?? "", 28));
+            TF.name = TrainNameField("railine-tourist-train-name", TF.name, 28);
             if (ed != null)
             {
                 if (BuyBtn("Değişiklikleri kaydet" + (dif != 0 ? (dif > 0 ? " · " + Game.Fmt(dif) : " · iade " + Game.Fmt(-dif)) : ""), Math.Max(0, dif), P == null)) Do(() => g.TSave());
@@ -788,11 +854,7 @@ namespace Railine
                 i => Game.FR[i].n + " · " + Game.FR[i].cap + " t · " + Game.FR[i].sp + " km/sa · " + Game.Fmt(g.FPrice(i)),
                 v => FF.ty = v);
             GUILayout.Label(FF.ty == 1 ? "Yalnızca elektrifikasyonlu hatlarda çalışır." : "Normal veya elektrikli hatlarda çalışır.", sSmall);
-            GUILayout.Label("Tren adı", sSmall);
-            GUI.SetNextControlName("railine-freight-train-name");
-            FF.name = CleanName(GUILayout.TextField(FF.name ?? "", 24,
-                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
-                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(36f)));
+            FF.name = TrainNameField("railine-freight-train-name", FF.name, 24);
             if (BuyBtn("Yük treni al · " + Game.Fmt(g.FPrice(FF.ty)), g.FPrice(FF.ty), false,
                 GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
                 GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(40f)))
