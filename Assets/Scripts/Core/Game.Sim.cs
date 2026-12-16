@@ -138,7 +138,10 @@ namespace Railine
             if (PORT.Contains(c)) ST.port++;
             if (on) ST.ontime++;
             hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e));
-            Toast(cg.n + " teslim: " + t.load + " t → " + D[c].n + " · " + Fmt(e) + (on ? " (süresinde +%40)" : ""));
+            string rewardNote = t.req.tier == 1 ? (on ? " (acil sözleşme bonusu +%90)" : " (gecikme indirimi)")
+                               : t.req.tier == 2 ? (on ? " (uzun mesafe bonusu +%75)" : " (gecikme indirimi)")
+                               : (on ? " (süresinde +%40)" : "");
+            Toast(cg.n + " teslim: " + t.load + " t → " + D[c].n + " · " + Fmt(e) + rewardNote);
             t.req = null; t.P = new List<int> { c }; t.K = new List<double> { 0 }; t.st = new List<bool> { true };
             t.idx = 0; t.dir = 1; t.p = 0; t.state = TState.Idle; t.hold = false; t.load = 0;
         }
@@ -301,7 +304,7 @@ namespace Railine
         // Aktif olumsuz olayları para harcayarak anında çözme maliyeti.
         public double EventActionCost(Ev ev)
         {
-            if (ev == null || !EV.Contains(ev)) return 0;
+            if (ev == null || ev.until <= Gm() || !EV.Contains(ev)) return 0;
             switch (ev.t)
             {
                 case "grev": return Nice(1300 + trains.Count * 180);
