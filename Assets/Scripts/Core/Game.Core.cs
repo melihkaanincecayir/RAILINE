@@ -8,9 +8,11 @@ namespace Railine
     public partial class Game
     {
         // ---- Sabitler ----
+        // Prototipin özgün 1x zaman katsayısı: 0.4.
+        // Önceki 0.1 ayarına göre oyun saati dört kat hızlanır.
         public const double SC = .4;
         public static readonly double FM = (2.0 / 3) / SC;
-        public static readonly double FARE = .02 * FM;
+        public static readonly double FARE = .015 * FM;
         public static readonly double GMS = SC * 60;
 
         public static readonly TInfo[] TT = new TInfo[]
@@ -197,7 +199,19 @@ namespace Railine
             var pp = pts ?? new List<P2>();
             var e = new Edge
             {
-                a = a, b = b, pts = pp, kl = kl, col = col, rev = 0, t0 = gT, bs = bs, be = be, done = be < 0, el = el != 0, eb = eb, ee = ee,
+                a = a,
+                b = b,
+                pts = pp,
+                kl = kl,
+                col = col,
+                rev = 0,
+                t0 = gT,
+                bs = bs,
+                be = be,
+                done = be < 0,
+                el = el != 0,
+                eb = eb,
+                ee = ee,
                 km = (int)JsRound(Geo.PLen(new P2(D[a].X, D[a].Y), pp, new P2(D[b].X, D[b].Y)) * 1.15)
             };
             E.Add(e); int i = E.Count - 1;
@@ -227,7 +241,7 @@ namespace Railine
             int N = D.Count; var d = new double[N]; var pv = new int[N]; var dn = new bool[N];
             for (int i = 0; i < N; i++) { d[i] = 1e9; pv[i] = -1; }
             d[a] = 0;
-            for (;;)
+            for (; ; )
             {
                 int u = -1;
                 for (int i = 0; i < N; i++) if (!dn[i] && d[i] < 1e9 && (u < 0 || d[i] < d[u])) u = i;
@@ -270,7 +284,7 @@ namespace Railine
         }
 
         public int Klen(int a, int b) { return (int)JsRound(geo.LandPath(a, b).Len * 1.15); }
-        public double Rcost(int a, int b, int k) { return Nice(Klen(a, b) * .8 * new[] { 1, 3.5, 9 }[k]); }
+        public double Rcost(int a, int b, int k) { return Nice(Klen(a, b) * .8 * new[] { 1, 18, 55 }[k]); }
         public double Bdur(int a, int b, int k) { return Math.Max(30, JsRound(Klen(a, b) / 10.0 * 60 * new[] { 1, 1.5, 2.2 }[k])); }
         public static double RailKm(Edge e) { return e.km; }
         public double EInv(Edge e) { return Rcost(e.a, e.b, e.kl) + (e.el || e.HasEE ? Nice(e.km * .5) : 0); }

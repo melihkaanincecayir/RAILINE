@@ -28,7 +28,8 @@ namespace Railine
         }
         int MaxTracks() { double m = 0; foreach (var e in E) m = Math.Max(m, eidT[e.a][e.b].Count); return (int)m; }
 
-        void A(string id, string cat, string n, string d, Func<double[]> fn, double r) { AC.Add(new Ach { id = id, cat = cat, n = n, d = d, fn = fn, r = r }); }
+        const double AchievementRewardScale = .25; // Başarım ödülleri: erken oyunda ekonomiyi şişirmesin.
+        void A(string id, string cat, string n, string d, Func<double[]> fn, double r) { AC.Add(new Ach { id = id, cat = cat, n = n, d = d, fn = fn, r = Math.Max(10, Math.Round(r * AchievementRewardScale)) }); }
         public static string N0(double n) { return Grp(Math.Floor(n)); }
 
         public void BuildAch()
@@ -162,7 +163,7 @@ namespace Railine
                 var ks = QD.Keys.Where(k => QD[k].av() && !QS.Any(q => q.k == k)).ToList();
                 if (ks.Count == 0) break;
                 string kk = ks[(int)(rng.NextDouble() * ks.Count)]; double tt = QD[kk].t(L);
-                QS.Add(new Quest { k = kk, t = tt, b = QV[kk](), r = QD[kk].r(tt), u = now + 3 * 1440, d = false });
+                QS.Add(new Quest { k = kk, t = tt, b = QV[kk](), r = Math.Max(10, Math.Round(QD[kk].r(tt) * .35)), u = now + 3 * 1440, d = false });
             }
         }
 
@@ -171,13 +172,91 @@ namespace Railine
         {
             return new[]
             {
-                new[]{"Hoş geldin!", Data.Title + " haritasında " + D.Count + " " + Data.Unit + " raylarla sen bağlayacaksın. Büyük kare noktalar hub’lardır: ana demiryolu merkezleri. İstediğin şehri hub yapabilirsin. Haritayı sürükleyerek kaydır, tekerlek veya ＋/－ ile yakınlaştır.", "Başla", null},
-                new[]{"İlk hat", "Başlangıçta hiç hat yok. Haritanın üstündeki “Ray çiz” düğmesine bas (mod açılır, hat türü ve renk seçenekleri görünür), rengini seç, sonra " + Data.TutHub + " ve " + Data.TutCity + " şehirlerine sırayla dokun. Raylar sekmesinden de yapabilirsin. Rayın inşaatı zaman alır: haritada adım adım ilerlemesini izle (⏩ ile hızlandırabilirsin).", null, Data.TutHub},
-                new[]{"İlk tren", "Ray tamamlanınca Trenler sekmesinde (buharlı ve dizel normal hatta çalışır; elektrikli için elektrifikasyon, hızlı tren ve maglev için özel hat gerekir) kalkış ve varış şehrini seç, duraklarını işaretle, istersen sefer saati ekle ve “Hattı kur”a bas.", null, null},
-                new[]{"Yolcu talebi", "Hat kurulunca şehirlerde yolcular birikir ve her yolcunun gitmek istediği bir şehir vardır. “Talep” sekmesinden kaç kişinin nereye gitmek istediğini gör.", null, null},
-                new[]{"Zaman", "Üstteki saat ve tarih akıyor (⏸ ile oyunu durdurabilirsin): gece harita kararır, mevsimler ve bayramlar yolcu sayısını etkiler. Sefer saati koymazsan tren her 2 saatte bir (06:00–22:00) sefere çıkar, koyarsan o saatlerde kalkar (03:00 gibi gece saatleri de olur). Hızlı tren ve maglev 00:00–06:00 arası kalkmaz; gece yarısı yoldaki trenler son durağa kadar gider. O saatlerde yük trenleri çalışır.", "Tamam", null},
-                new[]{"Yeni şehir", "Kesikli çizgili, kilitli şehirler henüz kapalıdır. " + Data.TutUnlock + " şehrine dokun: fiyatı gösterir, ikinci dokunuşta açılır. Sonra oraya ray çek.", null, Data.TutUnlock},
-                new[]{"Hazırsın!", "“Yük” sekmesinde yük talepleri çıkar: yük trenleri gece 00:00–06:00 arasında kalkar. “Turistik” sekmesinden Doğu Ekspresi gibi özel trenler kur. “Başarımlar” sekmesinde günlük görevler ve başarımlar seni bekliyor. Raporlara göz at, ⏩ ile oyunu hızlandır. Bol şans!", "Bitir", null}
+                new[]
+                {
+                    "RAILINE'e hoş geldin",
+                    "Amacın, " + D.Count + " " + Data.Unit + " şehrini demiryolu ağıyla birbirine bağlayıp yolcu ve yük taşıyarak sürdürülebilir bir şirket kurmak.\n\n" +
+                    "HARİTAYI OKU\n" +
+                    "• Küçük daireler şehirleri, büyük kareler ana merkezleri (Hub) gösterir. Açık şehirler kullanılabilir; kilitli şehirleri ücretini ödeyerek açarsın.\n" +
+                    "• Haritayı sol tuşla basılı tutup sürükleyerek gez. Fare tekerleğiyle imlecin bulunduğu noktaya yakınlaş; üstteki + / − düğmeleriyle zoom yap, “Sığdır” ile tüm ülkeye dön.\n\n" +
+                    "ÜST BİLGİLER\n" +
+                    "• Bakiye: harcanabilir paran. Net kazanç/sn: gelir ve giderlerin saniyelik farkı. Taşınan yolcu ve tren sayısı filonun performansını gösterir.\n" +
+                    "• Bağlı il, açtığın şehir sayısını; saat/tarih ise oyun zamanını gösterir. Oyun duraklatılabilir ve hızlandırılabilir.",
+                    "Başla", null
+                },
+                new[]
+                {
+                    "İlk demiryolu hattını çiz",
+                    "Şimdi ilk iki şehri birbirine bağlayacaksın. Eğitim sırasında haritada pembe halkayla işaretlenen şehir hedefini takip et.\n\n" +
+                    "1. Haritanın üstündeki “Ray çiz: Kapalı” düğmesine bas. Düğme “Açık” olur; hat türü ve renk seçenekleri görünür.\n" +
+                    "2. İlk deneme için “Normal” hat türünü ve istediğin ray rengini seç.\n" +
+                    "3. Önce " + Data.TutHub + " şehrine bir kez tıkla. Bu, hattın başlangıç noktasıdır.\n" +
+                    "4. Ardından " + Data.TutCity + " şehrine tıkla. İmleci oynattığında geçici ray çizgisi fareyi takip eder; ikinci şehre tıklayınca hat inşaatı başlar.\n" +
+                    "5. Haritada çizginin yanında maliyet ve tahmini süre gösterilir. Aynı türde hat zaten varsa yeniden çizilemez.\n\n" +
+                    "Ray çizimini bitirmek veya vazgeçmek için “İptal” düğmesine basabilir ya da Esc tuşunu kullanabilirsin.",
+                    null, Data.TutHub
+                },
+                new[]
+                {
+                    "Hat türleri ve inşaat",
+                    "Üç hat türü vardır; trenin kullanacağı hatla tren tipi uyumlu olmalıdır.\n\n" +
+                    "• Normal hat: Buharlı ve dizel trenler burada çalışır. Elektrikli tren kullanmak için tamamlanmış normal hatta ayrıca elektrifikasyon satın alıp tamamlamalısın.\n" +
+                    "• Hızlı tren hattı: Yalnızca hızlı trenler için özel altyapıdır. Normal hatta hızlı tren çalışmaz.\n" +
+                    "• Maglev hattı: Maglev trenleri için ayrı ve daha pahalı altyapıdır.\n\n" +
+                    "İnşaat anında tamamlanmaz. Haritadaki kesikli/ilerleyen çizgi yapım oranını gösterir. Oyun çalıştıkça ray tamamlanır; üstteki 1×, 2×, 4× ve 8× hız seçenekleriyle bekleme süresini yönetebilirsin. Hattı silmek veya elektrifikasyonunu tamamlamak için “Raylar” bölümünü kullan.",
+                    null, null
+                },
+                new[]
+                {
+                    "İlk yolcu trenini işlet",
+                    "Rayın tamamen bittiğinde sağdaki açılır bölümden “Trenler” sekmesini seç. İlk trenini şu sırayla kur:\n\n" +
+                    "1. “Nereden” alanında kalkış şehrini, “Nereye” alanında varış şehrini seç. Bu iki şehir arasında tren tipinin kullanabileceği tamamlanmış hat bulunmalı.\n" +
+                    "2. “Tren tipi” listesinden Buharlı veya Dizel gibi uygun bir tren seç. Elektrikli tren için elektrifikasyon; Hızlı Tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
+                    "3. Güzergâhta ara şehirler varsa durak kutularını işaretle. Kalkış ve varış şehirleri otomatik belirlenir. Hub şehirleri ilk durak önerilerinde öne çıkar.\n" +
+                    "4. İstersen tren adı yaz ve sefer saatleri ekle. Saat eklemezsen tren varsayılan tarifeyi kullanır.\n" +
+                    "5. Uygun hat ve yeterli bakiye varsa “Hattı kur” düğmesine bas. Tren satın alınır ve belirlediğin güzergâhta çalışmaya başlar.",
+                    null, null
+                },
+                new[]
+                {
+                    "Yolcu talebi ve kazanç",
+                    "Açık şehirlerde yolcular zamanla birikir. Yolcuların her birinin gitmek istediği bir şehir vardır; trenler güzergâhları bu isteklere göre yolcu taşır.\n\n" +
+                    "• “Talep” sekmesinde bekleyen yolcu sayısını ve gitmek istedikleri şehirleri görebilirsin. Doğrudan hat yoksa yolcular uygun Hub merkezlerinde aktarma yapabilir.\n" +
+                    "• Bir trenin kalkış-varış güzergâhı, durakları ve tren tipi doğru olmalı. Boş veya uyumsuz hat üzerinde tren sefer yapamaz.\n" +
+                    "• Bakiye ve net kazanç göstergelerini takip et. Tren satın alma, hat inşaatı, elektrifikasyon ve istasyon geliştirmeleri para harcar; seferler gelir üretir.\n" +
+                    "• “Rapor” sekmesinden hatların ve trenlerin gelir/gider durumunu kontrol et. Zarar eden veya az yolcu taşıyan güzergâhları yeniden düzenle.",
+                    "Tamam", null
+                },
+                new[]
+                {
+                    "Ağını büyüt ve zamanı yönet",
+                    "Ağın büyüdükçe yeni şehirleri açman gerekir. Haritadaki kilitli bir şehre ilk kez tıkladığında açılış bedeli görünür. Aynı şehre üç saniye içinde tekrar tıklarsan ve yeterli paran varsa şehir açılır. Eğitimde pembe halkayla işaretlenen " + Data.TutUnlock + " şehrinde deneyebilirsin.\n\n" +
+                    "“Şehirler” bölümünde açık şehirlerin kartlarında üç geliştirme bulunur:\n" +
+                    "• Hub: Şehri ana aktarma merkezi yapar veya Hub özelliğini kapatır. Büyük kare simge Hub şehrini gösterir.\n" +
+                    "• Peron: İstasyonda aynı anda hizmet verebilecek tren sayısını artırır.\n" +
+                    "• Yükselt: Şehir seviyesini artırır; yolcu kapasitesi ve yolcu üretimi yükselir. Her geliştirme ücretlidir, satın almadan önce gösterilen tutarı kontrol et.\n\n" +
+                    "ZAMAN VE SEFERLER\n" +
+                    "Oyun saati gerçek zamandan hızlı akar. Üst sağdaki kontrolleri kullan:\n" +
+                    "• Duraklat: Simülasyonu durdurur; haritayı inceleyebilir ve menülerde işlem yapabilirsin.\n" +
+                    "• 1× / 2× / 4× / 8×: Oyun akış hızını değiştirir. İnşaat beklerken hızlandır; yeni hat çizerken veya tarifeyi ayarlarken yavaşlat.\n" +
+                    "• Sefer saati eklemezsen yolcu trenleri varsayılan olarak 06:00–22:00 arasında iki saatte bir kalkar. Saat eklersen tren seçtiğin saatlerde hareket eder.\n" +
+                    "• Hızlı tren ve Maglev 00:00–06:00 arasında sefere başlamaz. Gece yola çıkmış trenler son durağa kadar ilerleyebilir. Yük trenleri ise 00:00–06:00 aralığında çalışır.\n" +
+                    "Gece haritası kararır; mevsimler, bayramlar ve olaylar yolcu yoğunluğunu değiştirebilir.",
+                    null, Data.TutUnlock
+                },
+                new[]
+                {
+                    "Yük, turistik hatlar ve hedefler",
+                    "Temel yolcu ağını kurduktan sonra diğer oyun sistemlerini kullanabilirsin.\n\n" +
+                    "YÜK TAŞIMACILIĞI\n" +
+                    "• “Yük” bölümündeki taleplerden birini seç. Üretici şehirde yeterli stok ve talebin istediği varış şehri için uygun bağlantı bulunmalı.\n" +
+                    "• Çıkış şehrini ve boşta yük trenini seçip “Gönder” düğmesine bas. Yük trenleri 00:00–06:00 arasında kalkar; zamanında teslimat ek ödül kazandırır.\n\n" +
+                    "TURİSTİK SEFERLER\n" +
+                    "• “Turistik” bölümünde lokomotif, vagon düzeni, başlangıç-varış şehirleri, ara duraklar ve sefer saatlerini ayarlayabilirsin. Turistik trenler hızlı tren/Maglev hattına giremez.\n\n" +
+                    "BAŞARIMLAR VE GÖREVLER\n" +
+                    "• “Başarımlar” bölümünde hedefleri, ilerlemeyi ve ödülleri gör. “Rapor” bölümünü düzenli kontrol ederek ağını büyüt.",
+                    "Bitir", null
+                }
             };
         }
         public void Adv(int n) { if (tu == n) { tu++; NeedSave = true; } }
@@ -208,20 +287,45 @@ namespace Railine
         {
             return new SaveData
             {
-                m = money, d = delivered, gt = gT, ftons = ftons, tourists = tourists, lv = lv, tu = tu, mu = muted, st = ST,
-                ach = AU.ToArray(), q = QS.ToArray(), hubs = Enumerable.Range(0, D.Count).Where(i => D[i].h).ToArray(), pl = plat,
+                m = money,
+                d = delivered,
+                gt = gT,
+                ftons = ftons,
+                tourists = tourists,
+                lv = lv,
+                tu = tu,
+                mu = muted,
+                st = ST,
+                ach = AU.ToArray(),
+                q = QS.ToArray(),
+                hubs = Enumerable.Range(0, D.Count).Where(i => D[i].h).ToArray(),
+                pl = plat,
                 E = E.Select(e => new SEdge
                 {
-                    a = e.a, b = e.b, kl = e.kl, col = e.col ?? "", bs = e.bs, be = e.be, done = e.done ? 1 : 0, el = e.el ? 1 : 0, eb = e.eb, ee = e.ee,
+                    a = e.a,
+                    b = e.b,
+                    kl = e.kl,
+                    col = e.col ?? "",
+                    bs = e.bs,
+                    be = e.be,
+                    done = e.done ? 1 : 0,
+                    el = e.el ? 1 : 0,
+                    eb = e.eb,
+                    ee = e.ee,
                     pts = e.pts.SelectMany(p => new[] { p.X, p.Y }).ToArray()
                 }).ToArray(),
                 tr = trains.Select(t => new STrain
                 {
-                    ty = t.ty, name = t.name, kind = t.kind.ToString(), price = t.price,
+                    ty = t.ty,
+                    name = t.name,
+                    kind = t.kind.ToString(),
+                    price = t.price,
                     P = (t.kind == 'f' ? (t.state == TState.Idle ? t.P : new List<int> { t.P[t.P.Count - 1] }) : t.P).ToArray(),
                     st = (t.kind == 'f' ? new List<bool> { true } : t.st).ToArray(),
                     sched = (t.kind == 'f' ? new List<int>() : t.sched).ToArray(),
-                    cfg = t.x != null ? t.x.cfg : 0, exK = t.x != null ? t.x.exK : 0, exY = t.x != null ? t.x.exY : 0
+                    cfg = t.x != null ? t.x.cfg : 0,
+                    exK = t.x != null ? t.x.exK : 0,
+                    exY = t.x != null ? t.x.exY : 0
                 }).ToArray()
             };
         }

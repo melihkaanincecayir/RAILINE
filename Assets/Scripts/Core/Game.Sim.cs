@@ -27,8 +27,19 @@ namespace Railine
             for (int i = 1; i < P.Count; i++) K.Add(K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
             var t = new Train
             {
-                ty = ty, name = name, P = P, st = st, K = K, idx = 0, dir = 1, p = 0, state = TState.Wait, dwell = .3,
-                kind = kind, price = kind == 't' ? ri : 0, sched = (sched ?? new List<int>()).OrderBy(v => v).ToList()
+                ty = ty,
+                name = name,
+                P = P,
+                st = st,
+                K = K,
+                idx = 0,
+                dir = 1,
+                p = 0,
+                state = TState.Wait,
+                dwell = .3,
+                kind = kind,
+                price = kind == 't' ? ri : 0,
+                sched = (sched ?? new List<int>()).OrderBy(v => v).ToList()
             };
             if (kind == 't') { t.x = x; t.spec = TSpec(ty, x); t.need = Math.Ceiling(.6 * t.spec.cap); }
             Arrive(t);
@@ -173,7 +184,8 @@ namespace Railine
             var t = trains[ti]; if (t == null || t.kind != 't') return;
             double rf = Nice(t.price / 2);
             if (!Ask("k" + ti, "Kaldırmak için tekrar bas · iade " + Fmt(rf))) return;
-            trains.RemoveAt(ti); money += rf; selT = -1; F.edit = -1; if (TF.edit >= 0) { TF.edit = -1; TF.on = null; } Struct();
+            trains.RemoveAt(ti); money += rf; selT = -1; F.edit = -1; if (TF.edit >= 0) { TF.edit = -1; TF.on = null; }
+            Struct();
         }
         public void TfSet(string k, int v)
         {
@@ -261,7 +273,7 @@ namespace Railine
             CalcND(); Toast("Ray tamamlandı: " + D[e.a].n + " – " + D[e.b].n);
             if (D[e.a].h && D[e.b].h)
             {
-                double bn = Nice(e.km * 2); money += bn; ST.celeb++;
+                double bn = Nice(e.km * .25); money += bn; ST.celeb++;
                 AddEv("acilis", "Yeni hat açılışı: " + D[e.a].n + " – " + D[e.b].n + " kutlanıyor! +" + Fmt(bn), 1440, null, new[] { e.a, e.b });
             }
             NeedSave = true;
