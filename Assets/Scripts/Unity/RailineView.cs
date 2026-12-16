@@ -1385,7 +1385,9 @@ namespace Railine
                 hasMp = true; // Pointer capture: çizgi/drag imleci harita dışına da izlenir.
                 Vector2 delta = mp - lastPointer;
                 mv += Mathf.Abs(delta.x) + Mathf.Abs(delta.y);
-                if (k > k0 + 1e-9) { ox += delta.x; oy += delta.y; }
+                // Harita başlangıç zoom seviyesindeyken de sol tuşla her zaman sürüklenebilir.
+                ox += delta.x;
+                oy += delta.y;
                 lastPointer = mp;
                 e.Use();
                 return;
@@ -1415,7 +1417,20 @@ namespace Railine
                              focusedControl == "railine-freight-train-name";
             if (q == KeyCode.Escape)
             {
-                if (dm) { SetDm(false); PlayUiSfx(); e.Use(); }
+                if (textEntry)
+                {
+                    GUI.FocusControl(null);
+                    e.Use();
+                    return;
+                }
+
+                // Öncelik: açık ray çizimini iptal et. Ray modu kapalıysa
+                // sağ üstteki ☰ düğmesiyle aynı menü davranışını uygula.
+                if (dm) SetDm(false);
+                else OpenGameMenu();
+
+                PlayUiSfx();
+                e.Use();
                 return;
             }
             if (textEntry) return;
@@ -1450,6 +1465,19 @@ namespace Railine
             g.paused = v;
             g.Toast(v ? "Oyun duraklatıldı" : "Oyun devam ediyor");
         }
+
+        void OpenGameMenu()
+        {
+            if (g == null) return;
+            inMenu = true;
+            inSettings = false;
+            inControls = false;
+            openDropdown = "";
+            pressing = false;
+            hasMp = false;
+            g.paused = true;
+        }
+
         void SetDm(bool v)
         {
             dm = v; sel = -1; SetMapCursor(v ? 2 : 1);
@@ -1562,6 +1590,7 @@ namespace Railine
             DrawMapMasks();
             DrawHud(); DrawMapOverlays();
             DrawPanel(panelR);
+            DrawTutorialCues();
             DrawToast();
             DrawRayHint();
             RunPending();

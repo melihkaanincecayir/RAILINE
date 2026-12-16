@@ -175,7 +175,8 @@ namespace Railine
                 new[]
                 {
                     "RAILINE'e hoş geldin",
-                    "Amacın, " + D.Count + " " + Data.Unit + " şehrini demiryolu ağıyla birbirine bağlayıp yolcu ve yük taşıyarak sürdürülebilir bir şirket kurmak.\n\n" +
+                    "Amacın, " + D.Count + " " + Data.Unit + " şehrini demiryolu ağıyla birbirine bağlayıp yolcu ve yük taşıyarak sürdürülebilir bir şirket kurmak.\n" +
+                    "Eğitim boyunca turuncu, hareketli oklar ve yanıp sönen halkalar yapman gereken düğmeyi veya şehri gösterecek. Kartın içinden metni kaydırabilir, Önceki/Sonraki ile adımlar arasında dolaşabilirsin.\n\n" +
                     "HARİTAYI OKU\n" +
                     "• Küçük daireler şehirleri, büyük kareler ana merkezleri (Hub) gösterir. Açık şehirler kullanılabilir; kilitli şehirleri ücretini ödeyerek açarsın.\n" +
                     "• Haritayı sol tuşla basılı tutup sürükleyerek gez. Fare tekerleğiyle imlecin bulunduğu noktaya yakınlaş; üstteki + / − düğmeleriyle zoom yap, “Sığdır” ile tüm ülkeye dön.\n\n" +
@@ -193,7 +194,7 @@ namespace Railine
                     "3. Önce " + Data.TutHub + " şehrine bir kez tıkla. Bu, hattın başlangıç noktasıdır.\n" +
                     "4. Ardından " + Data.TutCity + " şehrine tıkla. İmleci oynattığında geçici ray çizgisi fareyi takip eder; ikinci şehre tıklayınca hat inşaatı başlar.\n" +
                     "5. Haritada çizginin yanında maliyet ve tahmini süre gösterilir. Aynı türde hat zaten varsa yeniden çizilemez.\n\n" +
-                    "Ray çizimini bitirmek veya vazgeçmek için “İptal” düğmesine basabilir ya da Esc tuşunu kullanabilirsin.",
+                    "Ray çizimini bitirmek veya vazgeçmek için “İptal” düğmesine basabilir ya da Esc tuşunu kullanabilirsin. R ray modunu açıp kapatır; Esc ray modu açıksa çizimi iptal eder, kapalıysa sağ üstteki ☰ oyun menüsünü açar.",
                     null, Data.TutHub
                 },
                 new[]
@@ -250,9 +251,10 @@ namespace Railine
                     "Temel yolcu ağını kurduktan sonra diğer oyun sistemlerini kullanabilirsin.\n\n" +
                     "YÜK TAŞIMACILIĞI\n" +
                     "• “Yük” bölümündeki taleplerden birini seç. Üretici şehirde yeterli stok ve talebin istediği varış şehri için uygun bağlantı bulunmalı.\n" +
-                    "• Çıkış şehrini ve boşta yük trenini seçip “Gönder” düğmesine bas. Yük trenleri 00:00–06:00 arasında kalkar; zamanında teslimat ek ödül kazandırır.\n\n" +
+                    "• Çıkış şehrini seç. Satın aldığın yük trenlerinin kartında görünen “Yük trenini seç” düğmesine bas; seçili trenin düğmesi işaretlenir. Sonra “Gönder” düğmesine bas. Yük trenleri 00:00–06:00 arasında kalkar; zamanında teslimat ek ödül kazandırır.\n\n" +
                     "TURİSTİK SEFERLER\n" +
-                    "• “Turistik” bölümünde lokomotif, vagon düzeni, başlangıç-varış şehirleri, ara duraklar ve sefer saatlerini ayarlayabilirsin. Turistik trenler hızlı tren/Maglev hattına giremez.\n\n" +
+                    "• “Turistik” bölümünün üstündeki “Yeni turistik hat oluştur” alanı yeni hat kurmak içindir. Lokomotifi, vagon düzenini, kalkış-varış şehirlerini, ara durakları ve sefer saatlerini seçip oluştur düğmesine bas.\n" +
+                    "• Alt taraftaki “Mevcut hatlar” bölümü daha önce oluşturduğun turistik trenleri listeler. Buradan bir hattı seçebilir, düzenleyebilir veya kaldırabilirsin. Turistik trenler hızlı tren/Maglev hattına giremez.\n\n" +
                     "BAŞARIMLAR VE GÖREVLER\n" +
                     "• “Başarımlar” bölümünde hedefleri, ilerlemeyi ve ödülleri gör. “Rapor” bölümünü düzenli kontrol ederek ağını büyüt.",
                     "Bitir", null
