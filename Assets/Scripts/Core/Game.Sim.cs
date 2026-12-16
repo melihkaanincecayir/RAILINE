@@ -303,7 +303,7 @@ namespace Railine
         }
 
         // ---- Olaylar ----
-        public void AddEv(string t, string msg, double mins, string k = null, int[] c = null, string targetTrain = null)
+        public void AddEv(string t, string msg, double mins, string k = null, int[] c = null, Train targetTrain = null)
         {
             if (RND.Contains(t) || t == "kar") ST.events++;
             EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain }); Toast(msg);
@@ -323,8 +323,9 @@ namespace Railine
                     if (edge == null) return 0;
                     return Nice((ev.t == "heyelan" ? 650 : 350) + edge.km * (ev.t == "heyelan" ? 14 : 6));
                 case "ariza":
-                    var brokenTrain = trains.FirstOrDefault(x => x.name == ev.targetTrain && x.broken > Gm());
-                    return brokenTrain == null ? 0 : Nice(700 + TY(brokenTrain).cost * .025);
+                    var brokenTrain = ev.targetTrain;
+                    return brokenTrain == null || !trains.Contains(brokenTrain) || brokenTrain.broken <= Gm()
+                        ? 0 : Nice(700 + TY(brokenTrain).cost * .025);
                 case "elektrik": return Nice(550 + (ev.c == null ? 1 : ev.c.Length) * 350);
                 case "sicak": return Nice(800 + trains.Count * 90);
                 case "kar": return Nice(450 + trains.Count * 100);
@@ -340,8 +341,8 @@ namespace Railine
 
             if (ev.t == "ariza")
             {
-                var target = trains.FirstOrDefault(x => x.name == ev.targetTrain);
-                if (target != null) target.broken = Gm();
+                if (ev.targetTrain != null && trains.Contains(ev.targetTrain))
+                    ev.targetTrain.broken = Gm();
             }
 
             money -= cost;
@@ -372,7 +373,7 @@ namespace Railine
             if (t == "grev") AddEv("grev", "Grev! Tüm trenler yarım gün durdu", 720);
             else if (t == "sinyal" && dn.Count > 0) { var e = Pick(dn); AddEv("sinyal", "Sinyal arızası: " + D[e.a].n + " – " + D[e.b].n + " hattı 8 saat kapalı", 480, Ek(e.a, e.b)); }
             else if (t == "heyelan" && dn.Count > 0) { var e = Pick(dn); AddEv("heyelan", "Heyelan: " + D[e.a].n + " – " + D[e.b].n + " hattı 1,5 gün kapalı", 2160, Ek(e.a, e.b)); }
-            else if (t == "ariza" && trains.Count > 0) { var tr = Pick(trains); tr.broken = Gm() + 480; AddEv("ariza", tr.name + " arızalandı: 8 saat durdu", 480, null, null, tr.name); }
+            else if (t == "ariza" && trains.Count > 0) { var tr = Pick(trains); tr.broken = Gm() + 480; AddEv("ariza", tr.name + " arızalandı: 8 saat durdu", 480, null, null, tr); }
             else if (t == "elektrik" && U.Count > 0) { int c = Pick(U); AddEv("elektrik", D[c].n + " istasyonunda elektrik kesintisi (12 saat)", 720, null, new[] { c }); }
             else if (t == "sicak") AddEv("sicak", "Aşırı sıcak ve fırtına: tüm trenler yavaş (1 gün)", 1440);
             else if (t == "festival" && U.Count > 0) { int c = Pick(U); AddEv("festival", D[c].n + "’da festival: yolcu 2,5 kat (2 gün)", 2880, null, new[] { c }); }
