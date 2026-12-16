@@ -49,8 +49,9 @@ namespace Railine
         public double sx, sy; // ekranda çizildiği konum (görünüm tarafından yazılır)
     }
 
-    public class Ev { public string t, msg, k; public double until; public int[] c; }
-    public class Req { public int id, ci, to; public double tons, exp; }
+    public class Ev { public string t, msg, k; public Train targetTrain; public double until; public int[] c; }
+    // tier: 0 standart, 1 acil teslimat, 2 uzun mesafe sözleşmesi.
+    public class Req { public int id, ci, to, tier; public double tons, exp; }
     public class Floater { public double X, Y, t; public string s; }
 
     [Serializable]

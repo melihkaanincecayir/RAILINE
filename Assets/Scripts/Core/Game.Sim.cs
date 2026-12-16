@@ -129,12 +129,19 @@ namespace Railine
             if (t.req == null || t.idx < t.P.Count - 1) { if (t.req == null) t.state = TState.Idle; return; }
             double km = t.K[t.idx] - t.K[t.oi]; var cg = CG[t.req.ci];
             double e = JsRound(t.load * km * cg.rate * FM); bool on = Gm() <= t.req.exp;
-            if (on) e = JsRound(e * 1.4);
+            // Acil ve uzun mesafe sözleşmeleri, zamanında teslim edildiğinde daha yüksek ödül verir.
+            double rewardFactor = t.req.tier == 1 ? (on ? 1.90 : .75)
+                               : t.req.tier == 2 ? (on ? 1.75 : 1.20)
+                               : (on ? 1.40 : 1.00);
+            e = JsRound(e * rewardFactor);
             money += e; ST.earn += e; t.rev += e; ftons += t.load; ST.orders++; ST.cargo[t.req.ci] += t.load;
             if (PORT.Contains(c)) ST.port++;
             if (on) ST.ontime++;
             hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e));
-            Toast(cg.n + " teslim: " + t.load + " t → " + D[c].n + " · " + Fmt(e) + (on ? " (süresinde +%40)" : ""));
+            string rewardNote = t.req.tier == 1 ? (on ? " (acil sözleşme bonusu +%90)" : " (gecikme indirimi)")
+                               : t.req.tier == 2 ? (on ? " (uzun mesafe bonusu +%75)" : " (gecikme indirimi)")
+                               : (on ? " (süresinde +%40)" : "");
+            Toast(cg.n + " teslim: " + t.load + " t → " + D[c].n + " · " + Fmt(e) + rewardNote);
             t.req = null; t.P = new List<int> { c }; t.K = new List<double> { 0 }; t.st = new List<bool> { true };
             t.idx = 0; t.dir = 1; t.p = 0; t.state = TState.Idle; t.hold = false; t.load = 0;
         }
@@ -250,22 +257,99 @@ namespace Railine
             while (REQ.Count < 5 && ad < 2 && g++ < 30)
             {
                 int ci = (int)(rng.NextDouble() * CG.Length);
-                var ti = CGti[ci].Where(j => lv[j] > 0 && !REQ.Any(r => r.ci == ci && r.to == j)).ToList();
-                if (ti.Count == 0) continue;
-                int jj = ti[(int)(rng.NextDouble() * ti.Count)];
-                if (!CGfi[ci].Any(p => lv[p] > 0 && p != jj && ND[p][jj] < 1e8)) continue;
-                REQ.Add(new Req { id = ++rid, ci = ci, to = jj, tons = 100 * (2 + (int)(rng.NextDouble() * 7)), exp = Gm() + 3 * 1440 });
+                var producers = CGfi[ci].Where(p => lv[p] > 0).ToList();
+                var candidates = CGti[ci]
+                    .Where(j => lv[j] > 0 && !REQ.Any(r => r.ci == ci && r.to == j))
+                    .Select(j => new
+                    {
+                        city = j,
+                        distance = producers.Where(p => p != j && ND[p][j] < 1e8)
+                            .Select(p => ND[p][j]).DefaultIfEmpty(1e9).Min()
+                    })
+                    .Where(x => x.distance < 1e8).ToList();
+                if (candidates.Count == 0) continue;
+
+                // Özel sözleşmelerin oranı sınırlı tutulur; normal talepler de gelmeye devam eder.
+                double roll = rng.NextDouble();
+                int tier = roll < .22 ? 1 : roll < .40 ? 2 : 0;
+                int jj;
+                if (tier == 2)
+                {
+                    // Uzun mesafe işi en az 300 km uzaktaki erişilebilir hedeflerden seçilir.
+                    var far = candidates.Where(x => x.distance >= 300).OrderByDescending(x => x.distance).ToList();
+                    if (far.Count == 0)
+                    {
+                        // Ağ henüz yeterince geniş değilse kısa bir hatta uzun mesafe etiketi verme.
+                        tier = 0;
+                        jj = candidates[(int)(rng.NextDouble() * candidates.Count)].city;
+                    }
+                    else
+                    {
+                        int pool = Math.Max(1, (far.Count + 2) / 3);
+                        jj = far[(int)(rng.NextDouble() * pool)].city;
+                    }
+                }
+                else jj = candidates[(int)(rng.NextDouble() * candidates.Count)].city;
+
+                double duration = tier == 1 ? 1440 : tier == 2 ? 5 * 1440 : 3 * 1440;
+                REQ.Add(new Req
+                {
+                    id = ++rid, ci = ci, to = jj, tier = tier,
+                    tons = 100 * (2 + (int)(rng.NextDouble() * 7)),
+                    exp = Gm() + duration
+                });
                 ad++;
             }
         }
 
         // ---- Olaylar ----
-        public void AddEv(string t, string msg, double mins, string k = null, int[] c = null)
+        public void AddEv(string t, string msg, double mins, string k = null, int[] c = null, Train targetTrain = null)
         {
             if (RND.Contains(t) || t == "kar") ST.events++;
-            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c }); Toast(msg);
+            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain }); Toast(msg);
         }
         bool Has(string t) { return EV.Any(e => e.t == t); }
+
+        // Aktif olumsuz olayları para harcayarak anında çözme maliyeti.
+        public double EventActionCost(Ev ev)
+        {
+            if (ev == null || ev.until <= Gm() || !EV.Contains(ev)) return 0;
+            switch (ev.t)
+            {
+                case "grev": return Nice(1300 + trains.Count * 180);
+                case "sinyal":
+                case "heyelan":
+                    var edge = E.FirstOrDefault(x => x.done && Ek(x.a, x.b) == ev.k);
+                    if (edge == null) return 0;
+                    return Nice((ev.t == "heyelan" ? 650 : 350) + edge.km * (ev.t == "heyelan" ? 14 : 6));
+                case "ariza":
+                    var brokenTrain = ev.targetTrain;
+                    return brokenTrain == null || !trains.Contains(brokenTrain) || brokenTrain.broken <= Gm()
+                        ? 0 : Nice(700 + TY(brokenTrain).cost * .025);
+                case "elektrik": return Nice(550 + (ev.c == null ? 1 : ev.c.Length) * 350);
+                case "sicak": return Nice(800 + trains.Count * 90);
+                case "kar": return Nice(450 + trains.Count * 100);
+                default: return 0; // Festival, bayram ve açılış kutlamaları olumlu olaylardır.
+            }
+        }
+
+        public void ResolveEvent(Ev ev)
+        {
+            double cost = EventActionCost(ev);
+            if (cost <= 0) { Toast("Bu olay için müdahale seçeneği bulunmuyor"); return; }
+            if (money < cost) { Toast("Müdahale için " + Fmt(cost) + " gerekli"); return; }
+
+            if (ev.t == "ariza")
+            {
+                if (ev.targetTrain != null && trains.Contains(ev.targetTrain))
+                    ev.targetTrain.broken = Gm();
+            }
+
+            money -= cost;
+            EV.Remove(ev); // İlgili kesinti/engel bir sonraki simülasyon adımında kalkar.
+            NeedSave = true;
+            Toast("Müdahale tamamlandı · " + Fmt(cost) + " · olay çözüldü");
+        }
 
         void DoneEdge(Edge e)
         {
@@ -289,7 +373,7 @@ namespace Railine
             if (t == "grev") AddEv("grev", "Grev! Tüm trenler yarım gün durdu", 720);
             else if (t == "sinyal" && dn.Count > 0) { var e = Pick(dn); AddEv("sinyal", "Sinyal arızası: " + D[e.a].n + " – " + D[e.b].n + " hattı 8 saat kapalı", 480, Ek(e.a, e.b)); }
             else if (t == "heyelan" && dn.Count > 0) { var e = Pick(dn); AddEv("heyelan", "Heyelan: " + D[e.a].n + " – " + D[e.b].n + " hattı 1,5 gün kapalı", 2160, Ek(e.a, e.b)); }
-            else if (t == "ariza" && trains.Count > 0) { var tr = Pick(trains); tr.broken = Gm() + 480; AddEv("ariza", tr.name + " arızalandı: 8 saat durdu", 480); }
+            else if (t == "ariza" && trains.Count > 0) { var tr = Pick(trains); tr.broken = Gm() + 480; AddEv("ariza", tr.name + " arızalandı: 8 saat durdu", 480, null, null, tr); }
             else if (t == "elektrik" && U.Count > 0) { int c = Pick(U); AddEv("elektrik", D[c].n + " istasyonunda elektrik kesintisi (12 saat)", 720, null, new[] { c }); }
             else if (t == "sicak") AddEv("sicak", "Aşırı sıcak ve fırtına: tüm trenler yavaş (1 gün)", 1440);
             else if (t == "festival" && U.Count > 0) { int c = Pick(U); AddEv("festival", D[c].n + "’da festival: yolcu 2,5 kat (2 gün)", 2880, null, new[] { c }); }

@@ -10,7 +10,7 @@ namespace Railine
     {
         // ---- Stil (HTML'deki CSS değişkenleri: --bg --ink --mut --card --line --acc --gold) ----
         GUIStyle sBox, sItem, sBtn, sBtnOn, sGhost, sGhostOn, sDanger, sSmall, sBold, sTab, sTabOn, sHud, sHudBig, sPanel, sTitle, sTutBox, sToast;
-        GUIStyle sCard14, sCard18, sIb, sTb, sTbOn, sTabBar, sReset, sPillAcc, sPillDark, sPillRed, sBrand, sMapFrame, sMapFrameRm, sHudSmall, sHudVal, sHudGold, sHudClock, sTutTitle, sTutText, sToggle, sMenuBrand, sMenuSub, sMenuFoot, sSetTitle, sDrop, sDropOn, sDropItem, sDropBox, sSectionDrop, sSectionDropOn;
+        GUIStyle sCard14, sCard18, sIb, sTb, sTbOn, sTabBar, sReset, sPillAcc, sPillDark, sPillRed, sBrand, sMapFrame, sMapFrameRm, sHudSmall, sHudVal, sHudGold, sHudClock, sTutTitle, sTutText, sToggle, sMenuBrand, sMenuSub, sMenuFoot, sSetTitle, sDrop, sDropOn, sDropItem, sDropBox, sSectionDrop, sSectionDropOn, sChoice, sChoiceArrow;
         string openDropdown = "";
         Vector2 dropdownScroll;
         Rect tutorialOverlayRect;
@@ -113,6 +113,14 @@ namespace Railine
             sDropOn = RB(dark ? C("#294766") : C("#e5edfa"), dark ? C("#678bb5") : C("#9db7dc"), dark ? Color.white : C("#1d3d63"), 14, FontStyle.Bold, 12, 1f, 14, 8);
             sDropItem = RB(dark ? C("#102238") : Color.white, line, dark ? C("#e4edf7") : C("#24384d"), 14, FontStyle.Bold, 10, 1f, 12, 7);
             sDropBox = CardS(dark ? C("#0b1a29") : C("#f0f4f8"), line, 12, 5, 1f);
+            // Şehir ve tür seçicileri: solda değer, sağda sabit açılır ok taşıyan ortak alan.
+            sChoice = RB(dark ? C("#142d45") : C("#f8fbff"), dark ? C("#456b91") : C("#a9bfd5"),
+                         dark ? C("#f2f7fd") : C("#19344f"), 15, FontStyle.Bold, 13, 1.5f, 16, 8);
+            sChoice.alignment = TextAnchor.MiddleLeft;
+            sChoice.padding = new RectOffset(16, 44, 8, 8);
+            sChoice.margin = new RectOffset(0, 0, 2, 2);
+            sChoice.wordWrap = false;
+            sChoiceArrow = LabelS(19, dark ? C("#a9c8e5") : C("#496b8c"), FontStyle.Bold, TextAnchor.MiddleCenter, false);
 
             // Ana panel bölüm seçicisi: form alanlarından belirgin biçimde ayrılan
             // mavi başlık yüzeyi, daha iri punto ve güçlü çerçeve.
@@ -206,26 +214,35 @@ namespace Railine
             else { openDropdown = key; dropdownScroll = Vector2.zero; }
         }
         void CitySel(string label, int cur, List<int> list, Action<int> set) { ListSel(label, cur, list, i => g.D[i].n, set); }
+        void ChoiceButton(string key, string value, string icon, bool enabled = true)
+        {
+            Rect r = GUILayoutUtility.GetRect(1f, 44f, GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)));
+            bool prev = GUI.enabled; GUI.enabled = prev && enabled;
+            bool clicked = GUI.Button(r, icon + "   " + value, sChoice);
+            GUI.Label(new Rect(r.xMax - 38f, r.y, 30f, r.height), "▾", sChoiceArrow);
+            GUI.enabled = prev;
+            if (clicked) { PlayUiSfx(); ToggleDropdown(key); }
+        }
         void ListSel(string label, int cur, List<int> list, Func<int, string> nm, Action<int> set)
         {
             GUILayout.Label(label, sSmall);
             string key = "list:" + label;
             int pos = list != null ? list.IndexOf(cur) : -1;
             string value = list != null && pos >= 0 ? nm(cur) : "Seçiniz";
-            if (Btn(value + "   ▾", openDropdown == key ? sDropOn : sDrop, list != null && list.Count > 0,
-                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
-                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
-                ToggleDropdown(key);
+            bool cityLike = label.IndexOf("şehir", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            label == "Nereden" || label == "Nereye" || label == "Üs şehri" || label == "Çıkış şehri";
+            string icon = cityLike ? "⌖" : label.IndexOf("tren", StringComparison.OrdinalIgnoreCase) >= 0 ? "▣" : "◇";
+            ChoiceButton(key, value, icon, list != null && list.Count > 0);
             DrawOptionDropdown(key, list, cur, nm, set);
         }
         void IntSel(string label, int cur, int min, int max, Func<int, string> nm, Action<int> set)
         {
             GUILayout.Label(label, sSmall);
             string key = "int:" + label;
-            if (Btn(nm(cur) + "   ▾", openDropdown == key ? sDropOn : sDrop, true,
-                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
-                GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
-                ToggleDropdown(key);
+            string icon = label.IndexOf("tren", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                          label.IndexOf("lokomotif", StringComparison.OrdinalIgnoreCase) >= 0 ? "▣" : "◇";
+            ChoiceButton(key, nm(cur), icon);
             DrawOptionDropdown(key, Enumerable.Range(min, Math.Max(0, max - min + 1)).ToList(), cur, nm, set);
         }
         string timeStr = "08:00";
@@ -479,8 +496,8 @@ namespace Railine
         }
 
         // ---- Yan panel ----
-        static readonly int[] TabOrder = { 1, 2, 0, 6, 5, 3, 4, 7 };
-        static readonly string[] TabNames = { "Şehirler", "Raylar", "Trenler", "Turistik", "Yük", "Talep", "Rapor", "Başarımlar" };
+        static readonly int[] TabOrder = { 1, 2, 0, 6, 5, 8, 3, 4, 7 };
+        static readonly string[] TabNames = { "İstasyonlar", "Ray Ağı", "Yolcu Trenleri", "Turistik Hatlar", "Yük & Lojistik", "Olay Merkezi", "Yolcu Talebi", "Performans", "Hedefler" };
         void DrawPanel(Rect r)
         {
             GUI.Box(r, GUIContent.none, sCard18);
@@ -525,6 +542,7 @@ namespace Railine
                     case 5: TabFreight(); break;
                     case 6: TabTour(); break;
                     case 7: TabAch(); break;
+                    case 8: TabEvents(); break;
                 }
                 GUILayout.Space(10);
                 GUILayout.EndScrollView();
@@ -738,26 +756,31 @@ namespace Railine
             var prods = sel2 != null ? g.CGfi[sel2.ci].Where(i => g.lv[i] > 0 && i != sel2.to && g.ND[i][sel2.to] < 1e8).ToList() : new List<int>();
             if (sel2 != null && !prods.Contains(FF.orig)) FF.orig = prods.Count > 0 ? prods[0] : -1;
             if (!U.Contains(FF.home)) FF.home = U[0];
-            GUILayout.Label("Yük trenleri 00:00–06:00 arasında kalkar. Talebi, çıkış şehrini ve boşta treni seçip gönder. Zamanında teslimde %40 ek ödül. Taşınan yük: " + Math.Round(g.ftons) + " t", sSmall);
+            GUILayout.Label("Yük trenleri 00:00–06:00 arasında kalkar. Boşta bir tren, üretici şehir ve sözleşme seçerek gönder. Taşınan yük: " + Math.Round(g.ftons) + " t", sSmall);
+            GUILayout.Label("Standart: 3 gün · Acil: 1 gün ve zamanında +%90 · Uzun mesafe: 5 gün ve zamanında +%75. Geciken özel sözleşmelerin ödülü azalır.", sSmall);
             if (g.REQ.Count == 0) GUILayout.Label("Şu an yük talebi yok. Üretici şehirleri ağa bağladıkça yeni talepler oluşur.", sSmall);
             foreach (var r in g.REQ)
             {
                 int rid = r.id; var cg = g.CG[r.ci];
                 GUILayout.BeginVertical(r.id == FF.req ? sBox : sItem);
                 GUILayout.BeginHorizontal(); Swatch(C(cg.col));
-                if (GUILayout.Button(cg.n + " · " + r.tons + " t → " + g.D[r.to].n + (g.PORT.Contains(r.to) ? " ⚓" : ""), sBold)) Do(() => FF.req = rid);
-                GUILayout.EndHorizontal(); GUILayout.Label("Kalan süre: " + Math.Max(0, (r.exp - g.Gm()) / 1440).ToString("0.0") + " gün", sSmall); GUILayout.EndVertical();
+                string contractName = r.tier == 1 ? "⚡ ACİL" : r.tier == 2 ? "↗ UZUN MESAFE" : "STANDART";
+                if (GUILayout.Button(contractName + "  ·  " + cg.n + " · " + r.tons + " t → " + g.D[r.to].n + (g.PORT.Contains(r.to) ? " ⚓" : ""), sBold)) Do(() => FF.req = rid);
+                GUILayout.EndHorizontal();
+                GUILayout.Label((r.tier == 1 ? "1 gün içinde teslim · zamanında +%90" : r.tier == 2 ? "5 gün içinde teslim · zamanında +%75" : "3 gün içinde teslim · zamanında +%40") + " · Kalan: " + Math.Max(0, (r.exp - g.Gm()) / 1440).ToString("0.0") + " gün", sSmall);
+                GUILayout.EndVertical();
             }
             if (sel2 != null)
             {
                 Func<int, int> st = o => (int)Math.Floor(g.stk[o][sel2.ci]);
                 var t0 = FF.tr >= 0 && FF.tr < g.trains.Count ? g.trains[FF.tr] : null;
                 double ld = FF.orig >= 0 && t0 != null ? Math.Min(Game.FR[t0.ty].cap, Math.Min(st(FF.orig), sel2.tons)) : 0;
-                double est = FF.orig >= 0 ? Game.Nice(Math.Max(1, ld * g.ND[FF.orig][sel2.to] * g.CG[sel2.ci].rate * Game.FM * 1.4)) : 0;
+                double baseEstimate = FF.orig >= 0 ? Game.Nice(Math.Max(1, ld * g.ND[FF.orig][sel2.to] * g.CG[sel2.ci].rate * Game.FM)) : 0;
+                double est = Game.Nice(baseEstimate * (sel2.tier == 1 ? 1.90 : sel2.tier == 2 ? 1.75 : 1.40));
                 if (prods.Count > 0) CitySel("Çıkış şehri", FF.orig, prods, v => FF.orig = v); else GUILayout.Label("Bağlı üretici yok", sSmall);
                 if (idle.Count > 0) { var il = idle.Select(q => q.i).ToList(); ListSel("Yük treni seç", FF.tr, il, v => { var q = g.trains[v]; return q.name + " (" + g.D[q.P[0]].n + ") · " + Game.FR[q.ty].cap + " t"; }, v => FF.tr = v); }
                 else GUILayout.Label("Boşta yük treni yok", sSmall);
-                if (Btn("Gönder · " + ld + " t · tahmini " + Game.Fmt(est), sBtn, FF.orig >= 0 && FF.tr >= 0)) Do(() => g.Dispatch());
+                if (Btn("Gönder · " + ld + " t · zamanında " + Game.Fmt(est), sBtn, FF.orig >= 0 && FF.tr >= 0)) Do(() => g.Dispatch());
             }
             GUILayout.Space(8); GUILayout.Label("Yük treni satın al", sBold);
             CitySel("Üs şehri", FF.home, U, v => FF.home = v);
@@ -789,6 +812,50 @@ namespace Railine
                 GUILayout.EndHorizontal();
                 GUILayout.Label(Game.FR[t.ty].n + " · " + (freightIdle ? "Boşta · " + g.D[t.P[0]].n : t.hold ? "00:00’da kalkacak" : "Yolda → " + g.D[t.P[t.P.Count - 1]].n), sSmall);
                 if (Btn(g.cfm == "f" + ti ? "Emin misin?" : "Sil", sDanger)) Do(() => g.FDel(ti));
+                GUILayout.EndVertical();
+            }
+        }
+
+        // ---- Sekme: Olay Merkezi ----
+        void TabEvents()
+        {
+            GUILayout.Label("Ağını etkileyen olayları buradan takip et. Olumsuz olaylarda bakım veya operasyon ekibi göndererek kesintiyi hemen kaldırabilirsin.", sSmall);
+            if (g.EV.Count == 0)
+            {
+                GUILayout.BeginVertical(sItem);
+                GUILayout.Label("Şu anda aktif olay yok.", sBold);
+                GUILayout.Label("Yeni bir olay oluştuğunda burada müdahale seçenekleriyle görünecek.", sSmall);
+                GUILayout.EndVertical();
+                return;
+            }
+
+            foreach (var ev in g.EV.OrderBy(e => e.until).ToList())
+            {
+                double cost = g.EventActionCost(ev);
+                bool actionable = cost > 0;
+                GUILayout.BeginVertical(sItem);
+                GUILayout.Label(ev.msg, sBold);
+                GUILayout.Label("Kalan süre: " + Game.FmtDur(ev.until - g.Gm()), sSmall);
+                if (actionable)
+                {
+                    string action = ev.t == "ariza" ? "Teknik ekip gönder"
+                                  : ev.t == "heyelan" ? "Hat temizleme ekibi gönder"
+                                  : ev.t == "sinyal" ? "Sinyal bakım ekibi gönder"
+                                  : ev.t == "elektrik" ? "Jeneratör / enerji ekibi gönder"
+                                  : ev.t == "grev" ? "Uzlaşma sağla"
+                                  : ev.t == "kar" ? "Kar temizleme ekibi gönder"
+                                  : "Acil müdahale ekibi gönder";
+                    if (BuyBtn(action + " · " + Game.Fmt(cost), cost))
+                    {
+                        Ev selectedEvent = ev;
+                        Do(() => g.ResolveEvent(selectedEvent));
+                    }
+                    GUILayout.Label("Ödeme yapıldığında bu olayın etkisi hemen kaldırılır.", sSmall);
+                }
+                else if (ev.t == "acilis" || ev.t == "festival" || ev.t == "bayram")
+                    GUILayout.Label("Olumlu olay · ağındaki yolcu talebini veya gelirini destekliyor.", sSmall);
+                else
+                    GUILayout.Label("Bu olay için müdahale seçeneği bulunmuyor.", sSmall);
                 GUILayout.EndVertical();
             }
         }
@@ -1165,6 +1232,7 @@ namespace Railine
                         new[]{"-", "Haritadan uzaklaş."},
                         new[]{"0", "Haritayı ekrana sığdır."},
                         new[]{"R", "Ray çizme modunu aç veya kapat."},
+                        new[]{"Y", "Yolcu yoğunluğu haritasını aç veya kapat."},
                         new[]{"Esc", "Ray modu açıksa çizimi iptal eder; kapalıysa sağ üstteki ☰ menüsünü açar."},
                         new[]{"Space", "Oyunu duraklat veya devam ettir."},
                         new[]{"1  /  2  /  3  /  4", "Oyun hızını 1× / 2× / 4× / 8× olarak ayarla."},
@@ -1180,6 +1248,7 @@ namespace Railine
                         new[]{"-", "Zoom out."},
                         new[]{"0", "Fit the whole map on screen."},
                         new[]{"R", "Toggle rail drawing mode."},
+                        new[]{"Y", "Toggle the passenger demand heatmap."},
                         new[]{"Esc", "Cancels rail drawing mode; otherwise opens the top-right menu."},
                         new[]{"Space", "Pause or resume the simulation."},
                         new[]{"1  /  2  /  3  /  4", "Set game speed to 1× / 2× / 4× / 8×."},

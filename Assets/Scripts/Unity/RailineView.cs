@@ -1576,6 +1576,8 @@ namespace Railine
             { Fit(); PlayUiSfx(); e.Use(); }
             else if (q == KeyCode.R)
             { SetDm(!dm); PlayUiSfx(); e.Use(); }
+            else if (q == KeyCode.Y)
+            { ToggleDemandHeatmap(); PlayUiSfx(); e.Use(); }
             else if (q == KeyCode.Space)
             { SetPause(!g.paused); PlayUiSfx(); e.Use(); }
             else if (q == KeyCode.Alpha1 || q == KeyCode.Keypad1) { SetGameSpeed(1); PlayUiSfx(); e.Use(); }
@@ -1591,6 +1593,14 @@ namespace Railine
             { oy += 48f; e.Use(); }
             else if (q == KeyCode.DownArrow || q == KeyCode.S)
             { oy -= 48f; e.Use(); }
+        }
+
+        void ToggleDemandHeatmap()
+        {
+            demandHeatmap = !demandHeatmap;
+            demandHeatmapRefreshAt = -1f;
+            if (!demandHeatmap) { edgePassengerDemand = null; demandHeatmapMax = 0; }
+            g.Toast(demandHeatmap ? "Yolcu yoğunluğu haritası açıldı" : "Yolcu yoğunluğu haritası kapatıldı");
         }
 
         void SetPause(bool v)
