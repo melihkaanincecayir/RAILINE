@@ -50,6 +50,10 @@ namespace Railine
         double k = 1, k0 = 1, ox, oy; float cw, ch; Rect mapR; int lastW, lastH;
         Vector2 mp; bool hasMp, pressing; Vector2 pressPos, lastPointer; float mv;
         float simAccumulator;
+        bool demandHeatmap;
+        float demandHeatmapRefreshAt = -1f;
+        double[] edgePassengerDemand;
+        double demandHeatmapMax;
         const float SimulationStep = 1f / 60f;
         bool drawingTrain;
         float trainVisualScale = 1f;
@@ -329,6 +333,9 @@ namespace Railine
                 }
             }
             else simAccumulator = 0f;
+
+            if (demandHeatmap && Time.unscaledTime >= demandHeatmapRefreshAt)
+                RefreshDemandHeatmap();
 
             SyncGameAudioEvents();
             acc += dt; sv += dt;
@@ -1039,6 +1046,130 @@ namespace Railine
                        : new Pal { sea = C("#bfe0f2"), land = C("#dfeccf"), edge = C("#9bbf86"), rail = C("#8b97a4"), acc = C("#2b59ff"), gold = C("#c98400"), ink = C("#0b1b2b"), lockc = C("#7b8794"), hub = C("#e07a00") };
         }
 
+        // Açık şehirlerin yolcu hedeflerini en kısa tamamlanmış güzergâhlara dağıtır.
+        // Değer, bekleyen yolcular ile bir dakikalık tahmini yeni talebi birlikte dikkate alır.
+        void RefreshDemandHeatmap()
+        {
+            demandHeatmapRefreshAt = Time.unscaledTime + 1.25f;
+            int n = g.D.Count;
+            edgePassengerDemand = new double[g.E.Count];
+            demandHeatmapMax = 0;
+            if (g.WTw == null || g.WTs == null) return;
+
+            for (int origin = 0; origin < n; origin++)
+            {
+                if (g.lv[origin] <= 0 || g.WTs[origin] <= 0 ||
+                    g.WTw[origin] == null || g.WTw[origin].Length != n)
+                    continue;
+
+                // Her kalkış şehri için Dijkstra ağacını bir kez hesapla.
+                var distance = new double[n];
+                var previous = new int[n];
+                var previousEdge = new int[n];
+                var visited = new bool[n];
+                for (int i = 0; i < n; i++)
+                {
+                    distance[i] = 1e9;
+                    previous[i] = -1;
+                    previousEdge[i] = -1;
+                }
+                distance[origin] = 0;
+
+                for (int step = 0; step < n; step++)
+                {
+                    int u = -1;
+                    for (int i = 0; i < n; i++)
+                        if (!visited[i] && distance[i] < 1e9 &&
+                            (u < 0 || distance[i] < distance[u]))
+                            u = i;
+
+                    if (u < 0) break;
+                    visited[u] = true;
+
+                    foreach (var adjacent in g.eidT[u])
+                    {
+                        int v = adjacent.Key;
+                        if (v < 0 || v >= n || g.lv[v] <= 0) continue;
+
+                        int bestEdge = -1;
+                        double bestLength = double.MaxValue;
+                        foreach (int edgeIndex in adjacent.Value)
+                        {
+                            if (edgeIndex < 0 || edgeIndex >= g.E.Count) continue;
+                            var edge = g.E[edgeIndex];
+                            if (edge.done && edge.km < bestLength)
+                            {
+                                bestLength = edge.km;
+                                bestEdge = edgeIndex;
+                            }
+                        }
+
+                        if (bestEdge < 0) continue;
+                        double candidate = distance[u] + bestLength;
+                        if (candidate < distance[v])
+                        {
+                            distance[v] = candidate;
+                            previous[v] = u;
+                            previousEdge[v] = bestEdge;
+                        }
+                    }
+                }
+
+                for (int destination = 0; destination < n; destination++)
+                {
+                    if (destination == origin || previous[destination] < 0) continue;
+                    double destinationWeight = g.WTw[origin][destination];
+                    if (destinationWeight <= 0) continue;
+
+                    // Spawn() saniyelik üretimdir; 60 ile çarparak dakikalık
+                    // tahmini talebe çeviriyoruz. Bekleyen kuyruk da yoğunluğa eklenir.
+                    double demand = g.Spawn(origin) * destinationWeight / g.WTs[origin] * 60.0
+                                  + g.wq[origin][destination];
+                    if (demand <= 0) continue;
+
+                    int current = destination, guard = 0;
+                    while (current != origin && guard++ < n)
+                    {
+                        int edgeIndex = previousEdge[current];
+                        int parent = previous[current];
+                        if (edgeIndex < 0 || parent < 0) break;
+                        edgePassengerDemand[edgeIndex] += demand;
+                        current = parent;
+                    }
+                }
+            }
+
+            for (int i = 0; i < edgePassengerDemand.Length; i++)
+                if (edgePassengerDemand[i] > demandHeatmapMax)
+                    demandHeatmapMax = edgePassengerDemand[i];
+        }
+
+        Color DemandHeatColor(double demand)
+        {
+            double ratio = demandHeatmapMax > 0 ? demand / demandHeatmapMax : 0;
+            if (ratio >= .70) return C("#ef4444"); // yüksek
+            if (ratio >= .33) return C("#facc15"); // orta
+            return C("#3b82f6");                   // düşük
+        }
+
+        void DrawDemandHeatmap()
+        {
+            if (edgePassengerDemand == null || demandHeatmapMax <= 0) return;
+            int count = Math.Min(g.E.Count, edgePassengerDemand.Length);
+            for (int i = 0; i < count; i++)
+            {
+                var edge = g.E[i];
+                double demand = edgePassengerDemand[i];
+                if (!edge.done || demand <= 0) continue;
+
+                Color heat = DemandHeatColor(demand);
+                var points = new List<Vector2>(EPoly(i).p);
+                // Geniş, yarı saydam dış çizgi ve net iç çizgi uzaktan da ayırt edilir.
+                Polyline(points, edge.kl > 0 ? 8f : 6.5f, A(heat, .28f));
+                Polyline(points, edge.kl > 0 ? 4.8f : 3.4f, A(heat, .96f));
+            }
+        }
+
         // ---- Harita çizimi ----
         void DrawMapShapes(float t)
         {
@@ -1074,6 +1205,8 @@ namespace Railine
                 for (int q = 1; q < tp.Count; q++) { int kk = g.EAt(tp[q - 1], tp[q], g.ReqT(g.trains[g.selT])); if (kk >= 0) hs.Add(kk); }
             }
             foreach (int i in hs) if (i < E.Count && E[i].done) Polyline(new List<Vector2>(EPoly(i).p), 5f, C("#ff2d2d"));
+
+            if (demandHeatmap) DrawDemandHeatmap();
 
             // trenler
             foreach (var tr in g.trains)

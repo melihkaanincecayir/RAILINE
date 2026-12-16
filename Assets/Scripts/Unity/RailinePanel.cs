@@ -377,6 +377,13 @@ namespace Railine
             if (Btn("+", sTb, true, GUILayout.Width(38), GUILayout.Height(36))) Do(() => ZoomAt(1.5, mapR.center.x, mapR.center.y));
             if (Btn("-", sTb, true, GUILayout.Width(38), GUILayout.Height(36))) Do(() => ZoomAt(1 / 1.5, mapR.center.x, mapR.center.y));
             if (Btn("⌂ Sığdır", sTb, true, GUILayout.Height(36))) Do(() => Fit());
+            if (Btn("Yoğunluk", demandHeatmap ? sTbOn : sTb, true, GUILayout.Height(36), GUILayout.Width(100)))
+                Do(() =>
+                {
+                    demandHeatmap = !demandHeatmap;
+                    demandHeatmapRefreshAt = -1f;
+                    if (!demandHeatmap) { edgePassengerDemand = null; demandHeatmapMax = 0; }
+                });
             if (Btn("Ray çiz: " + (dm ? "Açık" : "Kapalı"), dm ? sTbOn : sTb, true, GUILayout.Height(36))) Do(() => SetDm(!dm));
             if (dm && Btn("✕ İptal", sDanger, true, GUILayout.Height(36))) Do(() => SetDm(false));
             if (dm)
@@ -419,6 +426,28 @@ namespace Railine
                 var pr = PillRect(e.msg, sPillRed, 0, yy); pr.width = Mathf.Min(pr.width, mapR.width * .6f); pr.x = mapR.xMax - 10 - pr.width;
                 GUI.Box(pr, e.msg, sPillRed); yy += pr.height + 6;
             }
+            if (demandHeatmap)
+            {
+                Rect legend = new Rect(mapR.x + 12f, mapR.yMax - 46f, 326f, 34f);
+                GUI.Box(legend, GUIContent.none, sCard18);
+                GUI.Label(new Rect(legend.x + 9f, legend.y + 5f, 100f, 23f), "YOLCU TALEBİ", sSmall);
+
+                GUI.color = C("#3b82f6");
+                GUI.DrawTexture(new Rect(legend.x + 113f, legend.y + 11f, 10f, 10f), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                GUI.Label(new Rect(legend.x + 128f, legend.y + 5f, 48f, 23f), "Düşük", sSmall);
+
+                GUI.color = C("#facc15");
+                GUI.DrawTexture(new Rect(legend.x + 180f, legend.y + 11f, 10f, 10f), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                GUI.Label(new Rect(legend.x + 195f, legend.y + 5f, 42f, 23f), "Orta", sSmall);
+
+                GUI.color = C("#ef4444");
+                GUI.DrawTexture(new Rect(legend.x + 241f, legend.y + 11f, 10f, 10f), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                GUI.Label(new Rect(legend.x + 256f, legend.y + 5f, 62f, 23f), "Yüksek", sSmall);
+            }
+
             // Detaylı başlangıç rehberi haritanın üzerinde yüzer.
             DrawTutorialOverlay();
         }
