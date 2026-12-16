@@ -400,10 +400,11 @@ namespace Railine
 
             // Hedefte nefes alıp veren halka.
             Rect ring = new Rect(target.x - radius, target.y - radius, radius * 2f, radius * 2f);
+            // Stil sabit önbelleklenir; animasyon yalnızca GUI.color ile yapılır.
+            // Böylece her karede yeni Texture2D üretilmez.
+            GUI.color = new Color(1f, 1f, 1f, .62f + pulse * .35f);
             GUI.Box(ring, GUIContent.none,
-                CardS(new Color(1f, .66f, .23f, .045f + pulse * .06f),
-                      new Color(1f, .72f, .32f, .6f + pulse * .35f),
-                      Mathf.Max(8, Mathf.RoundToInt(radius)), 0, 2f));
+                CardS(new Color(1f, .66f, .23f, .07f), C("#ffb65d"), 24, 0, 2f));
 
             GUI.color = new Color(1f, .84f, .58f, .92f);
             GUI.Label(new Rect(target.x - 92f, target.y + radius + 3f, 184f, 22f),
