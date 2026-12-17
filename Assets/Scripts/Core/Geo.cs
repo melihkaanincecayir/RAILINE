@@ -20,6 +20,7 @@ namespace Railine
     public class Geo
     {
         public P2[] Out;
+        public P2[][] Outlines = new P2[0][];
         public P2[][] Sea;
         public P2[][] Strait;
 
@@ -31,7 +32,16 @@ namespace Railine
         public Geo(Game game)
         {
             g = game;
+            if (game.CountryId != "TR" && game.CountryOutline != null && game.CountryOutline.Length > 0)
+            {
+                Outlines = game.CountryOutline;
+                Out = Outlines.OrderByDescending(p => p.Length).First();
+                Sea = new P2[0][];
+                Strait = new P2[0][];
+                return;
+            }
             Out = PJ(Data.Outline);
+            Outlines = new[] { Out };
             Sea = new P2[Data.Seas.Length][];
             for (int i = 0; i < Sea.Length; i++) Sea[i] = PJ(Data.Seas[i]);
             Strait = new P2[Data.Straits.Length][];
