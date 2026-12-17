@@ -9,7 +9,8 @@ namespace Railine
     {
         // Step() saniyede 60 kez çağrılır. Bu tamponlar olay ve peron durumlarını
         // her adımda yeniden LINQ ile taramak yerine tekrar kullanır.
-        bool[] stepOpeningCities, stepFestivalCities, stepPowerOutCities, stepWaitingAtPlatform;
+        bool[] stepOpeningCities, stepFestivalCities, stepPowerOutCities;
+        int[] stepWaitingAtPlatform;
         readonly HashSet<string> stepBlockedEdges = new HashSet<string>();
 
         void EnsureStepBuffers()
@@ -19,7 +20,7 @@ namespace Railine
             stepOpeningCities = new bool[count];
             stepFestivalCities = new bool[count];
             stepPowerOutCities = new bool[count];
-            stepWaitingAtPlatform = new bool[count];
+            stepWaitingAtPlatform = new int[count];
         }
 
         // ---- Turistik tren yardımcıları ----
