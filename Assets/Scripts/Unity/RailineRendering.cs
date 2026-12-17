@@ -699,6 +699,7 @@ namespace Railine
 
         // ---- Harita çizimi ----
         readonly Dictionary<WorldMapRing, int[]> neighborTriCache = new Dictionary<WorldMapRing, int[]>();
+        readonly Dictionary<P2[], int[]> activeCountryTriCache = new Dictionary<P2[], int[]>();
 
         void DrawMapShapes(float t)
         {
@@ -706,6 +707,27 @@ namespace Railine
             var D = g.D; var E = g.E; var geo = g.geo; SetPal();
             if (outTri == null) { outTri = Triangulate(geo.Out); seaTri = geo.Sea.Select(Triangulate).ToArray(); }
             FillRect(mapR.x, mapR.y, mapR.width, mapR.height, pal.sea);
+            // Ana kara ve adalar ayrı ayrı doldurulur; kıyı çizgileri gerçek sınır verisini takip eder.
+            if (geo.Outlines != null && geo.Outlines.Length > 0)
+            {
+                foreach (var landRing in geo.Outlines)
+                {
+                    if (landRing == null || landRing.Length < 3) continue;
+                    int[] landTri;
+                    if (!activeCountryTriCache.TryGetValue(landRing, out landTri))
+                    {
+                        landTri = Triangulate(landRing);
+                        activeCountryTriCache[landRing] = landTri;
+                    }
+                    FillWorldPoly(landRing, landTri, pal.land);
+                    Polyline(ScreenPoly(landRing), 2.2f, pal.edge, true);
+                }
+            }
+            else
+            {
+                FillWorldPoly(geo.Out, outTri, pal.land);
+                Polyline(ScreenPoly(geo.Out), 2f, pal.edge, true);
+            }
             // Komşu ülkeler seçili ülkenin projeksiyonunda çizilir; sürükleyince görünürler.
             if (g.WorldMap != null && g.WorldMap.Count > 0)
             {
@@ -731,10 +753,6 @@ namespace Railine
                     Polyline(ScreenPoly(countryRing.points), 1.35f, dark ? C("#496477") : C("#8999a8"), true);
                 }
             }
-            FillWorldPoly(geo.Out, outTri, pal.land);
-            if (geo.Outlines != null && geo.Outlines.Length > 0)
-                foreach (var border in geo.Outlines) Polyline(ScreenPoly(border), 2.4f, pal.edge, true);
-            else Polyline(ScreenPoly(geo.Out), 2f, pal.edge, true);
             for (int s = 0; s < geo.Sea.Length; s++) { FillWorldPoly(geo.Sea[s], seaTri[s], pal.sea); Polyline(ScreenPoly(geo.Sea[s]), 1.2f, pal.edge, true); }
             foreach (var st in geo.Strait) Polyline(ScreenPoly(st), (float)Math.Max(2.5, 6 * k), pal.sea);
 
