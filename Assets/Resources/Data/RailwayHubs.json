@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "description": "Gerçek dünyadaki ana demiryolu aktarma merkezleri. Şehir adları ülke şehir dosyalarıyla eşleştirilir.",
+  "countries": [
+    {
+      "countryId": "TR",
+      "cities": [
+        "İstanbul",
+        "Ankara",
+        "İzmir",
+        "Eskişehir",
+        "Konya"
+      ]
+    },
+    {
+      "countryId": "PL",
+      "cities": [
+        "Varşova",
+        "Gdańsk",
+        "Wrocław",
+        "Poznań",
+        "Katowice",
+        "Krakov",
+        "Łódź"
+      ]
+    },
+    {
+      "countryId": "DE",
+      "cities": [
+        "Berlin",
+        "Hamburg",
+        "Frankfurt",
+        "Münih",
+        "Köln",
+        "Hanover",
+        "Leipzig",
+        "Stuttgart",
+        "Mannheim",
+        "Nürnberg"
+      ]
+    },
+    {
+      "countryId": "FR",
+      "cities": [
+        "Paris",
+        "Lyon",
+        "Marsilya",
+        "Lille",
+        "Bordeaux",
+        "Toulouse",
+        "Strazburg",
+        "Nantes",
+        "Rennes"
+      ]
+    },
+    {
+      "countryId": "IT",
+      "cities": [
+        "Roma",
+        "Milano",
+        "Bologna",
+        "Napoli",
+        "Floransa",
+        "Torino",
+        "Verona",
+        "Venice"
+      ]
+    },
+    {
+      "countryId": "ES",
+      "cities": [
+        "Madrid",
+        "Barselona",
+        "Zaragoza",
+        "Valensiya",
+        "Sevilla",
+        "Valladolid",
+        "Bilbao"
+      ]
+    },
+    {
+      "countryId": "PT",
+      "cities": [
+        "Lizbon",
+        "Porto",
+        "Coimbra",
+        "Faro"
+      ]
+    },
+    {
+      "countryId": "NL",
+      "cities": [
+        "Amsterdam",
+        "Utrecht",
+        "Rotterdam",
+        "Eindhoven"
+      ]
+    },
+    {
+      "countryId": "BE",
+      "cities": [
+        "Brüksel",
+        "Anvers",
+        "Gent",
+        "Liège"
+      ]
+    },
+    {
+      "countryId": "LU",
+      "cities": [
+        "Lüksemburg"
+      ]
+    },
+    {
+      "countryId": "AT",
+      "cities": [
+        "Viyana",
+        "Salzburg",
+        "Linz",
+        "Innsbruck",
+        "Graz"
+      ]
+    },
+    {
+      "countryId": "CH",
+      "cities": [
+        "Zürih",
+        "Basel",
+        "Bern",
+        "Lozan",
+        "Cenevre",
+        "Luzern"
+      ]
+    },
+    {
+      "countryId": "CZ",
+      "cities": [
+        "Prag",
+        "Brno",
+        "Ostrava",
+        "Plzeň",
+        "Olomouc"
+      ]
+    },
+    {
+      "countryId": "SK",
+      "cities": [
+        "Bratislava",
+        "Košice",
+        "Žilina",
+        "Trnava"
+      ]
+    },
+    {
+      "countryId": "HU",
+      "cities": [
+        "Budapeşte",
+        "Debrecen",
+        "Szeged",
+        "Miskolc",
+        "Győr",
+        "Szolnok"
+      ]
+    },
+    {
+      "countryId": "RO",
+      "cities": [
+        "Bükreş",
+        "Cluj-Napoca",
+        "Timişoara",
+        "Braşov",
+        "Iaşi",
+        "Köstence",
+        "Craiova"
+      ]
+    },
+    {
+      "countryId": "BG",
+      "cities": [
+        "Sofya",
+        "Plovdiv",
+        "Varna",
+        "Burgaz",
+        "Ruse",
+        "Stara Zagora"
+      ]
+    },
+    {
+      "countryId": "GR",
+      "cities": [
+        "Atina",
+        "Athens",
+        "Selanik",
+        "Patras",
+        "Larisa"
+      ]
+    },
+    {
+      "countryId": "RS",
+      "cities": [
+        "Belgrad",
+        "Novi Sad",
+        "Niş"
+      ]
+    },
+    {
+      "countryId": "HR",
+      "cities": [
+        "Zagreb",
+        "Split",
+        "Rijeka",
+        "Osijek"
+      ]
+    },
+    {
+      "countryId": "SI",
+      "cities": [
+        "Ljubljana",
+        "Maribor"
+      ]
+    },
+    {
+      "countryId": "BA",
+      "cities": [
+        "Saraybosna",
+        "Banja Luka",
+        "Mostar",
+        "Tuzla"
+      ]
+    },
+    {
+      "countryId": "ME",
+      "cities": [
+        "Podgorica"
+      ]
+    },
+    {
+      "countryId": "MK",
+      "cities": [
+        "Üsküp",
+        "Bitola"
+      ]
+    },
+    {
+      "countryId": "AL",
+      "cities": [
+        "Tiran",
+        "Durrës",
+        "Shkodër",
+        "Vlorë"
+      ]
+    },
+    {
+      "countryId": "DK",
+      "cities": [
+        "Kopenhag",
+        "Aarhus",
+        "Odense",
+        "Aalborg"
+      ]
+    },
+    {
+      "countryId": "SE",
+      "cities": [
+        "Stockholm",
+        "Göteborg",
+        "Malmö",
+        "Uppsala",
+        "Linköping",
+        "Norrköping"
+      ]
+    },
+    {
+      "countryId": "NO",
+      "cities": [
+        "Oslo",
+        "Bergen",
+        "Trondheim",
+        "Stavanger",
+        "Drammen"
+      ]
+    },
+    {
+      "countryId": "FI",
+      "cities": [
+        "Helsinki",
+        "Tampere",
+        "Turku",
+        "Oulu",
+        "Lahti",
+        "Kuopio"
+      ]
+    },
+    {
+      "countryId": "EE",
+      "cities": [
+        "Tallinn",
+        "Tartu",
+        "Narva"
+      ]
+    },
+    {
+      "countryId": "LV",
+      "cities": [
+        "Riga",
+        "Daugavpils",
+        "Liepāja"
+      ]
+    },
+    {
+      "countryId": "LT",
+      "cities": [
+        "Vilnius",
+        "Kaunas",
+        "Klaipėda",
+        "Šiauliai"
+      ]
+    },
+    {
+      "countryId": "IE",
+      "cities": [
+        "Dublin",
+        "Cork",
+        "Galway",
+        "Limerick",
+        "Waterford"
+      ]
+    },
+    {
+      "countryId": "GB",
+      "cities": [
+        "Londra",
+        "Birmingham",
+        "Manchester",
+        "Glasgow",
+        "Edinburgh",
+        "Leeds",
+        "Liverpool",
+        "Bristol",
+        "Cardiff",
+        "Newcastle",
+        "Sheffield"
+      ]
+    },
+    {
+      "countryId": "UA",
+      "cities": [
+        "Kyiv",
+        "Lviv",
+        "Kharkiv",
+        "Odesa",
+        "Dnipro",
+        "Zaporizhzhya",
+        "Donetsk"
+      ]
+    },
+    {
+      "countryId": "MD",
+      "cities": [
+        "Kişinev",
+        "Bălți"
+      ]
+    },
+    {
+      "countryId": "BY",
+      "cities": [
+        "Minsk",
+        "Brest",
+        "Gomel",
+        "Vitsyebsk",
+        "Mogilev"
+      ]
+    },
+    {
+      "countryId": "RU",
+      "cities": [
+        "Moskova",
+        "Sankt-Peterburg",
+        "Nizhny Novgorod",
+        "Yekaterinburg",
+        "Novosibirsk",
+        "Kazan",
+        "Samara",
+        "Rostov",
+        "Volgograd",
+        "Perm",
+        "Irkutsk",
+        "Vladivostok"
+      ]
+    },
+    {
+      "countryId": "GE",
+      "cities": [
+        "Tiflis",
+        "Batum",
+        "Kutaisi",
+        "Poti"
+      ]
+    },
+    {
+      "countryId": "AM",
+      "cities": [
+        "Erivan",
+        "Yerevan",
+        "Gümrü",
+        "Vanadzor"
+      ]
+    },
+    {
+      "countryId": "AZ",
+      "cities": [
+        "Bakü",
+        "Gence",
+        "Yevlax"
+      ]
+    }
+  ]
+}
