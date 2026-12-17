@@ -3,28 +3,140 @@
   "countryName": "Azerbaycan",
   "cities": [
     {
-      "name": "Bakü",
-      "longitude": 49.8671,
-      "latitude": 40.4093,
-      "population": 2300000,
-      "hub": true,
-      "startingCity": true
+      "name": "Gadabay",
+      "longitude": 45.816111,
+      "latitude": 40.565556,
+      "population": 8657,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Goranboy",
+      "longitude": 46.789722,
+      "latitude": 40.610278,
+      "population": 7333,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tovuz",
+      "longitude": 45.628889,
+      "latitude": 40.992222,
+      "population": 12626,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Agdam",
+      "longitude": 45.556389,
+      "latitude": 40.905278,
+      "population": 1000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Qabala",
+      "longitude": 47.845833,
+      "latitude": 40.981389,
+      "population": 11867,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oğuz",
+      "longitude": 47.458333,
+      "latitude": 41.070833,
+      "population": 6876,
+      "hub": false,
+      "startingCity": false
     },
     {
       "name": "Gence",
-      "longitude": 46.3606,
-      "latitude": 40.6828,
-      "population": 330000,
+      "longitude": 46.350028,
+      "latitude": 40.684996,
+      "population": 303268,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yevlax",
+      "longitude": 47.150031,
+      "latitude": 40.617196,
+      "population": 53716,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Sumgayıt",
-      "longitude": 49.6317,
-      "latitude": 40.5897,
-      "population": 340000,
+      "longitude": 49.629983,
+      "latitude": 40.580015,
+      "population": 279159,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Şirvan",
+      "longitude": 48.920259,
+      "latitude": 39.932303,
+      "population": 70684,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Goycay",
+      "longitude": 47.74059,
+      "latitude": 40.653422,
+      "population": 35348,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lankaran",
+      "longitude": 48.851064,
+      "latitude": 38.754003,
+      "population": 60180,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saki",
+      "longitude": 47.170547,
+      "latitude": 41.192329,
+      "population": 64968,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stepanakert",
+      "longitude": 46.751968,
+      "latitude": 39.815643,
+      "population": 57473,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kapan",
+      "longitude": 46.414986,
+      "latitude": 39.201521,
+      "population": 42288,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Naxcivan",
+      "longitude": 45.412205,
+      "latitude": 39.20922,
+      "population": 94788,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bakü",
+      "longitude": 49.860271,
+      "latitude": 40.397218,
+      "population": 2122300,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
