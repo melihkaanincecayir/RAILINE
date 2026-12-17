@@ -1,0 +1,22 @@
+{
+  "countryId": "SM",
+  "countryName": "San Marino",
+  "cities": [
+    {
+      "name": "San Marino",
+      "longitude": 12.4578,
+      "latitude": 43.9424,
+      "population": 4000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Serravalle",
+      "longitude": 12.4786,
+      "latitude": 43.969,
+      "population": 11000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
