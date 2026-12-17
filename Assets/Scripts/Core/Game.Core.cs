@@ -481,15 +481,38 @@ namespace Railine
         }
 
         // Ray inşası. false dönerse seçili şehir korunmaz (JS'teki build() == false durumu).
+        bool AreBorderCountries(string countryA, string countryB)
+        {
+            if (string.IsNullOrEmpty(countryA) || string.IsNullOrEmpty(countryB) || countryA == countryB) return true;
+            try
+            {
+                var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
+                if (asset == null) return false;
+                var catalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(asset.text);
+                var a = catalog != null && catalog.countries != null ? catalog.countries.FirstOrDefault(x => x.id == countryA) : null;
+                var b = catalog != null && catalog.countries != null ? catalog.countries.FirstOrDefault(x => x.id == countryB) : null;
+                return (a != null && a.neighbors != null && a.neighbors.Contains(countryB)) ||
+                       (b != null && b.neighbors != null && b.neighbors.Contains(countryA));
+            }
+            catch { return false; }
+        }
+
         public bool Build(int a, int b)
         {
             if (a == b || lv[a] == 0 || lv[b] == 0) return true;
+            if (!AreBorderCountries(D[a].countryId, D[b].countryId))
+            {
+                Toast("Uluslararası hat yalnızca kara sınırı olan komşu ülkeler arasında kurulabilir.");
+                return true;
+            }
+            bool international = !string.IsNullOrEmpty(D[a].countryId) && !string.IsNullOrEmpty(D[b].countryId) && D[a].countryId != D[b].countryId;
             int k = bt;
             List<int> L;
             if (eidT[a].TryGetValue(b, out L) && L.Any(i => E[i].kl == k)) { Toast("Bu iki şehir arasında zaten " + BTN[k] + " var"); return true; }
             var cp = PathF(a, b, new[] { 0, 2, 3 }[k]);
             if (cp != null && !Ask("b" + a + "_" + b + "_" + k, "Zaten " + string.Join(", ", cp.Skip(1).Take(cp.Count - 2).Select(c => D[c].n)) + " üzerinden " + BTN[k] + " ile bağlı. Yine de doğrudan hat çekmek için tekrar bas")) return false;
             double c2 = Rcost(a, b, k);
+            if (international) c2 = Nice(c2 * 1.25);
             if (money < c2) { Toast("Ray için " + Fmt(c2) + " gerekli"); return true; }
             money -= c2;
             double du = Bdur(a, b, k); var lp = geo.LandPath(a, b);
@@ -497,7 +520,7 @@ namespace Railine
             List<P2> pts;
             if (ex != null) { pts = new List<P2>(ex.pts); if (ex.a != a) pts.Reverse(); } else pts = lp.Pts;
             AddE(a, b, k, k == 0 ? RCc[rcIdx] : null, Gm(), Gm() + du, 0, -1, -1, new List<P2>(pts));
-            Toast(D[a].n + " – " + D[b].n + " (" + BTN[k] + ") inşaatı başladı · " + FmtDur(du) + (pts.Count > 0 ? " · ray kıyıdan/sınırdan dolaşıyor" : ""));
+            Toast((international ? "Uluslararası hat: " : "") + D[a].n + " – " + D[b].n + " (" + BTN[k] + ") inşaatı başladı · " + FmtDur(du) + (international ? " · %25 sınır geçiş bedeli dahil" : pts.Count > 0 ? " · ray kıyıdan/sınırdan dolaşıyor" : ""));
             Adv(1); Struct(); return true;
         }
 
