@@ -78,7 +78,8 @@ namespace Railine
             introStartedAt = -1f;
             menuRevealStartedAt = -1f;
             try { if (File.Exists(SavePath)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath)); } catch (Exception) { saved = null; }
-            string initialCountry = saved != null ? (string.IsNullOrEmpty(saved.countryId) ? "TR" : saved.countryId) : PlayerPrefs.GetString("railine-selected-country-v1", "TR");\n            g = CreateCountryGame(saved, initialCountry);
+            string initialCountry = saved != null ? (string.IsNullOrEmpty(saved.countryId) ? "TR" : saved.countryId) : PlayerPrefs.GetString("railine-selected-country-v1", "TR");
+            g = CreateCountryGame(saved, initialCountry);
             g.paused = true;
             music = GetComponent<LofiMusic>();
             ResetGameAudioCounters();
