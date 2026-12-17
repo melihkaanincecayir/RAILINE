@@ -39,7 +39,7 @@ namespace Railine
         }
 
         // ---- Durum ----
-        Game g; SaveData saved; LofiMusic music;
+        Game g; SaveData saved; LofiMusic music; RailineProfile profile;
         bool inMenu = true, inSettings, inControls; string menuLang = "en";
         Vector2 controlsScroll;
         bool introPlaying = true;
@@ -88,46 +88,22 @@ namespace Railine
 
         void Awake()
         {
-            menuLang = PlayerPrefs.GetString("railine-menu-language-v1", "en");
-            dark = PlayerPrefs.GetInt("railine-dark", 1) == 1;
-            // Kullanıcının gönderdiği RAILINE logosu Resources içinden yüklenir.
+            profile = RailineProfileStore.LoadOrMigrate();
+            menuLang = profile.language;
+            dark = profile.darkMode == 1;
             menuLogo = Resources.Load<Texture2D>("RAILINE_Logo_Menu");
             introPlaying = true;
             introStartedAt = -1f;
             menuRevealStartedAt = -1f;
-            string initialCountry = PlayerPrefs.GetString("railine-selected-country-v1", "");
-            if (string.IsNullOrEmpty(initialCountry))
-            {
-                try { if (File.Exists(SavePathFor("TR"))) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePathFor("TR"))); } catch (Exception) { saved = null; }
-                initialCountry = saved != null && !string.IsNullOrEmpty(saved.countryId) ? saved.countryId : "TR";
-            }
-            saved = null;
-            try
-            {
-                string countrySave = SavePathFor(initialCountry);
-                if (File.Exists(countrySave)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(countrySave));
-                else
-                {
-                    string legacySavePath = Path.Combine(Application.persistentDataPath, "railine_save.json");
-                    if (File.Exists(legacySavePath))
-                    {
-                        var legacy = JsonUtility.FromJson<SaveData>(File.ReadAllText(legacySavePath));
-                        string legacyCountry = legacy != null && !string.IsNullOrEmpty(legacy.countryId) ? legacy.countryId : "TR";
-                        if (legacyCountry == initialCountry) saved = legacy;
-                    }
-                }
-            }
-            catch (Exception) { saved = null; }
-            PlayerPrefs.SetString("railine-selected-country-v1", initialCountry);
-            // Eski sürüm Türkiye'yi varsayılan sahiplik olarak ekliyordu.
-            // Yeni anahtar bu hatalı varsayılanı devralmaz.
-            var ownedCountries = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
-                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+
+            string initialCountry = profile.selectedCountry;
+            saved = RailineProfileStore.GetCountry(profile, initialCountry);
+            var ownedCountries = new HashSet<string>(profile.unlockedCountries ?? new string[0]);
             ownedCountries.Add(initialCountry);
-            PlayerPrefs.SetString("railine-unlocked-countries-v3", string.Join(",", ownedCountries.ToArray()));
-            PlayerPrefs.Save();
+            profile.unlockedCountries = ownedCountries.ToArray();
+            RailineProfileStore.MirrorPreferences(profile);
             g = CreateCountryGame(saved, initialCountry);
-            g.money = LoadSharedCompanyBalance(g.money);
+            g.money = profile.companyBalance;
             g.paused = true;
             music = GetComponent<LofiMusic>();
             ResetGameAudioCounters();
@@ -386,16 +362,11 @@ namespace Railine
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
             if (g != null) SaveNow();
-            PlayerPrefs.SetString("railine-selected-country-v1", countryId);
-            saved = null;
-            try
-            {
-                string target = SavePathFor(countryId);
-                if (File.Exists(target)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(target));
-            }
-            catch (Exception ex) { Debug.LogWarning("RAILINE ülke kaydı okunamadı: " + ex.Message); }
+            profile.selectedCountry = countryId;
+            saved = RailineProfileStore.GetCountry(profile, countryId);
+            RailineProfileStore.MirrorPreferences(profile);
             g = CreateCountryGame(saved, countryId);
-            g.money = LoadSharedCompanyBalance(g.money);
+            g.money = profile.companyBalance;
             g.paused = false;
             inMenu = false;
             outTri = null; seaTri = null; lastW = 0; tab = 1; scroll = Vector2.zero;
@@ -429,23 +400,20 @@ namespace Railine
         void StartNew(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
-            try
-            {
-                string targetSave = SavePathFor(countryId);
-                if (File.Exists(targetSave)) File.Delete(targetSave);
-                if (File.Exists(SharedCompanyBalancePath)) File.Delete(SharedCompanyBalancePath);
-            }
-            catch (Exception) { }
-            PlayerPrefs.SetString("railine-selected-country-v1", countryId);
-            // Yeni kariyerin başlangıç ülkesi ücretsiz olarak açık olsun.
-            // Başlangıç menüsünde ülke kilidi bulunmadığı için seçilen ülke sahipliğe eklenir.
-            // Yeni kariyer yeni bir sahiplik durumu başlatır:
-            // yalnızca oyuncunun seçtiği başlangıç ülkesi açık olur.
-            // Önceki kariyerlerden kalan ülke kilitleri yeni oyuna taşınmaz.
-            var unlockedCountries = new HashSet<string> { countryId };
-            PlayerPrefs.SetString("railine-unlocked-countries-v3", string.Join(",", unlockedCountries.ToArray()));
-            PlayerPrefs.Save();
-            saved = null; g = CreateCountryGame(null, countryId); SaveSharedCompanyBalance(g.money); outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
+            // Yeni kariyer yalnızca seçilen ülkenin ilerlemesini sıfırlar.
+            // Diğer ülkelerin kayıtları korunur; ortak şirket bakiyesi yeni kariyerle başlar.
+            if (profile == null) profile = new RailineProfile();
+            profile.selectedCountry = countryId;
+            profile.companyBalance = 0;
+            profile.unlockedCountries = new[] { countryId };
+            profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
+            profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+            profile.countries.RemoveAll(x => x == null || string.Equals(x.countryId, countryId, StringComparison.OrdinalIgnoreCase));
+            saved = null;
+            g = CreateCountryGame(null, countryId);
+            profile.companyBalance = g.money;
+            RailineProfileStore.Save(profile);
+            outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
             EnsureMusic();
             if (music != null) music.Muted = false;
             ResetGameAudioCounters();
@@ -453,14 +421,24 @@ namespace Railine
 
         void SaveNow()
         {
+            if (g == null) return;
             try
             {
-                // Ülke kayıtları altyapıyı ayrı tutar; şirket kasası tüm ülkelerde ortaktır.
-                SaveSharedCompanyBalance(g.money);
-                File.WriteAllText(SavePath, JsonUtility.ToJson(g.ToSave()));
-                saved = g.ToSave();
+                if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
+                SaveData current = g.ToSave();
+                RailineProfileStore.SetCountry(profile, g.CountryId, current);
+                profile.selectedCountry = g.CountryId;
+                profile.companyBalance = g.money;
+                profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
+                profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+                profile.unlockedCountries = PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
+                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (!profile.unlockedCountries.Contains(g.CountryId))
+                    profile.unlockedCountries = profile.unlockedCountries.Concat(new[] { g.CountryId }).ToArray();
+                RailineProfileStore.Save(profile);
+                saved = current;
             }
-            catch (Exception ex) { Debug.LogWarning("RAILINE kaydı yazılamadı: " + ex.Message); }
+            catch (Exception ex) { Debug.LogWarning("RAILINE birleşik profil kaydı yazılamadı: " + ex.Message); }
         }
 
         void OnApplicationPause(bool p) { if (p && g != null && !inMenu) SaveNow(); }
