@@ -3,52 +3,116 @@
   "countryName": "Hollanda",
   "cities": [
     {
-      "name": "Amsterdam",
-      "longitude": 4.9041,
-      "latitude": 52.3676,
-      "population": 920000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Rotterdam",
-      "longitude": 4.4777,
-      "latitude": 51.9244,
-      "population": 670000,
+      "name": "Assen",
+      "longitude": 6.550003,
+      "latitude": 53.000001,
+      "population": 62237,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Lahey",
-      "longitude": 4.3007,
-      "latitude": 52.0705,
-      "population": 560000,
+      "name": "Arnhem",
+      "longitude": 5.923,
+      "latitude": 51.987996,
+      "population": 141674,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Utrecht",
-      "longitude": 5.1214,
-      "latitude": 52.0907,
-      "population": 370000,
+      "name": "Maastricht",
+      "longitude": 5.677003,
+      "latitude": 50.852997,
+      "population": 122378,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zwolle",
+      "longitude": 6.096997,
+      "latitude": 52.524,
+      "population": 111805,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Middelburg",
+      "longitude": 3.609999,
+      "latitude": 51.501996,
+      "population": 46485,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "'s-Hertogenbosch",
+      "longitude": 5.316661,
+      "latitude": 51.683337,
+      "population": 134520,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Eindhoven",
-      "longitude": 5.4697,
-      "latitude": 51.4416,
-      "population": 245000,
+      "longitude": 5.500015,
+      "latitude": 51.429973,
+      "population": 398053,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Leeuwarden",
+      "longitude": 5.783357,
+      "latitude": 53.250379,
+      "population": 125778,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Groningen",
-      "longitude": 6.5665,
-      "latitude": 53.2194,
-      "population": 240000,
+      "longitude": 6.580001,
+      "latitude": 53.220407,
+      "population": 216688,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Utrecht",
+      "longitude": 5.120039,
+      "latitude": 52.100346,
+      "population": 640000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Haarlem",
+      "longitude": 4.629991,
+      "latitude": 52.380432,
+      "population": 349957,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rotterdam",
+      "longitude": 4.478028,
+      "latitude": 51.921915,
+      "population": 1005000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lahey",
+      "longitude": 4.269961,
+      "latitude": 52.080037,
+      "population": 1406000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Amsterdam",
+      "longitude": 4.914694,
+      "latitude": 52.351914,
+      "population": 1031000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
