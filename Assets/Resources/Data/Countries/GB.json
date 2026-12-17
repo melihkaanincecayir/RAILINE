@@ -3,44 +3,460 @@
   "countryName": "Birleşik Krallık",
   "cities": [
     {
-      "name": "Londra",
-      "longitude": -0.1276,
-      "latitude": 51.5072,
-      "population": 8900000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Birmingham",
-      "longitude": -1.8904,
-      "latitude": 52.4862,
-      "population": 1150000,
+      "name": "Greenock",
+      "longitude": -4.750031,
+      "latitude": 55.93329,
+      "population": 74635,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Manchester",
-      "longitude": -2.2426,
-      "latitude": 53.4808,
-      "population": 550000,
+      "name": "Sunderland",
+      "longitude": -1.379882,
+      "latitude": 54.903407,
+      "population": 452934,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Glasgow",
-      "longitude": -4.2518,
-      "latitude": 55.8642,
-      "population": 635000,
+      "name": "Southampton",
+      "longitude": -1.399977,
+      "latitude": 50.900031,
+      "population": 384417,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bristol",
+      "longitude": -2.583315,
+      "latitude": 51.449998,
+      "population": 553528,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bournemouth",
+      "longitude": -1.90005,
+      "latitude": 50.72999,
+      "population": 426945,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Omagh",
+      "longitude": -7.300004,
+      "latitude": 54.600012,
+      "population": 21056,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chester",
+      "longitude": -2.902965,
+      "latitude": 53.186325,
+      "population": 89531,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Swansea",
+      "longitude": -3.950002,
+      "latitude": 51.629987,
+      "population": 294339,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Carlisle",
+      "longitude": -2.929987,
+      "latitude": 54.879995,
+      "population": 72633,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Southend-on-Sea",
+      "longitude": 0.719997,
+      "latitude": 51.550018,
+      "population": 618386,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Reading",
+      "longitude": -0.980028,
+      "latitude": 51.469971,
+      "population": 369804,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Leicester",
+      "longitude": -1.133249,
+      "latitude": 52.629977,
+      "population": 457983,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bradford",
+      "longitude": -1.754465,
+      "latitude": 53.791675,
+      "population": 501700,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sheffield",
+      "longitude": -1.499997,
+      "latitude": 53.366677,
+      "population": 1292900,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Fort William",
+      "longitude": -5.112076,
+      "latitude": 56.816478,
+      "population": 9652,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ayr",
+      "longitude": -4.61668,
+      "latitude": 55.4504,
+      "population": 69042,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aberdeen",
+      "longitude": -2.10505,
+      "latitude": 57.145133,
+      "population": 189364,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Perth",
+      "longitude": -3.436375,
+      "latitude": 56.392609,
+      "population": 39654,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dundee",
+      "longitude": -3.000008,
+      "latitude": 56.470389,
+      "population": 151592,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Middlesbrough",
+      "longitude": -1.230013,
+      "latitude": 54.580375,
+      "population": 416042,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Coventry",
+      "longitude": -1.502675,
+      "latitude": 52.400741,
+      "population": 388271,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bath",
+      "longitude": -2.350022,
+      "latitude": 51.383749,
+      "population": 93238,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Exeter",
+      "longitude": -3.52995,
+      "latitude": 50.700405,
+      "population": 113118,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cambridge",
+      "longitude": 0.116623,
+      "latitude": 52.200391,
+      "population": 128488,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kingston upon Hull",
+      "longitude": -0.329991,
+      "latitude": 53.750426,
+      "population": 302296,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Londonderry/Derry",
+      "longitude": -7.333284,
+      "latitude": 55.000375,
+      "population": 83652,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lisburn",
+      "longitude": -6.047723,
+      "latitude": 54.51034,
+      "population": 12899,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Penzance",
+      "longitude": -5.550034,
+      "latitude": 50.133722,
+      "population": 20812,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "York",
+      "longitude": -1.072104,
+      "latitude": 53.951168,
+      "population": 158947,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Blackpool",
+      "longitude": -3.050005,
+      "latitude": 53.830395,
+      "population": 272792,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dumfries",
+      "longitude": -3.550001,
+      "latitude": 55.06709,
+      "population": 31044,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Scarborough",
+      "longitude": -0.429984,
+      "latitude": 54.280394,
+      "population": 70571,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Plymouth",
+      "longitude": -4.159989,
+      "latitude": 50.385386,
+      "population": 247297,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ipswich",
+      "longitude": 1.169995,
+      "latitude": 52.070347,
+      "population": 143767,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Norwich",
+      "longitude": 1.300013,
+      "latitude": 52.630365,
+      "population": 190756,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brighton",
+      "longitude": -0.169974,
+      "latitude": 50.830346,
+      "population": 503008,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirkwall",
+      "longitude": -2.950011,
+      "latitude": 58.966981,
+      "population": 8500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Inverness",
+      "longitude": -4.233266,
+      "latitude": 57.467124,
+      "population": 45158,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oxford",
+      "longitude": -1.248076,
+      "latitude": 51.751828,
+      "population": 192796,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Luton",
+      "longitude": -0.420011,
+      "latitude": 51.880359,
+      "population": 235958,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Portsmouth",
+      "longitude": -1.080022,
+      "latitude": 50.800348,
+      "population": 442252,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Peterborough",
+      "longitude": -0.248404,
+      "latitude": 52.567187,
+      "population": 140141,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nottingham",
+      "longitude": -1.165706,
+      "latitude": 52.941084,
+      "population": 825600,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stoke",
+      "longitude": -2.180007,
+      "latitude": 53.000368,
+      "population": 390801,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dover",
+      "longitude": 1.300013,
+      "latitude": 51.133712,
+      "population": 36384,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Edinburgh",
-      "longitude": -3.1883,
-      "latitude": 55.9533,
-      "population": 525000,
+      "longitude": -3.219091,
+      "latitude": 55.948328,
+      "population": 504966,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Newcastle",
+      "longitude": -1.611625,
+      "latitude": 54.989742,
+      "population": 882000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Liverpool",
+      "longitude": -2.961934,
+      "latitude": 53.405068,
+      "population": 811000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cardiff",
+      "longitude": -3.167598,
+      "latitude": 51.482619,
+      "population": 861400,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Wick",
+      "longitude": -3.083362,
+      "latitude": 58.433293,
+      "population": 7147,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Leeds",
+      "longitude": -1.551348,
+      "latitude": 53.790017,
+      "population": 1529000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lerwick",
+      "longitude": -1.149992,
+      "latitude": 60.150035,
+      "population": 6594,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Manchester",
+      "longitude": -2.248685,
+      "latitude": 53.47532,
+      "population": 2230000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Birmingham",
+      "longitude": -1.921943,
+      "latitude": 52.47692,
+      "population": 2285000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Belfast",
+      "longitude": -5.928178,
+      "latitude": 54.594245,
+      "population": 450406,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Glasgow",
+      "longitude": -4.239101,
+      "latitude": 55.86227,
+      "population": 1160000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Londra",
+      "longitude": -0.118668,
+      "latitude": 51.501941,
+      "population": 8567000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
