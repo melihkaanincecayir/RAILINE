@@ -268,13 +268,23 @@ namespace Railine
         // ---- Kayıt ----
         void ApplySave(SaveData sv)
         {
-            if (sv == null || sv.lv == null || sv.lv.Length != D.Count) return;
-            money = sv.m; delivered = sv.d; lv = sv.lv; tu = sv.tu; muted = sv.mu; gT = sv.gt; ftons = sv.ftons; tourists = sv.tourists;
+            if (sv == null || sv.lv == null || sv.lv.Length > D.Count) return;
+            money = sv.m; delivered = sv.d;
+            lv = new int[D.Count]; Array.Copy(sv.lv, lv, sv.lv.Length);
+            tu = sv.tu; muted = sv.mu; gT = sv.gt; ftons = sv.ftons; tourists = sv.tourists;
             if (sv.st != null) { ST = sv.st; if (ST.cargo == null || ST.cargo.Length < 3) ST.cargo = new double[3]; }
             if (sv.ach != null) AU = new HashSet<string>(sv.ach);
             if (sv.q != null) QS = sv.q.ToList();
-            if (sv.pl != null && sv.pl.Length == D.Count) plat = sv.pl;
-            if (sv.hubs != null) { var h = new HashSet<int>(sv.hubs); for (int i = 0; i < D.Count; i++) D[i].h = h.Contains(i); }
+            if (sv.pl != null && sv.pl.Length <= D.Count)
+            {
+                plat = new int[D.Count];
+                Array.Copy(sv.pl, plat, sv.pl.Length);
+            }
+            if (sv.hubs != null)
+            {
+                var h = new HashSet<int>(sv.hubs);
+                for (int i = 0; i < sv.lv.Length; i++) D[i].h = h.Contains(i);
+            }
             if (sv.E != null)
             {
                 E.Clear(); foreach (var o in eid) o.Clear(); foreach (var o in eidT) o.Clear();
