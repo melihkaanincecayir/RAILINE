@@ -208,90 +208,123 @@ namespace Railine
                 new[]
                 {
                     "RAILINE'e hoş geldin",
-                    "Amacın, " + D.Count + " " + Data.Unit + " şehrini demiryolu ağıyla birbirine bağlayıp yolcu ve yük taşıyarak sürdürülebilir bir şirket kurmak.\n" +
-                    "Eğitim boyunca turuncu, hareketli oklar ve yanıp sönen halkalar yapman gereken düğmeyi veya şehri gösterecek. Kartın içinden metni kaydırabilir, Önceki/Sonraki ile adımlar arasında dolaşabilirsin.\n\n" +
+                    "RAILINE'de tek bir demiryolu şirketini yönetir, zamanla farklı ülkelere açılarak uluslararası bir ağ kurarsın. Amacın yolcu, yük ve turistik taşımacılıktan gelir elde etmek; istasyonlarını, tren filonu ve demiryolu ağını büyütmektir.\n\n" +
                     "HARİTAYI OKU\n" +
-                    "• Küçük daireler şehirleri, büyük kareler ana merkezleri (Hub) gösterir. Açık şehirler kullanılabilir; kilitli şehirleri ücretini ödeyerek açarsın.\n" +
-                    "• Haritayı sol tuşla basılı tutup sürükleyerek gez. Fare tekerleğiyle imlecin bulunduğu noktaya yakınlaş; üstteki + / − düğmeleriyle zoom yap, “Sığdır” ile tüm ülkeye dön.\n\n" +
+                    "• Küçük daireler şehirleri, büyük kareler ana aktarma merkezlerini (Hub) gösterir. Açık şehirler kullanılabilir; kilitli şehirleri ücretini ödeyerek açarsın.\n" +
+                    "• Haritayı sol tuşla sürükleyerek gez. Fare tekerleğiyle yakınlaş/uzaklaş; + / − düğmeleri zoom yapar, “Sığdır” seçili ülkeyi ekrana getirir.\n\n" +
                     "ÜST BİLGİLER\n" +
-                    "• Bakiye: harcanabilir paran. Net kazanç/sn: gelir ve giderlerin saniyelik farkı. Taşınan yolcu ve tren sayısı filonun performansını gösterir.\n" +
-                    "• Bağlı il, açtığın şehir sayısını; saat/tarih ise oyun zamanını gösterir. Oyun duraklatılabilir ve hızlandırılabilir.",
+                    "• Bakiye şirketinin ortak kasasıdır. Bir ülkede kazandığın para diğer ülkelerde de kullanılabilir.\n" +
+                    "• Net kazanç/sn, gelir ve giderlerin saniyelik farkını gösterir. Oyun zamanı ve hız kontrolleri simülasyonu yönetmeni sağlar.\n\n" +
+                    "Eğitim kartındaki metni kaydırabilir; Önceki/Sonraki düğmeleriyle adımları tekrar inceleyebilirsin.",
                     "Başla", null
                 },
                 new[]
                 {
                     "İlk demiryolu hattını çiz",
-                    "Şimdi ilk iki şehri birbirine bağlayacaksın. Eğitim sırasında haritada pembe halkayla işaretlenen şehir hedefini takip et.\n\n" +
-                    "1. Haritanın üstündeki “Ray çiz: Kapalı” düğmesine bas. Düğme “Açık” olur; hat türü ve renk seçenekleri görünür.\n" +
-                    "2. İlk deneme için “Normal” hat türünü ve istediğin ray rengini seç.\n" +
-                    "3. Önce " + D[S0[0]].n + " şehrine bir kez tıkla. Bu, hattın başlangıç noktasıdır.\n" +
-                    "4. Ardından " + D[S0[S0.Length - 1]].n + " şehrine tıkla. İmleci oynattığında geçici ray çizgisi fareyi takip eder; ikinci şehre tıklayınca hat inşaatı başlar.\n" +
-                    "5. Haritada çizginin yanında maliyet ve tahmini süre gösterilir. Aynı türde hat zaten varsa yeniden çizilemez.\n\n" +
-                    "Ray çizimini bitirmek veya vazgeçmek için “İptal” düğmesine basabilir ya da Esc tuşunu kullanabilirsin. R ray modunu açıp kapatır; Esc ray modu açıksa çizimi iptal eder, kapalıysa sağ üstteki ☰ oyun menüsünü açar.",
+                    "Şimdi ilk iki şehri birbirine bağlayacaksın. Eğitim sırasında pembe halkayla işaretlenen şehirleri takip et.\n\n" +
+                    "1. Haritanın üstündeki “Ray çiz: Kapalı” düğmesine bas. Düğme “Açık” olur.\n" +
+                    "2. “Normal” hat türünü ve istediğin ray rengini seç.\n" +
+                    "3. Önce " + D[S0[0]].n + " şehrine, ardından " + D[S0[S0.Length - 1]].n + " şehrine tıkla. İkinci seçimden sonra inşaat başlar.\n" +
+                    "4. Çizginin yanında gösterilen maliyet ve tahmini süreyi kontrol et. İnşaat, oyun zamanı ilerledikçe tamamlanır.\n\n" +
+                    "Ray çizimini “İptal” düğmesi veya Esc ile iptal edebilirsin. R tuşu ray çizme modunu açıp kapatır.",
                     null, Data.TutHub
                 },
                 new[]
                 {
                     "Hat türleri ve inşaat",
-                    "Üç hat türü vardır; trenin kullanacağı hatla tren tipi uyumlu olmalıdır.\n\n" +
-                    "• Normal hat: Buharlı ve dizel trenler burada çalışır. Elektrikli tren kullanmak için tamamlanmış normal hatta ayrıca elektrifikasyon satın alıp tamamlamalısın.\n" +
-                    "• Hızlı tren hattı: Yalnızca hızlı trenler için özel altyapıdır. Normal hatta hızlı tren çalışmaz.\n" +
-                    "• Maglev hattı: Maglev trenleri için ayrı ve daha pahalı altyapıdır.\n\n" +
-                    "İnşaat anında tamamlanmaz. Haritadaki kesikli/ilerleyen çizgi yapım oranını gösterir. Oyun çalıştıkça ray tamamlanır; üstteki 1×, 2×, 4× ve 8× hız seçenekleriyle bekleme süresini yönetebilirsin. Hattı silmek veya elektrifikasyonunu tamamlamak için “Raylar” bölümünü kullan.",
+                    "Trenlerin kullanabileceği altyapı, tren tipiyle uyumlu olmalıdır.\n\n" +
+                    "• Normal hat: Buharlı ve dizel trenler kullanabilir. Elektrikli tren için tamamlanmış normal hatta ayrıca elektrifikasyon satın alıp tamamlamalısın.\n" +
+                    "• Hızlı tren hattı: Yalnızca hızlı trenler için özel altyapıdır.\n" +
+                    "• Maglev hattı: Maglev trenleri için ayrı ve daha maliyetli altyapıdır.\n\n" +
+                    "İnşaat sırasında haritadaki ilerleme çizgisi yapım oranını gösterir. “Raylar” bölümünden hatlarını inceleyebilir, silebilir veya elektrifikasyon işlemlerini yönetebilirsin. Hat türü seçimini inşaata başlamadan önce kontrol et.",
                     null, null
                 },
                 new[]
                 {
                     "İlk yolcu trenini işlet",
-                    "Rayın tamamen bittiğinde sağdaki açılır bölümden “Trenler” sekmesini seç. İlk trenini şu sırayla kur:\n\n" +
-                    "1. “Nereden” alanında kalkış şehrini, “Nereye” alanında varış şehrini seç. Bu iki şehir arasında tren tipinin kullanabileceği tamamlanmış hat bulunmalı.\n" +
-                    "2. “Tren tipi” listesinden Buharlı veya Dizel gibi uygun bir tren seç. Elektrikli tren için elektrifikasyon; Hızlı Tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
-                    "3. Güzergâhta ara şehirler varsa durak kutularını işaretle. Kalkış ve varış şehirleri otomatik belirlenir. Hub şehirleri ilk durak önerilerinde öne çıkar.\n" +
-                    "4. İstersen tren adı yaz ve sefer saatleri ekle. Saat eklemezsen tren varsayılan tarifeyi kullanır.\n" +
-                    "5. Uygun hat ve yeterli bakiye varsa “Hattı kur” düğmesine bas. Tren satın alınır ve belirlediğin güzergâhta çalışmaya başlar.",
+                    "Rayın tamamen bittiğinde sağdaki bölümden “Trenler” sekmesini aç.\n\n" +
+                    "1. “Nereden” ve “Nereye” alanlarından açık ve birbirine bağlı iki şehir seç.\n" +
+                    "2. Tren tipini seç. Elektrikli tren için elektrifikasyon; hızlı tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
+                    "3. Güzergâhtaki ara durakları işaretle. Kalkış ve varış şehirleri otomatik belirlenir. Hub şehirleri aktarma için kullanışlıdır.\n" +
+                    "4. İstersen tren adı ve sefer saatleri belirle. Saat tanımlamazsan varsayılan tarife kullanılır.\n" +
+                    "5. Bakiye ve hat uygunluğu yeterliyse “Hattı kur” düğmesine bas. Tren satın alınır ve seferlerine başlar.\n\n" +
+                    "Tren çalışmıyorsa ilk olarak güzergâhtaki rayların tamamlandığını ve tren tipiyle uyumlu olduğunu kontrol et.",
                     null, null
                 },
                 new[]
                 {
-                    "Yolcu talebi ve kazanç",
-                    "Açık şehirlerde yolcular zamanla birikir. Yolcuların her birinin gitmek istediği bir şehir vardır; trenler güzergâhları bu isteklere göre yolcu taşır.\n\n" +
-                    "• “Talep” sekmesinde bekleyen yolcu sayısını ve gitmek istedikleri şehirleri görebilirsin. Doğrudan hat yoksa yolcular uygun Hub merkezlerinde aktarma yapabilir.\n" +
-                    "• Bir trenin kalkış-varış güzergâhı, durakları ve tren tipi doğru olmalı. Boş veya uyumsuz hat üzerinde tren sefer yapamaz.\n" +
-                    "• Bakiye ve net kazanç göstergelerini takip et. Tren satın alma, hat inşaatı, elektrifikasyon ve istasyon geliştirmeleri para harcar; seferler gelir üretir.\n" +
-                    "• “Rapor” sekmesinden hatların ve trenlerin gelir/gider durumunu kontrol et. Zarar eden veya az yolcu taşıyan güzergâhları yeniden düzenle.",
-                    "Tamam", null
+                    "Yolcu talebi ve şirket geliri",
+                    "Açık şehirlerde yolcular zamanla birikir. Yolcuların gitmek istedikleri şehirler vardır; trenler uygun güzergâhlarda bu yolcuları taşır.\n\n" +
+                    "• “Talep” sekmesinde bekleyen yolcu sayılarını ve hedeflerini incele. Doğrudan bağlantı yoksa yolcular uygun Hub merkezlerinde aktarma yapabilir.\n" +
+                    "• Trenlerin durakları ve hat bağlantıları doğru olmalı. Uyumsuz veya tamamlanmamış raylarda sefer yapılamaz.\n" +
+                    "• Tren satın alma, hat inşaatı, elektrifikasyon ve istasyon geliştirmeleri gider oluşturur; taşımacılık gelir üretir.\n" +
+                    "• “Rapor” sekmesinden performansını incele. Az yolcu taşıyan veya zarar eden güzergâhları yeniden düzenle.\n\n" +
+                    "Unutma: Şirketin tek bir kasası vardır. Ülkeler arasında geçiş yaptığında bakiye sıfırlanmaz; kazanç ve harcamaların ortak şirket bütçesine yansır.",
+                    "Devam", null
                 },
                 new[]
                 {
-                    "Ağını büyüt ve zamanı yönet",
+                    "Şehirleri aç ve geliştir",
                     "Ağın büyüdükçe yeni şehirleri açman gerekir. Haritadaki kilitli bir şehre ilk kez tıkladığında açılış bedeli görünür. Aynı şehre üç saniye içinde tekrar tıklarsan ve yeterli paran varsa şehir açılır. Eğitimde pembe halkayla işaretlenen " + D[Math.Min(D.Count - 1, S0[S0.Length - 1] + 1)].n + " şehrinde deneyebilirsin.\n\n" +
-                    "“Şehirler” bölümünde açık şehirlerin kartlarında üç geliştirme bulunur:\n" +
-                    "• Hub: Şehri ana aktarma merkezi yapar veya Hub özelliğini kapatır. Büyük kare simge Hub şehrini gösterir.\n" +
+                    "“Şehirler” bölümünde açık şehirlerin geliştirmelerini yönetebilirsin:\n" +
+                    "• Hub: Şehri ana aktarma merkezi yapar veya Hub özelliğini kapatır.\n" +
                     "• Peron: İstasyonda aynı anda hizmet verebilecek tren sayısını artırır.\n" +
-                    "• Yükselt: Şehir seviyesini artırır; yolcu kapasitesi ve yolcu üretimi yükselir. Her geliştirme ücretlidir, satın almadan önce gösterilen tutarı kontrol et.\n\n" +
-                    "ZAMAN VE SEFERLER\n" +
-                    "Oyun saati gerçek zamandan hızlı akar. Üst sağdaki kontrolleri kullan:\n" +
-                    "• Duraklat: Simülasyonu durdurur; haritayı inceleyebilir ve menülerde işlem yapabilirsin.\n" +
-                    "• 1× / 2× / 4× / 8×: Oyun akış hızını değiştirir. İnşaat beklerken hızlandır; yeni hat çizerken veya tarifeyi ayarlarken yavaşlat.\n" +
-                    "• Sefer saati eklemezsen yolcu trenleri varsayılan olarak 06:00–22:00 arasında iki saatte bir kalkar. Saat eklersen tren seçtiğin saatlerde hareket eder.\n" +
-                    "• Hızlı tren ve Maglev 00:00–06:00 arasında sefere başlamaz. Gece yola çıkmış trenler son durağa kadar ilerleyebilir. Yük trenleri ise 00:00–06:00 aralığında çalışır.\n" +
-                    "Gece haritası kararır; mevsimler, bayramlar ve olaylar yolcu yoğunluğunu değiştirebilir.",
+                    "• Yükselt: Şehir seviyesini artırarak yolcu kapasitesini ve üretimini geliştirir.\n\n" +
+                    "Tüm geliştirmeler ücretlidir. Satın almadan önce gösterilen maliyeti ve şirket bakiyeni kontrol et.",
                     null, Data.TutUnlock
                 },
                 new[]
                 {
-                    "Yük, turistik hatlar ve hedefler",
-                    "Temel yolcu ağını kurduktan sonra diğer oyun sistemlerini kullanabilirsin.\n\n" +
+                    "Zaman, yük ve turistik seferler",
+                    "Oyun zamanı gerçek zamandan hızlı akar. Duraklat düğmesi simülasyonu durdurur; 1× / 2× / 4× / 8× seçenekleri akış hızını değiştirir. Yolcu trenleri saat tanımlanmadıysa varsayılan olarak 06:00–22:00 arasında iki saatte bir kalkar. Hızlı tren ve Maglev 00:00–06:00 arasında sefere başlamaz; yük trenleri bu zaman aralığında çalışır.\n\n" +
                     "YÜK TAŞIMACILIĞI\n" +
-                    "• “Yük & Lojistik” bölümündeki taleplerden birini seç. Standart sözleşmeler 3 gün, acil sözleşmeler 1 gün, uzun mesafe sözleşmeleri 5 gün içinde teslim edilmelidir.\n" +
-                    "• Acil sözleşmeler zamanında teslimde +%90, uzun mesafe sözleşmeleri +%75 ödül verir; gecikme durumunda özel sözleşme geliri azalır. Üretici şehirde yeterli stok ve varış şehri için uygun bağlantı bulunmalı.\n" +
-                    "• Çıkış şehrini seç. Boşta yük trenini belirleyip “Gönder” düğmesine bas. Yük trenleri 00:00–06:00 arasında kalkar.\n\n" +
+                    "• “Yük & Lojistik” bölümünde sözleşme seç. Standart sözleşmeler 3 gün, acil sözleşmeler 1 gün, uzun mesafe sözleşmeleri 5 gün içinde teslim edilmelidir.\n" +
+                    "• Çıkış şehrini seç, uygun ve boşta olan yük trenini belirle, ardından “Gönder” düğmesine bas. Üretici şehirde stok ve varış noktasına uygun bağlantı bulunmalıdır.\n\n" +
                     "TURİSTİK SEFERLER\n" +
-                    "• “Turistik” bölümünün üstündeki “Yeni turistik hat oluştur” alanı yeni hat kurmak içindir. Lokomotifi, vagon düzenini, kalkış-varış şehirlerini, ara durakları ve sefer saatlerini seçip oluştur düğmesine bas.\n" +
-                    "• Alt taraftaki “Mevcut hatlar” bölümü daha önce oluşturduğun turistik trenleri listeler. Buradan bir hattı seçebilir, düzenleyebilir veya kaldırabilirsin. Turistik trenler hızlı tren/Maglev hattına giremez.\n\n" +
-                    "BAŞARIMLAR VE GÖREVLER\n" +
-                    "• “Olay Merkezi” bölümünde grev, arıza, sinyal, heyelan, elektrik ve hava olaylarına ücretli müdahaleyle hemen çözüm bulabilirsin. Müdahale maliyetini onaylamadan önce kontrol et.\n" +
-                    "• “Hedefler” bölümünde başarımları, ilerlemeyi ve ödülleri gör. “Performans” bölümünü düzenli kontrol ederek ağını büyüt.",
+                    "• “Turistik” bölümünde lokomotif, vagon düzeni, kalkış-varış şehirleri, ara duraklar ve saatleri seçerek yeni bir turistik hat oluştur.\n" +
+                    "• “Mevcut hatlar” listesinden kurduğun hatları seçebilir, düzenleyebilir veya kaldırabilirsin.\n\n" +
+                    "Mevsimler, bayramlar ve rastgele olaylar yolcu yoğunluğunu ve işletme koşullarını etkileyebilir.",
+                    null, null
+                },
+                new[]
+                {
+                    "Ülkeler: yeni pazarlara açıl",
+                    "RAILINE artık tek ülkelik bir oyun değil. “Ülkeler” sekmesinden şirketinin faaliyet göstereceği ülkeleri görebilirsin. Kilitli ülkeler harita üzerinde işaretlenir; yeni ülke açmak için ülkenin kilidini satın alman gerekir.\n\n" +
+                    "• Yeni ülkenin açılış bedeli 25.000'dir. Satın alma, mevcut şirket bakiyenden yapılır. Yeterli paran yoksa önce mevcut ağında gelirini artır.\n" +
+                    "• Kilidini açtığın ülkeyi “Ülkeler” sekmesinden seçerek o ülkenin haritasına geçebilirsin. Ülke değiştirirken mevcut ülkedeki ilerlemen kaydedilir.\n" +
+                    "• Her ülkenin şehirleri, istasyonları, rayları ve trenleri kendi ülke kaydında tutulur. Bir ülkeye geçtiğinde o ülkenin ağı yüklenir; diğer ülkelerde kurduğun altyapı kaybolmaz.\n" +
+                    "• Ülkeler arasında geçiş yapmak yeni şirket veya yeni bakiye oluşturmaz. Tüm ülkelerde aynı demiryolu şirketini yönetirsin; para kasası ortaktır.\n\n" +
+                    "Ülkeler haritasında kilitli ve açık ülkeleri ayırt edebilir, yeni ülke satın alarak şirketinin coğrafi kapsamını genişletebilirsin.",
+                    null, null
+                },
+                new[]
+                {
+                    "Uluslararası demiryolu bağlantıları",
+                    "Birden fazla ülkede faaliyet gösterdiğinde uluslararası demiryolu bağlantıları kurabilirsin. Komşu kara ülkeleri arasında veya oyunun desteklediği deniz geçişlerinde iki ülkenin şehirlerini birbirine bağlamayı deneyebilirsin.\n\n" +
+                    "• Uluslararası hatlar haritada turkuaz renkle ve “INT” etiketiyle gösterilir.\n" +
+                    "• Kara sınırı geçişlerinde normal inşaat maliyetine ek ücret uygulanır. Deniz geçişleri daha pahalıdır ve mesafe sınırına tabidir; inşaata başlamadan önce gösterilen maliyeti incele.\n" +
+                    "• Bağlantı kurabilmek için ilgili ülkelerin açık olması ve seçilen şehirlerin kullanılabilir durumda bulunması gerekir.\n" +
+                    "• Hat türü ve tren uyumluluğunu uluslararası güzergâh için de kontrol et.\n\n" +
+                    "Uluslararası sekmesinden ülkelerdeki trenlerini ve bağlantı seçeneklerini takip edebilirsin. Bu ekran şirketinin farklı ülkelerdeki operasyonlarını tek yerden görmene yardımcı olur.",
+                    null, null
+                },
+                new[]
+                {
+                    "Tek şirket: küresel yönetim",
+                    "Tüm ülkeler aynı şirketin parçasıdır. Ülke değiştirmen şirketin kasasını, sahipliğini veya genel hedefini değiştirmez. Her ülkenin operasyonel ağı ayrı kaydedilir; şirket bütçesi ise ortaktır.\n\n" +
+                    "“Rapor” ve “Hedefler” bölümlerinde şirketinin durumunu takip et. Genel bakışta açık ülkeler, toplam istasyonlar, tamamlanmış raylar, tren filosu, kazanılan gelir ve tamamlanan başarımlar ülke kayıtları bir araya getirilerek gösterilir.\n\n" +
+                    "Ülkelerin kendi haritalarında şehir açma, hat inşa etme, tren çalıştırma ve geliştirme işlemlerini sürdürürken şirketinin genel büyümesini de takip edebilirsin. Bir ülkede elde ettiğin kazanç başka bir ülkedeki yeni yatırımını finanse edebilir.",
+                    "Devam", null
+                },
+                new[]
+                {
+                    "Olaylar, başarımlar ve görevler",
+                    "İşletmen büyüdükçe yeni hedefler ve beklenmedik durumlarla karşılaşırsın.\n\n" +
+                    "• “Olay Merkezi” bölümünde arıza, sinyal, heyelan, elektrik ve hava koşulları gibi olayları incele. Sunulan müdahaleleri ve maliyetlerini değerlendirerek karar ver.\n" +
+                    "• Olayların içeriği bulunduğun ülkeye göre değişebilir; ülkenin koşullarına uygun olaylarla karşılaşabilirsin.\n" +
+                    "• “Hedefler” bölümünden başarımları, ilerlemeyi ve ödülleri takip et. Başarımlar ülke ilerlemenle birlikte şirketinin genel gelişimini de destekler.\n" +
+                    "• “Rapor” bölümünü düzenli kontrol ederek ülke bazındaki performansını ve şirketinin toplam durumunu karşılaştır.\n\n" +
+                    "Artık temel sistemleri biliyorsun. Önce bulunduğun ülkede sürdürülebilir bir gelir ağı kur, ardından yeni ülkeler aç ve uluslararası bir demiryolu şirketine dönüş!",
                     "Bitir", null
                 }
             };
