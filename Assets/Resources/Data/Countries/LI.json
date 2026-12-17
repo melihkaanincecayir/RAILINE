@@ -1,0 +1,22 @@
+{
+  "countryId": "LI",
+  "countryName": "Lihtenştayn",
+  "cities": [
+    {
+      "name": "Vaduz",
+      "longitude": 9.5209,
+      "latitude": 47.141,
+      "population": 5700,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Schaan",
+      "longitude": 9.5096,
+      "latitude": 47.164,
+      "population": 6000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
