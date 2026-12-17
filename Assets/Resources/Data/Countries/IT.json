@@ -1,0 +1,70 @@
+{
+  "countryId": "IT",
+  "countryName": "İtalya",
+  "cities": [
+    {
+      "name": "Roma",
+      "longitude": 12.4964,
+      "latitude": 41.9028,
+      "population": 2750000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Milano",
+      "longitude": 9.19,
+      "latitude": 45.4642,
+      "population": 1370000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Napoli",
+      "longitude": 14.2681,
+      "latitude": 40.8518,
+      "population": 910000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Torino",
+      "longitude": 7.6869,
+      "latitude": 45.0703,
+      "population": 850000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Palermo",
+      "longitude": 13.3615,
+      "latitude": 38.1157,
+      "population": 630000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cenova",
+      "longitude": 8.9463,
+      "latitude": 44.4056,
+      "population": 560000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bologna",
+      "longitude": 11.3426,
+      "latitude": 44.4949,
+      "population": 390000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Floransa",
+      "longitude": 11.2558,
+      "latitude": 43.7696,
+      "population": 380000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
