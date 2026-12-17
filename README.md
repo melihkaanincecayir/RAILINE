@@ -1,6 +1,10 @@
 # RAILINE
 
-RAILINE is a railway network and transport management game. Build connections between cities, unlock and upgrade stations, and operate passenger, tourist and freight services across the map.
+RAILINE is a railway network and transport management game built with Unity 6. Build a railway company across multiple countries, develop city stations, operate passenger, tourist and freight services, and connect national networks with international routes. The game uses one shared company balance while infrastructure and operating progress are stored per country.
+
+## Project status
+
+This repository contains the Unity project and its runtime implementation. The project is under active development; a successful source update does not imply that a Unity Editor build or a complete gameplay test has been run. See [release readiness](docs/RELEASE_READINESS.md) for known verification tasks.
 
 ## Requirements
 
@@ -8,6 +12,7 @@ RAILINE is a railway network and transport management game. Build connections be
 - **Target platform:** Windows PC
 - **Render pipeline:** Universal Render Pipeline (URP)
 - **Input:** Unity Input System
+- **Tests:** Unity Test Framework 1.9.0 is included in the package manifest.
 
 The project dependencies are recorded in `Packages/manifest.json`.
 
@@ -30,13 +35,34 @@ The runtime creates the RAILINE game object automatically after a scene loads. Y
 
 ## Gameplay systems
 
-- City unlocking, station upgrades, hubs and platform capacity.
-- Railway construction, electrification, high-speed rail and maglev.
-- Passenger routes, intermediate stops and departure schedules.
-- Tourist services with configurable locomotive and carriage layouts.
-- Freight production, contracts and freight train management.
-- Random events, paid interventions, goals, achievements and performance reports.
-- Passenger-demand heatmap.
+- **Multi-country world map:** country catalog, country-specific city data and country border geometry are loaded from Resources.
+- **Country progression:** playable countries can be unlocked from the world map. Unlock prices are grouped into three population tiers; the current values are defined by `CountryUnlockPricing`.
+- **Single global company:** all unlocked countries belong to the same company and share its cash balance.
+- **Country-specific networks:** stations, rails, trains and local progress are maintained in separate country game saves.
+- **International railway connections:** connect eligible stations in unlocked countries. Land-border connections and supported sea crossings have different construction costs.
+- **Passenger services:** passenger trains, intermediate stops, departure schedules, station upgrades and passenger-demand visualization.
+- **Tourist services:** configurable tourist routes, locomotives and carriage layouts.
+- **Freight and logistics:** freight production, contracts and freight train management.
+- **Progression and operations:** random events, paid interventions, goals, achievements, tutorial and performance reports.
+- **Company overview:** aggregate fleet, stations, completed rails and performance across unlocked country saves.
+
+### Main sidebar sections
+
+The sidebar currently exposes these sections:
+
+1. Stations
+2. Rail Network
+3. Passenger Trains
+4. Tourist Routes
+5. International Trains
+6. Freight & Logistics
+7. Event Center
+8. Passenger Demand
+9. Performance
+10. Goals
+11. Countries (world-map country selection and unlocks)
+
+The exact display language and ordering are controlled by the in-game interface.
 
 ## Controls
 
@@ -58,21 +84,29 @@ The runtime creates the RAILINE game object automatically after a scene loads. Y
 
 ## Project structure
 
-- `Assets/Scripts/Core/` — game data, simulation, progression and persistence.
-- `Assets/Scripts/Unity/RailineView.cs` — runtime startup, map input and interaction.
-- `Assets/Scripts/Unity/RailineRendering.cs` — GL map geometry and train/rail rendering.
+- `Assets/Scripts/Core/` — simulation, country data models, progression and save serialization.
+- `Assets/Scripts/Unity/RailineView.cs` — runtime startup, country switching, map input and interaction.
+- `Assets/Scripts/Unity/RailineRendering.cs` — map geometry, country markers and train/rail rendering.
 - `Assets/Scripts/Unity/RailinePanel.cs` — shared IMGUI styles, panel layout and menu.
-- `Assets/Scripts/Unity/RailineTabs.cs` — sidebar tab content.
-- `Assets/Resources/Data/Cities.json` — city data loaded by the game.
-- `Assets/Resources/` — runtime images and other resources (menu logo images are PNG files).
+- `Assets/Scripts/Unity/RailineTabs.cs` — sidebar tab content, international routes and company overview.
+- `Assets/Resources/Data/Countries.json` — country catalog and population metadata.
+- `Assets/Resources/Data/Countries/` — country-specific city data files.
+- `Assets/Resources/Data/CountryBorders.json` — country border polygons.
+- `Assets/Resources/Data/RailwayHubs.json` — designated railway hub cities.
 - `Assets/Scenes/RAILINE.unity` — main Unity scene.
 
 ### UI and rendering architecture
 
 The current game uses Unity IMGUI for interactive panels and custom GL triangle drawing for the map. Map geometry is drawn during the `EventType.Repaint` pass; other IMGUI events are used for input and control handling. A migration to UI Toolkit is a larger future refactor, not a prerequisite for running the current Windows build.
 
+## Persistence overview
+
+The current implementation stores country network progress in per-country JSON save files and stores the shared company balance separately. Country selection, unlocked-country ownership, menu language and theme are also persisted through PlayerPrefs. This is a known persistence consolidation task; see [release readiness](docs/RELEASE_READINESS.md). Do not manually delete only one part of the save data when troubleshooting a player's career.
+
 ## Development notes
 
 - Keep Unity-generated `.meta` files under version control so asset GUIDs remain stable.
 - When changing simulation code, pay particular attention to the per-frame `Game.Step()` path and avoid repeated collection scans or allocations there.
 - The repository's Unity Editor version is recorded in `ProjectSettings/ProjectVersion.txt`.
+- The Unity Test Framework package is installed, but test coverage and Editor test execution still need to be established.
+- Country boundary and population data should be accompanied by explicit source, license, date and disputed-territory display notes before a public release.
