@@ -532,6 +532,81 @@ namespace Railine
             {"tr", new[]{"Devam Et","Yeni Oyun","Ayarlar","Çıkış","Demiryolu Ağı Simülatörü","AĞINI KUR · ÜLKEYİ BİRLEŞTİR","Dil","Geri","Oyundan çıkmak için oyun penceresini kapatabilirsin.","Koyu tema","Kontroller"}}
         };
         bool gameStarted; bool newConfirm;
+        bool choosingCountry;
+        string selectedCountryId = "TR";
+        CountryCatalogFile countryCatalog;
+        Vector2 countryScroll;
+
+        CountryCatalogFile GetCountryCatalog()
+        {
+            if (countryCatalog != null) return countryCatalog;
+            TextAsset asset = Resources.Load<TextAsset>("Data/Countries");
+            if (asset == null) return null;
+            try { countryCatalog = CountryCatalog.Load(asset); }
+            catch (Exception ex) { Debug.LogError("RAILINE ülke kataloğu yüklenemedi: " + ex.Message); }
+            return countryCatalog;
+        }
+
+        void DrawCountrySelection()
+        {
+            var catalog = GetCountryCatalog();
+            float w = Mathf.Min(820f, Screen.width - 36f), h = Mathf.Min(680f, Screen.height - 36f);
+            Rect panel = new Rect((Screen.width - w) * .5f, (Screen.height - h) * .5f, w, h);
+            GUI.Box(new Rect(panel.x + 6f, panel.y + 10f, panel.width - 12f, panel.height), GUIContent.none,
+                CardS(new Color(0f, 0f, 0f, .32f), Color.clear, 20, 0, 0f));
+            GUI.Box(panel, GUIContent.none, CardS(C("#0b1b2d"), C("#35516c"), 20, 0, 1f));
+
+            float x = panel.x + 28f, contentW = panel.width - 56f;
+            GUI.Label(new Rect(x, panel.y + 22f, contentW, 34f),
+                menuLang == "tr" ? "Başlangıç ülkeni seç" : "Choose your starting country", sSetTitle);
+            GUI.Label(new Rect(x, panel.y + 58f, contentW, 24f),
+                menuLang == "tr" ? "Demiryolu şirketini kuracağın ülkeyi belirle." : "Choose the country where you will build your railway company.",
+                LabelS(13, C("#b8c8d9"), FontStyle.Normal, TextAnchor.UpperLeft, false));
+
+            Rect listRect = new Rect(x, panel.y + 94f, contentW, h - 172f);
+            GUI.Box(listRect, GUIContent.none, CardS(new Color(.02f, .06f, .11f, .65f), C("#203951"), 12, 0, 1f));
+            if (catalog == null || catalog.countries == null)
+            {
+                GUI.Label(new Rect(x + 14f, listRect.y + 16f, contentW - 28f, 30f),
+                    menuLang == "tr" ? "Ülke verileri yüklenemedi. Countries.json dosyasını kontrol et." : "Country data could not be loaded. Check Countries.json.", sSmall);
+            }
+            else
+            {
+                var available = catalog.countries.Where(c => c != null && c.playable).OrderBy(c => c.name, StringComparer.CurrentCulture).ToArray();
+                float rowH = 54f, gap = 6f;
+                Rect view = new Rect(0, 0, listRect.width - 18f, available.Length * (rowH + gap));
+                countryScroll = GUI.BeginScrollView(listRect, countryScroll, view);
+                for (int i = 0; i < available.Length; i++)
+                {
+                    var country = available[i];
+                    bool picked = selectedCountryId == country.id;
+                    Rect r = new Rect(8f, 8f + i * (rowH + gap), view.width - 16f, rowH);
+                    GUI.Box(r, GUIContent.none, CardS(picked ? C("#183b68") : new Color(1f, 1f, 1f, .035f),
+                        picked ? C("#5c91ff") : new Color(1f, 1f, 1f, .10f), 10, 0, picked ? 1.4f : .7f));
+                    GUI.Label(new Rect(r.x + 14f, r.y + 8f, r.width - 110f, 22f), country.name, sBold);
+                    GUI.Label(new Rect(r.x + 14f, r.y + 29f, r.width - 110f, 17f),
+                        (menuLang == "tr" ? "Başkent: " : "Capital: ") + country.capital, sSmall);
+                    GUI.Label(new Rect(r.xMax - 94f, r.y + 14f, 78f, 26f), picked ? "✓ " + (menuLang == "tr" ? "SEÇİLDİ" : "SELECTED") : country.id,
+                        LabelS(11, picked ? C("#8db5ff") : C("#b8c8d9"), FontStyle.Bold, TextAnchor.MiddleRight, false));
+                    if (GUI.Button(r, GUIContent.none, GUIStyle.none)) selectedCountryId = country.id;
+                }
+                GUI.EndScrollView();
+            }
+
+            float by = panel.yMax - 58f, bw = (contentW - 12f) * .5f;
+            if (MBtn(new Rect(x, by, bw, 40f), menuLang == "tr" ? "Geri" : "Back", false))
+                Do(() => { choosingCountry = false; newConfirm = false; });
+            bool canStart = catalog != null && CountryCatalog.Find(catalog, selectedCountryId) != null;
+            if (MBtn(new Rect(x + bw + 12f, by, bw, 40f), menuLang == "tr" ? "ÜLKEYİ SEÇ" : "SELECT COUNTRY", true, canStart))
+                Do(() =>
+                {
+                    PlayerPrefs.SetString("railine-selected-country-v1", selectedCountryId);
+                    choosingCountry = false;
+                    newConfirm = false;
+                    StartNew();
+                    gameStarted = true;
+                });
+        }
         Texture2D menuBg;
         Texture2D MenuBg()
         {
