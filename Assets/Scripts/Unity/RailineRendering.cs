@@ -1067,6 +1067,31 @@ namespace Railine
         }
 
 
+        bool IsCountryBadgePointer(Vector2 point)
+        {
+            if (g == null || g.WorldMap == null) return false;
+            var seen = new HashSet<string>();
+            foreach (var ring in g.WorldMap)
+            {
+                if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 3 || !seen.Add(ring.countryId)) continue;
+                var def = CountryCatalog.Find(GetCountryCatalogForMap(), ring.countryId);
+                if (def == null || !def.playable) continue;
+                var largest = g.WorldMap.Where(x => x.countryId == ring.countryId).OrderByDescending(x => x.points.Length).FirstOrDefault();
+                if (largest == null) continue;
+                float x = sx(largest.points.Average(p => p.X)), y = sy(largest.points.Average(p => p.Y));
+                float scale = Mathf.Clamp(MapScale, .55f, 1.15f);
+                if (new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale).Contains(point)) return true;
+            }
+            return false;
+        }
+
+        CountryCatalogFile GetCountryCatalogForMap()
+        {
+            var asset = Resources.Load<TextAsset>("Data/Countries");
+            if (asset == null) return null;
+            try { return CountryCatalog.Load(asset); } catch { return null; }
+        }
+
         void DrawWorldCountryLocks()
         {
             if (g == null || g.WorldMap == null || g.WorldMap.Count == 0) return;
