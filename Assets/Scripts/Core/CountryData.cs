@@ -174,6 +174,85 @@ namespace Railine
         }
     }
 
+
+    /// <summary>Ülke açma bedelini ülke sınır poligonlarının gerçek alanından hesaplar.</summary>
+    public static class CountryUnlockPricing
+    {
+        const double EarthRadiusKm = 6371.0088;
+        const double MinPrice = 10000;
+        const double MaxPrice = 200000;
+        static CountryCatalogFile catalog;
+        static CountryBordersFile borders;
+        static double maxPlayableArea;
+
+        static void EnsureLoaded()
+        {
+            if (catalog != null && borders != null && maxPlayableArea > 0) return;
+            var catalogAsset = Resources.Load<TextAsset>("Data/Countries");
+            var bordersAsset = Resources.Load<TextAsset>("Data/CountryBorders");
+            if (catalogAsset == null || bordersAsset == null) return;
+            try
+            {
+                catalog = CountryCatalog.Load(catalogAsset);
+                borders = JsonUtility.FromJson<CountryBordersFile>(bordersAsset.text);
+                maxPlayableArea = 0;
+                if (catalog.countries != null)
+                    foreach (var country in catalog.countries)
+                        if (country != null && country.playable)
+                            maxPlayableArea = Math.Max(maxPlayableArea, GetArea(country.id));
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("RAILINE ülke alanları yüklenemedi: " + ex.Message);
+                catalog = null; borders = null; maxPlayableArea = 0;
+            }
+        }
+
+        static double GetArea(string countryId)
+        {
+            if (borders == null || borders.countries == null) return 0;
+            CountryBorderDefinition definition = null;
+            foreach (var item in borders.countries)
+                if (item != null && string.Equals(item.countryId, countryId, StringComparison.OrdinalIgnoreCase))
+                { definition = item; break; }
+            if (definition == null || definition.polygons == null) return 0;
+            double total = 0;
+            foreach (var polygon in definition.polygons)
+            {
+                if (polygon == null || polygon.points == null || polygon.points.Length < 6) continue;
+                double sum = 0;
+                int count = polygon.points.Length / 2;
+                for (int i = 0; i < count; i++)
+                {
+                    int j = (i + 1) % count;
+                    double lon1 = polygon.points[i * 2] * Math.PI / 180.0;
+                    double lat1 = polygon.points[i * 2 + 1] * Math.PI / 180.0;
+                    double lon2 = polygon.points[j * 2] * Math.PI / 180.0;
+                    double lat2 = polygon.points[j * 2 + 1] * Math.PI / 180.0;
+                    double deltaLon = lon2 - lon1;
+                    while (deltaLon > Math.PI) deltaLon -= 2 * Math.PI;
+                    while (deltaLon < -Math.PI) deltaLon += 2 * Math.PI;
+                    sum += deltaLon * (2 + Math.Sin(lat1) + Math.Sin(lat2));
+                }
+                total += Math.Abs(sum) * EarthRadiusKm * EarthRadiusKm * .5;
+            }
+            return total;
+        }
+
+        public static double GetPrice(string countryId)
+        {
+            EnsureLoaded();
+            if (catalog == null || maxPlayableArea <= 0) return MinPrice;
+            var country = CountryCatalog.Find(catalog, countryId);
+            if (country == null || !country.playable) return MinPrice;
+            double area = GetArea(countryId);
+            if (area <= 0) return MinPrice;
+            double ratio = Math.Max(0, Math.Min(1, area / maxPlayableArea));
+            double price = MinPrice + Math.Sqrt(ratio) * (MaxPrice - MinPrice);
+            return Math.Min(MaxPrice, Math.Round(price / 1000.0) * 1000.0);
+        }
+    }
+
     public static class CountryCatalog
     {
         public static CountryCatalogFile Load(TextAsset asset)
