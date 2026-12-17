@@ -3,28 +3,44 @@
   "countryName": "Litvanya",
   "cities": [
     {
-      "name": "Vilnius",
-      "longitude": 25.2797,
-      "latitude": 54.6872,
-      "population": 590000,
-      "hub": true,
-      "startingCity": true
+      "name": "Panevežys",
+      "longitude": 24.370026,
+      "latitude": 55.74002,
+      "population": 127405,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Kaunas",
-      "longitude": 23.9036,
-      "latitude": 54.8985,
-      "population": 300000,
+      "name": "Šiauliai",
+      "longitude": 23.325026,
+      "latitude": 55.938639,
+      "population": 133528,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Klaipėda",
-      "longitude": 21.1443,
-      "latitude": 55.7033,
-      "population": 150000,
+      "longitude": 21.119941,
+      "latitude": 55.720409,
+      "population": 192307,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Kaunas",
+      "longitude": 23.880031,
+      "latitude": 54.950404,
+      "population": 374643,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vilnius",
+      "longitude": 25.316635,
+      "latitude": 54.683366,
+      "population": 542366,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
