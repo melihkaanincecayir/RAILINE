@@ -1142,7 +1142,7 @@ namespace Railine
                     nameStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * scale), 8, 12);
                     nameStyle.alignment = TextAnchor.MiddleCenter;
                     nameStyle.normal.textColor = unlocked ? C("#9ee6ba") : new Color(.78f,.85f,.92f,.9f);
-                    string caption = unlocked ? def.name + " · AÇIK" : def.name + " · " + Game.Fmt(CountryUnlockPrice);
+                    string caption = unlocked ? def.name : def.name + " · " + Game.Fmt(CountryUnlockPrice);
                     GUI.Label(new Rect(x - 70f, y + 17f * scale, 140f, 18f), caption, nameStyle);
                 }
             }
