@@ -1,0 +1,14 @@
+{
+  "countryId": "LU",
+  "countryName": "Lüksemburg",
+  "cities": [
+    {
+      "name": "Lüksemburg",
+      "longitude": 6.1296,
+      "latitude": 49.8153,
+      "population": 300000,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
