@@ -1,0 +1,14 @@
+{
+  "countryId": "BA",
+  "countryName": "Bosna-Hersek",
+  "cities": [
+    {
+      "name": "Saraybosna",
+      "longitude": 18.4131,
+      "latitude": 43.8563,
+      "population": 300000,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
