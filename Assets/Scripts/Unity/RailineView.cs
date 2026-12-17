@@ -286,6 +286,33 @@ namespace Railine
             g.Toast(g.muted != 0 ? "Müzik kapatıldı" : "Müzik açıldı");
         }
 
+        Game CreateCountryGame(SaveData save, string countryId)
+        {
+            if (string.IsNullOrEmpty(countryId)) countryId = "TR";
+            if (countryId == "TR") return new Game(save);
+            TextAsset catalogAsset = Resources.Load<TextAsset>("Data/Countries");
+            TextAsset cityAsset = Resources.Load<TextAsset>("Data/Countries/" + countryId);
+            if (catalogAsset == null || cityAsset == null)
+            {
+                Debug.LogError("RAILINE ülke verisi bulunamadı: " + countryId);
+                return new Game(null);
+            }
+            try
+            {
+                var catalog = CountryCatalog.Load(catalogAsset);
+                var definition = CountryCatalog.Find(catalog, countryId);
+                var cities = JsonUtility.FromJson<CountryCityFile>(cityAsset.text);
+                if (definition == null || cities == null || cities.cities == null || cities.cities.Length == 0)
+                    throw new Exception("Ülke şehir verisi boş veya geçersiz.");
+                return new Game(save, definition, cities);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError("RAILINE ülke yükleme hatası: " + ex.Message);
+                return new Game(null);
+            }
+        }
+
         void StartNew()
         {
             try { if (File.Exists(SavePath)) File.Delete(SavePath); } catch (Exception) { }
