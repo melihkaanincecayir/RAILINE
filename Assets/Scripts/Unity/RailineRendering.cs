@@ -1196,7 +1196,7 @@ namespace Railine
                     nameStyle.fontStyle = FontStyle.Bold;
                     nameStyle.alignment = TextAnchor.MiddleCenter;
                     nameStyle.normal.textColor = unlocked ? C("#9ee6ba") : new Color(.78f,.85f,.92f,.95f);
-                    string caption = unlocked ? def.name : def.name + " · " + Game.Fmt(CountryUnlockPricing.GetPrice(def.id));
+                    string caption = unlocked ? def.name : Game.Fmt(CountryUnlockPricing.GetPrice(def.id));
                     GUI.Label(new Rect(x - 76f, y + 18f * scale, 152f, 20f), caption, nameStyle);
                 }
             }
