@@ -424,6 +424,19 @@ namespace Railine
             catch (Exception ex) { Debug.LogWarning("RAILINE birleşik profil kaydı yazılamadı: " + ex.Message); }
         }
 
+        void CycleCurrency()
+        {
+            Game.CurrencyCode = Game.CurrencyCode == "TL" ? "EUR" :
+                                Game.CurrencyCode == "EUR" ? "USD" : "TL";
+            SaveProfileSettings();
+            if (g != null)
+            {
+                string label = Game.CurrencyCode == "TL" ? "Türk lirası" :
+                               Game.CurrencyCode == "EUR" ? "Euro" : "ABD doları";
+                g.Toast("Gösterim para birimi: " + label + " · 1 EUR/USD = 50 TL");
+            }
+        }
+
         void SaveProfileSettings()
         {
             try
