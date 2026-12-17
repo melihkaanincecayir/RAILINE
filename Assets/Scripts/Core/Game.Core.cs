@@ -156,10 +156,10 @@ namespace Railine
 
         public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities, CountryBorderDefinition countryBorders)
         {
-            TextAsset globalAsset = Resources.Load<TextAsset>("Data/WorldBorders");
+            UnityEngine.TextAsset globalAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/WorldBorders");
             if (globalAsset != null)
             {
-                var global = JsonUtility.FromJson<WorldBordersFile>(globalAsset.text);
+                var global = UnityEngine.JsonUtility.FromJson<WorldBordersFile>(globalAsset.text);
                 if (global != null && global.countries != null)
                     foreach (var wc in global.countries) if (wc.polygons != null)
                         foreach (var poly in wc.polygons) if (poly != null && poly.points != null && poly.points.Length >= 8)
