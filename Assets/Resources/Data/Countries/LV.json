@@ -1,0 +1,30 @@
+{
+  "countryId": "LV",
+  "countryName": "Letonya",
+  "cities": [
+    {
+      "name": "Riga",
+      "longitude": 24.1052,
+      "latitude": 56.9496,
+      "population": 605000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Daugavpils",
+      "longitude": 26.5167,
+      "latitude": 55.8747,
+      "population": 80000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Liepāja",
+      "longitude": 21.0108,
+      "latitude": 56.5047,
+      "population": 68000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
