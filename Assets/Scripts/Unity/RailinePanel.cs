@@ -606,7 +606,7 @@ namespace Railine
             GUILayout.BeginVertical(GUILayout.Width(panelContentWidth), GUILayout.ExpandWidth(true));
             GUILayout.BeginVertical(sTabBar);
 
-            string currentName = "Şehirler";
+            string currentName = tab == 9 ? "Ülkeler" : "İstasyonlar";
             for (int q = 0; q < TabOrder.Length; q++) if (TabOrder[q] == tab) { currentName = TabNames[q]; break; }
             if (Btn("☰  " + currentName + "   ▾", openDropdown == "panel-tabs" ? sSectionDropOn : sSectionDrop, true, GUILayout.ExpandWidth(true), GUILayout.Height(46)))
                 ToggleDropdown("panel-tabs");
@@ -615,6 +615,8 @@ namespace Railine
             if (openDropdown == "panel-tabs")
             {
                 GUILayout.BeginVertical(sDropBox);
+                if (Btn("Ülkeler", tab == 9 ? sDropOn : sDropItem, true, GUILayout.ExpandWidth(true), GUILayout.Height(34)))
+                    Do(() => { tab = 9; scroll = Vector2.zero; openDropdown = ""; dropdownScroll = Vector2.zero; });
                 for (int q = 0; q < TabOrder.Length; q++)
                 {
                     int tt = TabOrder[q];
@@ -633,6 +635,7 @@ namespace Railine
                     GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true), GUILayout.MaxWidth(panelContentWidth));
                 switch (tab)
                 {
+                    case 9: TabCountries(); break;
                     case 0: TabTrains(); break;
                     case 1: TabCities(); break;
                     case 2: TabRails(); break;
