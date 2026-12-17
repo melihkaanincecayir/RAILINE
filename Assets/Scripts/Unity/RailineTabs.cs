@@ -8,10 +8,55 @@ namespace Railine
 {
     public partial class RailineView
     {
+        // ---- Sekme: Ülkeler ----
+        void TabCountries()
+        {
+            var catalog = GetCountryCatalog();
+            if (catalog == null || catalog.countries == null)
+            {
+                GUILayout.Label("Ülke kataloğu yüklenemedi.", sSmall);
+                return;
+            }
+
+            var owned = catalog.countries
+                .Where(c => c != null && c.playable && IsCountryUnlocked(c.id))
+                .OrderBy(c => c.id == g.CountryId ? 0 : 1)
+                .ThenBy(c => c.name, StringComparer.CurrentCulture)
+                .ToList();
+
+            GUILayout.Label("Açtığın ülkeler · " + owned.Count, sBold);
+            GUILayout.Label("Bir ülke seçtiğinde o ülkenin kendi haritası, istasyonları, trenleri, rayları ve şirket kayıtları açılır.", sSmall);
+            foreach (var country in owned)
+            {
+                bool active = country.id == g.CountryId;
+                GUILayout.BeginVertical(active ? sBox : sItem);
+                GUILayout.BeginHorizontal();
+                GUILayout.Label((active ? "●  " : "○  ") + country.name, sBold);
+                GUILayout.FlexibleSpace();
+                if (active) GUILayout.Label("AKTİF", sSmall);
+                GUILayout.EndHorizontal();
+                GUILayout.Label((country.capital ?? "") + " · " + (country.id ?? ""), sSmall);
+                if (!active && Btn("Bu ülkeye geç  →", sBtn, true, GUILayout.ExpandWidth(true)))
+                {
+                    string id = country.id;
+                    Do(() => OpenCountry(id));
+                }
+                GUILayout.EndVertical();
+            }
+            GUILayout.Space(8);
+            GUILayout.Label("Yeni ülkeler haritada ülke işaretine tıklayıp açıldığında bu listeye eklenir.", sSmall);
+        }
+
         // ---- Sekme: Şehirler ----
         void TabCities()
         {
-            var L = Enumerable.Range(0, g.D.Count).OrderByDescending(i => g.lv[i] > 0 ? 1 : 0).ThenByDescending(i => g.D[i].h ? 1 : 0).ThenBy(i => TrKey(g.D[i].n), StringComparer.Ordinal).ToList();
+            // İstasyonlar sekmesi yalnızca aktif ülkenin şehirlerini listeler.
+            // Açık istasyonlar ve Hub'lar listenin başında tutulur.
+            var L = Enumerable.Range(0, g.D.Count)
+                .Where(i => string.IsNullOrEmpty(g.D[i].countryId) || g.D[i].countryId == g.CountryId)
+                .OrderByDescending(i => g.lv[i] > 0 ? 1 : 0)
+                .ThenByDescending(i => g.D[i].h ? 1 : 0)
+                .ThenBy(i => TrKey(g.D[i].n), StringComparer.Ordinal).ToList();
             foreach (int i in L)
             {
                 var d = g.D[i]; int ii = i;
