@@ -3,44 +3,164 @@
   "countryName": "Macaristan",
   "cities": [
     {
-      "name": "Budapeşte",
-      "longitude": 19.0402,
-      "latitude": 47.4979,
-      "population": 1700000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Debrecen",
-      "longitude": 21.6273,
-      "latitude": 47.5316,
-      "population": 200000,
+      "name": "Veszprém",
+      "longitude": 17.911,
+      "latitude": 47.090997,
+      "population": 62023,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Szeged",
-      "longitude": 20.1414,
-      "latitude": 46.253,
-      "population": 160000,
+      "name": "Zalaegerszeg",
+      "longitude": 16.84,
+      "latitude": 46.844001,
+      "population": 61898,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Miskolc",
-      "longitude": 20.7784,
-      "latitude": 48.1035,
-      "population": 150000,
+      "name": "Tatabánya",
+      "longitude": 18.433,
+      "latitude": 47.549997,
+      "population": 70541,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Szekszárd",
+      "longitude": 18.712999,
+      "latitude": 46.343997,
+      "population": 34174,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Salgótarján",
+      "longitude": 19.826002,
+      "latitude": 48.105,
+      "population": 39640,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Békéscsaba",
+      "longitude": 21.101005,
+      "latitude": 46.672002,
+      "population": 65206,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Eger",
+      "longitude": 20.383003,
+      "latitude": 47.895003,
+      "population": 56647,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Szombathely",
+      "longitude": 16.628742,
+      "latitude": 47.225346,
+      "population": 109518,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kecskemét",
+      "longitude": 19.700027,
+      "latitude": 46.900043,
+      "population": 113895,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Székesfehérvár",
+      "longitude": 18.408065,
+      "latitude": 47.194676,
+      "population": 144319,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nyíregyháza",
+      "longitude": 21.718715,
+      "latitude": 47.965327,
+      "population": 176880,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Pécs",
-      "longitude": 18.228,
-      "latitude": 46.0727,
-      "population": 140000,
+      "longitude": 18.220014,
+      "latitude": 46.080429,
+      "population": 186262,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Győr",
+      "longitude": 17.630024,
+      "latitude": 47.700356,
+      "population": 136081,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kaposvár",
+      "longitude": 17.799988,
+      "latitude": 46.367026,
+      "population": 108528,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vác",
+      "longitude": 19.13324,
+      "latitude": 47.783658,
+      "population": 35293,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Miskolc",
+      "longitude": 20.780013,
+      "latitude": 48.100409,
+      "population": 247757,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Szeged",
+      "longitude": 20.150026,
+      "latitude": 46.250393,
+      "population": 187765,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Debrecen",
+      "longitude": 21.630039,
+      "latitude": 47.53047,
+      "population": 231286,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Szolnok",
+      "longitude": 20.179378,
+      "latitude": 47.186356,
+      "population": 109261,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Budapeşte",
+      "longitude": 19.081375,
+      "latitude": 47.501952,
+      "population": 1679000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
