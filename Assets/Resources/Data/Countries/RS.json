@@ -3,36 +3,60 @@
   "countryName": "Sırbistan",
   "cities": [
     {
-      "name": "Belgrad",
-      "longitude": 20.4489,
-      "latitude": 44.7866,
-      "population": 1400000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Novi Sad",
-      "longitude": 19.8335,
-      "latitude": 45.2671,
-      "population": 300000,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Niş",
-      "longitude": 21.8958,
-      "latitude": 43.3209,
-      "population": 185000,
+      "name": "Subotica",
+      "longitude": 19.680028,
+      "latitude": 46.070016,
+      "population": 100000,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Kragujevac",
-      "longitude": 20.9167,
-      "latitude": 44.0128,
-      "population": 150000,
+      "longitude": 20.920004,
+      "latitude": 44.01996,
+      "population": 171197,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Zrenjanin",
+      "longitude": 20.399468,
+      "latitude": 45.378637,
+      "population": 64053,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Čačak",
+      "longitude": 20.330118,
+      "latitude": 43.889736,
+      "population": 170000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Niş",
+      "longitude": 21.899996,
+      "latitude": 43.330416,
+      "population": 250000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novi Sad",
+      "longitude": 19.849941,
+      "latitude": 45.250376,
+      "population": 225457,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Belgrad",
+      "longitude": 20.466045,
+      "latitude": 44.820591,
+      "population": 1099000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
