@@ -622,9 +622,13 @@ namespace Railine
         }
         void ZoomAt(double f, float x, float y)
         {
+            // Zoom odağı imlecin bulunduğu coğrafi nokta olarak korunur.
+            // En düşük zoom seviyesine gelince Fit() çağırmak kamerayı başlangıç
+            // ülkesine geri ışınlıyordu; burada yalnızca ölçeği sınırla, konumu koru.
             double n = Math.Max(k0, Math.Min(k0 * 8, k * f));
-            ox = x - (x - ox) * n / k; oy = y - (y - oy) * n / k; k = n;
-            if (Math.Abs(k - k0) < 1e-9) Fit();
+            ox = x - (x - ox) * n / k;
+            oy = y - (y - oy) * n / k;
+            k = n;
         }
 
         // ---- Renk ----
