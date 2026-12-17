@@ -14,7 +14,7 @@ namespace Railine
         public string col;              // null = varsayılan
         public double rev, t0;
         public double bs = -1, be = -1; // inşaat başlangıç/bitiş (oyun dakikası)
-        public bool done, el;
+        public bool done, el, seaCrossing;
         public double eb = -1, ee = -1; // elektrifikasyon başlangıç/bitiş
         public bool HasEE { get { return ee >= 0; } }
     }
@@ -72,7 +72,7 @@ namespace Railine
 
     // ---- Kayıt ----
     [Serializable]
-    public class SEdge { public int a, b, kl, el, done; public string col; public double bs, be, eb, ee; public double[] pts; }
+    public class SEdge { public int a, b, kl, el, done; public bool seaCrossing; public string col; public double bs, be, eb, ee; public double[] pts; }
 
     [Serializable]
     public class STrain
