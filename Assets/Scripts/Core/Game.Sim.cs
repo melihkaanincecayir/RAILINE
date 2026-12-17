@@ -386,29 +386,46 @@ namespace Railine
         T Pick<T>(IList<T> a) { return a[(int)(rng.NextDouble() * a.Count)]; }
         public void RandEv()
         {
-            var dn = E.Where(e => e.done).ToList(); var U = Enumerable.Range(0, D.Count).Where(i => lv[i] > 0).ToList();
-            var W = new[] { new { k = "grev", v = 1.0 }, new { k = "sinyal", v = 2.0 }, new { k = "heyelan", v = 1.5 }, new { k = "ariza", v = 2.0 }, new { k = "elektrik", v = 1.5 }, new { k = "sicak", v = 1.0 }, new { k = "festival", v = 1.5 } };
-            double r = rng.NextDouble() * 10.5; string t = "grev";
+            var dn = E.Where(e => e.done).ToList();
+            var U = Enumerable.Range(0, D.Count).Where(i => lv[i] > 0 &&
+                (string.IsNullOrEmpty(D[i].countryId) ? CountryId == "TR" : D[i].countryId == CountryId)).ToList();
+            double strikeWeight = 1.0, signalWeight = 2.0, terrainWeight = 1.5, repairWeight = 2.0, powerWeight = 1.5, climateWeight = 1.0, festivalWeight = 1.5;
+            if (new[] { "NO", "SE", "FI", "IS", "CA", "RU", "CH", "AT" }.Contains(CountryId)) { climateWeight = 2.0; terrainWeight = 1.8; }
+            if (new[] { "ES", "IT", "GR", "TR", "PT", "EG", "SA", "AE", "IN", "AU" }.Contains(CountryId)) { climateWeight = 1.8; powerWeight = 2.0; }
+            if (new[] { "DE", "FR", "NL", "BE", "JP", "KR", "GB" }.Contains(CountryId)) { signalWeight = 2.4; repairWeight = 2.2; festivalWeight = 1.8; }
+            var W = new[] {
+                new { k = "grev", v = strikeWeight }, new { k = "sinyal", v = signalWeight },
+                new { k = "heyelan", v = terrainWeight }, new { k = "ariza", v = repairWeight },
+                new { k = "elektrik", v = powerWeight }, new { k = "sicak", v = climateWeight },
+                new { k = "festival", v = festivalWeight }
+            };
+            double totalWeight = W.Sum(x => x.v);
+            double r = rng.NextDouble() * totalWeight; string t = "grev";
             foreach (var kv in W) { r -= kv.v; if (r <= 0) { t = kv.k; break; } }
-            if (t == "grev") AddEv("grev", "Grev! Tüm trenler yarım gün durdu", 720);
-            else if (t == "sinyal" && dn.Count > 0) { var e = Pick(dn); AddEv("sinyal", "Sinyal arızası: " + D[e.a].n + " – " + D[e.b].n + " hattı 8 saat kapalı", 480, Ek(e.a, e.b)); }
-            else if (t == "heyelan" && dn.Count > 0) { var e = Pick(dn); AddEv("heyelan", "Heyelan: " + D[e.a].n + " – " + D[e.b].n + " hattı 1,5 gün kapalı", 2160, Ek(e.a, e.b)); }
-            else if (t == "ariza" && trains.Count > 0) { var tr = Pick(trains); tr.broken = Gm() + 480; AddEv("ariza", tr.name + " arızalandı: 8 saat durdu", 480, null, null, tr); }
-            else if (t == "elektrik" && U.Count > 0) { int c = Pick(U); AddEv("elektrik", D[c].n + " istasyonunda elektrik kesintisi (12 saat)", 720, null, new[] { c }); }
-            else if (t == "sicak") AddEv("sicak", "Aşırı sıcak ve fırtına: tüm trenler yavaş (1 gün)", 1440);
-            else if (t == "festival" && U.Count > 0) { int c = Pick(U); AddEv("festival", D[c].n + "’da festival: yolcu 2,5 kat (2 gün)", 2880, null, new[] { c }); }
+            string countryLabel = string.IsNullOrEmpty(CountryName) ? CountryId : CountryName;
+            if (t == "grev") AddEv("grev", countryLabel + " demiryollarında personel grevi: seferler yarım gün durdu", 720);
+            else if (t == "sinyal" && dn.Count > 0) { var edge = Pick(dn); AddEv("sinyal", countryLabel + " sinyalizasyon arızası: " + D[edge.a].n + " – " + D[edge.b].n + " hattı 8 saat kapalı", 480, Ek(edge.a, edge.b)); }
+            else if (t == "heyelan" && dn.Count > 0) { var edge = Pick(dn); string terrain = new[] { "NO", "CH", "AT", "JP", "TR", "IN" }.Contains(CountryId) ? "Dağ geçidinde heyelan" : "Şiddetli yağış ve zemin kayması"; AddEv("heyelan", terrain + ": " + D[edge.a].n + " – " + D[edge.b].n + " hattı 1,5 gün kapalı", 2160, Ek(edge.a, edge.b)); }
+            else if (t == "ariza" && trains.Count > 0) { var tr = Pick(trains); tr.broken = Gm() + 480; AddEv("ariza", countryLabel + " seferinde " + tr.name + " teknik arıza nedeniyle 8 saat durdu", 480, null, null, tr); }
+            else if (t == "elektrik" && U.Count > 0) { int city = Pick(U); AddEv("elektrik", D[city].n + " istasyonunda bölgesel elektrik kesintisi (12 saat)", 720, null, new[] { city }); }
+            else if (t == "sicak") { string climate = new[] { "NO", "SE", "FI", "IS", "CA", "RU" }.Contains(CountryId) ? "Aşırı soğuk ve buzlanma" : "Sıcak hava dalgası"; AddEv("sicak", climate + ": " + countryLabel + " genelinde trenler yavaşladı (1 gün)", 1440); }
+            else if (t == "festival" && U.Count > 0) { int city = Pick(U); string festival = CountryId == "DE" ? "Bölgesel halk festivali" : CountryId == "JP" ? "Matsuri" : CountryId == "IN" ? "Renk festivali" : CountryId == "BR" ? "Karnaval" : "Kültür ve şehir festivali"; AddEv("festival", D[city].n + " şehrinde " + festival + ": yolcu talebi 2,5 kat arttı (2 gün)", 2880, null, new[] { city }); }
         }
 
         void Daily()
         {
             var d = Gdt(); int mo = d.Month - 1, dy = d.Day;
             EV = EV.Where(e => e.until > Gm()).ToList();
-            if (mo == 3 && dy == 10) AddEv("bayram", "Ramazan Bayramı: yolcu yoğunluğu 2 kat!", 4 * 1440);
-            if (mo == 5 && dy == 17) AddEv("bayram", "Kurban Bayramı: yolcu yoğunluğu 2 kat!", 4 * 1440);
-            if ((mo >= 11 || mo <= 1) && !Has("kar") && rng.NextDouble() < .06) AddEv("kar", "Doğu’da kar fırtınası: oradaki trenler yavaşladı", 2 * 1440);
+            if (CountryId == "TR" && mo == 3 && dy == 10) AddEv("bayram", "Ramazan Bayramı: yolcu yoğunluğu 2 kat!", 4 * 1440);
+            if (CountryId == "TR" && mo == 5 && dy == 17) AddEv("bayram", "Kurban Bayramı: yolcu yoğunluğu 2 kat!", 4 * 1440);
+            if (CountryId == "DE" && mo == 9 && dy == 1) AddEv("bayram", "Oktoberfest dönemi: şehirler arası yolcu talebi 2 kat!", 4 * 1440);
+            if (CountryId == "JP" && mo == 3 && dy == 20) AddEv("bayram", "Sakura sezonu: turistik yolcu talebi 2 kat!", 4 * 1440);
+            if (CountryId == "IN" && mo == 9 && dy == 1) AddEv("bayram", "Diwali dönemi: yolcu yoğunluğu 2 kat!", 4 * 1440);
+            if ((mo >= 11 || mo <= 1) && !Has("kar") && rng.NextDouble() < (new[] { "NO", "SE", "FI", "IS", "CA", "RU", "CH", "AT", "DE", "PL" }.Contains(CountryId) ? .12 : .035))
+                AddEv("kar", CountryName + " demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı", 2 * 1440);
             if (rng.NextDouble() < .1 && EV.Count(e => RND.Contains(e.t)) < 2) RandEv();
-            if (mo == 5 && dy == 1) Toast("Yaz sezonu: Antalya, Muğla ve Kapadokya’da turist akını!");
-            if (mo == 11 && dy == 1) Toast("Kış geldi: Doğu Anadolu’da yolcu azalıyor");
+            if (mo == 5 && dy == 1) Toast(CountryName + " yaz sezonu başladı: turistik hatlarda yolcu artışı!");
+            if (mo == 11 && dy == 1) Toast(CountryName + " kış sezonuna giriyor: hava koşullarını takip et.");
             GenReq(); GenQuests();
         }
 
