@@ -1077,14 +1077,23 @@ namespace Railine
                 lockStyle.normal.textColor = Color.white;
                 lockStyle.alignment = TextAnchor.MiddleCenter;
                 lockStyle.padding = new RectOffset(0,0,0,0);
-                GUI.Box(badge, "🔒", lockStyle);
-                if (MapScale > k0 * 1.5f)
+                bool unlocked = IsCountryUnlocked(def.id);
+                string marker = unlocked ? "✓" : "🔒";
+                lockStyle.normal.textColor = unlocked ? C("#8ee0b0") : Color.white;
+                lockStyle.hover.textColor = Color.white;
+                if (GUI.Button(badge, marker, lockStyle))
+                {
+                    if (unlocked) OpenCountry(def.id);
+                    else UnlockCountryFromMap(def.id);
+                }
+                if (MapScale > k0 * 1.15f)
                 {
                     var nameStyle = new GUIStyle(GUI.skin.label);
                     nameStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * scale), 8, 12);
                     nameStyle.alignment = TextAnchor.MiddleCenter;
-                    nameStyle.normal.textColor = new Color(.78f,.85f,.92f,.9f);
-                    GUI.Label(new Rect(x - 55f, y + 17f * scale, 110f, 16f), def.name + " · ₺25.000", nameStyle);
+                    nameStyle.normal.textColor = unlocked ? C("#9ee6ba") : new Color(.78f,.85f,.92f,.9f);
+                    string caption = unlocked ? def.name + " · AÇIK" : def.name + " · " + Game.Fmt(CountryUnlockPrice);
+                    GUI.Label(new Rect(x - 70f, y + 17f * scale, 140f, 18f), caption, nameStyle);
                 }
             }
         }
