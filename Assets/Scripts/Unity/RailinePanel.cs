@@ -382,7 +382,9 @@ namespace Railine
             string[] lab = { L("hud.balance"), L("hud.net_income"), L("hud.passengers"), L("hud.trains"), L("hud.connected_cities"), L("hud.time_date") };
             string balanceText = Game.Fmt(g.money);
             balanceText = balanceText.Replace("TL ", "").Replace("USD ", "").Replace("EUR ", "") + " " + Game.CurrencyCode;
-            string[] val = { balanceText, Game.Fmt(g.NetPerSec()), Game.N0(g.delivered), g.trains.Count.ToString(), g.lv.Count(v => v > 0) + " / " + g.D.Count, g.ClockStr() };
+            string netIncomeText = Game.Fmt(g.NetPerSec());
+            netIncomeText = netIncomeText.Replace("TL ", "").Replace("USD ", "").Replace("EUR ", "") + " " + Game.CurrencyCode;
+            string[] val = { balanceText, netIncomeText, Game.N0(g.delivered), g.trains.Count.ToString(), g.lv.Count(v => v > 0) + " / " + g.D.Count, g.ClockStr() };
             const float gap = 10f, rowH = 72f;
             float clkW = Mathf.Max(210f, (hudR.width - 5 * gap) / 6f), oW = (hudR.width - clkW - 5 * gap) / 5f, colW3 = (hudR.width - 2 * gap) / 3f, x = hudR.x;
             for (int i = 0; i < 6; i++)
