@@ -3,36 +3,124 @@
   "countryName": "İrlanda",
   "cities": [
     {
-      "name": "Dublin",
-      "longitude": -6.2603,
-      "latitude": 53.3498,
-      "population": 590000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Cork",
-      "longitude": -8.4756,
-      "latitude": 51.8985,
-      "population": 225000,
+      "name": "Ros Comain",
+      "longitude": -8.183333,
+      "latitude": 53.633333,
+      "population": 4860,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Limerick",
-      "longitude": -8.6267,
-      "latitude": 52.6638,
-      "population": 105000,
+      "name": "Muineachan",
+      "longitude": -6.966667,
+      "latitude": 54.25,
+      "population": 5937,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shannon",
+      "longitude": -8.864147,
+      "latitude": 52.703849,
+      "population": 8781,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Waterford",
+      "longitude": -7.111928,
+      "latitude": 52.258295,
+      "population": 49275,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tralee",
+      "longitude": -9.716653,
+      "latitude": 52.266692,
+      "population": 26384,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Donegal",
+      "longitude": -8.116673,
+      "latitude": 54.650009,
+      "population": 2513,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Drogheda",
+      "longitude": -6.350462,
+      "latitude": 53.708887,
+      "population": 36533,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dundalk",
+      "longitude": -6.395592,
+      "latitude": 53.999796,
+      "population": 38884,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Galway",
-      "longitude": -9.0568,
-      "latitude": 53.2707,
-      "population": 85000,
+      "longitude": -9.048812,
+      "latitude": 53.272393,
+      "population": 75594,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Kilkenny",
+      "longitude": -7.252255,
+      "latitude": 52.65455,
+      "population": 21589,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Killarney",
+      "longitude": -9.516665,
+      "latitude": 52.0504,
+      "population": 11902,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sligo",
+      "longitude": -8.483317,
+      "latitude": 54.267061,
+      "population": 20228,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cork",
+      "longitude": -8.46511,
+      "latitude": 51.892838,
+      "population": 188907,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Limerick",
+      "longitude": -8.62305,
+      "latitude": 52.664704,
+      "population": 90054,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dublin",
+      "longitude": -6.25698,
+      "latitude": 53.346731,
+      "population": 1059000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
