@@ -3,28 +3,60 @@
   "countryName": "Gürcistan",
   "cities": [
     {
-      "name": "Tiflis",
-      "longitude": 44.8271,
-      "latitude": 41.7151,
-      "population": 1200000,
-      "hub": true,
-      "startingCity": true
+      "name": "Kutaisi",
+      "longitude": 42.729991,
+      "latitude": 42.249991,
+      "population": 183945,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tskhinvali",
+      "longitude": 43.975031,
+      "latitude": 42.232498,
+      "population": 38502,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Poti",
+      "longitude": 41.671606,
+      "latitude": 42.155656,
+      "population": 47149,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rustavi",
+      "longitude": 45.050004,
+      "latitude": 41.570368,
+      "population": 157063,
+      "hub": false,
+      "startingCity": false
     },
     {
       "name": "Batum",
-      "longitude": 41.6367,
-      "latitude": 41.6168,
-      "population": 170000,
+      "longitude": 41.630007,
+      "latitude": 41.600005,
+      "population": 155542,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Kutaisi",
-      "longitude": 42.6946,
-      "latitude": 42.2679,
-      "population": 135000,
+      "name": "Sukhumi",
+      "longitude": 41.020018,
+      "latitude": 43.020021,
+      "population": 81546,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Tiflis",
+      "longitude": 44.78885,
+      "latitude": 41.726956,
+      "population": 1100000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
