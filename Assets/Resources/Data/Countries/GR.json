@@ -1,0 +1,46 @@
+{
+  "countryId": "GR",
+  "countryName": "Yunanistan",
+  "cities": [
+    {
+      "name": "Atina",
+      "longitude": 23.7275,
+      "latitude": 37.9838,
+      "population": 3150000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Selanik",
+      "longitude": 22.9444,
+      "latitude": 40.6401,
+      "population": 315000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Patras",
+      "longitude": 21.7346,
+      "latitude": 38.2466,
+      "population": 215000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Larisa",
+      "longitude": 22.4191,
+      "latitude": 39.639,
+      "population": 145000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Volos",
+      "longitude": 22.942,
+      "latitude": 39.3622,
+      "population": 140000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
