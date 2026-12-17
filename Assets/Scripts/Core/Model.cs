@@ -84,7 +84,8 @@ namespace Railine
     [Serializable]
     public class SaveData
     {
-        public double m, d, gt, ftons, tourists;\n        public string countryId;
+        public double m, d, gt, ftons, tourists;
+        public string countryId;
         public int[] lv; public int tu, mu;
         public SEdge[] E; public Stats st;
         public string[] ach; public Quest[] q;
