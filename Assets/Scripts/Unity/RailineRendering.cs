@@ -1022,28 +1022,7 @@ namespace Railine
                     if (mapR.Contains(new Vector2(cx, cy))) DrawLabel(largest.countryName, cx, cy, 3, .9f);
                 }
             }
-            // Komşu ülkelerin şehirleri yalnızca haritaya yaklaşınca görünür; başlangıç görünümünü kalabalıklaştırmaz.
-            if (MapScale > 1.25f && g.WorldMapCities != null)
-            {
-                foreach (var city in g.WorldMapCities)
-                {
-                    if (!IsCountryUnlocked(city.countryId)) continue;
-                    float cx = sx(city.point.X), cy = sy(city.point.Y);
-                    if (!mapR.Contains(new Vector2(cx, cy))) continue;
-                    float cr = Mathf.Clamp(2.2f * MapScale, 2f, 4f);
-                    var dotStyle = new GUIStyle(GUI.skin.label);
-                    dotStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * MapScale), 9, 15);
-                    dotStyle.normal.textColor = dark ? C("#91a7b8") : C("#637789");
-                    GUI.Label(new Rect(cx - cr, cy - cr - 2, cr * 2 + 2, cr * 2 + 4), "•", dotStyle);
-                    if (MapScale > 1.8f)
-                    {
-                        lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt(9f * MapScale), 8, 13);
-                        lblS.fontStyle = FontStyle.Normal;
-                        lblS.normal.textColor = dark ? C("#aab9c7") : C("#34495b");
-                        GUI.Label(new Rect(cx + cr + 2, cy - 8, 100, 16), city.cityName, lblS);
-                    }
-                }
-            }
+            // Dünya şehirleri, satın alınmış ülke şehir düğümleri üzerinden çizilir.
             var pl = new List<float[]>();
             float z = MapScale;
             for (int i = 0; i < D.Count; i++)
