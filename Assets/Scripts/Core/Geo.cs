@@ -1,6 +1,7 @@
 // RAILINE coğrafya katmanı: JS'teki PJ, inPoly, landMask, aStar, landPath, waterKm birebir karşılığı.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Railine
 {
