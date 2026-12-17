@@ -1,0 +1,14 @@
+{
+  "countryId": "MK",
+  "countryName": "Kuzey Makedonya",
+  "cities": [
+    {
+      "name": "Üsküp",
+      "longitude": 21.4254,
+      "latitude": 41.9981,
+      "population": 300000,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
