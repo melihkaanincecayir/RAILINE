@@ -603,7 +603,7 @@ namespace Railine
                     PlayerPrefs.SetString("railine-selected-country-v1", selectedCountryId);
                     choosingCountry = false;
                     newConfirm = false;
-                    StartNew();
+                    StartNew(selectedCountryId);
                     gameStarted = true;
                 });
         }
