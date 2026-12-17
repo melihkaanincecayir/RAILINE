@@ -8,6 +8,8 @@ namespace Railine
 {
     public partial class RailineView
     {
+        string L(string key) { return Localization.Get(key); }
+
         // ---- Stil (HTML'deki CSS değişkenleri: --bg --ink --mut --card --line --acc --gold) ----
         GUIStyle sBox, sItem, sBtn, sBtnOn, sGhost, sGhostOn, sDanger, sSmall, sBold, sTab, sTabOn, sHud, sHudBig, sPanel, sTitle, sTutBox, sToast;
         GUIStyle sCard14, sCard18, sIb, sTb, sTbOn, sTabBar, sReset, sPillAcc, sPillDark, sPillRed, sBrand, sMapFrame, sMapFrameRm, sHudSmall, sHudVal, sHudGold, sHudClock, sTutTitle, sTutText, sToggle, sMenuBrand, sMenuSub, sMenuFoot, sSetTitle, sDrop, sDropOn, sDropItem, sDropBox, sSectionDrop, sSectionDropOn;
@@ -294,7 +296,7 @@ namespace Railine
             GUILayout.Label(label, sSmall);
             string key = "list:" + label;
             int pos = list != null ? list.IndexOf(cur) : -1;
-            string value = list != null && pos >= 0 ? nm(cur) : "Seçiniz";
+            string value = list != null && pos >= 0 ? nm(cur) : L("common.select");
             if (Btn(value + "   ▾", openDropdown == key ? sDropOn : sDrop, list != null && list.Count > 0,
                 GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
                 GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
@@ -330,16 +332,16 @@ namespace Railine
 
         string TrainNameField(string controlName, string value, int maxLength)
         {
-            GUILayout.Label("Tren adı", sSmall);
+            GUILayout.Label(L("common.train_name"), sSmall);
             GUILayout.BeginVertical(sNameCard);
             GUILayout.BeginHorizontal();
-            GUILayout.Label("ADI", sNameIcon, GUILayout.Width(42f), GUILayout.Height(42f));
+            GUILayout.Label(L("common.name"), sNameIcon, GUILayout.Width(42f), GUILayout.Height(42f));
             GUI.SetNextControlName(controlName);
             value = GUILayout.TextField(value ?? "", maxLength, sNameField,
                 GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
                 GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 86f)));
             GUILayout.EndHorizontal();
-            GUILayout.Label("Bu alana trenine özel bir isim verebilirsin. Boş bırakılırsa otomatik adlandırılır.", sNameHint);
+            GUILayout.Label(L("common.train_name_hint"), sNameHint);
             GUILayout.EndVertical();
             return CleanName(value);
         }
@@ -360,7 +362,7 @@ namespace Railine
             GUILayout.BeginHorizontal();
             GUI.SetNextControlName("railine-schedule-time");
             timeStr = GUILayout.TextField(timeStr, 5, GUILayout.Width(70));
-            int mm; if (Btn("Saat ekle", sGhost)) { if (ParseTime(timeStr, out mm)) { int m2 = mm; Do(() => add(m2)); } else Do(() => g.Toast("Saat 08:00 biçiminde yazılmalı")); }
+            int mm; if (Btn(L("common.add_time"), sGhost)) { if (ParseTime(timeStr, out mm)) { int m2 = mm; Do(() => add(m2)); } else Do(() => g.Toast(L("common.invalid_time"))); }
             GUILayout.EndHorizontal();
         }
         string CleanName(string s) { return (s ?? "").Replace("<", "").Replace(">", "").Replace("\"", "").Replace("&", ""); }
@@ -370,14 +372,14 @@ namespace Railine
         {
             GUI.Label(new Rect(hdrR.x, hdrR.y, 220, hdrR.height), "RAILINE", sBrand);
             GUILayout.BeginArea(hdrR); GUILayout.BeginHorizontal(); GUILayout.FlexibleSpace();
-            if (Btn(g.paused ? "DEVAM ET" : "DURAKLAT", sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
-            if (Btn("HIZ  " + g.speed + "x", sIb, true, GUILayout.Height(34))) Do(() => CycleGameSpeed());
-            if (Btn(g.muted != 0 ? "MÜZİK KAPALI" : "MÜZİK AÇIK", sIb, true, GUILayout.Height(34))) Do(() => ToggleMusic());
-            if (Btn("PARA: " + Game.CurrencyCode, sIb, true, GUILayout.Height(34), GUILayout.Width(104))) Do(() => CycleCurrency());
-            if (Btn("MENÜ", sIb, true, GUILayout.Height(34), GUILayout.Width(84))) Do(() => OpenGameMenu());
+            if (Btn(g.paused ? L("hud.resume") : L("hud.pause"), sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
+            if (Btn(L("hud.speed") + "  " + g.speed + "x", sIb, true, GUILayout.Height(34))) Do(() => CycleGameSpeed());
+            if (Btn(g.muted != 0 ? L("hud.music_off") : L("hud.music_on"), sIb, true, GUILayout.Height(34))) Do(() => ToggleMusic());
+            if (Btn(L("hud.currency") + ": " + Game.CurrencyCode, sIb, true, GUILayout.Height(34), GUILayout.Width(104))) Do(() => CycleCurrency());
+            if (Btn(L("hud.menu"), sIb, true, GUILayout.Height(34), GUILayout.Width(84))) Do(() => OpenGameMenu());
             GUILayout.EndHorizontal(); GUILayout.EndArea();
 
-            string[] lab = { "Bakiye", "Net kazanç / sn", "Taşınan yolcu", "Tren", "Bağlı il", "Saat · tarih" };
+            string[] lab = { L("hud.balance"), L("hud.net_income"), L("hud.passengers"), L("hud.trains"), L("hud.connected_cities"), L("hud.time_date") };
             string[] val = { Game.Fmt(g.money), Game.Fmt(g.NetPerSec()), Game.N0(g.delivered), g.trains.Count.ToString(), g.lv.Count(v => v > 0) + " / " + g.D.Count, g.ClockStr() };
             const float gap = 10f, rowH = 72f;
             float clkW = Mathf.Max(210f, (hudR.width - 5 * gap) / 6f), oW = (hudR.width - clkW - 5 * gap) / 5f, colW3 = (hudR.width - 2 * gap) / 3f, x = hudR.x;
@@ -473,18 +475,18 @@ namespace Railine
 
             bool oldEnabled = GUI.enabled;
             GUI.enabled = oldEnabled && g.tu > 0;
-            if (GUI.Button(prevRect, "← Önceki", sGhost))
+            if (GUI.Button(prevRect, L("tutorial.previous"), sGhost))
                 Do(() => { g.tu = Mathf.Max(0, g.tu - 1); g.NeedSave = true; tutorialScroll = Vector2.zero; });
             GUI.enabled = oldEnabled;
 
-            if (GUI.Button(nextRect, g.tu == steps.Length - 1 ? "Bitir ✓" : "Sonraki →", sBtn))
+            if (GUI.Button(nextRect, g.tu == steps.Length - 1 ? L("tutorial.finish") : L("tutorial.next"), sBtn))
                 Do(() =>
                 {
                     g.tu = g.tu >= g.TS().Length - 1 ? g.TS().Length : g.tu + 1;
                     g.NeedSave = true;
                     tutorialScroll = Vector2.zero;
                 });
-            if (GUI.Button(skipBottom, "Eğitimi atla", sGhost))
+            if (GUI.Button(skipBottom, L("tutorial.skip"), sGhost))
                 Do(() => { g.tu = g.TS().Length; g.NeedSave = true; tutorialScroll = Vector2.zero; });
         }
 
@@ -493,20 +495,20 @@ namespace Railine
             GUILayout.BeginArea(tbR); GUILayout.BeginHorizontal();
             if (Btn("+", sTb, true, GUILayout.Width(38), GUILayout.Height(36))) Do(() => ZoomAt(1.5, mapR.center.x, mapR.center.y));
             if (Btn("-", sTb, true, GUILayout.Width(38), GUILayout.Height(36))) Do(() => ZoomAt(1 / 1.5, mapR.center.x, mapR.center.y));
-            if (Btn("⌂ Sığdır", sTb, true, GUILayout.Height(36))) Do(() => Fit());
-            if (Btn("Yoğunluk", demandHeatmap ? sTbOn : sTb, true, GUILayout.Height(36), GUILayout.Width(100)))
+            if (Btn(L("map.fit"), sTb, true, GUILayout.Height(36))) Do(() => Fit());
+            if (Btn(L("map.heatmap"), demandHeatmap ? sTbOn : sTb, true, GUILayout.Height(36), GUILayout.Width(100)))
                 Do(() =>
                 {
                     demandHeatmap = !demandHeatmap;
                     demandHeatmapRefreshAt = -1f;
                     if (!demandHeatmap) { edgePassengerDemand = null; demandHeatmapMax = 0; }
                 });
-            if (Btn("Ray çiz: " + (dm ? "Açık" : "Kapalı"), dm ? sTbOn : sTb, true, GUILayout.Height(36))) Do(() => SetDm(!dm));
-            if (dm && Btn("✕ İptal", sDanger, true, GUILayout.Height(36))) Do(() => SetDm(false));
+            if (Btn(L("map.draw_rail") + ": " + (dm ? L("map.on") : L("map.off")), dm ? sTbOn : sTb, true, GUILayout.Height(36))) Do(() => SetDm(!dm));
+            if (dm && Btn(L("map.cancel"), sDanger, true, GUILayout.Height(36))) Do(() => SetDm(false));
             if (dm)
             {
-                string[] bn = { "Normal", "Hızlı tren", "Maglev" };
-                if (Btn("Hat türü: " + bn[Mathf.Clamp(g.bt, 0, 2)] + "   ▾", openDropdown == "rail-type" ? sTbOn : sTb, true, GUILayout.Height(36)))
+                string[] bn = { L("rail.normal"), L("rail.high_speed"), L("rail.maglev") };
+                if (Btn(L("map.rail_type") + ": " + bn[Mathf.Clamp(g.bt, 0, 2)] + "   ▾", openDropdown == "rail-type" ? sTbOn : sTb, true, GUILayout.Height(36)))
                     ToggleDropdown("rail-type");
                 if (g.bt == 0) for (int q = 0; q < Game.RCc.Length; q++) { int qq = q; var col = Game.RCc[q] == null ? Color.gray : C(Game.RCc[q]); if (GUILayout.Button(new GUIContent("", Game.RCn[q]), SwatchS(col, g.rcIdx == q), GUILayout.Width(26), GUILayout.Height(26))) Do(() => g.rcIdx = qq); }
             }
@@ -515,7 +517,7 @@ namespace Railine
             // Hat türü de tıklanınca aşağı doğru açılan menü olarak görünür.
             if (dm && openDropdown == "rail-type")
             {
-                string[] bn = { "Normal", "Hızlı tren", "Maglev" };
+                string[] bn = { L("rail.normal"), L("rail.high_speed"), L("rail.maglev") };
                 float w = 190f, h = 3 * 38f + 10f;
                 float x = Mathf.Clamp(tbR.xMax - w, tbR.x, tbR.xMax - w);
                 Rect popup = new Rect(x, tbR.yMax + 4f, w, h);
@@ -853,11 +855,15 @@ namespace Railine
                 GUI.Label(new Rect(sx, sy, sww, 18f), T[6],
                     LabelS(13, C("#b8c8d9"), FontStyle.Normal, TextAnchor.UpperLeft, false));
                 sy += 24f;
-                float hw = (sww - 8f) / 2f;
-                if (MBtn(new Rect(sx, sy, hw, 42f), "English", menuLang == "en"))
-                    Do(() => { menuLang = "en"; PlayerPrefs.SetString("railine-menu-language-v1", "en"); SaveProfileSettings(); });
-                if (MBtn(new Rect(sx + hw + 8f, sy, hw, 42f), "Türkçe", menuLang == "tr"))
-                    Do(() => { menuLang = "tr"; PlayerPrefs.SetString("railine-menu-language-v1", "tr"); SaveProfileSettings(); });
+                int languageCount = Localization.AvailableLanguages.Count;
+                float hw = languageCount > 0 ? (sww - 8f) / languageCount : sww;
+                for (int languageIndex = 0; languageIndex < languageCount; languageIndex++)
+                {
+                    LocalizationLanguage languageOption = Localization.AvailableLanguages[languageIndex];
+                    if (MBtn(new Rect(sx + languageIndex * (hw + 8f), sy, hw, 42f),
+                        languageOption.displayName, menuLang == languageOption.code))
+                        Do(() => SetLanguage(languageOption.code));
+                }
                 sy += 56f;
                 bool dk = GUI.Toggle(new Rect(sx, sy, sww, 26f), dark, T[9], sToggle);
                 if (dk != dark) { dark = dk; PlayerPrefs.SetInt("railine-dark", dk ? 1 : 0); SaveProfileSettings(); }
@@ -881,46 +887,27 @@ namespace Railine
 
                 float px = cc.x + 28f, pw = cc.width - 56f;
                 GUI.Label(new Rect(px, cc.y + 22f, pw, 32f),
-                    menuLang == "tr" ? "Kontroller" : "Controls", sSetTitle);
+                    L("controls.title"), sSetTitle);
                 GUI.Label(new Rect(px, cc.y + 58f, pw, 24f),
-                    menuLang == "tr"
-                        ? "Klavye kısayolları ve fare hareketleri"
-                        : "Keyboard shortcuts and mouse actions",
+                    L("controls.subtitle"),
                     LabelS(13, C("#b8c8d9"), FontStyle.Normal, TextAnchor.UpperLeft, false));
 
-                string[][] rows = menuLang == "tr"
-                    ? new[]
-                    {
-                        new[]{"W A S D  /  ↑ ↓ ← →", "Haritayı yukarı, aşağı, sağa ve sola kaydır."},
-                        new[]{"Sol fare tuşu + sürükle", "Haritayı fareyle tutup kaydır."},
-                        new[]{"Fare tekerleği", "İmlecin bulunduğu noktaya yakınlaş veya uzaklaş."},
-                        new[]{"+  /  =", "Haritaya yakınlaş."},
-                        new[]{"-", "Haritadan uzaklaş."},
-                        new[]{"0", "Haritayı ekrana sığdır."},
-                        new[]{"R", "Ray çizme modunu aç veya kapat."},
-                        new[]{"Y", "Yolcu yoğunluğu haritasını aç veya kapat."},
-                        new[]{"Esc", "Ray modu açıksa çizimi iptal eder; kapalıysa sağ üstteki ☰ menüsünü açar."},
-                        new[]{"Space", "Oyunu duraklat veya devam ettir."},
-                        new[]{"1  /  2  /  3  /  4", "Oyun hızını 1× / 2× / 4× / 8× olarak ayarla."},
-                        new[]{"M", "Arka plan müziğini aç veya kapat. Ses efektleri açık kalır."},
-                        new[]{"Şehre sol tık", "Şehri seç; ray modunda ilk ve ikinci şehri sırayla belirle."}
-                    }
-                    : new[]
-                    {
-                        new[]{"W A S D  /  ↑ ↓ ← →", "Pan the map up, down, left, and right."},
-                        new[]{"Left mouse + drag", "Grab the map and move it."},
-                        new[]{"Mouse wheel", "Zoom toward or away from the pointer."},
-                        new[]{"+  /  =", "Zoom in."},
-                        new[]{"-", "Zoom out."},
-                        new[]{"0", "Fit the whole map on screen."},
-                        new[]{"R", "Toggle rail drawing mode."},
-                        new[]{"Y", "Toggle the passenger demand heatmap."},
-                        new[]{"Esc", "Cancels rail drawing mode; otherwise opens the top-right menu."},
-                        new[]{"Space", "Pause or resume the simulation."},
-                        new[]{"1  /  2  /  3  /  4", "Set game speed to 1× / 2× / 4× / 8×."},
-                        new[]{"M", "Toggle background music. Sound effects remain on."},
-                        new[]{"Left-click a city", "Select a city; in rail mode choose the first and second city."}
-                    };
+                string[][] rows =
+                {
+                    new[]{"W A S D  /  ↑ ↓ ← →", L("controls.pan")},
+                    new[]{L("controls.left_drag"), L("controls.drag")},
+                    new[]{L("controls.mouse_wheel"), L("controls.zoom")},
+                    new[]{"+  /  =", L("controls.zoom_in")},
+                    new[]{"-", L("controls.zoom_out")},
+                    new[]{"0", L("controls.fit")},
+                    new[]{"R", L("controls.rail")},
+                    new[]{"Y", L("controls.heatmap")},
+                    new[]{"Esc", L("controls.escape")},
+                    new[]{"Space", L("controls.pause")},
+                    new[]{"1  /  2  /  3  /  4", L("controls.speed")},
+                    new[]{"M", L("controls.music")},
+                    new[]{L("controls.city_click"), L("controls.city")}
+                };
 
                 Rect body = new Rect(px, cc.y + 94f, pw, sh - 164f);
                 float rowH = 43f;
