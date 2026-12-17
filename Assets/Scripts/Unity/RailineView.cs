@@ -785,6 +785,11 @@ namespace Railine
             }
             int ci = bi;
             PlayUiSfx();
+            if (!string.IsNullOrEmpty(D[ci].countryId) && D[ci].countryId != g.CountryId && !IsCountryUnlocked(D[ci].countryId))
+            {
+                g.Toast(D[ci].countryId + " kilitli ülke. Önce haritadaki kilidi açmalısın.");
+                return;
+            }
             if (g.lv[ci] == 0)
             {
                 if (tapUnlock != ci || Time.realtimeSinceStartup > tapUnlockT) { tapUnlock = ci; tapUnlockT = Time.realtimeSinceStartup + 3; g.Toast(D[ci].n + " kapalı · açmak için tekrar dokun: " + Game.Fmt(g.cost[ci])); return; }
