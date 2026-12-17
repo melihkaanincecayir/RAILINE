@@ -1,0 +1,30 @@
+{
+  "countryId": "EE",
+  "countryName": "Estonya",
+  "cities": [
+    {
+      "name": "Tallinn",
+      "longitude": 24.7536,
+      "latitude": 59.437,
+      "population": 460000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Tartu",
+      "longitude": 26.729,
+      "latitude": 58.378,
+      "population": 98000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Narva",
+      "longitude": 28.1903,
+      "latitude": 59.3797,
+      "population": 54000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
