@@ -1,0 +1,46 @@
+{
+  "countryId": "AT",
+  "countryName": "Avusturya",
+  "cities": [
+    {
+      "name": "Viyana",
+      "longitude": 16.3738,
+      "latitude": 48.2082,
+      "population": 2000000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Graz",
+      "longitude": 15.4395,
+      "latitude": 47.0707,
+      "population": 300000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Linz",
+      "longitude": 14.2858,
+      "latitude": 48.3069,
+      "population": 210000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Salzburg",
+      "longitude": 13.055,
+      "latitude": 47.8095,
+      "population": 155000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Innsbruck",
+      "longitude": 11.4041,
+      "latitude": 47.2692,
+      "population": 130000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
