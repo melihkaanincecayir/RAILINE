@@ -3,36 +3,100 @@
   "countryName": "Danimarka",
   "cities": [
     {
-      "name": "Kopenhag",
-      "longitude": 12.5683,
-      "latitude": 55.6761,
-      "population": 660000,
-      "hub": true,
-      "startingCity": true
+      "name": "Vejle",
+      "longitude": 9.534997,
+      "latitude": 55.709001,
+      "population": 51177,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Aarhus",
-      "longitude": 10.2039,
-      "latitude": 56.1629,
-      "population": 290000,
+      "name": "Hillerød",
+      "longitude": 12.316698,
+      "latitude": 55.933299,
+      "population": 28313,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sorø",
+      "longitude": 11.566702,
+      "latitude": 55.432998,
+      "population": 7167,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Viborg",
+      "longitude": 9.399984,
+      "latitude": 56.433337,
+      "population": 34831,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Roskilde",
+      "longitude": 12.083334,
+      "latitude": 55.649974,
+      "population": 44285,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Svendborg",
+      "longitude": 10.616654,
+      "latitude": 55.070423,
+      "population": 29180,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Odense",
-      "longitude": 10.3883,
-      "latitude": 55.4038,
-      "population": 180000,
+      "longitude": 10.383335,
+      "latitude": 55.400377,
+      "population": 158222,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Esbjerg",
+      "longitude": 8.450016,
+      "latitude": 55.467039,
+      "population": 72205,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Frederikshavn",
+      "longitude": 10.5333,
+      "latitude": 57.433689,
+      "population": 24103,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Aalborg",
-      "longitude": 9.9217,
-      "latitude": 57.0488,
-      "population": 120000,
+      "longitude": 9.916593,
+      "latitude": 57.033714,
+      "population": 122219,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Aarhus",
+      "longitude": 10.210684,
+      "latitude": 56.157204,
+      "population": 237551,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kopenhag",
+      "longitude": 12.56154,
+      "latitude": 55.68051,
+      "population": 1085000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
