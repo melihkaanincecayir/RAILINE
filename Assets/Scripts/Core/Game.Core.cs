@@ -230,11 +230,13 @@ namespace Railine
                     var catalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(catalogAsset.text);
                     var borderCatalog = UnityEngine.JsonUtility.FromJson<CountryBordersFile>(borderAsset.text);
                     var current = catalog != null && catalog.countries != null ? catalog.countries.FirstOrDefault(x => x.id == CountryId) : null;
-                    if (current != null && current.neighbors != null && borderCatalog != null && borderCatalog.countries != null)
+                    if (current != null && borderCatalog != null && borderCatalog.countries != null)
                     {
-                        foreach (string neighborId in current.neighbors)
+                        // Bütün katalog ülkeleri yüklenir fakat harita başlangıçta seçili ülkeye yakınlaştırılmış kalır.
+                        // Böylece kullanıcı sürükleyerek ülkeler arasında kesintisiz gezebilir.
+                        foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId && x.playable && !string.IsNullOrEmpty(x.cityDataPath)))
                         {
-                            var def = catalog.countries.FirstOrDefault(x => x.id == neighborId && x.playable && !string.IsNullOrEmpty(x.cityDataPath));
+                            string neighborId = def.id;
                             var border = borderCatalog.countries.FirstOrDefault(x => x.countryId == neighborId);
                             if (def == null || border == null || border.polygons == null) continue;
                             foreach (var poly in border.polygons)
