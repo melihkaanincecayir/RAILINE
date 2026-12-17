@@ -763,7 +763,9 @@ namespace Railine
                 if (!e.done) { DrawBuild(e, i, gm); continue; }
                 var P = EPoly(i); var pl = new List<Vector2>(P.p);
                 if (e.kl > 0 || (e.col != null && e.col != "#8b97a4")) Polyline(pl, 6f, dark ? C("#05101a") : C("#3b4b5c"));
-                float w = e.kl > 0 ? 3f : 1.8f; Color rc = e.kl > 0 ? KCol(e) : C(e.col ?? (dark ? "#6b7f93" : "#8b97a4"));
+                float w = e.kl > 0 ? 3f : 1.8f;
+                bool internationalRail = !string.IsNullOrEmpty(D[e.a].countryId) && !string.IsNullOrEmpty(D[e.b].countryId) && D[e.a].countryId != D[e.b].countryId;
+                Color rc = internationalRail ? C("#18a999") : e.kl > 0 ? KCol(e) : C(e.col ?? (dark ? "#6b7f93" : "#8b97a4"));
                 Polyline(pl, w, rc);
                 Dashed(pl, 1.5f, 5f, w + 4f, A(rc, .6f));
                 if (e.el || e.HasEE)
