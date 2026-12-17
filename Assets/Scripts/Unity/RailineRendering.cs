@@ -766,8 +766,18 @@ namespace Railine
                 float w = e.kl > 0 ? 3f : 1.8f;
                 bool internationalRail = !string.IsNullOrEmpty(D[e.a].countryId) && !string.IsNullOrEmpty(D[e.b].countryId) && D[e.a].countryId != D[e.b].countryId;
                 Color rc = internationalRail ? C("#18a999") : e.kl > 0 ? KCol(e) : C(e.col ?? (dark ? "#6b7f93" : "#8b97a4"));
-                Polyline(pl, w, rc);
-                Dashed(pl, 1.5f, 5f, w + 4f, A(rc, .6f));
+                if (e.seaCrossing)
+                {
+                    // Köprü/tünel hattı, normal uluslararası raydan daha belirgin çift katmanlı çizilir.
+                    Polyline(pl, w + 3f, C("#071725"));
+                    Polyline(pl, w + 1.2f, C("#d6a85b"));
+                    Dashed(pl, 2f, 7f, 2.2f, C("#fff0c2"));
+                }
+                else
+                {
+                    Polyline(pl, w, rc);
+                    Dashed(pl, 1.5f, 5f, w + 4f, A(rc, .6f));
+                }
                 if (e.el || e.HasEE)
                 {
                     float f = e.el ? 1 : (float)Math.Max(0, Math.Min(1, (gm - e.eb) / (e.ee - e.eb)));
@@ -1095,7 +1105,8 @@ namespace Railine
                 var path = EPoly(i).p;
                 if (path == null || path.Length == 0) continue;
                 var mid = path[path.Length / 2];
-                if (mapR.Contains(mid)) DrawLabel("INT", mid.x, mid.y - 7f, 5, .95f);
+                if (mapR.Contains(mid))
+                    DrawLabel(edge.seaCrossing ? "KÖPRÜ / TÜNEL" : "INT", mid.x, mid.y - 7f, 5, .95f);
             }
         }
 
