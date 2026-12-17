@@ -43,6 +43,12 @@ namespace Railine
         public static RailineProfile LoadOrMigrate()
         {
             string path = PathFor(ProfileFile);
+            string backupPath = PathFor(BackupFile);
+            if (!File.Exists(path) && File.Exists(backupPath))
+            {
+                try { File.Copy(backupPath, path, true); }
+                catch (Exception ex) { Debug.LogWarning("RAILINE profil yedeği geri yüklenemedi: " + ex.Message); }
+            }
             if (File.Exists(path))
             {
                 try
