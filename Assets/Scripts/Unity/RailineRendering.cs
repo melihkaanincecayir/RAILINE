@@ -843,7 +843,7 @@ namespace Railine
             for (int i = 0; i < D.Count; i++)
             {
                 var d = D[i];
-                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId && !IsCountryUnlocked(d.countryId)) continue;
+                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId) continue;
                 float x = sx(d.X), y = sy(d.Y), r = (d.h ? 8 : 4.5f) * z; bool u = g.lv[i] > 0;
                 if (u) { float f = Mathf.Min(1, (float)(g.w[i] / g.Cap(i))); if (f > 0) Arc(new Vector2(x, y), r + 4 * z, -Mathf.PI / 2, -Mathf.PI / 2 + 6.283f * f, 2.5f * z, pal.acc); }
                 Vector2 c = new Vector2(x, y);
@@ -1037,7 +1037,7 @@ namespace Railine
             float z = MapScale;
             for (int i = 0; i < D.Count; i++)
             {
-                if (!string.IsNullOrEmpty(D[i].countryId) && D[i].countryId != g.CountryId && !IsCountryUnlocked(D[i].countryId)) continue;
+                if (!string.IsNullOrEmpty(D[i].countryId) && D[i].countryId != g.CountryId) continue;
                 float r = (D[i].h ? 8 : 4.5f) * z, x = sx(D[i].X), y = sy(D[i].Y);
                 pl.Add(new[] { x - r - 2 * z, y - r - 2 * z, x + r + 2 * z, y + r + 2 * z });
             }
@@ -1068,6 +1068,44 @@ namespace Railine
         }
 
 
+        Vector2 CountryBadgeAnchor(string countryId)
+        {
+            var rings = g.WorldMap.Where(x => x != null && x.countryId == countryId && x.points != null && x.points.Length >= 3).ToList();
+            if (rings.Count == 0) return Vector2.zero;
+            P2[] best = null; double bestArea = -1;
+            foreach (var ring in rings)
+            {
+                double area2 = 0; var pts = ring.points;
+                for (int i = 0; i < pts.Length; i++)
+                {
+                    var a = pts[i]; var b = pts[(i + 1) % pts.Length];
+                    area2 += a.X * b.Y - b.X * a.Y;
+                }
+                double area = Math.Abs(area2);
+                if (area > bestArea) { bestArea = area; best = pts; }
+            }
+            if (best == null) return Vector2.zero;
+            double crossSum = 0, cx = 0, cy = 0;
+            for (int i = 0; i < best.Length; i++)
+            {
+                var a = best[i]; var b = best[(i + 1) % best.Length];
+                double cross = a.X * b.Y - b.X * a.Y;
+                crossSum += cross; cx += (a.X + b.X) * cross; cy += (a.Y + b.Y) * cross;
+            }
+            if (Math.Abs(crossSum) > 1e-8)
+                return new Vector2((float)(cx / (3 * crossSum)), (float)(cy / (3 * crossSum)));
+            return new Vector2((float)best.Average(p => p.X), (float)best.Average(p => p.Y));
+        }
+
+        Vector2 CountryBadgeScreenPosition(string countryId)
+        {
+            Vector2 world = CountryBadgeAnchor(countryId);
+            float x = sx(world.x), y = sy(world.y), margin = 24f;
+            x = Mathf.Clamp(x, mapR.x + margin, mapR.xMax - margin);
+            y = Mathf.Clamp(y, mapR.y + margin, mapR.yMax - margin);
+            return new Vector2(x, y);
+        }
+
         bool IsCountryBadgePointer(Vector2 point)
         {
             if (g == null || g.WorldMap == null) return false;
@@ -1079,9 +1117,8 @@ namespace Railine
                 if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 3 || !seen.Add(ring.countryId)) continue;
                 var def = CountryCatalog.Find(catalog, ring.countryId);
                 if (def == null || !def.playable) continue;
-                var largest = g.WorldMap.Where(x => x.countryId == ring.countryId).OrderByDescending(x => x.points.Length).FirstOrDefault();
-                if (largest == null) continue;
-                float x = sx(largest.points.Average(p => p.X)), y = sy(largest.points.Average(p => p.Y));
+                Vector2 badgePosition = CountryBadgeScreenPosition(ring.countryId);
+                float x = badgePosition.x, y = badgePosition.y;
                 float scale = Mathf.Clamp(MapScale, .55f, 1.15f);
                 if (new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale).Contains(point)) return true;
             }
@@ -1124,13 +1161,10 @@ namespace Railine
                 if (ring.countryId == g.CountryId) continue;
                 var def = CountryCatalog.Find(catalog, ring.countryId);
                 if (def == null || !def.playable) continue;
-                // Bir ülkenin ilk poligonu ada olabilir; en büyük poligon merkezini kullan.
-                var largest = g.WorldMap.Where(x => x.countryId == ring.countryId).OrderByDescending(x => x.points.Length).FirstOrDefault();
-                if (largest == null) continue;
-                double wx = largest.points.Average(p => p.X), wy = largest.points.Average(p => p.Y);
-                float x = sx(wx), y = sy(wy);
-                if (!mapR.Contains(new Vector2(x, y))) continue;
-                float scale = Mathf.Clamp(MapScale, .55f, 1.15f);
+                Vector2 badgePosition = CountryBadgeScreenPosition(def.id);
+                float x = badgePosition.x, y = badgePosition.y;
+                if (!mapR.Contains(badgePosition)) continue;
+                float scale = Mathf.Clamp(MapScale, .65f, 1.2f);
                 Rect badge = new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale);
                 GUIStyle lockStyle = new GUIStyle(GUI.skin.button);
                 lockStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(17f * scale), 10, 18);
@@ -1147,14 +1181,15 @@ namespace Railine
                     if (unlocked) OpenCountry(def.id);
                     else UnlockCountryFromMap(def.id);
                 }
-                if (MapScale > k0 * 1.15f)
+                if (MapScale > k0 * .85f)
                 {
                     var nameStyle = new GUIStyle(GUI.skin.label);
                     nameStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * scale), 8, 12);
+                    nameStyle.fontStyle = FontStyle.Bold;
                     nameStyle.alignment = TextAnchor.MiddleCenter;
-                    nameStyle.normal.textColor = unlocked ? C("#9ee6ba") : new Color(.78f,.85f,.92f,.9f);
+                    nameStyle.normal.textColor = unlocked ? C("#9ee6ba") : new Color(.78f,.85f,.92f,.95f);
                     string caption = unlocked ? def.name : def.name + " · " + Game.Fmt(CountryUnlockPrice);
-                    GUI.Label(new Rect(x - 70f, y + 17f * scale, 140f, 18f), caption, nameStyle);
+                    GUI.Label(new Rect(x - 76f, y + 18f * scale, 152f, 20f), caption, nameStyle);
                 }
             }
         }
