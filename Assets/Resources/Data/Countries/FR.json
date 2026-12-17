@@ -3,68 +3,468 @@
   "countryName": "Fransa",
   "cities": [
     {
-      "name": "Paris",
-      "longitude": 2.3522,
-      "latitude": 48.8566,
-      "population": 2100000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Marsilya",
-      "longitude": 5.3698,
-      "latitude": 43.2965,
-      "population": 870000,
+      "name": "Annecy",
+      "longitude": 6.11667,
+      "latitude": 45.899975,
+      "population": 105749,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Lyon",
-      "longitude": 4.8357,
-      "latitude": 45.764,
-      "population": 520000,
+      "name": "Roanne",
+      "longitude": 4.066666,
+      "latitude": 46.033326,
+      "population": 73315,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Toulouse",
-      "longitude": 1.4442,
-      "latitude": 43.6047,
-      "population": 500000,
+      "name": "St.-Brieuc",
+      "longitude": -2.783303,
+      "latitude": 48.516663,
+      "population": 53223,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Nice",
-      "longitude": 7.262,
-      "latitude": 43.7102,
-      "population": 350000,
+      "name": "Poitier",
+      "longitude": 0.333276,
+      "latitude": 46.583292,
+      "population": 85960,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Angers",
+      "longitude": -0.53003,
+      "latitude": 47.480007,
+      "population": 188380,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Biarritz",
+      "longitude": -1.561595,
+      "latitude": 43.473275,
+      "population": 145348,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aix-en-Provence",
+      "longitude": 5.449993,
+      "latitude": 43.519991,
+      "population": 146821,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Perpignan",
+      "longitude": 2.899967,
+      "latitude": 42.699989,
+      "population": 146620,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tarbes",
+      "longitude": 0.083344,
+      "latitude": 43.23329,
+      "population": 54854,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Clermont-Ferrand",
+      "longitude": 3.080008,
+      "latitude": 45.779982,
+      "population": 233050,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Melun",
+      "longitude": 2.666648,
+      "latitude": 48.533302,
+      "population": 249432,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Arras",
+      "longitude": 2.783334,
+      "latitude": 50.283325,
+      "population": 64165,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Besançon",
+      "longitude": 6.030009,
+      "latitude": 47.229997,
+      "population": 128426,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saint-Étienne",
+      "longitude": 4.380032,
+      "latitude": 45.430391,
+      "population": 265684,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Grenoble",
+      "longitude": 5.720002,
+      "latitude": 45.18038,
+      "population": 388574,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cherbourg",
+      "longitude": -1.649987,
+      "latitude": 49.650392,
+      "population": 60991,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Caen",
+      "longitude": -0.349989,
+      "latitude": 49.183754,
+      "population": 190099,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lorient",
+      "longitude": -3.366575,
+      "latitude": 47.750405,
+      "population": 84952,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brest",
+      "longitude": -4.495008,
+      "latitude": 48.390443,
+      "population": 144899,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Le Mans",
+      "longitude": 0.202582,
+      "latitude": 48.004391,
+      "population": 144515,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Nantes",
-      "longitude": -1.5536,
-      "latitude": 47.2184,
-      "population": 320000,
+      "longitude": -1.590017,
+      "latitude": 47.210386,
+      "population": 438537,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Agen",
+      "longitude": 0.633336,
+      "latitude": 44.200414,
+      "population": 58223,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ajaccio",
+      "longitude": 8.728294,
+      "latitude": 41.927065,
+      "population": 54364,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bastia",
+      "longitude": 9.450007,
+      "latitude": 42.703167,
+      "population": 41001,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Toulon",
+      "longitude": 5.918822,
+      "latitude": 43.134186,
+      "population": 357693,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Béziers",
+      "longitude": 3.209974,
+      "latitude": 43.350492,
+      "population": 81438,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Montpellier",
+      "longitude": 3.869986,
+      "latitude": 43.610399,
+      "population": 327254,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nîmes",
+      "longitude": 4.350008,
+      "latitude": 43.830385,
+      "population": 169547,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vichy",
+      "longitude": 3.41668,
+      "latitude": 46.117145,
+      "population": 43158,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nevers",
+      "longitude": 3.166669,
+      "latitude": 46.983733,
+      "population": 45929,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Auxerre",
+      "longitude": 3.566593,
+      "latitude": 47.800427,
+      "population": 41516,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dijon",
+      "longitude": 5.030018,
+      "latitude": 47.330404,
+      "population": 169946,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bourges",
+      "longitude": 2.399998,
+      "latitude": 47.083727,
+      "population": 72340,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tours",
+      "longitude": 0.699947,
+      "latitude": 47.380375,
+      "population": 236096,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Orléans",
+      "longitude": 1.900028,
+      "latitude": 47.900421,
+      "population": 217301,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dieppe",
+      "longitude": 1.083334,
+      "latitude": 49.933734,
+      "population": 42461,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rouen",
+      "longitude": 1.079975,
+      "latitude": 49.430405,
+      "population": 532559,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Versailles",
+      "longitude": 2.133348,
+      "latitude": 48.80047,
+      "population": 85416,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brive",
+      "longitude": 1.533332,
+      "latitude": 45.150408,
+      "population": 55448,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Troyes",
+      "longitude": 4.083358,
+      "latitude": 48.340394,
+      "population": 61703,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Reims",
+      "longitude": 4.029976,
+      "latitude": 49.25039,
+      "population": 196565,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Calais",
+      "longitude": 1.833314,
+      "latitude": 50.950416,
+      "population": 92201,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Amiens",
+      "longitude": 2.300004,
+      "latitude": 49.900377,
+      "population": 143086,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mulhouse",
+      "longitude": 7.34998,
+      "latitude": 47.750405,
+      "population": 215454,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nancy",
+      "longitude": 6.200024,
+      "latitude": 48.683681,
+      "population": 268976,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Metz",
+      "longitude": 6.180026,
+      "latitude": 49.120347,
+      "population": 409186,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rennes",
+      "longitude": -1.670012,
+      "latitude": 48.100021,
+      "population": 209375,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nice",
+      "longitude": 7.263078,
+      "latitude": 43.716964,
+      "population": 927000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Toulouse",
+      "longitude": 1.447981,
+      "latitude": 43.621905,
+      "population": 847000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Limoges",
+      "longitude": 1.249991,
+      "latitude": 45.829979,
+      "population": 152199,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lille",
+      "longitude": 3.078062,
+      "latitude": 50.651915,
+      "population": 1044000,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Strazburg",
-      "longitude": 7.7521,
-      "latitude": 48.5734,
-      "population": 290000,
+      "longitude": 7.750007,
+      "latitude": 48.579966,
+      "population": 439972,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "La Rochelle",
+      "longitude": -1.149992,
+      "latitude": 46.166651,
+      "population": 76997,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Bordeaux",
-      "longitude": -0.5792,
-      "latitude": 44.8378,
-      "population": 260000,
+      "longitude": -0.596959,
+      "latitude": 44.851959,
+      "population": 803000,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Marsilya",
+      "longitude": 5.373064,
+      "latitude": 43.291925,
+      "population": 1400000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Le Havre",
+      "longitude": 0.10497,
+      "latitude": 49.504974,
+      "population": 242124,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lyon",
+      "longitude": 4.828085,
+      "latitude": 45.771954,
+      "population": 1423000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Paris",
+      "longitude": 2.352992,
+      "latitude": 48.858092,
+      "population": 9904000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
