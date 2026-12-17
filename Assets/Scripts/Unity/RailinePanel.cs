@@ -595,8 +595,8 @@ namespace Railine
         }
 
         // ---- Yan panel ----
-        static readonly int[] TabOrder = { 1, 2, 0, 6, 5, 8, 3, 4, 7 };
-        static readonly string[] TabNames = { "İstasyonlar", "Ray Ağı", "Yolcu Trenleri", "Turistik Hatlar", "Yük & Lojistik", "Olay Merkezi", "Yolcu Talebi", "Performans", "Hedefler" };
+        static readonly int[] TabOrder = { 1, 2, 0, 6, 10, 5, 8, 3, 4, 7 };
+        static readonly string[] TabNames = { "İstasyonlar", "Ray Ağı", "Yolcu Trenleri", "Turistik Hatlar", "Uluslararası Trenler", "Yük & Lojistik", "Olay Merkezi", "Yolcu Talebi", "Performans", "Hedefler" };
         void DrawPanel(Rect r)
         {
             GUI.Box(r, GUIContent.none, sCard18);
@@ -636,6 +636,7 @@ namespace Railine
                 switch (tab)
                 {
                     case 9: TabCountries(); break;
+                    case 10: TabInternational(); break;
                     case 0: TabTrains(); break;
                     case 1: TabCities(); break;
                     case 2: TabRails(); break;
