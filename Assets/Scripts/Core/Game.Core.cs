@@ -497,30 +497,61 @@ namespace Railine
             catch { return false; }
         }
 
+        // Deniz geçişi yalnızca coğrafi olarak makul ada/boğaz bağlantılarında yapılır.
+        bool IsSeaCrossingPair(string countryA, string countryB)
+        {
+            if (string.IsNullOrEmpty(countryA) || string.IsNullOrEmpty(countryB) || countryA == countryB) return false;
+            string key = string.CompareOrdinal(countryA, countryB) < 0 ? countryA + "-" + countryB : countryB + "-" + countryA;
+            return key == "FR-GB" || key == "GB-IE" || key == "FR-IE" ||
+                   key == "DK-SE" || key == "DK-NO" || key == "GB-NL";
+        }
+
+        double SeaCrossingDistanceKm(int a, int b)
+        {
+            double meanY = (D[a].Y + D[b].Y) * .5;
+            double meanLat = 42.4 - meanY / 111.0;
+            double dx = (D[a].X - D[b].X) * Math.Cos(meanLat * Math.PI / 180.0);
+            double dy = D[a].Y - D[b].Y;
+            return Math.Sqrt(dx * dx + dy * dy);
+        }
+
         public bool Build(int a, int b)
         {
             if (a == b || lv[a] == 0 || lv[b] == 0) return true;
-            if (!AreBorderCountries(D[a].countryId, D[b].countryId))
+            string countryA = D[a].countryId, countryB = D[b].countryId;
+            bool international = !string.IsNullOrEmpty(countryA) && !string.IsNullOrEmpty(countryB) && countryA != countryB;
+            bool landBorder = !international || AreBorderCountries(countryA, countryB);
+            bool seaCrossing = international && !landBorder && IsSeaCrossingPair(countryA, countryB);
+            double seaDistanceKm = seaCrossing ? SeaCrossingDistanceKm(a, b) : 0;
+            if (international && !landBorder && (!seaCrossing || seaDistanceKm > 750))
             {
-                Toast("Uluslararası hat yalnızca kara sınırı olan komşu ülkeler arasında kurulabilir.");
+                Toast("Bu ülkeler arasında doğrudan geçiş yok. Kara komşularını kullan veya uygun deniz geçişi seç.");
                 return true;
             }
-            bool international = !string.IsNullOrEmpty(D[a].countryId) && !string.IsNullOrEmpty(D[b].countryId) && D[a].countryId != D[b].countryId;
             int k = bt;
             List<int> L;
             if (eidT[a].TryGetValue(b, out L) && L.Any(i => E[i].kl == k)) { Toast("Bu iki şehir arasında zaten " + BTN[k] + " var"); return true; }
             var cp = PathF(a, b, new[] { 0, 2, 3 }[k]);
             if (cp != null && !Ask("b" + a + "_" + b + "_" + k, "Zaten " + string.Join(", ", cp.Skip(1).Take(cp.Count - 2).Select(c => D[c].n)) + " üzerinden " + BTN[k] + " ile bağlı. Yine de doğrudan hat çekmek için tekrar bas")) return false;
             double c2 = Rcost(a, b, k);
-            if (international) c2 = Nice(c2 * 1.25);
-            if (money < c2) { Toast("Ray için " + Fmt(c2) + " gerekli"); return true; }
+            if (international)
+                c2 = Nice(c2 * (seaCrossing ? 4.0 : 1.25) + (seaCrossing ? 150000 + seaDistanceKm * 1200 : 0));
+            if (money < c2)
+            {
+                Toast((seaCrossing ? "Köprü/tünel projesi için " : "Ray için ") + Fmt(c2) + " gerekli");
+                return true;
+            }
             money -= c2;
-            double du = Bdur(a, b, k); var lp = geo.LandPath(a, b);
+            double du = Bdur(a, b, k) * (seaCrossing ? 3.5 : 1.0); var lp = geo.LandPath(a, b);
             Edge ex = (eidT[a].TryGetValue(b, out L) && L.Count > 0) ? E[L[0]] : null;
             List<P2> pts;
             if (ex != null) { pts = new List<P2>(ex.pts); if (ex.a != a) pts.Reverse(); } else pts = lp.Pts;
             AddE(a, b, k, k == 0 ? RCc[rcIdx] : null, Gm(), Gm() + du, 0, -1, -1, new List<P2>(pts));
-            Toast((international ? "Uluslararası hat: " : "") + D[a].n + " – " + D[b].n + " (" + BTN[k] + ") inşaatı başladı · " + FmtDur(du) + (international ? " · %25 sınır geçiş bedeli dahil" : pts.Count > 0 ? " · ray kıyıdan/sınırdan dolaşıyor" : ""));
+            string routeKind = seaCrossing ? (seaDistanceKm < 80 ? "Deniz köprüsü" : "Deniz tüneli") : international ? "Uluslararası hat" : "";
+            string extra = seaCrossing
+                ? " · yaklaşık " + Math.Round(seaDistanceKm) + " km deniz geçişi · yüksek proje bedeli ve uzun inşaat süresi"
+                : international ? " · %25 sınır geçiş bedeli dahil" : pts.Count > 0 ? " · ray kıyıdan/sınırdan dolaşıyor" : "";
+            Toast((international ? routeKind + ": " : "") + D[a].n + " – " + D[b].n + " (" + BTN[k] + ") inşaatı başladı · " + FmtDur(du) + extra);
             Adv(1); Struct(); return true;
         }
 
