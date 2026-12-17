@@ -374,8 +374,6 @@ namespace Railine
             }
         }
 
-        const double CountryUnlockPrice = 25000;
-
         bool IsCountryUnlocked(string countryId)
         {
             if (string.IsNullOrEmpty(countryId) || (g != null && countryId == g.CountryId)) return true;
@@ -411,12 +409,13 @@ namespace Railine
         {
             if (IsCountryUnlocked(countryId)) { OpenCountry(countryId); return; }
             if (g == null) return;
-            if (g.money < CountryUnlockPrice)
+            double countryUnlockPrice = CountryUnlockPricing.GetPrice(countryId);
+            if (g.money < countryUnlockPrice)
             {
-                g.Toast("Ülkeyi açmak için " + Game.Fmt(CountryUnlockPrice) + " gerekiyor.");
+                g.Toast("Bu ülkeyi açmak için " + Game.Fmt(countryUnlockPrice) + " gerekiyor.");
                 return;
             }
-            g.money -= CountryUnlockPrice;
+            g.money -= countryUnlockPrice;
             g.NeedSave = true;
             SaveNow();
             var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
