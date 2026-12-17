@@ -1181,14 +1181,14 @@ namespace Railine
                 lockStyle.alignment = TextAnchor.MiddleCenter;
                 lockStyle.padding = new RectOffset(0,0,0,0);
                 bool unlocked = IsCountryUnlocked(def.id);
-                string marker = unlocked ? "✓" : "🔒";
                 lockStyle.normal.textColor = unlocked ? C("#8ee0b0") : Color.white;
                 lockStyle.hover.textColor = Color.white;
-                if (GUI.Button(badge, marker, lockStyle))
+                if (GUI.Button(badge, unlocked ? "✓" : GUIContent.none, lockStyle))
                 {
                     if (unlocked) OpenCountry(def.id);
                     else UnlockCountryFromMap(def.id);
                 }
+                if (!unlocked) DrawCountryPadlock(badge);
                 if (MapScale > k0 * .85f)
                 {
                     var nameStyle = new GUIStyle(GUI.skin.label);
@@ -1200,6 +1200,25 @@ namespace Railine
                     GUI.Label(new Rect(x - 76f, y + 18f * scale, 152f, 20f), caption, nameStyle);
                 }
             }
+        }
+
+        // Emoji/font bağımlılığı olmadan her Windows build'de görünen kilit simgesi.
+        void DrawCountryPadlock(Rect badge)
+        {
+            float u = badge.width / 34f;
+            float cx = badge.center.x;
+            float top = badge.y + 7f * u;
+            float bodyW = 13f * u, bodyH = 10f * u;
+            float shackleW = 8f * u, shackleH = 8f * u, stroke = Mathf.Max(1.5f, 2f * u);
+            Color previous = GUI.color;
+            GUI.color = Color.white;
+            // U biçimli kilit halkası.
+            GUI.DrawTexture(new Rect(cx - shackleW * .5f, top + shackleH - stroke, stroke, stroke * 2f), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(cx + shackleW * .5f - stroke, top + shackleH - stroke, stroke, stroke * 2f), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(cx - shackleW * .5f, top, shackleW, stroke), Texture2D.whiteTexture);
+            // Kilit gövdesi.
+            GUI.DrawTexture(new Rect(cx - bodyW * .5f, top + shackleH - stroke, bodyW, bodyH), Texture2D.whiteTexture);
+            GUI.color = previous;
         }
 
         // Harita üstündeki ray türü açılır listesi mapR alanına taşar.
