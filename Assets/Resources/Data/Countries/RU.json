@@ -3,36 +3,4684 @@
   "countryName": "Rusya",
   "cities": [
     {
-      "name": "Moskova",
-      "longitude": 37.6173,
-      "latitude": 55.7558,
-      "population": 13100000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Sankt-Peterburg",
-      "longitude": 30.3351,
-      "latitude": 59.9343,
-      "population": 5600000,
+      "name": "Nazran",
+      "longitude": 44.783001,
+      "latitude": 43.233003,
+      "population": 93357,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Kazan",
-      "longitude": 49.1064,
-      "latitude": 55.7961,
-      "population": 1300000,
+      "name": "Ust' Ordynskiy",
+      "longitude": 104.699998,
+      "latitude": 52.832997,
+      "population": 14538,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Maykop",
+      "longitude": 40.120021,
+      "latitude": 44.609976,
+      "population": 158451,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mozdok",
+      "longitude": 44.65437,
+      "latitude": 43.754318,
+      "population": 45702,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Georgievsk",
+      "longitude": 43.469946,
+      "latitude": 44.1599,
+      "population": 72649,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pyatigorsk",
+      "longitude": 43.090021,
+      "latitude": 44.079957,
+      "population": 142865,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kislovodsk",
+      "longitude": 42.720017,
+      "latitude": 43.909967,
+      "population": 132771,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nevinnomyssk",
+      "longitude": 41.950039,
+      "latitude": 44.620053,
+      "population": 134380,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Enurmino",
+      "longitude": -171.816603,
+      "latitude": 66.950008,
+      "population": 297,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lavrentiya",
+      "longitude": -171.024998,
+      "latitude": 65.58327,
+      "population": 1242,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zvëzdnyj",
+      "longitude": -179.589979,
+      "latitude": 70.956585,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mikhalkino",
+      "longitude": 161.481143,
+      "latitude": 69.42444,
+      "population": 570,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chernyakhovsk",
+      "longitude": 21.810855,
+      "latitude": 54.631638,
+      "population": 45187,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Severomorsk",
+      "longitude": 33.423066,
+      "latitude": 69.073057,
+      "population": 53921,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Apatity",
+      "longitude": 33.393042,
+      "latitude": 67.573071,
+      "population": 66907,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Polyarnyy",
+      "longitude": 33.450247,
+      "latitude": 69.205219,
+      "population": 19200,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Slantsy",
+      "longitude": 28.074658,
+      "latitude": 59.111597,
+      "population": 36209,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kolpino",
+      "longitude": 30.650005,
+      "latitude": 59.730009,
+      "population": 225801,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novozybkov",
+      "longitude": 31.944861,
+      "latitude": 52.534815,
+      "population": 43534,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dyatkovo",
+      "longitude": 34.339185,
+      "latitude": 53.589144,
+      "population": 33527,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shuya",
+      "longitude": 41.364286,
+      "latitude": 56.854345,
+      "population": 60705,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kineshma",
+      "longitude": 42.129976,
+      "latitude": 57.469966,
+      "population": 92983,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Balakhna",
+      "longitude": 43.594383,
+      "latitude": 56.494341,
+      "population": 63083,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Arzamas",
+      "longitude": 43.800003,
+      "latitude": 55.399989,
+      "population": 142597,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rzhev",
+      "longitude": 34.327455,
+      "latitude": 56.257405,
+      "population": 63414,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vyshnniy Volochek",
+      "longitude": 34.563099,
+      "latitude": 57.583034,
+      "population": 53800,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uglich",
+      "longitude": 38.330001,
+      "latitude": 57.524356,
+      "population": 37732,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yelets",
+      "longitude": 38.500017,
+      "latitude": 52.580006,
+      "population": 115919,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Orekhovo-Zuevo",
+      "longitude": 38.979987,
+      "latitude": 55.820015,
+      "population": 140247,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Klin",
+      "longitude": 36.698731,
+      "latitude": 56.343058,
+      "population": 80778,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sergiyev Posad",
+      "longitude": 38.170011,
+      "latitude": 56.33001,
+      "population": 109252,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kolomna",
+      "longitude": 38.78496,
+      "latitude": 55.079983,
+      "population": 147690,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bataysk",
+      "longitude": 39.74485,
+      "latitude": 47.136824,
+      "population": 109962,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Taganrog",
+      "longitude": 38.919991,
+      "latitude": 47.229997,
+      "population": 279056,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novocherkassk",
+      "longitude": 40.080024,
+      "latitude": 47.419959,
+      "population": 166974,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kamensk Shakhtinskiy",
+      "longitude": 40.251796,
+      "latitude": 48.331764,
+      "population": 75814,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novoshakhtinsk",
+      "longitude": 39.919982,
+      "latitude": 47.76999,
+      "population": 99478,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aleksin",
+      "longitude": 37.094366,
+      "latitude": 54.514333,
+      "population": 66885,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novomoskovsk",
+      "longitude": 38.289305,
+      "latitude": 54.010715,
+      "population": 130982,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shchekino",
+      "longitude": 37.514289,
+      "latitude": 54.014337,
+      "population": 86088,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nikolayevsk",
+      "longitude": 45.426105,
+      "latitude": 50.016106,
+      "population": 16044,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shebekino",
+      "longitude": 36.894378,
+      "latitude": 50.41435,
+      "population": 45194,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gubkin",
+      "longitude": 37.384323,
+      "latitude": 51.27435,
+      "population": 272,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Apsheronsk",
+      "longitude": 39.728727,
+      "latitude": 44.468719,
+      "population": 45876,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kropotkin",
+      "longitude": 40.582112,
+      "latitude": 45.447083,
+      "population": 79599,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ruzayevka",
+      "longitude": 44.924379,
+      "latitude": 54.064334,
+      "population": 49311,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirsanov",
+      "longitude": 42.717434,
+      "latitude": 52.657392,
+      "population": 17975,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Michurinsk",
+      "longitude": 40.499998,
+      "latitude": 52.899987,
+      "population": 93499,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Borisoglebsk",
+      "longitude": 42.088738,
+      "latitude": 51.368711,
+      "population": 68597,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oktyabrskiy",
+      "longitude": 53.459982,
+      "latitude": 54.459969,
+      "population": 108200,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Plast",
+      "longitude": 60.808526,
+      "latitude": 54.368502,
+      "population": 17050,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bakal",
+      "longitude": 58.795884,
+      "latitude": 54.945883,
+      "population": 26559,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Verkhniy Ufaley",
+      "longitude": 60.2313,
+      "latitude": 56.066279,
+      "population": 33879,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Severnyy",
+      "longitude": 64.123259,
+      "latitude": 67.608288,
+      "population": 11562,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirovo-Chepetsk",
+      "longitude": 50.044377,
+      "latitude": 58.55437,
+      "population": 90252,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnoturinsk",
+      "longitude": 60.208342,
+      "latitude": 59.76237,
+      "population": 64878,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Asbest",
+      "longitude": 61.458047,
+      "latitude": 57.023043,
+      "population": 81248,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Alapayevsk",
+      "longitude": 61.691521,
+      "latitude": 57.846507,
+      "population": 44000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnouralsk",
+      "longitude": 60.051518,
+      "latitude": 58.351515,
+      "population": 20571,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Severouralsk",
+      "longitude": 59.961549,
+      "latitude": 60.156521,
+      "population": 36138,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novotroitsk",
+      "longitude": 58.330021,
+      "latitude": 51.200013,
+      "population": 106186,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Buguruslan",
+      "longitude": 52.433016,
+      "latitude": 53.663015,
+      "population": 53511,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chapayevsk",
+      "longitude": 49.724344,
+      "latitude": 52.974323,
+      "population": 107164,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Syzran",
+      "longitude": 48.479976,
+      "latitude": 53.169996,
+      "population": 189338,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novokuybishevsk",
+      "longitude": 49.91994,
+      "latitude": 53.119999,
+      "population": 152334,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Naberezhnyye Chelny",
+      "longitude": 52.39244,
+      "latitude": 55.731906,
+      "population": 461086,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zelenodolsk",
+      "longitude": 48.496973,
+      "latitude": 55.848066,
+      "population": 99600,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Leninogorsk",
+      "longitude": 52.448726,
+      "latitude": 54.598695,
+      "population": 66263,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bugulma",
+      "longitude": 52.794286,
+      "latitude": 54.55433,
+      "population": 91900,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nefteyugansk",
+      "longitude": 72.608008,
+      "latitude": 61.092018,
+      "population": 112632,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Leninsk Kuznetsky",
+      "longitude": 86.169975,
+      "latitude": 54.660009,
+      "population": 109023,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Anzhero Sudzhensk",
+      "longitude": 86.040009,
+      "latitude": 56.080025,
+      "population": 83692,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kiselevsk",
+      "longitude": 86.640024,
+      "latitude": 54.000023,
+      "population": 104000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mundybash",
+      "longitude": 87.316675,
+      "latitude": 53.233274,
+      "population": 5870,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chernogorsk",
+      "longitude": 91.22269,
+      "latitude": 53.831325,
+      "population": 71582,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Abaza",
+      "longitude": 90.095369,
+      "latitude": 52.669019,
+      "population": 18094,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Iskitim",
+      "longitude": 83.286534,
+      "latitude": 54.650939,
+      "population": 61827,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Toguchin",
+      "longitude": 84.377681,
+      "latitude": 55.237674,
+      "population": 21886,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kupina",
+      "longitude": 77.274187,
+      "latitude": 54.359226,
+      "population": 16333,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zaozernyy",
+      "longitude": 94.702788,
+      "latitude": 55.96197,
+      "population": 33865,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bogotol",
+      "longitude": 89.518401,
+      "latitude": 56.216477,
+      "population": 23622,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shilka",
+      "longitude": 116.030633,
+      "latitude": 51.870566,
+      "population": 14132,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sherlovaya Gora",
+      "longitude": 116.300642,
+      "latitude": 50.530597,
+      "population": 411,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Petrovsk Zabaykalskiy",
+      "longitude": 108.832674,
+      "latitude": 51.282695,
+      "population": 20889,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Arsenyev",
+      "longitude": 133.282345,
+      "latitude": 44.162303,
+      "population": 58700,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Partizansk",
+      "longitude": 133.134912,
+      "latitude": 43.134872,
+      "population": 42489,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dalnerechensk",
+      "longitude": 133.722318,
+      "latitude": 45.927286,
+      "population": 28300,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zemlya Bunge",
+      "longitude": 142.10501,
+      "latitude": 74.898308,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khorgo",
+      "longitude": 113.630004,
+      "latitude": 73.483304,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Put Lenina",
+      "longitude": 107.799973,
+      "latitude": 68.516631,
+      "population": 298,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Obluchye",
+      "longitude": 131.083306,
+      "latitude": 48.999992,
+      "population": 10000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vanino",
+      "longitude": 140.242489,
+      "latitude": 49.087325,
+      "population": 18618,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Omchak",
+      "longitude": 147.916697,
+      "latitude": 61.633278,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uglegorsk",
+      "longitude": 142.033335,
+      "latitude": 49.083346,
+      "population": 12669,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kholmsk",
+      "longitude": 142.062377,
+      "latitude": 47.047321,
+      "population": 32911,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Solikamsk",
+      "longitude": 56.749962,
+      "latitude": 59.669987,
+      "population": 100812,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kizel",
+      "longitude": 57.634301,
+      "latitude": 59.064365,
+      "population": 22135,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pakhachi",
+      "longitude": 169.049981,
+      "latitude": 60.581585,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oymyakon",
+      "longitude": 142.769768,
+      "latitude": 63.421446,
+      "population": 500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dzhankoy",
+      "longitude": 34.400008,
+      "latitude": 45.71704,
+      "population": 43879,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yevpatoriya",
+      "longitude": 33.363069,
+      "latitude": 45.196891,
+      "population": 105223,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kerch",
+      "longitude": 36.488098,
+      "latitude": 45.368508,
+      "population": 152195,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Simferopol",
+      "longitude": 34.098735,
+      "latitude": 44.949154,
+      "population": 358108,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Timiryazevskiy",
+      "longitude": 84.903593,
+      "latitude": 56.49261,
+      "population": 7182,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Asino",
+      "longitude": 86.162689,
+      "latitude": 56.993122,
+      "population": 27070,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Strezhevoy",
+      "longitude": 77.577683,
+      "latitude": 60.733152,
+      "population": 44784,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cherkessk",
+      "longitude": 42.060006,
+      "latitude": 44.290409,
+      "population": 116224,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vladikavkaz",
+      "longitude": 44.669976,
+      "latitude": 43.050381,
+      "population": 364630,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Blagodarnyy",
+      "longitude": 43.434393,
+      "latitude": 45.104726,
+      "population": 35995,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zelenokumsk",
+      "longitude": 43.878706,
+      "latitude": 44.40911,
+      "population": 41306,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mukhomornoye",
+      "longitude": 173.333337,
+      "latitude": 66.417069,
+      "population": 100,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Beringovskiy",
+      "longitude": 179.306667,
+      "latitude": 63.065464,
+      "population": 1861,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bilibino",
+      "longitude": 166.448574,
+      "latitude": 68.052627,
+      "population": 5757,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mys Shmidta",
+      "longitude": -179.499984,
+      "latitude": 68.933711,
+      "population": 492,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Egvekinot",
+      "longitude": -179.183722,
+      "latitude": 66.322132,
+      "population": 2248,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sovetsk",
+      "longitude": 21.881961,
+      "latitude": 55.071766,
+      "population": 43309,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nikel",
+      "longitude": 30.218817,
+      "latitude": 69.412571,
+      "population": 15866,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Monchegorsk",
+      "longitude": 32.828735,
+      "latitude": 67.929121,
+      "population": 49868,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirovsk",
+      "longitude": 33.668735,
+      "latitude": 67.609089,
+      "population": 29605,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Borovichi",
+      "longitude": 33.897404,
+      "latitude": 58.397817,
+      "population": 57887,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Staraya Russa",
+      "longitude": 31.354355,
+      "latitude": 57.994766,
+      "population": 34303,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Volkhov",
+      "longitude": 32.338739,
+      "latitude": 59.929093,
+      "population": 45673,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tikhvin",
+      "longitude": 33.514378,
+      "latitude": 59.644846,
+      "population": 62075,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Svetogorsk",
+      "longitude": 28.917656,
+      "latitude": 61.101321,
+      "population": 30115,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gatchina",
+      "longitude": 30.133344,
+      "latitude": 59.570665,
+      "population": 90486,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Luga",
+      "longitude": 29.838995,
+      "latitude": 58.736349,
+      "population": 40114,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Klintsy",
+      "longitude": 32.244843,
+      "latitude": 52.76524,
+      "population": 66336,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Roslavl",
+      "longitude": 32.860413,
+      "latitude": 53.950905,
+      "population": 56971,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Safonovo",
+      "longitude": 33.216101,
+      "latitude": 55.14649,
+      "population": 46637,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vyazma",
+      "longitude": 34.291798,
+      "latitude": 55.212197,
+      "population": 55500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Segezha",
+      "longitude": 34.324303,
+      "latitude": 63.754776,
+      "population": 33354,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vichuga",
+      "longitude": 41.928748,
+      "latitude": 57.219129,
+      "population": 39071,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sharya",
+      "longitude": 45.509356,
+      "latitude": 58.379756,
+      "population": 35532,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Buy",
+      "longitude": 41.52438,
+      "latitude": 58.484685,
+      "population": 26486,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dzerzhinsk",
+      "longitude": 43.460024,
+      "latitude": 56.250377,
+      "population": 256537,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vyska",
+      "longitude": 42.164392,
+      "latitude": 55.324723,
+      "population": 61664,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kimry",
+      "longitude": 37.344377,
+      "latitude": 56.869124,
+      "population": 52070,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bezhetsk",
+      "longitude": 36.689998,
+      "latitude": 57.764729,
+      "population": 34736,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nelidovo",
+      "longitude": 32.773079,
+      "latitude": 56.223505,
+      "population": 25349,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bologoye",
+      "longitude": 34.051761,
+      "latitude": 57.872164,
+      "population": 25142,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Torzhok",
+      "longitude": 34.978733,
+      "latitude": 57.029063,
+      "population": 48546,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sokol",
+      "longitude": 40.114388,
+      "latitude": 59.46478,
+      "population": 42174,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cherepovets",
+      "longitude": 37.909975,
+      "latitude": 59.140433,
+      "population": 311850,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rybinsk",
+      "longitude": 38.819997,
+      "latitude": 58.050344,
+      "population": 216724,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rostov",
+      "longitude": 39.404303,
+      "latitude": 57.189157,
+      "population": 33803,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kaluga",
+      "longitude": 36.270024,
+      "latitude": 54.520379,
+      "population": 338978,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirov",
+      "longitude": 34.30482,
+      "latitude": 54.085186,
+      "population": 39319,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Obninsk",
+      "longitude": 36.620028,
+      "latitude": 55.080448,
+      "population": 107392,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lgov",
+      "longitude": 35.274374,
+      "latitude": 51.694763,
+      "population": 23500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zheleznogorsk",
+      "longitude": 35.404392,
+      "latitude": 52.354775,
+      "population": 97900,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gryazi",
+      "longitude": 39.934348,
+      "latitude": 52.494766,
+      "population": 47413,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yegoryevsk",
+      "longitude": 39.02939,
+      "latitude": 55.384796,
+      "population": 89795,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Podolsk",
+      "longitude": 37.529947,
+      "latitude": 55.38043,
+      "population": 320635,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Solnechnogorsk",
+      "longitude": 36.980885,
+      "latitude": 56.180691,
+      "population": 58891,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Noginsk",
+      "longitude": 38.480018,
+      "latitude": 55.870426,
+      "population": 229731,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Serpukhov",
+      "longitude": 37.430004,
+      "latitude": 54.93038,
+      "population": 135584,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Livny",
+      "longitude": 37.604361,
+      "latitude": 52.424796,
+      "population": 52915,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mtsensk",
+      "longitude": 36.547164,
+      "latitude": 53.264745,
+      "population": 47609,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Salsk",
+      "longitude": 41.542001,
+      "latitude": 46.477511,
+      "population": 61000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Belaya Kalitva",
+      "longitude": 40.78613,
+      "latitude": 48.186502,
+      "population": 48098,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shakhty",
+      "longitude": 40.270038,
+      "latitude": 47.72038,
+      "population": 221312,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Millerovo",
+      "longitude": 40.39742,
+      "latitude": 48.937851,
+      "population": 38527,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yefremov",
+      "longitude": 38.121538,
+      "latitude": 53.149119,
+      "population": 45497,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bogoroditsk",
+      "longitude": 38.114355,
+      "latitude": 53.774688,
+      "population": 39553,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kamyshin",
+      "longitude": 45.400009,
+      "latitude": 50.080391,
+      "population": 128626,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pallasovka",
+      "longitude": 46.877335,
+      "latitude": 50.047732,
+      "population": 17139,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Frolovo",
+      "longitude": 43.651795,
+      "latitude": 49.772193,
+      "population": 40882,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Volzhskiy",
+      "longitude": 44.774362,
+      "latitude": 48.794811,
+      "population": 323293,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mikhaylovka",
+      "longitude": 43.217455,
+      "latitude": 50.06786,
+      "population": 58898,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uryupinsk",
+      "longitude": 42.003059,
+      "latitude": 50.77345,
+      "population": 41644,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Starsy Oskol",
+      "longitude": 37.839954,
+      "latitude": 51.30042,
+      "population": 226977,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Alekseyevka",
+      "longitude": 38.69308,
+      "latitude": 50.653483,
+      "population": 39848,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Valuyki",
+      "longitude": 38.098698,
+      "latitude": 50.209092,
+      "population": 35887,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tuapse",
+      "longitude": 39.064375,
+      "latitude": 44.114761,
+      "population": 99145,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gelendzhik",
+      "longitude": 38.064384,
+      "latitude": 44.574759,
+      "population": 55508,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Labinsk",
+      "longitude": 40.744272,
+      "latitude": 44.634781,
+      "population": 61945,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Armavir",
+      "longitude": 41.130037,
+      "latitude": 45.000391,
+      "population": 199548,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Timashevsk",
+      "longitude": 38.944382,
+      "latitude": 45.624746,
+      "population": 44024,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tikhoretsk",
+      "longitude": 40.137746,
+      "latitude": 45.853104,
+      "population": 64387,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yeysk",
+      "longitude": 38.26339,
+      "latitude": 46.698789,
+      "population": 87814,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saransk",
+      "longitude": 45.180022,
+      "latitude": 54.170374,
+      "population": 303394,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kamenka",
+      "longitude": 44.044381,
+      "latitude": 53.194723,
+      "population": 16560,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kuznetsk",
+      "longitude": 46.599987,
+      "latitude": 53.120413,
+      "population": 95574,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Serdobsk",
+      "longitude": 44.221786,
+      "latitude": 52.462184,
+      "population": 36652,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kasimov",
+      "longitude": 41.39307,
+      "latitude": 54.943454,
+      "population": 36663,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sasovo",
+      "longitude": 41.908698,
+      "latitude": 54.349149,
+      "population": 31325,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kotovsk",
+      "longitude": 41.504381,
+      "latitude": 52.594734,
+      "population": 33077,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Morshansk",
+      "longitude": 41.804363,
+      "latitude": 53.454733,
+      "population": 49350,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kovrov",
+      "longitude": 41.330025,
+      "latitude": 56.36037,
+      "population": 154224,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Murom",
+      "longitude": 42.040007,
+      "latitude": 55.570418,
+      "population": 131287,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rayevskiy",
+      "longitude": 54.926921,
+      "latitude": 54.067383,
+      "population": 20060,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sibay",
+      "longitude": 58.638736,
+      "latitude": 52.70912,
+      "population": 61590,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kumertau",
+      "longitude": 55.784336,
+      "latitude": 52.774775,
+      "population": 65321,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Salavat",
+      "longitude": 55.92996,
+      "latitude": 53.370346,
+      "population": 159893,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Belebey",
+      "longitude": 54.118702,
+      "latitude": 54.129137,
+      "population": 62582,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tuymazy",
+      "longitude": 53.694335,
+      "latitude": 54.604792,
+      "population": 68829,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Neftekamsk",
+      "longitude": 54.263086,
+      "latitude": 56.083513,
+      "population": 126805,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Troitsk",
+      "longitude": 61.570236,
+      "latitude": 54.10565,
+      "population": 82338,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yemanzhelinsk",
+      "longitude": 61.293509,
+      "latitude": 54.748866,
+      "population": 42023,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kartaly",
+      "longitude": 60.681919,
+      "latitude": 53.047394,
+      "population": 28503,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Asha",
+      "longitude": 57.272618,
+      "latitude": 54.997998,
+      "population": 38883,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Miass",
+      "longitude": 60.094926,
+      "latitude": 54.995414,
+      "population": 167500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kyshtym",
+      "longitude": 60.559549,
+      "latitude": 55.699997,
+      "population": 50911,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kurtamysh",
+      "longitude": 64.433266,
+      "latitude": 54.908676,
+      "population": 17936,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shadrinsk",
+      "longitude": 63.633263,
+      "latitude": 56.083668,
+      "population": 79479,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Varnek",
+      "longitude": 60.063558,
+      "latitude": 69.730148,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bugrino",
+      "longitude": 49.304163,
+      "latitude": 68.807879,
+      "population": 300,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yamburg",
+      "longitude": 74.925313,
+      "latitude": 67.922117,
+      "population": 48488,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nakhodka",
+      "longitude": 77.51996,
+      "latitude": 67.750398,
+      "population": 159551,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sosnogorsk",
+      "longitude": 53.894323,
+      "latitude": 63.59476,
+      "population": 29343,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sovetsk",
+      "longitude": 48.958086,
+      "latitude": 57.578461,
+      "population": 17869,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Slobodskoy",
+      "longitude": 50.188037,
+      "latitude": 58.718495,
+      "population": 48962,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirs",
+      "longitude": 52.245173,
+      "latitude": 59.313833,
+      "population": 11385,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Omutninsk",
+      "longitude": 52.159183,
+      "latitude": 58.658938,
+      "population": 32800,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kotelnich",
+      "longitude": 48.313733,
+      "latitude": 58.304127,
+      "population": 28431,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yoshkar Ola",
+      "longitude": 47.874948,
+      "latitude": 56.635392,
+      "population": 324406,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kamensk Uralskiy",
+      "longitude": 61.93502,
+      "latitude": 56.42047,
+      "population": 182500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Polevskoy",
+      "longitude": 60.188047,
+      "latitude": 56.443414,
+      "population": 65770,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tavda",
+      "longitude": 65.25828,
+      "latitude": 58.053652,
+      "population": 39480,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Artemovskiy",
+      "longitude": 61.869753,
+      "latitude": 57.365192,
+      "population": 44689,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nevyansk",
+      "longitude": 60.214763,
+      "latitude": 57.490249,
+      "population": 28170,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Verkhnyaya Salda",
+      "longitude": 60.549782,
+      "latitude": 58.050189,
+      "population": 48992,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhnyaya Tura",
+      "longitude": 59.798251,
+      "latitude": 58.643641,
+      "population": 56084,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Karpinsk",
+      "longitude": 60.009815,
+      "latitude": 59.760162,
+      "population": 30807,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ivdel",
+      "longitude": 60.413253,
+      "latitude": 60.693645,
+      "population": 19379,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnoufimsk",
+      "longitude": 57.758634,
+      "latitude": 56.599115,
+      "population": 43121,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sarapul",
+      "longitude": 53.798721,
+      "latitude": 56.479148,
+      "population": 101344,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mozhga",
+      "longitude": 52.184349,
+      "latitude": 56.454757,
+      "population": 47270,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Votkinsk",
+      "longitude": 53.990027,
+      "latitude": 57.030406,
+      "population": 98633,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Glazov",
+      "longitude": 52.628767,
+      "latitude": 58.123208,
+      "population": 100676,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kanash",
+      "longitude": 47.468668,
+      "latitude": 55.50913,
+      "population": 49886,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shumerlya",
+      "longitude": 46.424391,
+      "latitude": 55.484816,
+      "population": 35230,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Alatyr",
+      "longitude": 46.599987,
+      "latitude": 54.850359,
+      "population": 46427,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sol-lletsk",
+      "longitude": 54.999888,
+      "latitude": 51.1603,
+      "population": 27419,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dombarovskiy",
+      "longitude": 59.540024,
+      "latitude": 50.754588,
+      "population": 9556,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mednogorsk",
+      "longitude": 57.578749,
+      "latitude": 51.419121,
+      "population": 30676,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gay",
+      "longitude": 58.454302,
+      "latitude": 51.474725,
+      "population": 41619,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Buzuluk",
+      "longitude": 52.261761,
+      "latitude": 52.782113,
+      "population": 87714,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Otradnyy",
+      "longitude": 51.347398,
+      "latitude": 53.377813,
+      "population": 50127,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tolyatti",
+      "longitude": 49.420063,
+      "latitude": 53.508094,
+      "population": 702879,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Engels",
+      "longitude": 46.120017,
+      "latitude": 51.500408,
+      "population": 196011,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pugachev",
+      "longitude": 48.794375,
+      "latitude": 52.014769,
+      "population": 26690,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Volsk",
+      "longitude": 47.374307,
+      "latitude": 52.034717,
+      "population": 70500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Atkarsk",
+      "longitude": 44.996106,
+      "latitude": 51.876458,
+      "population": 27554,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Balashov",
+      "longitude": 43.163091,
+      "latitude": 51.553506,
+      "population": 98107,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Almetyevsk",
+      "longitude": 52.319948,
+      "latitude": 54.900407,
+      "population": 140437,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chistopol",
+      "longitude": 50.640671,
+      "latitude": 55.364772,
+      "population": 62200,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhnekamsk",
+      "longitude": 51.820031,
+      "latitude": 55.64044,
+      "population": 234297,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dimitrovgrad",
+      "longitude": 49.560013,
+      "latitude": 54.250421,
+      "population": 132226,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Peregrebnoye",
+      "longitude": 65.085939,
+      "latitude": 62.966995,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saranpaul",
+      "longitude": 60.970015,
+      "latitude": 64.250457,
+      "population": 2985,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uray",
+      "longitude": 64.754796,
+      "latitude": 60.140139,
+      "population": 39878,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Laryak",
+      "longitude": 80.25137,
+      "latitude": 61.101192,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kogalym",
+      "longitude": 74.494099,
+      "latitude": 62.044622,
+      "population": 58192,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Megion",
+      "longitude": 76.095345,
+      "latitude": 61.060755,
+      "population": 48691,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cherlak",
+      "longitude": 74.820022,
+      "latitude": 54.160478,
+      "population": 12122,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kalachinsk",
+      "longitude": 74.568254,
+      "latitude": 55.048667,
+      "population": 24059,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nazyvayevsk",
+      "longitude": 71.350001,
+      "latitude": 55.566956,
+      "population": 12284,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Isikul",
+      "longitude": 71.268249,
+      "latitude": 54.9287,
+      "population": 21136,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ishim",
+      "longitude": 69.449807,
+      "latitude": 56.150228,
+      "population": 67762,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Golyshmanovo",
+      "longitude": 68.371475,
+      "latitude": 56.381945,
+      "population": 13424,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yalutorovsk",
+      "longitude": 66.298268,
+      "latitude": 56.673632,
+      "population": 35892,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Biysk",
+      "longitude": 85.18001,
+      "latitude": 52.534066,
+      "population": 215430,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zmeinogorsk",
+      "longitude": 82.195024,
+      "latitude": 51.157096,
+      "population": 11514,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aleysk",
+      "longitude": 82.777676,
+      "latitude": 52.491769,
+      "population": 28019,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novoaltaysk",
+      "longitude": 83.958844,
+      "latitude": 53.399259,
+      "population": 91386,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kamenna Obi",
+      "longitude": 81.338797,
+      "latitude": 53.793602,
+      "population": 44564,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gornyak",
+      "longitude": 81.487677,
+      "latitude": 50.988088,
+      "population": 15668,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kulunda",
+      "longitude": 78.947264,
+      "latitude": 52.582668,
+      "population": 15345,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Slavgorod",
+      "longitude": 78.669554,
+      "latitude": 53.004942,
+      "population": 34141,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tashtagol",
+      "longitude": 87.867701,
+      "latitude": 52.79175,
+      "population": 22779,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Guryevsk",
+      "longitude": 85.93769,
+      "latitude": 54.298144,
+      "population": 38757,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yurga",
+      "longitude": 84.885402,
+      "latitude": 55.725758,
+      "population": 84220,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Topki",
+      "longitude": 85.610836,
+      "latitude": 55.280177,
+      "population": 24672,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mariinsk",
+      "longitude": 87.760369,
+      "latitude": 56.210767,
+      "population": 43122,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shira",
+      "longitude": 89.953052,
+      "latitude": 54.49144,
+      "population": 9358,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cherepanovo",
+      "longitude": 83.368802,
+      "latitude": 54.233626,
+      "population": 20125,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kargat",
+      "longitude": 80.281136,
+      "latitude": 55.195945,
+      "population": 10881,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ob",
+      "longitude": 82.707654,
+      "latitude": 54.99805,
+      "population": 39949,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Karasuk",
+      "longitude": 78.021894,
+      "latitude": 53.727301,
+      "population": 28589,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Barabinsk",
+      "longitude": 78.351899,
+      "latitude": 55.357279,
+      "population": 31508,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tatarsk",
+      "longitude": 75.966515,
+      "latitude": 55.221938,
+      "population": 25150,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kaspiysk",
+      "longitude": 47.624369,
+      "latitude": 42.874733,
+      "population": 81752,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Derbent",
+      "longitude": 48.277404,
+      "latitude": 42.057806,
+      "population": 105965,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Buynaksk",
+      "longitude": 47.113031,
+      "latitude": 42.833495,
+      "population": 75800,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yessey",
+      "longitude": 102.166622,
+      "latitude": 68.483738,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ulkan",
+      "longitude": 107.783333,
+      "latitude": 55.900398,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirensk",
+      "longitude": 108.111943,
+      "latitude": 57.785735,
+      "population": 13308,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zheleznogorsk Ilimskiy",
+      "longitude": 104.122678,
+      "latitude": 56.576248,
+      "population": 28456,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vikhorevka",
+      "longitude": 101.242699,
+      "latitude": 56.093099,
+      "population": 166,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Biryusinsk",
+      "longitude": 97.814432,
+      "latitude": 55.960653,
+      "population": 9583,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kodinskiy",
+      "longitude": 99.099619,
+      "latitude": 58.694558,
+      "population": 15670,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Artemovsk",
+      "longitude": 93.435526,
+      "latitude": 54.348736,
+      "population": 4948,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uyar",
+      "longitude": 94.315318,
+      "latitude": 55.810378,
+      "population": 13167,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uzhur",
+      "longitude": 89.820708,
+      "latitude": 55.329167,
+      "population": 19212,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sayanogorsk",
+      "longitude": 91.400405,
+      "latitude": 53.089433,
+      "population": 55642,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Podkamennaya Tunguska",
+      "longitude": 90.123636,
+      "latitude": 61.599508,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Igarka",
+      "longitude": 86.583335,
+      "latitude": 67.467108,
+      "population": 7470,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Agapa",
+      "longitude": 89.249994,
+      "latitude": 71.450379,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Boyarka",
+      "longitude": 97.500033,
+      "latitude": 70.766984,
+      "population": 35968,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nordvik",
+      "longitude": 111.51003,
+      "latitude": 74.016502,
+      "population": 1000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chelyuskin",
+      "longitude": 104.250009,
+      "latitude": 77.716973,
+      "population": 885,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Taksimo",
+      "longitude": 114.889979,
+      "latitude": 56.331534,
+      "population": 10359,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gusinoozyorsk",
+      "longitude": 106.500362,
+      "latitude": 51.280757,
+      "population": 24083,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aginskoye",
+      "longitude": 114.522818,
+      "latitude": 51.103068,
+      "population": 11491,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Progress",
+      "longitude": 129.616677,
+      "latitude": 49.750386,
+      "population": 146,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Belogorsk",
+      "longitude": 128.463724,
+      "latitude": 50.9191,
+      "population": 70203,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nyukzha",
+      "longitude": 121.613083,
+      "latitude": 56.531212,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nerchinsk",
+      "longitude": 116.548586,
+      "latitude": 52.008956,
+      "population": 15360,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kavalerovo",
+      "longitude": 135.049782,
+      "latitude": 44.270204,
+      "population": 18657,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Spassk Dalniy",
+      "longitude": 132.819789,
+      "latitude": 44.600158,
+      "population": 45900,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shalaurova",
+      "longitude": 143.183343,
+      "latitude": 73.220374,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Logashkino",
+      "longitude": 153.900001,
+      "latitude": 70.85039,
+      "population": 1000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ust Kuyga",
+      "longitude": 135.600033,
+      "latitude": 70.017056,
+      "population": 1517,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pokrovsk",
+      "longitude": 129.12725,
+      "latitude": 61.493442,
+      "population": 9763,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Verkhnevilyuysk",
+      "longitude": 120.316728,
+      "latitude": 63.4457,
+      "population": 6341,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vitim",
+      "longitude": 112.557822,
+      "latitude": 59.451499,
+      "population": 3843,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Olyokminsk",
+      "longitude": 120.392589,
+      "latitude": 60.503192,
+      "population": 10000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tunguskhaya",
+      "longitude": 125.250019,
+      "latitude": 64.900443,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Natara",
+      "longitude": 123.9255,
+      "latitude": 68.410616,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zhilinda",
+      "longitude": 114.000008,
+      "latitude": 70.133689,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Trofimovsk",
+      "longitude": 127.033682,
+      "latitude": 72.599689,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tukchi",
+      "longitude": 139.500002,
+      "latitude": 57.366975,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Amursk",
+      "longitude": 136.897421,
+      "latitude": 50.222837,
+      "population": 46993,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bikin",
+      "longitude": 134.264921,
+      "latitude": 46.820254,
+      "population": 19659,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vyazemskiy",
+      "longitude": 134.747475,
+      "latitude": 47.532847,
+      "population": 15247,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chegdomyn",
+      "longitude": 133.024118,
+      "latitude": 51.117796,
+      "population": 14855,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Siglan",
+      "longitude": 152.416577,
+      "latitude": 59.033721,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Karamken",
+      "longitude": 151.166628,
+      "latitude": 60.20042,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Strelka",
+      "longitude": 152.250179,
+      "latitude": 61.866985,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Severo Kurilsk",
+      "longitude": 156.085036,
+      "latitude": 50.690483,
+      "population": 2422,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnogorsk",
+      "longitude": 142.089973,
+      "latitude": 48.46155,
+      "population": 3304,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Poronaysk",
+      "longitude": 143.085002,
+      "latitude": 49.241554,
+      "population": 16677,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Makarov",
+      "longitude": 142.800007,
+      "latitude": 48.633736,
+      "population": 6663,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dolinsk",
+      "longitude": 142.800007,
+      "latitude": 47.350429,
+      "population": 11989,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nevelsk",
+      "longitude": 141.869934,
+      "latitude": 46.680289,
+      "population": 17000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kudymkar",
+      "longitude": 54.633037,
+      "latitude": 59.016177,
+      "population": 32423,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kungur",
+      "longitude": 56.954342,
+      "latitude": 57.434775,
+      "population": 66389,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnokamsk",
+      "longitude": 55.744287,
+      "latitude": 58.074736,
+      "population": 52689,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chusovoy",
+      "longitude": 57.81305,
+      "latitude": 58.29343,
+      "population": 72113,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gubakha",
+      "longitude": 57.588722,
+      "latitude": 58.869132,
+      "population": 31424,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Utkholok",
+      "longitude": 157.233338,
+      "latitude": 57.550401,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bol'sheretsk",
+      "longitude": 156.359386,
+      "latitude": 52.438981,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Il'pyrskiy",
+      "longitude": 164.172005,
+      "latitude": 59.967388,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Korf",
+      "longitude": 165.818343,
+      "latitude": 60.332065,
+      "population": 400,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kolpashevo",
+      "longitude": 82.907051,
+      "latitude": 58.311021,
+      "population": 27876,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Omolon",
+      "longitude": 160.500012,
+      "latitude": 65.249982,
+      "population": 1050,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pevek",
+      "longitude": 170.313315,
+      "latitude": 69.700822,
+      "population": 4837,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Umba",
+      "longitude": 34.345542,
+      "latitude": 66.681394,
+      "population": 6128,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kovda",
+      "longitude": 32.870231,
+      "latitude": 66.690282,
+      "population": 20,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Velikiy Novgorod",
+      "longitude": 31.330015,
+      "latitude": 58.499981,
+      "population": 218717,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Velikiye Luki",
+      "longitude": 30.520039,
+      "latitude": 56.319959,
+      "population": 103149,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Belomorsk",
+      "longitude": 34.765826,
+      "latitude": 64.52522,
+      "population": 12165,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kem",
+      "longitude": 34.56837,
+      "latitude": 64.953592,
+      "population": 13829,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasino",
+      "longitude": 54.420799,
+      "latitude": 70.731448,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Matočkin Šar",
+      "longitude": 56.449697,
+      "latitude": 73.269992,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Severodvinsk",
+      "longitude": 39.830013,
+      "latitude": 64.570024,
+      "population": 194292,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kursk",
+      "longitude": 36.190028,
+      "latitude": 51.73998,
+      "population": 409431,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tula",
+      "longitude": 37.629941,
+      "latitude": 54.199959,
+      "population": 489486,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tambov",
+      "longitude": 41.430019,
+      "latitude": 52.730023,
+      "population": 301482,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sterlitamak",
+      "longitude": 55.960036,
+      "latitude": 53.629994,
+      "population": 267231,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kurgan",
+      "longitude": 65.344993,
+      "latitude": 55.45996,
+      "population": 343129,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Indiga",
+      "longitude": 49.016595,
+      "latitude": 67.689754,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shoyna",
+      "longitude": 44.133368,
+      "latitude": 67.866644,
+      "population": 300,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novy Port",
+      "longitude": 72.928303,
+      "latitude": 67.698334,
+      "population": 1790,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Salekhard",
+      "longitude": 66.60998,
+      "latitude": 66.53502,
+      "population": 38025,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gyda",
+      "longitude": 78.466104,
+      "latitude": 70.881422,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tazovsky",
+      "longitude": 78.699992,
+      "latitude": 67.466669,
+      "population": 5981,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novy Urengoy",
+      "longitude": 76.633245,
+      "latitude": 66.083316,
+      "population": 94212,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nadym",
+      "longitude": 72.514788,
+      "latitude": 65.52981,
+      "population": 46339,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Noyabrsk",
+      "longitude": 75.616511,
+      "latitude": 63.166544,
+      "population": 110572,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Syktyvkar",
+      "longitude": 50.819988,
+      "latitude": 61.659995,
+      "population": 230910,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ukhta",
+      "longitude": 53.689994,
+      "latitude": 63.559982,
+      "population": 102187,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Serov",
+      "longitude": 60.584973,
+      "latitude": 59.614977,
+      "population": 98438,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cheboksary",
+      "longitude": 47.250025,
+      "latitude": 56.12997,
+      "population": 446781,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Orsk",
+      "longitude": 58.627315,
+      "latitude": 51.210012,
+      "population": 246836,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Balakovo",
+      "longitude": 47.800018,
+      "latitude": 52.029988,
+      "population": 199572,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Igrim",
+      "longitude": 64.419416,
+      "latitude": 63.193312,
+      "population": 9545,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nyagan",
+      "longitude": 65.381425,
+      "latitude": 62.146528,
+      "population": 52137,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khanty Mansiysk",
+      "longitude": 69.001514,
+      "latitude": 61.001534,
+      "population": 67800,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhenvartovsk",
+      "longitude": 76.580018,
+      "latitude": 60.934974,
+      "population": 244937,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Numto",
+      "longitude": 71.33331,
+      "latitude": 63.66672,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tara",
+      "longitude": 74.37824,
+      "latitude": 56.898244,
+      "population": 26986,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tobolsk",
+      "longitude": 68.264815,
+      "latitude": 58.199793,
+      "population": 113800,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rubtsovsk",
+      "longitude": 81.21002,
+      "latitude": 51.520019,
+      "population": 161065,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gorno Altaysk",
+      "longitude": 85.957688,
+      "latitude": 51.961336,
+      "population": 59868,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Prokopyevsk",
+      "longitude": 86.709994,
+      "latitude": 53.899977,
+      "population": 275615,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Makhachkala",
+      "longitude": 47.499984,
+      "latitude": 42.980024,
+      "population": 554981,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tura",
+      "longitude": 100.250046,
+      "latitude": 64.283297,
+      "population": 5444,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Noginsk",
+      "longitude": 91.233335,
+      "latitude": 64.483311,
+      "population": 229731,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yerema",
+      "longitude": 107.779405,
+      "latitude": 60.380796,
+      "population": 745,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tayshet",
+      "longitude": 97.987703,
+      "latitude": 55.927709,
+      "population": 52184,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Usolye Sibirskoye",
+      "longitude": 103.644981,
+      "latitude": 52.764982,
+      "population": 85900,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Slyudyanka",
+      "longitude": 103.698828,
+      "latitude": 51.653835,
+      "population": 18809,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cheremkhovo",
+      "longitude": 103.073853,
+      "latitude": 53.158808,
+      "population": 57395,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zima",
+      "longitude": 102.03309,
+      "latitude": 53.93305,
+      "population": 60239,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tulun",
+      "longitude": 100.565376,
+      "latitude": 54.565337,
+      "population": 51330,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhneudinsk",
+      "longitude": 99.027692,
+      "latitude": 54.897669,
+      "population": 43326,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ust-Kut",
+      "longitude": 105.759994,
+      "latitude": 56.76497,
+      "population": 25388,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bodaybo",
+      "longitude": 114.193242,
+      "latitude": 57.850748,
+      "population": 15933,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Komsa",
+      "longitude": 89.257745,
+      "latitude": 61.868044,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kansk",
+      "longitude": 95.710013,
+      "latitude": 56.190019,
+      "population": 101502,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Achinsk",
+      "longitude": 90.499995,
+      "latitude": 56.269988,
+      "population": 117634,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yeniseysk",
+      "longitude": 92.156535,
+      "latitude": 58.451508,
+      "population": 19920,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lesosibirsk",
+      "longitude": 92.483285,
+      "latitude": 58.243252,
+      "population": 65945,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Turukhansk",
+      "longitude": 87.954982,
+      "latitude": 65.838163,
+      "population": 4774,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vorontsovo",
+      "longitude": 83.564191,
+      "latitude": 71.698323,
+      "population": 100,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Starorybnoye",
+      "longitude": 104.800001,
+      "latitude": 72.766604,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mikhaylova",
+      "longitude": 86.982432,
+      "latitude": 75.094989,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dudinka",
+      "longitude": 86.22501,
+      "latitude": 69.418203,
+      "population": 23619,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Teeli",
+      "longitude": 90.233293,
+      "latitude": 51.033305,
+      "population": 3732,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novyy Uoyin",
+      "longitude": 111.733893,
+      "latitude": 56.134983,
+      "population": 4184,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bagdarin",
+      "longitude": 113.600032,
+      "latitude": 54.433304,
+      "population": 4676,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Severobaykalsk",
+      "longitude": 109.312955,
+      "latitude": 55.634006,
+      "population": 25800,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kyakhta",
+      "longitude": 106.452665,
+      "latitude": 50.352675,
+      "population": 18431,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Svobodnyy",
+      "longitude": 128.131187,
+      "latitude": 51.406176,
+      "population": 63620,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zeya",
+      "longitude": 127.266588,
+      "latitude": 53.750012,
+      "population": 26999,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Magdagachi",
+      "longitude": 125.800011,
+      "latitude": 53.449979,
+      "population": 11739,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shimanovsk",
+      "longitude": 127.697466,
+      "latitude": 52.002445,
+      "population": 21466,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Skovorodino",
+      "longitude": 123.916663,
+      "latitude": 53.983306,
+      "population": 10007,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tynda",
+      "longitude": 124.707571,
+      "latitude": 55.174267,
+      "population": 37335,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Olovyannaya",
+      "longitude": 115.56663,
+      "latitude": 50.949977,
+      "population": 8247,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mogocha",
+      "longitude": 119.766581,
+      "latitude": 53.733321,
+      "population": 12647,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnokamensk",
+      "longitude": 118.02648,
+      "latitude": 50.066491,
+      "population": 54316,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Borzya",
+      "longitude": 116.518562,
+      "latitude": 50.388564,
+      "population": 30421,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khilok",
+      "longitude": 110.450044,
+      "latitude": 51.350004,
+      "population": 10627,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nakhodka",
+      "longitude": 132.887434,
+      "latitude": 42.837449,
+      "population": 159551,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ussuriysk",
+      "longitude": 132.019993,
+      "latitude": 43.800025,
+      "population": 157068,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lesozavodsk",
+      "longitude": 133.429778,
+      "latitude": 45.474755,
+      "population": 41778,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kazachye",
+      "longitude": 136.216636,
+      "latitude": 70.733291,
+      "population": 1,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Verkhoyansk",
+      "longitude": 133.384974,
+      "latitude": 67.5447,
+      "population": 1388,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chersky",
+      "longitude": 161.330039,
+      "latitude": 68.750053,
+      "population": 3707,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Srednekolymsk",
+      "longitude": 153.710039,
+      "latitude": 67.450003,
+      "population": 3459,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zyryanka",
+      "longitude": 150.890004,
+      "latitude": 65.735973,
+      "population": 3627,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Eldikan",
+      "longitude": 135.183314,
+      "latitude": 60.800021,
+      "population": 1516,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chagda",
+      "longitude": 133.899982,
+      "latitude": 60.100012,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khandyga",
+      "longitude": 135.600033,
+      "latitude": 62.666006,
+      "population": 6796,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ust-Maya",
+      "longitude": 134.543302,
+      "latitude": 60.45658,
+      "population": 3062,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Neryungri",
+      "longitude": 124.710362,
+      "latitude": 56.674046,
+      "population": 66320,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chernyshevsky",
+      "longitude": 112.471419,
+      "latitude": 63.012754,
+      "population": 5137,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Terbyas",
+      "longitude": 120.546895,
+      "latitude": 64.376082,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vilyuysk",
+      "longitude": 121.624762,
+      "latitude": 63.755267,
+      "population": 9948,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sangar",
+      "longitude": 127.473914,
+      "latitude": 63.924146,
+      "population": 4633,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Menkere",
+      "longitude": 123.350496,
+      "latitude": 67.988601,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saskylakh",
+      "longitude": 114.08331,
+      "latitude": 71.91663,
+      "population": 1920,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Govorovo",
+      "longitude": 125.993281,
+      "latitude": 70.211359,
+      "population": 943,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sagastyr",
+      "longitude": 126.592352,
+      "latitude": 73.377933,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ust-Olenyok",
+      "longitude": 119.77293,
+      "latitude": 72.997783,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Suntar",
+      "longitude": 117.631931,
+      "latitude": 62.14441,
+      "population": 8639,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Olenyok",
+      "longitude": 112.450025,
+      "latitude": 68.525002,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Udachny",
+      "longitude": 112.39654,
+      "latitude": 66.423166,
+      "population": 15266,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Birobidzhan",
+      "longitude": 132.950789,
+      "latitude": 48.797421,
+      "population": 76146,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khakhar",
+      "longitude": 135.430017,
+      "latitude": 57.666595,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "De-Kastri",
+      "longitude": 140.783334,
+      "latitude": 51.466586,
+      "population": 3615,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chumikan",
+      "longitude": 135.314514,
+      "latitude": 54.711394,
+      "population": 1305,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Komsomolsk na Amure",
+      "longitude": 137.019998,
+      "latitude": 50.554988,
+      "population": 275908,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ayan",
+      "longitude": 138.16733,
+      "latitude": 56.454241,
+      "population": 1286,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nikolayevsk na Amure",
+      "longitude": 140.730004,
+      "latitude": 53.149636,
+      "population": 27152,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sovetskaya Gavan",
+      "longitude": 140.27489,
+      "latitude": 48.969891,
+      "population": 29740,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Evensk",
+      "longitude": 159.233319,
+      "latitude": 61.949977,
+      "population": 2024,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Palatka",
+      "longitude": 150.899978,
+      "latitude": 60.100012,
+      "population": 21452,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Omsukchan",
+      "longitude": 155.80004,
+      "latitude": 62.533275,
+      "population": 4201,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Susuman",
+      "longitude": 148.166759,
+      "latitude": 62.783337,
+      "population": 7367,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nogliki",
+      "longitude": 143.166703,
+      "latitude": 51.833282,
+      "population": 10098,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aleksandrovsk Sakhalinskiy",
+      "longitude": 142.156118,
+      "latitude": 50.897499,
+      "population": 12024,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Korsakov",
+      "longitude": 142.777476,
+      "latitude": 46.642436,
+      "population": 35091,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Manily",
+      "longitude": 165.300029,
+      "latitude": 62.549992,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oktyabrsky",
+      "longitude": 156.238721,
+      "latitude": 52.663593,
+      "population": 1534,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Klyuchi",
+      "longitude": 160.850016,
+      "latitude": 56.29996,
+      "population": 1089,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ust-Kamchatsk",
+      "longitude": 162.434984,
+      "latitude": 56.213505,
+      "population": 4939,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yalta",
+      "longitude": 34.159403,
+      "latitude": 44.499311,
+      "population": 79509,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Provideniya",
+      "longitude": -173.225794,
+      "latitude": 64.423495,
+      "population": 2536,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uelen",
+      "longitude": -169.810584,
+      "latitude": 66.154139,
+      "population": 776,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kandalaksha",
+      "longitude": 32.414393,
+      "latitude": 67.164336,
+      "population": 38126,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vyborg",
+      "longitude": 28.754927,
+      "latitude": 60.703877,
+      "population": 117201,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kondopoga",
+      "longitude": 34.288697,
+      "latitude": 62.208721,
+      "population": 34360,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rusanovo",
+      "longitude": 56.372291,
+      "latitude": 70.598074,
+      "population": 10,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mezen",
+      "longitude": 44.240028,
+      "latitude": 65.85222,
+      "population": 3672,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Velsk",
+      "longitude": 42.09742,
+      "latitude": 61.067395,
+      "population": 26300,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kotlas",
+      "longitude": 46.663084,
+      "latitude": 61.263068,
+      "population": 59879,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Onega",
+      "longitude": 38.077148,
+      "latitude": 63.927143,
+      "population": 22693,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ivanovo",
+      "longitude": 41.009993,
+      "latitude": 57.01002,
+      "population": 420839,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kostroma",
+      "longitude": 40.940023,
+      "latitude": 57.770026,
+      "population": 277656,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Velikiy Ustyug",
+      "longitude": 46.298662,
+      "latitude": 60.768706,
+      "population": 33237,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lipetsk",
+      "longitude": 39.639999,
+      "latitude": 52.620004,
+      "population": 515655,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Orel",
+      "longitude": 36.069984,
+      "latitude": 52.969957,
+      "population": 334552,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Volgodonsk",
+      "longitude": 42.159948,
+      "latitude": 47.50998,
+      "population": 167731,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Belgorod",
+      "longitude": 36.599926,
+      "latitude": 50.629996,
+      "population": 345289,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novorossiysk",
+      "longitude": 37.769932,
+      "latitude": 44.729969,
+      "population": 241856,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vladimir",
+      "longitude": 40.409926,
+      "latitude": 56.12997,
+      "population": 318648,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Birsk",
+      "longitude": 55.544351,
+      "latitude": 55.42438,
+      "population": 41014,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zlatoust",
+      "longitude": 59.649992,
+      "latitude": 55.17499,
+      "population": 191366,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Amderma",
+      "longitude": 61.667698,
+      "latitude": 69.763014,
+      "population": 282,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Naryan Mar",
+      "longitude": 53.057423,
+      "latitude": 67.647407,
+      "population": 21658,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Inta",
+      "longitude": 60.167428,
+      "latitude": 66.037428,
+      "population": 22921,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Usinsk",
+      "longitude": 57.402997,
+      "latitude": 65.923042,
+      "population": 45000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pechora",
+      "longitude": 57.208745,
+      "latitude": 65.158748,
+      "population": 46113,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pervouralsk",
+      "longitude": 59.955038,
+      "latitude": 56.910026,
+      "population": 133600,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Izhevsk",
+      "longitude": 53.230022,
+      "latitude": 56.85003,
+      "population": 631038,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Akhtubinsk",
+      "longitude": 46.168696,
+      "latitude": 48.278718,
+      "population": 44551,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Elista",
+      "longitude": 44.208712,
+      "latitude": 46.328657,
+      "population": 106971,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnoarmeysk",
+      "longitude": 45.697407,
+      "latitude": 51.017389,
+      "population": 25841,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Berezniki",
+      "longitude": 56.759987,
+      "latitude": 59.420002,
+      "population": 167748,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nalchik",
+      "longitude": 43.617947,
+      "latitude": 43.498106,
+      "population": 307866,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stavropol",
+      "longitude": 41.980011,
+      "latitude": 45.050001,
+      "population": 363064,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ugolnye Kopi",
+      "longitude": 177.699995,
+      "latitude": 64.733295,
+      "population": 3367,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kaliningrad",
+      "longitude": 20.497343,
+      "latitude": 54.700006,
+      "population": 434954,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pskov",
+      "longitude": 28.32994,
+      "latitude": 57.829996,
+      "population": 201990,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bryansk",
+      "longitude": 34.429981,
+      "latitude": 53.259991,
+      "population": 427236,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Smolensk",
+      "longitude": 32.047336,
+      "latitude": 54.782688,
+      "population": 320991,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Petrozavodsk",
+      "longitude": 34.361223,
+      "latitude": 61.781318,
+      "population": 265025,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tver",
+      "longitude": 35.889995,
+      "latitude": 56.859978,
+      "population": 400212,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vologda",
+      "longitude": 39.919982,
+      "latitude": 59.209989,
+      "population": 294889,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yaroslavl",
+      "longitude": 39.87001,
+      "latitude": 57.619983,
+      "population": 606730,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rostov",
+      "longitude": 39.71071,
+      "latitude": 47.236594,
+      "population": 1052000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sochi",
+      "longitude": 39.729967,
+      "latitude": 43.590012,
+      "population": 327608,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnodar",
+      "longitude": 39.000038,
+      "latitude": 45.019977,
+      "population": 649851,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Penza",
+      "longitude": 44.999982,
+      "latitude": 53.180021,
+      "population": 512602,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ryazan",
+      "longitude": 39.719994,
+      "latitude": 54.619959,
+      "population": 520173,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Voronezh",
+      "longitude": 39.186843,
+      "latitude": 51.66539,
+      "population": 844000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Magnitogorsk",
+      "longitude": 58.980007,
+      "latitude": 53.422694,
+      "population": 413351,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chelyabinsk",
+      "longitude": 61.436722,
+      "latitude": 55.156937,
+      "population": 1091000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vorkuta",
+      "longitude": 64.009984,
+      "latitude": 67.5,
+      "population": 80039,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirov",
+      "longitude": 49.669981,
+      "latitude": 58.590053,
+      "population": 457437,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhny Tagil",
+      "longitude": 59.974985,
+      "latitude": 57.920016,
+      "population": 381116,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Astrakhan",
+      "longitude": 48.054989,
+      "latitude": 46.348655,
+      "population": 502533,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Orenburg",
+      "longitude": 55.110011,
+      "latitude": 51.779978,
+      "population": 550204,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saratov",
+      "longitude": 46.02805,
+      "latitude": 51.581936,
+      "population": 843000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ulyanovsk",
+      "longitude": 48.410006,
+      "latitude": 54.329977,
+      "population": 640680,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Omsk",
+      "longitude": 73.398008,
+      "latitude": 54.991934,
+      "population": 1135000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tyumen",
+      "longitude": 65.529995,
+      "latitude": 57.140012,
+      "population": 519119,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novokuznetsk",
+      "longitude": 87.114982,
+      "latitude": 53.750012,
+      "population": 539616,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kemerovo",
+      "longitude": 86.08998,
+      "latitude": 55.339967,
+      "population": 477090,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Grozny",
+      "longitude": 45.698699,
+      "latitude": 43.318685,
+      "population": 226100,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ust-Ilimsk",
+      "longitude": 102.633311,
+      "latitude": 57.98996,
+      "population": 100271,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Angarsk",
+      "longitude": 103.920003,
+      "latitude": 52.560007,
+      "population": 243158,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Abakan",
+      "longitude": 91.445002,
+      "latitude": 53.703685,
+      "population": 167289,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Norilsk",
+      "longitude": 88.224992,
+      "latitude": 69.340017,
+      "population": 165873,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khatanga",
+      "longitude": 102.465001,
+      "latitude": 72.041144,
+      "population": 3205,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kyzyl",
+      "longitude": 94.383066,
+      "latitude": 51.7067,
+      "population": 108240,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ulan-Ude",
+      "longitude": 107.624996,
+      "latitude": 51.824988,
+      "population": 360278,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Blagoveshchensk",
+      "longitude": 127.533342,
+      "latitude": 50.266607,
+      "population": 221296,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bukachacha",
+      "longitude": 116.916625,
+      "latitude": 52.983341,
+      "population": 3372,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dalnegorsk",
+      "longitude": 135.517247,
+      "latitude": 44.537216,
+      "population": 8123,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ambarchik",
+      "longitude": 162.333595,
+      "latitude": 69.651006,
+      "population": 1000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Batagay",
+      "longitude": 134.635027,
+      "latitude": 67.655985,
+      "population": 4266,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chokurdakh",
+      "longitude": 147.89458,
+      "latitude": 70.618311,
+      "population": 2506,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ust-Nera",
+      "longitude": 143.199983,
+      "latitude": 64.566587,
+      "population": 9148,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lensk",
+      "longitude": 114.94703,
+      "latitude": 60.725271,
+      "population": 25589,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aldan",
+      "longitude": 125.38939,
+      "latitude": 58.602998,
+      "population": 24426,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mirny",
+      "longitude": 113.961354,
+      "latitude": 62.540019,
+      "population": 40308,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zhigansk",
+      "longitude": 123.371115,
+      "latitude": 66.769709,
+      "population": 3237,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Okhotsk",
+      "longitude": 143.217036,
+      "latitude": 59.383002,
+      "population": 5570,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khabarovsk",
+      "longitude": 135.120011,
+      "latitude": 48.454987,
+      "population": 579000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Okha",
+      "longitude": 142.947853,
+      "latitude": 53.573899,
+      "population": 26560,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yuzhno Sakhalinsk",
+      "longitude": 142.740011,
+      "latitude": 46.964974,
+      "population": 176484,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sevastopol",
+      "longitude": 33.524395,
+      "latitude": 44.603925,
+      "population": 379200,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tomsk",
+      "longitude": 84.975009,
+      "latitude": 56.494987,
+      "population": 535479,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Anadyr",
+      "longitude": 177.474996,
+      "latitude": 64.73699,
+      "population": 10332,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Murmansk",
+      "longitude": 33.100036,
+      "latitude": 68.969988,
+      "population": 319263,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Archangel",
+      "longitude": 40.545008,
+      "latitude": 64.574959,
+      "population": 356051,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhny Novgorod",
+      "longitude": 43.998148,
+      "latitude": 56.334953,
+      "population": 1278000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Volgograd",
+      "longitude": 44.498015,
+      "latitude": 48.711956,
+      "population": 984000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ufa",
+      "longitude": 56.038085,
+      "latitude": 54.791921,
+      "population": 1018000,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Yekaterinburg",
-      "longitude": 60.5975,
-      "latitude": 56.8389,
-      "population": 1500000,
+      "longitude": 60.598014,
+      "latitude": 56.851976,
+      "population": 1313000,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Samara",
+      "longitude": 50.149349,
+      "latitude": 53.196953,
+      "population": 1137000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kazan",
+      "longitude": 49.124399,
+      "latitude": 55.751888,
+      "population": 1115000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Surgut",
+      "longitude": 73.425017,
+      "latitude": 61.259942,
+      "population": 400000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Barnaul",
+      "longitude": 83.745007,
+      "latitude": 53.354998,
+      "population": 599579,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novosibirsk",
+      "longitude": 82.958096,
+      "latitude": 55.031906,
+      "population": 1389000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bratsk",
+      "longitude": 101.615027,
+      "latitude": 56.156997,
+      "population": 246348,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Irkutsk",
+      "longitude": 104.283869,
+      "latitude": 52.284604,
+      "population": 586695,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Krasnoyarsk",
+      "longitude": 92.864055,
+      "latitude": 56.015929,
+      "population": 925000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dikson",
+      "longitude": 80.545099,
+      "latitude": 73.506972,
+      "population": 1113,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chita",
+      "longitude": 113.465002,
+      "latitude": 52.055025,
+      "population": 308500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vladivostok",
+      "longitude": 131.910026,
+      "latitude": 43.130015,
+      "population": 587022,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhneyansk",
+      "longitude": 136.066619,
+      "latitude": 71.433326,
+      "population": 400,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yakutsk",
+      "longitude": 129.735016,
+      "latitude": 62.034959,
+      "population": 235600,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tiksi",
+      "longitude": 128.834967,
+      "latitude": 71.626886,
+      "population": 5700,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Magadan",
+      "longitude": 150.810009,
+      "latitude": 59.57498,
+      "population": 95282,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Perm",
+      "longitude": 56.248047,
+      "latitude": 58.001906,
+      "population": 997000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Palana",
+      "longitude": 159.950019,
+      "latitude": 59.084002,
+      "population": 3671,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Petropavlovsk-Kamchatsky",
+      "longitude": 158.62302,
+      "latitude": 53.061992,
+      "population": 187282,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sankt-Peterburg",
+      "longitude": 30.314074,
+      "latitude": 59.94096,
+      "population": 4553000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Moskova",
+      "longitude": 37.613577,
+      "latitude": 55.75411,
+      "population": 10452000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
