@@ -1183,7 +1183,7 @@ namespace Railine
                 bool unlocked = IsCountryUnlocked(def.id);
                 lockStyle.normal.textColor = unlocked ? C("#8ee0b0") : Color.white;
                 lockStyle.hover.textColor = Color.white;
-                if (GUI.Button(badge, unlocked ? "✓" : GUIContent.none, lockStyle))
+                if (GUI.Button(badge, unlocked ? new GUIContent("✓") : GUIContent.none, lockStyle))
                 {
                     if (unlocked) OpenCountry(def.id);
                     else UnlockCountryFromMap(def.id);
