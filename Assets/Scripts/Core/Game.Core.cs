@@ -455,8 +455,8 @@ namespace Railine
         // ---- Oyuncu eylemleri ----
         public void Unlock(int i)
         {
-            if (money < cost[i]) { Toast(D[i].n + " için " + Fmt(cost[i]) + " gerekli"); return; }
-            money -= cost[i]; lv[i] = 1; ST.unl++; Toast(D[i].n + " bağlandı!");
+            if (money < cost[i]) { Toast(Localization.Format("game.need_money", Fmt(cost[i]))); return; }
+            money -= cost[i]; lv[i] = 1; ST.unl++; Toast(Localization.Format("game.city_connected", D[i].n));
             if (tu == 5) Adv(5);
             Struct();
         }
@@ -469,16 +469,16 @@ namespace Railine
         public void PlatUp(int i)
         {
             if (plat[i] >= 6 || money < Pcost(i)) return;
-            money -= Pcost(i); plat[i]++; ST.plats++; Toast(D[i].n + ": " + plat[i] + " peron"); Struct();
+            money -= Pcost(i); plat[i]++; ST.plats++; Toast(Localization.Format("game.platform_built", D[i].n, plat[i])); Struct();
         }
         public void HubT(int i)
         {
             var d = D[i];
-            if (d.h) { d.h = false; Toast(d.n + " artık hub değil"); }
+            if (d.h) { d.h = false; Toast(Localization.Format("game.hub_disabled", d.n)); }
             else
             {
-                if (D.Count(x => x.h) >= Data.MaxHubs) { Toast("En fazla " + Data.MaxHubs + " hub olabilir"); return; }
-                d.h = true; ST.hubs++; Toast(d.n + " hub oldu!");
+                if (D.Count(x => x.h) >= Data.MaxHubs) { Toast(Localization.Format("game.max_hubs", Data.MaxHubs)); return; }
+                d.h = true; ST.hubs++; Toast(Localization.Format("game.hub_enabled", d.n));
             }
             Struct();
         }
@@ -535,12 +535,12 @@ namespace Railine
             double seaDistanceKm = seaCrossing ? SeaCrossingDistanceKm(a, b) : 0;
             if (international && !landBorder && (!seaCrossing || seaDistanceKm > 750))
             {
-                Toast("Bu ülkeler arasında doğrudan geçiş yok. Kara komşularını kullan veya uygun deniz geçişi seç.");
+                Toast(Localization.Get("game.no_country_connection"));
                 return true;
             }
             int k = bt;
             List<int> L;
-            if (eidT[a].TryGetValue(b, out L) && L.Any(i => E[i].kl == k)) { Toast("Bu iki şehir arasında zaten " + BTN[k] + " var"); return true; }
+            if (eidT[a].TryGetValue(b, out L) && L.Any(i => E[i].kl == k)) { Toast(Localization.Format("game.track_exists", BTN[k])); return true; }
             var cp = PathF(a, b, new[] { 0, 2, 3 }[k]);
             if (cp != null && !Ask("b" + a + "_" + b + "_" + k, "Zaten " + string.Join(", ", cp.Skip(1).Take(cp.Count - 2).Select(c => D[c].n)) + " üzerinden " + BTN[k] + " ile bağlı. Yine de doğrudan hat çekmek için tekrar bas")) return false;
             double c2 = Rcost(a, b, k);
@@ -583,14 +583,14 @@ namespace Railine
             if (!Ask("e" + i, n > 0 ? "Bu rayı kullanan " + n + " tren de silinecek. Onaylamak için tekrar bas" : "Silmek için tekrar bas · iade " + Fmt(rf))) return;
             trains = trains.Where(t => !Uses(t, e)).ToList();
             E.RemoveAt(i); RebuildEid(); money += rf; selE = -1; selT = -1; F.edit = -1; F.on = null;
-            Toast("Ray silindi · iade " + Fmt(rf)); Struct();
+            Toast(Localization.Format("game.track_removed", Fmt(rf))); Struct();
         }
         public void DelT(int ti)
         {
             var t = trains[ti]; double rf = Nice(TT[t.ty].cost / 2);
             if (!Ask("t" + ti, "Silmek için tekrar bas · iade " + Fmt(rf))) return;
             trains.RemoveAt(ti); money += rf; selT = -1; F.edit = -1; F.on = null;
-            Toast(t.name + " satıldı · iade " + Fmt(rf)); Struct();
+            Toast(Localization.Format("game.train_sold", t.name, Fmt(rf))); Struct();
         }
         public void EditT(int ti)
         {
@@ -611,7 +611,7 @@ namespace Railine
             var st = P.Select((c, i) => i == 0 || i == P.Count - 1 || on.Contains(c)).ToList();
             var sc = F.ty >= 3 ? F.sched.Where(x => x >= 360).ToList() : F.sched;
             trains.Add(MkT(F.ty, nm, P, st, sc, 'p', 0, null));
-            F.name = ""; ST.trainsBought++; Toast(nm + " yola çıktı!"); Adv(2); Struct();
+            F.name = ""; ST.trainsBought++; Toast(Localization.Format("game.train_departed", nm)); Adv(2); Struct();
         }
 
         public void SaveT()
@@ -620,7 +620,7 @@ namespace Railine
             var t = trains[F.edit]; var P = PathF(F.a, F.b, RQT[F.ty]);
             if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
             int nt = F.ty; double dif = nt != t.ty ? PriceJs(nt) - Nice(TT[t.ty].cost / 2) : 0;
-            if (money < dif) { Toast("Bu değişiklik için " + Fmt(dif) + " gerekli"); return; }
+            if (money < dif) { Toast(Localization.Format("game.change_cost", Fmt(dif))); return; }
             money -= dif; t.ty = nt;
             string nm = (F.name ?? "").Trim(); if (nm != "") t.name = nm;
             t.P = P; var on = F.on ?? new HashSet<int>();
@@ -629,7 +629,7 @@ namespace Railine
             for (int i = 1; i < P.Count; i++) t.K.Add(t.K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
             t.sched = (F.ty >= 3 ? F.sched.Where(x => x >= 360) : F.sched).OrderBy(x => x).ToList();
             t.idx = 0; t.dir = 1; t.p = 0; t.state = TState.Wait; t.dwell = .3; t.g = new List<Pax>(); t.hold = false;
-            Arrive(t); F.edit = -1; F.name = ""; F.on = null; Toast(t.name + " güncellendi"); Struct();
+            Arrive(t); F.edit = -1; F.name = ""; F.on = null; Toast(Localization.Format("game.train_updated", t.name)); Struct();
         }
         public void AddTime(int mm)
         {

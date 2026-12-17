@@ -356,8 +356,8 @@ namespace Railine
         public void ResolveEvent(Ev ev)
         {
             double cost = EventActionCost(ev);
-            if (cost <= 0) { Toast("Bu olay için müdahale seçeneği bulunmuyor"); return; }
-            if (money < cost) { Toast("Müdahale için " + Fmt(cost) + " gerekli"); return; }
+            if (cost <= 0) { Toast(Localization.Get("event.no_action")); return; }
+            if (money < cost) { Toast(Localization.Format("event.need_money", Fmt(cost))); return; }
 
             if (ev.t == "ariza")
             {
@@ -368,13 +368,13 @@ namespace Railine
             money -= cost;
             EV.Remove(ev); // İlgili kesinti/engel bir sonraki simülasyon adımında kalkar.
             NeedSave = true;
-            Toast("Müdahale tamamlandı · " + Fmt(cost) + " · olay çözüldü");
+            Toast(Localization.Format("event.resolved", Fmt(cost)));
         }
 
         void DoneEdge(Edge e)
         {
             ST.rails++; ST.km += e.km; if (e.kl == 1) ST.yhtKm += e.km; if (e.kl == 2) ST.magKm += e.km;
-            CalcND(); Toast("Ray tamamlandı: " + D[e.a].n + " – " + D[e.b].n);
+            CalcND(); Toast(Localization.Format("event.rail_completed", D[e.a].n, D[e.b].n));
             if (D[e.a].h && D[e.b].h)
             {
                 double bn = Nice(e.km * .25); money += bn; ST.celeb++;
