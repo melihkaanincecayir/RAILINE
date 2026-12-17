@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
 using UnityEngine;
 
 namespace Railine
@@ -90,6 +91,45 @@ namespace Railine
                 Do(() => g.Build(a, b));
             }
             GUILayout.Label("İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı.", sSmall);
+
+            // Ülke kayıtları arasında gezerek tüm açık ülkelerin trenlerini tek listede göster.
+            GUILayout.Space(14);
+            GUILayout.Label("Tüm ülkelerdeki trenler", sBold);
+            GUILayout.Label("Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir.", sSmall);
+            if (g != null) SaveNow();
+            int totalInternational = 0;
+            foreach (int countryIndex in countryOptions)
+            {
+                var country = catalog.countries[countryIndex];
+                SaveData countrySave = null;
+                try
+                {
+                    string path = SavePathFor(country.id);
+                    if (country.id == g.CountryId) countrySave = g.ToSave();
+                    else if (File.Exists(path)) countrySave = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+                }
+                catch (Exception ex) { Debug.LogWarning("Uluslararası tren listesi okunamadı (" + country.id + "): " + ex.Message); }
+
+                var savedTrains = countrySave != null && countrySave.tr != null ? countrySave.tr : new STrain[0];
+                if (savedTrains.Length == 0) continue;
+                GUILayout.BeginVertical(sBox);
+                GUILayout.Label(country.name + " · " + savedTrains.Length + " tren", sBold);
+                foreach (var train in savedTrains)
+                {
+                    if (train == null) continue;
+                    var stops = train.P == null ? new List<string>() : train.P
+                        .Where(index => index >= 0 && index < g.D.Count)
+                        .Select(index => g.D[index].n).ToList();
+                    string route = stops.Count > 0 ? string.Join(" → ", stops) : "Güzergâh bilgisi yok";
+                    string type = train.kind == "f" ? "Yük" : train.kind == "t" ? "Turistik" : "Yolcu";
+                    GUILayout.Label((string.IsNullOrEmpty(train.name) ? type + " treni" : train.name) + " · " + type, sBold);
+                    GUILayout.Label(route, sSmall);
+                    totalInternational++;
+                }
+                GUILayout.EndVertical();
+            }
+            if (totalInternational == 0)
+                GUILayout.Label("Açılmış ülkelerde henüz kayıtlı tren bulunmuyor.", sItem);
         }
 
         // ---- Sekme: Ülkeler ----
