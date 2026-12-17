@@ -70,6 +70,7 @@ namespace Railine
         {
             profile = RailineProfileStore.LoadOrMigrate();
             menuLang = profile.language;
+            Localization.Initialize(menuLang);
             dark = profile.darkMode == 1;
             Game.CurrencyCode = profile.currency;
             menuLogo = Resources.Load<Texture2D>("RAILINE_Logo_Menu");
@@ -289,7 +290,7 @@ namespace Railine
             g.muted = g.muted == 0 ? 1 : 0;
             if (music != null) music.Muted = g.muted != 0;
             g.NeedSave = true;
-            g.Toast(g.muted != 0 ? "Müzik kapatıldı" : "Müzik açıldı");
+            g.Toast(Localization.Get(g.muted != 0 ? "status.music_off" : "status.music_on"));
         }
 
         Game CreateCountryGame(SaveData save, string countryId)
@@ -354,7 +355,7 @@ namespace Railine
             EnsureMusic();
             if (music != null) music.Muted = false;
             ResetGameAudioCounters();
-            g.Toast(g.CountryName + " şirketine hoş geldin!");
+            g.Toast(Localization.Format("status.new_country", g.CountryName));
         }
 
         void UnlockCountryFromMap(string countryId)
@@ -364,7 +365,7 @@ namespace Railine
             double countryUnlockPrice = CountryUnlockPricing.GetPrice(countryId);
             if (g.money < countryUnlockPrice)
             {
-                g.Toast("Bu ülkeyi açmak için " + Game.Fmt(countryUnlockPrice) + " gerekiyor.");
+                g.Toast(Localization.Format("status.unlocked_country", Game.Fmt(countryUnlockPrice)));
                 return;
             }
             g.money -= countryUnlockPrice;
@@ -387,7 +388,7 @@ namespace Railine
             profile.selectedCountry = countryId;
             profile.companyBalance = 0;
             profile.unlockedCountries = new[] { countryId };
-            profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
+            profile.language = menuLang;
             profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
             profile.currency = Game.CurrencyCode;
             profile.countries.RemoveAll(x => x == null || string.Equals(x.countryId, countryId, StringComparison.OrdinalIgnoreCase));
@@ -411,7 +412,7 @@ namespace Railine
                 RailineProfileStore.SetCountry(profile, g.CountryId, current);
                 profile.selectedCountry = g.CountryId;
                 profile.companyBalance = g.money;
-                profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
+                profile.language = menuLang;
                 profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
                 profile.currency = Game.CurrencyCode;
                 profile.unlockedCountries = PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
@@ -437,12 +438,20 @@ namespace Railine
             }
         }
 
+        void SetLanguage(string languageCode)
+        {
+            menuLang = languageCode;
+            Localization.Initialize(menuLang);
+            PlayerPrefs.SetString("railine-menu-language-v1", menuLang);
+            SaveProfileSettings();
+        }
+
         void SaveProfileSettings()
         {
             try
             {
                 if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
-                profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
+                profile.language = menuLang;
                 profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
                 profile.currency = Game.CurrencyCode;
                 RailineProfileStore.Save(profile);
@@ -497,7 +506,7 @@ namespace Railine
         {
             if (g == null) return;
             g.speed = speed == 2 || speed == 4 || speed == 8 ? speed : 1;
-            g.Toast("Oyun hızı: " + g.speed + "×");
+            g.Toast(Localization.Format("status.speed", g.speed));
         }
 
         void CycleGameSpeed()
@@ -791,13 +800,13 @@ namespace Railine
             demandHeatmap = !demandHeatmap;
             demandHeatmapRefreshAt = -1f;
             if (!demandHeatmap) { edgePassengerDemand = null; demandHeatmapMax = 0; }
-            g.Toast(demandHeatmap ? "Yolcu yoğunluğu haritası açıldı" : "Yolcu yoğunluğu haritası kapatıldı");
+            g.Toast(Localization.Get(demandHeatmap ? "status.heatmap_on" : "status.heatmap_off"));
         }
 
         void SetPause(bool v)
         {
             g.paused = v;
-            g.Toast(v ? "Oyun duraklatıldı" : "Oyun devam ediyor");
+            g.Toast(Localization.Get(v ? "status.paused" : "status.resumed"));
         }
 
         void OpenGameMenu()
@@ -815,7 +824,7 @@ namespace Railine
         void SetDm(bool v)
         {
             dm = v; sel = -1; SetMapCursor(v ? 2 : 1);
-            g.Toast(v ? "Ray modu: sırayla iki şehre dokun" : "Ray modu kapalı");
+            g.Toast(Localization.Get(v ? "status.rail_mode_on" : "status.rail_mode_off"));
         }
 
         int tapUnlock = -1; float tapUnlockT;
