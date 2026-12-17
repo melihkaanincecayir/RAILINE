@@ -754,7 +754,12 @@ namespace Railine
         void Tap(Vector2 pos)
         {
             var D = g.D; int bi = -1; float bd = 18 * MapScale;
-            for (int i = 0; i < D.Count; i++) { float q = Mathf.Sqrt(Mathf.Pow(sx(D[i].X) - pos.x, 2) + Mathf.Pow(sy(D[i].Y) - pos.y, 2)); if (q < bd) { bd = q; bi = i; } }
+            for (int i = 0; i < D.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(D[i].countryId) && D[i].countryId != g.CountryId && !IsCountryUnlocked(D[i].countryId)) continue;
+                float q = Mathf.Sqrt(Mathf.Pow(sx(D[i].X) - pos.x, 2) + Mathf.Pow(sy(D[i].Y) - pos.y, 2));
+                if (q < bd) { bd = q; bi = i; }
+            }
             if (bi < 0)
             {
                 // Boş alana değil, komşu ülke silüetine tıklandıysa o ülkeyi görünümün merkezine al.
