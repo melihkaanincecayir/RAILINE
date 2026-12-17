@@ -3,68 +3,452 @@
   "countryName": "İtalya",
   "cities": [
     {
-      "name": "Roma",
-      "longitude": 12.4964,
-      "latitude": 41.9028,
-      "population": 2750000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Milano",
-      "longitude": 9.19,
-      "latitude": 45.4642,
-      "population": 1370000,
+      "name": "Potenza",
+      "longitude": 15.798996,
+      "latitude": 40.642002,
+      "population": 69060,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Napoli",
-      "longitude": 14.2681,
-      "latitude": 40.8518,
-      "population": 910000,
+      "name": "Campobasso",
+      "longitude": 14.655997,
+      "latitude": 41.562999,
+      "population": 50762,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Torino",
-      "longitude": 7.6869,
-      "latitude": 45.0703,
-      "population": 850000,
+      "name": "Aosta",
+      "longitude": 7.315003,
+      "latitude": 45.737001,
+      "population": 34062,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Palermo",
-      "longitude": 13.3615,
-      "latitude": 38.1157,
-      "population": 630000,
+      "name": "Modena",
+      "longitude": 10.919995,
+      "latitude": 44.650025,
+      "population": 175502,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Cenova",
-      "longitude": 8.9463,
-      "latitude": 44.4056,
-      "population": 560000,
+      "name": "Crotone",
+      "longitude": 17.123337,
+      "latitude": 39.083337,
+      "population": 60010,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vibo Valentia",
+      "longitude": 16.10004,
+      "latitude": 38.666592,
+      "population": 33957,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Reggio di Calabria",
+      "longitude": 15.64136,
+      "latitude": 38.114998,
+      "population": 180353,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Caserta",
+      "longitude": 14.337357,
+      "latitude": 41.05996,
+      "population": 250000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Barletta",
+      "longitude": 16.270004,
+      "latitude": 41.319996,
+      "population": 107830,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ragusa",
+      "longitude": 14.729995,
+      "latitude": 36.930031,
+      "population": 68956,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Asti",
+      "longitude": 8.209979,
+      "latitude": 44.929982,
+      "population": 71276,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Novara",
+      "longitude": 8.61998,
+      "latitude": 45.450002,
+      "population": 100910,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Como",
+      "longitude": 9.080004,
+      "latitude": 45.810006,
+      "population": 250000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Udine",
+      "longitude": 13.240008,
+      "latitude": 46.070016,
+      "population": 119009,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Treviso",
+      "longitude": 12.240018,
+      "latitude": 45.670015,
+      "population": 177309,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Parma",
+      "longitude": 10.320031,
+      "latitude": 44.810429,
+      "population": 166011,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ravenna",
+      "longitude": 12.220019,
+      "latitude": 44.420375,
+      "population": 134631,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ferrara",
+      "longitude": 11.609927,
+      "latitude": 44.850426,
+      "population": 130992,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Bologna",
-      "longitude": 11.3426,
-      "latitude": 44.4949,
-      "population": 390000,
+      "longitude": 11.340021,
+      "latitude": 44.500422,
+      "population": 488172,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Olbia",
+      "longitude": 9.515072,
+      "latitude": 40.914285,
+      "population": 45366,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cagliari",
+      "longitude": 9.103981,
+      "latitude": 39.222398,
+      "population": 291511,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pisa",
+      "longitude": 10.400026,
+      "latitude": 43.72047,
+      "population": 203336,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Livorno",
+      "longitude": 10.302275,
+      "latitude": 43.551134,
+      "population": 156274,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Siena",
+      "longitude": 11.349994,
+      "latitude": 43.317032,
+      "population": 52625,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Arezzo",
+      "longitude": 11.874975,
+      "latitude": 43.461726,
+      "population": 91589,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Catanzaro",
+      "longitude": 16.60001,
+      "latitude": 38.900376,
+      "population": 95251,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Salerno",
+      "longitude": 14.769941,
+      "latitude": 40.680397,
+      "population": 954265,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Benevento",
+      "longitude": 14.749993,
+      "latitude": 41.133702,
+      "population": 61791,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bari",
+      "longitude": 16.872758,
+      "latitude": 41.11422,
+      "population": 500577,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Foggia",
+      "longitude": 15.55997,
+      "latitude": 41.460478,
+      "population": 155203,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lecce",
+      "longitude": 18.149993,
+      "latitude": 40.36039,
+      "population": 162582,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brindisi",
+      "longitude": 17.930006,
+      "latitude": 40.640347,
+      "population": 104437,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Taranto",
+      "longitude": 17.229997,
+      "latitude": 40.508392,
+      "population": 202033,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Messina",
+      "longitude": 15.549996,
+      "latitude": 38.200471,
+      "population": 252026,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Marsala",
+      "longitude": 12.438662,
+      "latitude": 37.805404,
+      "population": 77784,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Siracusa",
+      "longitude": 15.28996,
+      "latitude": 37.070359,
+      "population": 123657,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pescara",
+      "longitude": 14.218656,
+      "latitude": 42.45543,
+      "population": 314789,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "L'Aquila",
+      "longitude": 13.390025,
+      "latitude": 42.350398,
+      "population": 68503,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Civitavecchia",
+      "longitude": 11.799993,
+      "latitude": 42.100413,
+      "population": 61316,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ancona",
+      "longitude": 13.499941,
+      "latitude": 43.600374,
+      "population": 100507,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Perugia",
+      "longitude": 12.389983,
+      "latitude": 43.110378,
+      "population": 149125,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bergamo",
+      "longitude": 9.669993,
+      "latitude": 45.7004,
+      "population": 200000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Trieste",
+      "longitude": 13.800026,
+      "latitude": 45.650378,
+      "population": 216035,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bolzano",
+      "longitude": 11.360019,
+      "latitude": 46.500429,
+      "population": 95895,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Trento",
+      "longitude": 11.119983,
+      "latitude": 46.080429,
+      "population": 107808,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Verona",
+      "longitude": 10.990016,
+      "latitude": 45.44039,
+      "population": 347459,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sassari",
+      "longitude": 8.570009,
+      "latitude": 40.730006,
+      "population": 120729,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Torino",
+      "longitude": 7.668015,
+      "latitude": 45.072333,
+      "population": 1652000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cenova",
+      "longitude": 8.930039,
+      "latitude": 44.409988,
+      "population": 647497,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Floransa",
-      "longitude": 11.2558,
-      "latitude": 43.7696,
-      "population": 380000,
+      "longitude": 11.25,
+      "latitude": 43.780001,
+      "population": 1500000,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Catania",
+      "longitude": 15.079999,
+      "latitude": 37.499971,
+      "population": 674542,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Venice",
+      "longitude": 12.334999,
+      "latitude": 45.438659,
+      "population": 270816,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Palermo",
+      "longitude": 13.348081,
+      "latitude": 38.126969,
+      "population": 863000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Napoli",
+      "longitude": 14.243066,
+      "latitude": 40.841971,
+      "population": 2250000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Milano",
+      "longitude": 9.203063,
+      "latitude": 45.471921,
+      "population": 2945000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Roma",
+      "longitude": 12.481313,
+      "latitude": 41.897902,
+      "population": 3339000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
