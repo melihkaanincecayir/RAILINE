@@ -4,27 +4,67 @@
   "cities": [
     {
       "name": "Erivan",
-      "longitude": 44.5152,
-      "latitude": 40.1792,
-      "population": 1100000,
+      "longitude": 44.359167,
+      "latitude": 40.301667,
+      "population": 18779,
       "hub": true,
       "startingCity": true
     },
     {
+      "name": "Ijevan",
+      "longitude": 45.149167,
+      "latitude": 40.875556,
+      "population": 14737,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Artashat",
+      "longitude": 44.550556,
+      "latitude": 39.953889,
+      "population": 20562,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gavarr",
+      "longitude": 45.126667,
+      "latitude": 40.358889,
+      "population": 21680,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yeghegnadzor",
+      "longitude": 45.333333,
+      "latitude": 39.761111,
+      "population": 8200,
+      "hub": false,
+      "startingCity": false
+    },
+    {
       "name": "Gümrü",
-      "longitude": 43.8453,
-      "latitude": 40.7894,
-      "population": 115000,
+      "longitude": 43.847494,
+      "latitude": 40.789434,
+      "population": 148381,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Vanadzor",
-      "longitude": 44.4939,
-      "latitude": 40.8128,
-      "population": 80000,
+      "longitude": 44.488282,
+      "latitude": 40.812766,
+      "population": 101098,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Yerevan",
+      "longitude": 44.511606,
+      "latitude": 40.183097,
+      "population": 1102000,
+      "hub": false,
+      "startingCity": true
     }
   ]
 }
