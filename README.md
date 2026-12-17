@@ -59,9 +59,12 @@ The runtime creates the RAILINE game object automatically after a scene loads. Y
 ## Project structure
 
 - `Assets/Scripts/Core/` — game data, simulation, progression and persistence.
-- `Assets/Scripts/Unity/` — runtime startup, map rendering, input and IMGUI panels.
+- `Assets/Scripts/Unity/RailineView.cs` — runtime startup, map input and interaction.
+- `Assets/Scripts/Unity/RailineRendering.cs` — GL map geometry and train/rail rendering.
+- `Assets/Scripts/Unity/RailinePanel.cs` — shared IMGUI styles, panel layout and menu.
+- `Assets/Scripts/Unity/RailineTabs.cs` — sidebar tab content.
 - `Assets/Resources/Data/Cities.json` — city data loaded by the game.
-- `Assets/Resources/` — runtime images and other resources.
+- `Assets/Resources/` — runtime images and other resources (menu logo images are PNG files).
 - `Assets/Scenes/RAILINE.unity` — main Unity scene.
 
 ### UI and rendering architecture
