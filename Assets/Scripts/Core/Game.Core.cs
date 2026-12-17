@@ -336,7 +336,7 @@ namespace Railine
         }
         public int ReqT(Train t) { return t.kind == 'f' ? new[] { 0, 1, 0 }[t.ty] : t.kind == 't' ? (t.ty == 2 ? 1 : 0) : RQT[t.ty]; }
 
-        public int AddE(int a, int b, int kl, string col, double bs, double be, int el, double eb, double ee, List<P2> pts)
+        public int AddE(int a, int b, int kl, string col, double bs, double be, int el, double eb, double ee, List<P2> pts, bool seaCrossing = false)
         {
             var pp = pts ?? new List<P2>();
             var e = new Edge
@@ -344,6 +344,7 @@ namespace Railine
                 a = a,
                 b = b,
                 pts = pp,
+                seaCrossing = seaCrossing,
                 kl = kl,
                 col = col,
                 rev = 0,
@@ -546,7 +547,7 @@ namespace Railine
             Edge ex = (eidT[a].TryGetValue(b, out L) && L.Count > 0) ? E[L[0]] : null;
             List<P2> pts;
             if (ex != null) { pts = new List<P2>(ex.pts); if (ex.a != a) pts.Reverse(); } else pts = lp.Pts;
-            AddE(a, b, k, k == 0 ? RCc[rcIdx] : null, Gm(), Gm() + du, 0, -1, -1, new List<P2>(pts));
+            AddE(a, b, k, k == 0 ? RCc[rcIdx] : null, Gm(), Gm() + du, 0, -1, -1, new List<P2>(pts), seaCrossing);
             string routeKind = seaCrossing ? (seaDistanceKm < 80 ? "Deniz köprüsü" : "Deniz tüneli") : international ? "Uluslararası hat" : "";
             string extra = seaCrossing
                 ? " · yaklaşık " + Math.Round(seaDistanceKm) + " km deniz geçişi · yüksek proje bedeli ve uzun inşaat süresi"
