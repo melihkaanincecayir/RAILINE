@@ -3,36 +3,124 @@
   "countryName": "Belarus",
   "cities": [
     {
-      "name": "Minsk",
-      "longitude": 27.5615,
-      "latitude": 53.9006,
-      "population": 2000000,
-      "hub": true,
-      "startingCity": true
+      "name": "Baranavichy",
+      "longitude": 26.01344,
+      "latitude": 53.136846,
+      "population": 168772,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Gomel",
-      "longitude": 30.9754,
-      "latitude": 52.4345,
-      "population": 500000,
+      "name": "Polatsk",
+      "longitude": 28.785984,
+      "latitude": 55.48939,
+      "population": 82258,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Maladzyechna",
+      "longitude": 26.865326,
+      "latitude": 54.318789,
+      "population": 101300,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pinsk",
+      "longitude": 26.094055,
+      "latitude": 52.127863,
+      "population": 130777,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mazyr",
+      "longitude": 29.272156,
+      "latitude": 52.045956,
+      "population": 112137,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Mogilev",
-      "longitude": 30.3364,
-      "latitude": 53.9007,
-      "population": 350000,
+      "longitude": 30.32465,
+      "latitude": 53.898505,
+      "population": 369200,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Babruysk",
+      "longitude": 29.192781,
+      "latitude": 53.126562,
+      "population": 220517,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Orsha",
+      "longitude": 30.421543,
+      "latitude": 54.515315,
+      "population": 135206,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lida",
+      "longitude": 25.284648,
+      "latitude": 53.888479,
+      "population": 100216,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hrodna",
+      "longitude": 23.83409,
+      "latitude": 53.677872,
+      "population": 317365,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Barysaw",
+      "longitude": 28.492152,
+      "latitude": 54.226004,
+      "population": 155389,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gomel",
+      "longitude": 31.000009,
+      "latitude": 52.430016,
+      "population": 480951,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vitsyebsk",
+      "longitude": 30.18533,
+      "latitude": 55.18871,
+      "population": 342700,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Brest",
-      "longitude": 23.6878,
-      "latitude": 52.0976,
-      "population": 340000,
+      "longitude": 23.69999,
+      "latitude": 52.099984,
+      "population": 300715,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Minsk",
+      "longitude": 27.564681,
+      "latitude": 53.901923,
+      "population": 1805000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
