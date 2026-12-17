@@ -179,7 +179,7 @@ namespace Railine
                 foreach (var city in defs)
                 {
                     var point = projection.Project(city.longitude, city.latitude);
-                    D.Add(new City { n = city.name, X = point.x, Y = point.y, h = city.hub });
+                    D.Add(new City { n = city.name, countryId = CountryId, X = point.x, Y = point.y, h = city.hub });
                 }
                 POP = defs.Select(x => x.population >= 100000 ? x.population / 1000.0 : Math.Max(1, x.population)).ToArray();
                 var starts = defs.Select((x, i) => new { x, i }).Where(x => x.x.startingCity).Select(x => x.i).ToArray();
@@ -207,7 +207,7 @@ namespace Railine
                     double lon = double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), lat = double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
                     double x = (lon - Data.Lon0) * Data.Kx;
                     double y = (Data.Lat0 - lat) * Data.Ky;
-                    D.Add(new City { n = a[0], X = x, Y = y });
+                    D.Add(new City { n = a[0], countryId = "TR", X = x, Y = y });
                 }
                 mapProject = (lon, lat) => new P2((lon - Data.Lon0) * Data.Kx, (Data.Lat0 - lat) * Data.Ky);
                 POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
@@ -261,6 +261,44 @@ namespace Railine
                 }
             }
             catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE komşu ülke katmanları yüklenemedi: " + ex.Message); }
+
+            // Daha önce satın alınmış ülkelerin şehirlerini de aynı oyun ağına ekle.
+            // Bu sayede iki ülkedeki şehirler açıldığında tek bir uluslararası hatta bağlanabilir.
+            try
+            {
+                string ownedRaw = UnityEngine.PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR");
+                var ownedIds = new HashSet<string>(ownedRaw.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+                ownedIds.Add(CountryId);
+                var pop = POP.ToList();
+                UnityEngine.TextAsset catalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
+                if (catalogAsset != null)
+                {
+                    var catalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(catalogAsset.text);
+                    if (catalog != null && catalog.countries != null)
+                    {
+                        foreach (var ownedId in ownedIds)
+                        {
+                            if (ownedId == CountryId) continue;
+                            var def = catalog.countries.FirstOrDefault(x => x != null && x.id == ownedId && x.playable && !string.IsNullOrEmpty(x.cityDataPath));
+                            if (def == null) continue;
+                            string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
+                            var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
+                            if (asset == null) continue;
+                            var file = UnityEngine.JsonUtility.FromJson<CountryCityFile>(asset.text);
+                            if (file == null || file.cities == null) continue;
+                            foreach (var city in file.cities)
+                            {
+                                var p = mapProject(city.longitude, city.latitude);
+                                string label = city.name + " (" + def.id + ")";
+                                D.Add(new City { n = label, countryId = def.id, X = p.X, Y = p.Y, h = city.hub });
+                                pop.Add(city.population >= 100000 ? city.population / 1000.0 : Math.Max(1, city.population));
+                            }
+                        }
+                    }
+                }
+                POP = pop.ToArray();
+            }
+            catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE satın alınan ülke şehirleri yüklenemedi: " + ex.Message); }
 
             var activeRings = WorldMap.Where(p => p.countryId == CountryId).Select(p => p.points).ToArray();
             if (activeRings.Length > 0) CountryOutline = activeRings;
