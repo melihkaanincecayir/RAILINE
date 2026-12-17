@@ -1,0 +1,38 @@
+{
+  "countryId": "SE",
+  "countryName": "İsveç",
+  "cities": [
+    {
+      "name": "Stockholm",
+      "longitude": 18.0686,
+      "latitude": 59.3293,
+      "population": 990000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Göteborg",
+      "longitude": 11.9746,
+      "latitude": 57.7089,
+      "population": 590000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Malmö",
+      "longitude": 13.0038,
+      "latitude": 55.605,
+      "population": 360000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uppsala",
+      "longitude": 17.6389,
+      "latitude": 59.8586,
+      "population": 175000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
