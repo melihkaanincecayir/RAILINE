@@ -1,0 +1,46 @@
+{
+  "countryId": "SK",
+  "countryName": "Slovakya",
+  "cities": [
+    {
+      "name": "Bratislava",
+      "longitude": 17.1077,
+      "latitude": 48.1486,
+      "population": 475000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Košice",
+      "longitude": 21.2611,
+      "latitude": 48.7164,
+      "population": 230000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Prešov",
+      "longitude": 21.2393,
+      "latitude": 48.9984,
+      "population": 85000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Žilina",
+      "longitude": 18.7408,
+      "latitude": 49.2231,
+      "population": 81000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nitra",
+      "longitude": 18.0874,
+      "latitude": 48.3064,
+      "population": 78000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
