@@ -96,7 +96,14 @@ namespace Railine
 
         public bool IsLand(double X, double Y)
         {
-            if (!InPoly(X, Y, Out)) return false;
+            bool land = false;
+            if (Outlines != null)
+                for (int i = 0; i < Outlines.Length && !land; i++)
+                    if (Outlines[i] != null && InPoly(X, Y, Outlines[i])) land = true;
+            if (!land && g.WorldMap != null)
+                for (int i = 0; i < g.WorldMap.Count && !land; i++)
+                    if (g.WorldMap[i] != null && g.WorldMap[i].points != null && InPoly(X, Y, g.WorldMap[i].points)) land = true;
+            if (!land) return false;
             for (int i = 0; i < Sea.Length; i++) if (InPoly(X, Y, Sea[i])) return false;
             return true;
         }
