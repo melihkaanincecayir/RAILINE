@@ -1,0 +1,14 @@
+{
+  "countryId": "SI",
+  "countryName": "Slovenya",
+  "cities": [
+    {
+      "name": "Ljubljana",
+      "longitude": 14.5058,
+      "latitude": 46.0569,
+      "population": 300000,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
