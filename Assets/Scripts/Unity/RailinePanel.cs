@@ -869,7 +869,7 @@ namespace Railine
                 GUI.Box(themeRow, GUIContent.none, CardS(new Color(1f, 1f, 1f, .045f),
                     new Color(1f, 1f, 1f, .12f), 11, 0, .8f));
                 GUI.Label(new Rect(themeRow.x + 13f, themeRow.y + 1f, themeRow.width - 92f, 40f),
-                    L("menu.dark_theme"), LabelS(13, C("#dce7f5"), FontStyle.Medium,
+                    L("menu.dark_theme"), LabelS(13, C("#dce7f5"), FontStyle.Normal,
                     TextAnchor.MiddleLeft, false));
                 Rect themeTrack = new Rect(themeRow.xMax - 67f, themeRow.y + 8f, 54f, 26f);
                 Color trackFill = dark ? C("#3569ed") : new Color(.22f, .29f, .38f, .95f);
