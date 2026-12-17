@@ -221,7 +221,7 @@ namespace Railine
                 TF.tpl = v;
                 if (v >= 0)
                 {
-                    var ids = Data.Tourist[v].stops.Select(Ix).ToArray();
+                    var ids = TouristRoutes[v].stops.Select(Ix).ToArray();
                     TF.a = ids[0]; TF.b = ids[ids.Length - 1]; TF.name = Data.Tourist[v].n;
                     TF.on = new HashSet<int>(); for (int q = 1; q < ids.Length - 1; q++) TF.on.Add(ids[q]);
                 }
