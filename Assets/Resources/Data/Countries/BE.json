@@ -3,44 +3,84 @@
   "countryName": "Belçika",
   "cities": [
     {
-      "name": "Brüksel",
-      "longitude": 4.3517,
-      "latitude": 50.8503,
-      "population": 1200000,
-      "hub": true,
-      "startingCity": true
+      "name": "Mons",
+      "longitude": 3.939004,
+      "latitude": 50.445999,
+      "population": 91277,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Anvers",
-      "longitude": 4.4025,
-      "latitude": 51.2194,
-      "population": 530000,
+      "name": "Hasselt",
+      "longitude": 5.338536,
+      "latitude": 50.928838,
+      "population": 69222,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Arlon",
+      "longitude": 5.8167,
+      "latitude": 49.683303,
+      "population": 26179,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Gent",
-      "longitude": 3.7174,
-      "latitude": 51.0543,
-      "population": 270000,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Charleroi",
-      "longitude": 4.4446,
-      "latitude": 50.4108,
-      "population": 202000,
+      "longitude": 3.700022,
+      "latitude": 51.029998,
+      "population": 444336,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Liège",
-      "longitude": 5.5797,
-      "latitude": 50.6326,
-      "population": 197000,
+      "longitude": 5.580011,
+      "latitude": 50.629996,
+      "population": 749110,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Brugge",
+      "longitude": 3.230025,
+      "latitude": 51.220374,
+      "population": 146469,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Namur",
+      "longitude": 4.870028,
+      "latitude": 50.470394,
+      "population": 106284,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Charleroi",
+      "longitude": 4.450002,
+      "latitude": 50.420397,
+      "population": 345367,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Anvers",
+      "longitude": 4.413071,
+      "latitude": 51.222319,
+      "population": 920000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brüksel",
+      "longitude": 4.331371,
+      "latitude": 50.835263,
+      "population": 1743000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
