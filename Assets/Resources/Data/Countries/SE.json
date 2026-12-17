@@ -3,36 +3,276 @@
   "countryName": "İsveç",
   "cities": [
     {
-      "name": "Stockholm",
-      "longitude": 18.0686,
-      "latitude": 59.3293,
-      "population": 990000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Göteborg",
-      "longitude": 11.9746,
-      "latitude": 57.7089,
-      "population": 590000,
+      "name": "Falun",
+      "longitude": 15.647005,
+      "latitude": 60.613002,
+      "population": 36477,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Malmö",
-      "longitude": 13.0038,
-      "latitude": 55.605,
-      "population": 360000,
+      "name": "Nyköping",
+      "longitude": 16.996082,
+      "latitude": 58.75199,
+      "population": 27582,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Härnösand",
+      "longitude": 17.934004,
+      "latitude": 62.633997,
+      "population": 17016,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Karlskrona",
+      "longitude": 15.590754,
+      "latitude": 56.162781,
+      "population": 35212,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mariestad",
+      "longitude": 13.827997,
+      "latitude": 58.705002,
+      "population": 14891,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vannersborg",
+      "longitude": 12.330001,
+      "latitude": 58.363002,
+      "population": 21835,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Borlänge",
+      "longitude": 15.416671,
+      "latitude": 60.483322,
+      "population": 39422,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Västerås",
+      "longitude": 16.55768,
+      "latitude": 59.609084,
+      "population": 107194,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bollnäs",
+      "longitude": 16.366587,
+      "latitude": 61.352003,
+      "population": 13398,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gävle",
+      "longitude": 17.166642,
+      "latitude": 60.66698,
+      "population": 68635,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kalmar",
+      "longitude": 16.366587,
+      "latitude": 56.667018,
+      "population": 35024,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Växjö",
+      "longitude": 14.816708,
+      "latitude": 56.883697,
+      "population": 59600,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Örebro",
+      "longitude": 15.219991,
+      "latitude": 59.280347,
+      "population": 98573,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Norrköping",
+      "longitude": 16.178692,
+      "latitude": 58.595427,
+      "population": 88639,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Halmstad",
+      "longitude": 12.855587,
+      "latitude": 56.671772,
+      "population": 55657,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Karlstad",
+      "longitude": 13.499941,
+      "latitude": 59.367137,
+      "population": 74141,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Skellefteå",
+      "longitude": 20.950028,
+      "latitude": 64.772079,
+      "population": 31311,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Visby",
+      "longitude": 18.300009,
+      "latitude": 57.633651,
+      "population": 22593,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Trollhättan",
+      "longitude": 12.299962,
+      "latitude": 58.267101,
+      "population": 44543,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Borås",
+      "longitude": 12.939247,
+      "latitude": 57.717756,
+      "population": 65008,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kristianstad",
+      "longitude": 14.133287,
+      "latitude": 56.033671,
+      "population": 32188,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Helsingborg",
+      "longitude": 12.72327,
+      "latitude": 56.041291,
+      "population": 91304,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Jönköping",
+      "longitude": 14.165016,
+      "latitude": 57.771343,
+      "population": 89780,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Örnsköldsvik",
+      "longitude": 18.716676,
+      "latitude": 63.318007,
+      "population": 27749,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Linköping",
+      "longitude": 15.62994,
+      "latitude": 58.410012,
+      "population": 96732,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Östersund",
+      "longitude": 14.65,
+      "latitude": 63.183313,
+      "population": 46178,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kiruna",
+      "longitude": 20.216636,
+      "latitude": 67.850004,
+      "population": 18154,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Umeå",
+      "longitude": 20.239994,
+      "latitude": 63.829991,
+      "population": 78197,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Uppsala",
-      "longitude": 17.6389,
-      "latitude": 59.8586,
-      "population": 175000,
+      "longitude": 17.639998,
+      "latitude": 59.860053,
+      "population": 133117,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Göteborg",
+      "longitude": 11.97863,
+      "latitude": 57.709147,
+      "population": 537797,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Luleå",
+      "longitude": 22.158378,
+      "latitude": 65.596635,
+      "population": 48638,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sundsvall",
+      "longitude": 17.316658,
+      "latitude": 62.400053,
+      "population": 73389,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Malmö",
+      "longitude": 13.02306,
+      "latitude": 55.599424,
+      "population": 269349,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stockholm",
+      "longitude": 18.0663,
+      "latitude": 59.324127,
+      "population": 1264000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
