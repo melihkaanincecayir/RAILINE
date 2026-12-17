@@ -1,0 +1,38 @@
+{
+  "countryId": "CY",
+  "countryName": "Kıbrıs",
+  "cities": [
+    {
+      "name": "Lefkoşa",
+      "longitude": 33.3823,
+      "latitude": 35.1856,
+      "population": 330000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Limasol",
+      "longitude": 33.0333,
+      "latitude": 34.675,
+      "population": 240000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Larnaka",
+      "longitude": 33.6232,
+      "latitude": 34.9229,
+      "population": 85000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Baf",
+      "longitude": 32.4218,
+      "latitude": 34.7754,
+      "population": 65000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
