@@ -28,11 +28,7 @@ namespace Railine
                     data = g.ToSave();
                 else
                 {
-                    try
-                    {
-                        string file = SavePathFor(country.id);
-                        if (File.Exists(file)) data = JsonUtility.FromJson<SaveData>(File.ReadAllText(file));
-                    }
+                    try { data = RailineProfileStore.GetCountry(profile, country.id); }
                     catch (Exception ex) { Debug.LogWarning("Şirket ülke özeti okunamadı (" + country.id + "): " + ex.Message); }
                 }
                 if (data != null) result.Add(Tuple.Create(country.id, country.name, data));
@@ -155,9 +151,8 @@ namespace Railine
                 SaveData countrySave = null;
                 try
                 {
-                    string path = SavePathFor(country.id);
                     if (country.id == g.CountryId) countrySave = g.ToSave();
-                    else if (File.Exists(path)) countrySave = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+                    else countrySave = RailineProfileStore.GetCountry(profile, country.id);
                 }
                 catch (Exception ex) { Debug.LogWarning("Uluslararası tren listesi okunamadı (" + country.id + "): " + ex.Message); }
 
