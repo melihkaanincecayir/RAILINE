@@ -337,7 +337,7 @@ namespace Railine
                 if (borders == null || borders.polygons == null || borders.polygons.Length == 0)
                     throw new Exception("Seçilen ülkenin sınır verisi bulunamadı: " + countryId);
                 var game = new Game(save, definition, cities, borders);
-                if (game.CountryId != countryId || game.D.Count != cities.cities.Length || game.geo.Outlines == null || game.geo.Outlines.Length == 0)
+                if (game.CountryId != countryId || game.D.Count < cities.cities.Length || game.geo.Outlines == null || game.geo.Outlines.Length == 0)
                     throw new Exception("Ülke haritası oluşturulamadı: " + countryId);
                 Debug.Log("RAILINE ülke haritası yüklendi: " + countryId + " / " + game.CountryName + " / " + game.D.Count + " şehir / " + game.geo.Outlines.Length + " sınır poligonu");
                 return game;
