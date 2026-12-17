@@ -3,44 +3,244 @@
   "countryName": "Yunanistan",
   "cities": [
     {
-      "name": "Atina",
-      "longitude": 23.7275,
-      "latitude": 37.9838,
-      "population": 3150000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Selanik",
-      "longitude": 22.9444,
-      "latitude": 40.6401,
-      "population": 315000,
+      "name": "Lamia",
+      "longitude": 22.434004,
+      "latitude": 38.898999,
+      "population": 47246,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Patras",
-      "longitude": 21.7346,
-      "latitude": 38.2466,
-      "population": 215000,
+      "name": "Polygyros",
+      "longitude": 23.453001,
+      "latitude": 40.381002,
+      "population": 5258,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Komatini",
+      "longitude": 25.416703,
+      "latitude": 41.133303,
+      "population": 45631,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Atina",
+      "longitude": 23.69999,
+      "latitude": 37.950021,
+      "population": 466065,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Volos",
+      "longitude": 22.95001,
+      "latitude": 39.36996,
+      "population": 110632,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hania",
+      "longitude": 24.015578,
+      "latitude": 35.512211,
+      "population": 78728,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kavala",
+      "longitude": 24.40176,
+      "latitude": 40.941211,
+      "population": 59240,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Alexandroupoli",
+      "longitude": 25.87441,
+      "latitude": 40.848619,
+      "population": 52979,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kerkira",
+      "longitude": 19.914743,
+      "latitude": 39.615423,
+      "population": 38517,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tripoli",
+      "longitude": 22.379399,
+      "latitude": 37.509143,
+      "population": 28970,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sparti",
+      "longitude": 22.42968,
+      "latitude": 37.073718,
+      "population": 16187,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Agrinio",
+      "longitude": 21.407727,
+      "latitude": 38.621763,
+      "population": 75233,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pirgos",
+      "longitude": 21.449998,
+      "latitude": 37.683732,
+      "population": 22399,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Larisa",
-      "longitude": 22.4191,
-      "latitude": 39.639,
-      "population": 145000,
+      "longitude": 22.420016,
+      "latitude": 39.630409,
+      "population": 128758,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Volos",
-      "longitude": 22.942,
-      "latitude": 39.3622,
-      "population": 140000,
+      "name": "Ioanina",
+      "longitude": 20.850861,
+      "latitude": 39.6679,
+      "population": 86304,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Mitilini",
+      "longitude": 26.554648,
+      "latitude": 39.110415,
+      "population": 29328,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hios",
+      "longitude": 26.13581,
+      "latitude": 38.368109,
+      "population": 26891,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chalkida",
+      "longitude": 23.612398,
+      "latitude": 38.463995,
+      "population": 71842,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sitia",
+      "longitude": 26.098551,
+      "latitude": 35.200421,
+      "population": 8833,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Katerini",
+      "longitude": 22.502492,
+      "latitude": 40.272334,
+      "population": 53293,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Seres",
+      "longitude": 23.549715,
+      "latitude": 41.085979,
+      "population": 55886,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Xanthi",
+      "longitude": 24.883587,
+      "latitude": 41.14179,
+      "population": 50570,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ermoupoli",
+      "longitude": 24.9333,
+      "latitude": 37.450413,
+      "population": 12260,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kos",
+      "longitude": 27.288815,
+      "latitude": 36.893729,
+      "population": 19244,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rodos",
+      "longitude": 28.222504,
+      "latitude": 36.441224,
+      "population": 56969,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Patras",
+      "longitude": 21.729981,
+      "latitude": 38.230004,
+      "population": 163360,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kalamata",
+      "longitude": 22.114195,
+      "latitude": 37.038914,
+      "population": 71823,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Iraklio",
+      "longitude": 25.130497,
+      "latitude": 35.325013,
+      "population": 137154,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Selanik",
+      "longitude": 22.883055,
+      "latitude": 40.698052,
+      "population": 828000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Athens",
+      "longitude": 23.731375,
+      "latitude": 37.985272,
+      "population": 3242000,
+      "hub": false,
+      "startingCity": true
     }
   ]
 }
