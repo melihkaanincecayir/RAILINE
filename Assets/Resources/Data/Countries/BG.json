@@ -3,44 +3,148 @@
   "countryName": "Bulgaristan",
   "cities": [
     {
-      "name": "Sofya",
-      "longitude": 23.3219,
-      "latitude": 42.6977,
-      "population": 1280000,
-      "hub": true,
-      "startingCity": true
+      "name": "Lovec",
+      "longitude": 24.719005,
+      "latitude": 43.137999,
+      "population": 42211,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Montana",
+      "longitude": 23.237002,
+      "latitude": 43.414002,
+      "population": 47445,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Razgrad",
+      "longitude": 26.535997,
+      "latitude": 43.533999,
+      "population": 38285,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sliven",
+      "longitude": 26.33001,
+      "latitude": 42.67937,
+      "population": 96368,
+      "hub": false,
+      "startingCity": false
     },
     {
       "name": "Plovdiv",
-      "longitude": 24.7453,
-      "latitude": 42.1354,
-      "population": 340000,
+      "longitude": 24.753982,
+      "latitude": 42.153976,
+      "population": 340494,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pernik",
+      "longitude": 23.022718,
+      "latitude": 42.609995,
+      "population": 82467,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vratsa",
+      "longitude": 23.562531,
+      "latitude": 43.209984,
+      "population": 71633,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shumen",
+      "longitude": 26.929353,
+      "latitude": 43.270006,
+      "population": 87283,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khaskovo",
+      "longitude": 25.563287,
+      "latitude": 41.943782,
+      "population": 79699,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stara Zagora",
+      "longitude": 25.622715,
+      "latitude": 42.423133,
+      "population": 143431,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pleven",
+      "longitude": 24.613371,
+      "latitude": 43.423769,
+      "population": 118675,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Turnovo",
+      "longitude": 25.655529,
+      "latitude": 43.086245,
+      "population": 53115,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kyustendil",
+      "longitude": 22.691111,
+      "latitude": 42.284278,
+      "population": 51067,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dobrich",
+      "longitude": 27.839996,
+      "latitude": 43.585051,
+      "population": 94831,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Varna",
-      "longitude": 27.9147,
-      "latitude": 43.2141,
-      "population": 330000,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Burgaz",
-      "longitude": 27.4626,
-      "latitude": 42.5048,
-      "population": 200000,
+      "longitude": 27.895289,
+      "latitude": 43.215643,
+      "population": 312770,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Ruse",
-      "longitude": 25.953,
-      "latitude": 43.8356,
-      "population": 140000,
+      "longitude": 25.973339,
+      "latitude": 43.853691,
+      "population": 184270,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Burgaz",
+      "longitude": 27.474643,
+      "latitude": 42.5146,
+      "population": 195966,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sofya",
+      "longitude": 23.314708,
+      "latitude": 42.685295,
+      "population": 1185000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
