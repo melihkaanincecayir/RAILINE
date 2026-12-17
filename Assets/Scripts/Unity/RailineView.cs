@@ -127,6 +127,7 @@ namespace Railine
             PlayerPrefs.SetString("railine-unlocked-countries-v3", string.Join(",", ownedCountries.ToArray()));
             PlayerPrefs.Save();
             g = CreateCountryGame(saved, initialCountry);
+            g.money = LoadSharedCompanyBalance(g.money);
             g.paused = true;
             music = GetComponent<LofiMusic>();
             ResetGameAudioCounters();
@@ -396,6 +397,7 @@ namespace Railine
             }
             catch (Exception ex) { Debug.LogWarning("RAILINE ülke kaydı okunamadı: " + ex.Message); }
             g = CreateCountryGame(saved, countryId);
+            g.money = LoadSharedCompanyBalance(g.money);
             g.paused = false;
             inMenu = false;
             outTri = null; seaTri = null; lastW = 0; tab = 1; scroll = Vector2.zero;
