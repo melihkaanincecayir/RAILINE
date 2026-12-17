@@ -3,36 +3,172 @@
   "countryName": "Finlandiya",
   "cities": [
     {
-      "name": "Helsinki",
-      "longitude": 24.9384,
-      "latitude": 60.1699,
-      "population": 675000,
-      "hub": true,
-      "startingCity": true
+      "name": "Hämeenlinna",
+      "longitude": 24.471999,
+      "latitude": 60.996996,
+      "population": 47261,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Tampere",
-      "longitude": 23.761,
-      "latitude": 61.4981,
-      "population": 250000,
+      "name": "Kouvola",
+      "longitude": 26.709004,
+      "latitude": 60.876,
+      "population": 31133,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mikkeli",
+      "longitude": 27.285003,
+      "latitude": 61.689996,
+      "population": 46550,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Savonlinna",
+      "longitude": 28.883343,
+      "latitude": 61.866623,
+      "population": 27353,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pori",
+      "longitude": 21.774939,
+      "latitude": 61.478895,
+      "population": 76772,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sodankylä",
+      "longitude": 26.600019,
+      "latitude": 67.417059,
+      "population": 8942,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Jyväskylä",
+      "longitude": 25.749994,
+      "latitude": 62.260346,
+      "population": 98136,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kuopio",
+      "longitude": 27.69494,
+      "latitude": 62.894286,
+      "population": 91900,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lappeenranta",
+      "longitude": 28.183334,
+      "latitude": 61.067059,
+      "population": 59276,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Porvoo",
+      "longitude": 25.66602,
+      "latitude": 60.400356,
+      "population": 12242,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kemijärvi",
+      "longitude": 27.416662,
+      "latitude": 66.666666,
+      "population": 8883,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kokkola",
+      "longitude": 23.116666,
+      "latitude": 63.833299,
+      "population": 46714,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lahti",
+      "longitude": 25.664934,
+      "latitude": 60.99386,
+      "population": 98826,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Joensuu",
+      "longitude": 29.766648,
+      "latitude": 62.599989,
+      "population": 53388,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Turku",
-      "longitude": 22.2666,
-      "latitude": 60.4518,
-      "population": 195000,
+      "longitude": 22.254962,
+      "latitude": 60.453867,
+      "population": 175945,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kemi",
+      "longitude": 24.581693,
+      "latitude": 65.733312,
+      "population": 22641,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Oulu",
-      "longitude": 25.4651,
-      "latitude": 65.0121,
-      "population": 215000,
+      "longitude": 25.470011,
+      "latitude": 64.999998,
+      "population": 136752,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Rovaniemi",
+      "longitude": 25.715939,
+      "latitude": 66.500035,
+      "population": 34781,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vaasa",
+      "longitude": 21.600015,
+      "latitude": 63.099984,
+      "population": 57014,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tampere",
+      "longitude": 23.750013,
+      "latitude": 61.500005,
+      "population": 259279,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Helsinki",
+      "longitude": 24.932457,
+      "latitude": 60.163804,
+      "population": 1115000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
