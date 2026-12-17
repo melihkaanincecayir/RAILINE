@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+namespace Railine
+{
+    [Serializable] public class LocalizationFile { public string code; public string displayName; public LocalizationEntry[] entries; }
+    [Serializable] public class LocalizationEntry { public string key; public string value; }
+    [Serializable] public class LocalizationLanguages { public LocalizationLanguage[] languages; }
+    [Serializable] public class LocalizationLanguage { public string code; public string displayName; }
+    public static class Localization
+    {
+        static readonly Dictionary<string,string> active = new Dictionary<string,string>(StringComparer.Ordinal);
+        static readonly Dictionary<string,string> english = new Dictionary<string,string>(StringComparer.Ordinal);
+        static readonly List<LocalizationLanguage> languages = new List<LocalizationLanguage>();
+        static string current = "en"; static bool initialized, englishLoaded, registryLoaded;
+        public static string CurrentLanguage { get { return current; } }
+        public static IList<LocalizationLanguage> AvailableLanguages { get { LoadRegistry(); return languages.AsReadOnly(); } }
+        public static void Initialize(string code)
+        {
+            LoadRegistry(); if(!englishLoaded){LoadPack("en",english);englishLoaded=true;}
+            current=string.IsNullOrEmpty(code)?"en":code.Trim().ToLowerInvariant(); active.Clear();
+            if(!LoadPack(current,active)){current="en";LoadPack("en",active);} initialized=true;
+        }
+        public static string Get(string key)
+        {
+            if(string.IsNullOrEmpty(key))return ""; if(!initialized)Initialize(current); string value;
+            if(active.TryGetValue(key,out value))return value; if(english.TryGetValue(key,out value))return value; return key;
+        }
+        public static string Format(string key,params object[] args){return string.Format(System.Globalization.CultureInfo.CurrentCulture,Get(key),args);}
+        static void LoadRegistry()
+        {
+            if(registryLoaded)return;registryLoaded=true;TextAsset asset=Resources.Load<TextAsset>("Localization/languages");
+            if(asset!=null)try{var data=JsonUtility.FromJson<LocalizationLanguages>(asset.text);if(data!=null&&data.languages!=null)foreach(var x in data.languages)if(x!=null&&!string.IsNullOrEmpty(x.code)&&!languages.Exists(y=>y.code==x.code))languages.Add(x);}catch(Exception ex){Debug.LogWarning(ex.Message);}
+            if(!languages.Exists(x=>x.code=="en"))languages.Add(new LocalizationLanguage{code="en",displayName="English"});
+        }
+        static bool LoadPack(string code,Dictionary<string,string> target)
+        {
+            TextAsset asset=Resources.Load<TextAsset>("Localization/"+code);if(asset==null)return false;
+            try{var data=JsonUtility.FromJson<LocalizationFile>(asset.text);if(data==null||data.entries==null)return false;foreach(var x in data.entries)if(x!=null&&!string.IsNullOrEmpty(x.key))target[x.key]=x.value??"";return true;}catch(Exception ex){Debug.LogError(ex.Message);return false;}
+        }
+    }
+}
