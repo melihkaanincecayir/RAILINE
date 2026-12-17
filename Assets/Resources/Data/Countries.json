@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "description": "RAILINE oynanabilir ülke kataloğu. Şehir ağları her ülke için ayrı dosyalarda tutulur.",
+  "countries": [
+    {
+      "id": "TR",
+      "name": "Türkiye",
+      "capital": "Ankara",
+      "capitalLongitude": 32.8597,
+      "capitalLatitude": 39.9334,
+      "neighbors": [
+        "GR",
+        "BG"
+      ],
+      "cityDataPath": "Countries/TR.json",
+      "playable": true
+    },
+    {
+      "id": "PL",
+      "name": "Polonya",
+      "capital": "Varşova",
+      "capitalLongitude": 21.0122,
+      "capitalLatitude": 52.2297,
+      "neighbors": [
+        "DE",
+        "CZ",
+        "SK",
+        "UA",
+        "BY",
+        "LT",
+        "RU"
+      ],
+      "cityDataPath": "Countries/PL.json",
+      "playable": true
+    },
+    {
+      "id": "DE",
+      "name": "Almanya",
+      "capital": "Berlin",
+      "capitalLongitude": 13.405,
+      "capitalLatitude": 52.52,
+      "neighbors": [
+        "PL",
+        "CZ",
+        "AT",
+        "CH",
+        "FR",
+        "LU",
+        "BE",
+        "NL",
+        "DK"
+      ],
+      "cityDataPath": "Countries/DE.json",
+      "playable": true
+    },
+    {
+      "id": "FR",
+      "name": "Fransa",
+      "capital": "Paris",
+      "capitalLongitude": 2.3522,
+      "capitalLatitude": 48.8566,
+      "neighbors": [
+        "BE",
+        "LU",
+        "DE",
+        "CH",
+        "IT",
+        "MC",
+        "ES",
+        "AD"
+      ],
+      "cityDataPath": "Countries/FR.json",
+      "playable": true
+    },
+    {
+      "id": "IT",
+      "name": "İtalya",
+      "capital": "Roma",
+      "capitalLongitude": 12.4964,
+      "capitalLatitude": 41.9028,
+      "neighbors": [
+        "FR",
+        "CH",
+        "AT",
+        "SI",
+        "SM",
+        "VA"
+      ],
+      "cityDataPath": "Countries/IT.json",
+      "playable": true
+    },
+    {
+      "id": "ES",
+      "name": "İspanya",
+      "capital": "Madrid",
+      "capitalLongitude": -3.7038,
+      "capitalLatitude": 40.4168,
+      "neighbors": [
+        "FR",
+        "PT",
+        "AD"
+      ],
+      "cityDataPath": "Countries/ES.json",
+      "playable": true
+    },
+    {
+      "id": "PT",
+      "name": "Portekiz",
+      "capital": "Lizbon",
+      "capitalLongitude": -9.1393,
+      "capitalLatitude": 38.7223,
+      "neighbors": [
+        "ES"
+      ],
+      "cityDataPath": "Countries/PT.json",
+      "playable": true
+    },
+    {
+      "id": "NL",
+      "name": "Hollanda",
+      "capital": "Amsterdam",
+      "capitalLongitude": 4.9041,
+      "capitalLatitude": 52.3676,
+      "neighbors": [
+        "DE",
+        "BE"
+      ],
+      "cityDataPath": "Countries/NL.json",
+      "playable": true
+    },
+    {
+      "id": "BE",
+      "name": "Belçika",
+      "capital": "Brüksel",
+      "capitalLongitude": 4.3517,
+      "capitalLatitude": 50.8503,
+      "neighbors": [
+        "FR",
+        "DE",
+        "LU",
+        "NL"
+      ],
+      "cityDataPath": "Countries/BE.json",
+      "playable": true
+    },
+    {
+      "id": "LU",
+      "name": "Lüksemburg",
+      "capital": "Lüksemburg",
+      "capitalLongitude": 6.1296,
+      "capitalLatitude": 49.8153,
+      "neighbors": [
+        "BE",
+        "DE",
+        "FR"
+      ],
+      "cityDataPath": "Countries/LU.json",
+      "playable": true
+    },
+    {
+      "id": "AT",
+      "name": "Avusturya",
+      "capital": "Viyana",
+      "capitalLongitude": 16.3738,
+      "capitalLatitude": 48.2082,
+      "neighbors": [
+        "DE",
+        "CZ",
+        "SK",
+        "HU",
+        "SI",
+        "IT",
+        "CH",
+        "LI"
+      ],
+      "cityDataPath": "Countries/AT.json",
+      "playable": true
+    },
+    {
+      "id": "CH",
+      "name": "İsviçre",
+      "capital": "Bern",
+      "capitalLongitude": 7.4474,
+      "capitalLatitude": 46.948,
+      "neighbors": [
+        "DE",
+        "FR",
+        "IT",
+        "AT",
+        "LI"
+      ],
+      "cityDataPath": "Countries/CH.json",
+      "playable": true
+    },
+    {
+      "id": "CZ",
+      "name": "Çekya",
+      "capital": "Prag",
+      "capitalLongitude": 14.4378,
+      "capitalLatitude": 50.0755,
+      "neighbors": [
+        "DE",
+        "PL",
+        "SK",
+        "AT"
+      ],
+      "cityDataPath": "Countries/CZ.json",
+      "playable": true
+    },
+    {
+      "id": "SK",
+      "name": "Slovakya",
+      "capital": "Bratislava",
+      "capitalLongitude": 17.1077,
+      "capitalLatitude": 48.1486,
+      "neighbors": [
+        "CZ",
+        "PL",
+        "AT",
+        "HU",
+        "UA"
+      ],
+      "cityDataPath": "Countries/SK.json",
+      "playable": true
+    },
+    {
+      "id": "HU",
+      "name": "Macaristan",
+      "capital": "Budapeşte",
+      "capitalLongitude": 19.0402,
+      "capitalLatitude": 47.4979,
+      "neighbors": [
+        "AT",
+        "SK",
+        "UA",
+        "RO",
+        "RS",
+        "HR",
+        "SI"
+      ],
+      "cityDataPath": "Countries/HU.json",
+      "playable": true
+    },
+    {
+      "id": "RO",
+      "name": "Romanya",
+      "capital": "Bükreş",
+      "capitalLongitude": 26.1025,
+      "capitalLatitude": 44.4268,
+      "neighbors": [
+        "HU",
+        "RS",
+        "BG",
+        "UA",
+        "MD"
+      ],
+      "cityDataPath": "Countries/RO.json",
+      "playable": true
+    },
+    {
+      "id": "BG",
+      "name": "Bulgaristan",
+      "capital": "Sofya",
+      "capitalLongitude": 23.3219,
+      "capitalLatitude": 42.6977,
+      "neighbors": [
+        "RO",
+        "RS",
+        "MK",
+        "GR",
+        "TR"
+      ],
+      "cityDataPath": "Countries/BG.json",
+      "playable": true
+    },
+    {
+      "id": "GR",
+      "name": "Yunanistan",
+      "capital": "Atina",
+      "capitalLongitude": 23.7275,
+      "capitalLatitude": 37.9838,
+      "neighbors": [
+        "AL",
+        "MK",
+        "BG",
+        "TR"
+      ],
+      "cityDataPath": "Countries/GR.json",
+      "playable": true
+    },
+    {
+      "id": "RS",
+      "name": "Sırbistan",
+      "capital": "Belgrad",
+      "capitalLongitude": 20.4489,
+      "capitalLatitude": 44.7866,
+      "neighbors": [
+        "HU",
+        "RO",
+        "BG",
+        "MK",
+        "AL",
+        "ME",
+        "BA",
+        "HR"
+      ],
+      "cityDataPath": "Countries/RS.json",
+      "playable": true
+    },
+    {
+      "id": "HR",
+      "name": "Hırvatistan",
+      "capital": "Zagreb",
+      "capitalLongitude": 15.9819,
+      "capitalLatitude": 45.815,
+      "neighbors": [
+        "SI",
+        "HU",
+        "RS",
+        "BA",
+        "ME"
+      ],
+      "cityDataPath": "Countries/HR.json",
+      "playable": true
+    },
+    {
+      "id": "SI",
+      "name": "Slovenya",
+      "capital": "Ljubljana",
+      "capitalLongitude": 14.5058,
+      "capitalLatitude": 46.0569,
+      "neighbors": [
+        "IT",
+        "AT",
+        "HU",
+        "HR"
+      ],
+      "cityDataPath": "Countries/SI.json",
+      "playable": true
+    },
+    {
+      "id": "BA",
+      "name": "Bosna-Hersek",
+      "capital": "Saraybosna",
+      "capitalLongitude": 18.4131,
+      "capitalLatitude": 43.8563,
+      "neighbors": [
+        "HR",
+        "RS",
+        "ME"
+      ],
+      "cityDataPath": "Countries/BA.json",
+      "playable": true
+    },
+    {
+      "id": "ME",
+      "name": "Karadağ",
+      "capital": "Podgorica",
+      "capitalLongitude": 19.2594,
+      "capitalLatitude": 42.4304,
+      "neighbors": [
+        "HR",
+        "BA",
+        "RS",
+        "AL"
+      ],
+      "cityDataPath": "Countries/ME.json",
+      "playable": true
+    },
+    {
+      "id": "MK",
+      "name": "Kuzey Makedonya",
+      "capital": "Üsküp",
+      "capitalLongitude": 21.4254,
+      "capitalLatitude": 41.9981,
+      "neighbors": [
+        "RS",
+        "BG",
+        "GR",
+        "AL"
+      ],
+      "cityDataPath": "Countries/MK.json",
+      "playable": true
+    },
+    {
+      "id": "AL",
+      "name": "Arnavutluk",
+      "capital": "Tiran",
+      "capitalLongitude": 19.8187,
+      "capitalLatitude": 41.3275,
+      "neighbors": [
+        "ME",
+        "RS",
+        "MK",
+        "GR"
+      ],
+      "cityDataPath": "Countries/AL.json",
+      "playable": true
+    },
+    {
+      "id": "DK",
+      "name": "Danimarka",
+      "capital": "Kopenhag",
+      "capitalLongitude": 12.5683,
+      "capitalLatitude": 55.6761,
+      "neighbors": [
+        "DE"
+      ],
+      "cityDataPath": "Countries/DK.json",
+      "playable": true
+    },
+    {
+      "id": "SE",
+      "name": "İsveç",
+      "capital": "Stockholm",
+      "capitalLongitude": 18.0686,
+      "capitalLatitude": 59.3293,
+      "neighbors": [
+        "NO",
+        "FI"
+      ],
+      "cityDataPath": "Countries/SE.json",
+      "playable": true
+    },
+    {
+      "id": "NO",
+      "name": "Norveç",
+      "capital": "Oslo",
+      "capitalLongitude": 10.7522,
+      "capitalLatitude": 59.9139,
+      "neighbors": [
+        "SE",
+        "FI",
+        "RU"
+      ],
+      "cityDataPath": "Countries/NO.json",
+      "playable": true
+    },
+    {
+      "id": "FI",
+      "name": "Finlandiya",
+      "capital": "Helsinki",
+      "capitalLongitude": 24.9384,
+      "capitalLatitude": 60.1699,
+      "neighbors": [
+        "SE",
+        "NO",
+        "RU"
+      ],
+      "cityDataPath": "Countries/FI.json",
+      "playable": true
+    },
+    {
+      "id": "EE",
+      "name": "Estonya",
+      "capital": "Tallinn",
+      "capitalLongitude": 24.7536,
+      "capitalLatitude": 59.437,
+      "neighbors": [
+        "LV",
+        "RU"
+      ],
+      "cityDataPath": "Countries/EE.json",
+      "playable": true
+    },
+    {
+      "id": "LV",
+      "name": "Letonya",
+      "capital": "Riga",
+      "capitalLongitude": 24.1052,
+      "capitalLatitude": 56.9496,
+      "neighbors": [
+        "EE",
+        "LT",
+        "BY",
+        "RU"
+      ],
+      "cityDataPath": "Countries/LV.json",
+      "playable": true
+    },
+    {
+      "id": "LT",
+      "name": "Litvanya",
+      "capital": "Vilnius",
+      "capitalLongitude": 25.2797,
+      "capitalLatitude": 54.6872,
+      "neighbors": [
+        "LV",
+        "PL",
+        "BY",
+        "RU"
+      ],
+      "cityDataPath": "Countries/LT.json",
+      "playable": true
+    },
+    {
+      "id": "IE",
+      "name": "İrlanda",
+      "capital": "Dublin",
+      "capitalLongitude": -6.2603,
+      "capitalLatitude": 53.3498,
+      "neighbors": [],
+      "cityDataPath": "Countries/IE.json",
+      "playable": true
+    },
+    {
+      "id": "GB",
+      "name": "Birleşik Krallık",
+      "capital": "Londra",
+      "capitalLongitude": -0.1276,
+      "capitalLatitude": 51.5072,
+      "neighbors": [],
+      "cityDataPath": "Countries/GB.json",
+      "playable": true
+    },
+    {
+      "id": "IS",
+      "name": "İzlanda",
+      "capital": "Reykjavik",
+      "capitalLongitude": -21.9426,
+      "capitalLatitude": 64.1466,
+      "neighbors": [],
+      "cityDataPath": "Countries/IS.json",
+      "playable": true
+    },
+    {
+      "id": "UA",
+      "name": "Ukrayna",
+      "capital": "Kyiv",
+      "capitalLongitude": 30.5234,
+      "capitalLatitude": 50.4501,
+      "neighbors": [
+        "PL",
+        "SK",
+        "HU",
+        "RO",
+        "MD",
+        "BY",
+        "RU"
+      ],
+      "cityDataPath": "Countries/UA.json",
+      "playable": true
+    },
+    {
+      "id": "MD",
+      "name": "Moldova",
+      "capital": "Kişinev",
+      "capitalLongitude": 28.8638,
+      "capitalLatitude": 47.0105,
+      "neighbors": [
+        "RO",
+        "UA"
+      ],
+      "cityDataPath": "Countries/MD.json",
+      "playable": true
+    },
+    {
+      "id": "BY",
+      "name": "Belarus",
+      "capital": "Minsk",
+      "capitalLongitude": 27.5615,
+      "capitalLatitude": 53.9006,
+      "neighbors": [
+        "PL",
+        "LT",
+        "LV",
+        "UA",
+        "RU"
+      ],
+      "cityDataPath": "Countries/BY.json",
+      "playable": true
+    },
+    {
+      "id": "RU",
+      "name": "Rusya",
+      "capital": "Moskova",
+      "capitalLongitude": 37.6173,
+      "capitalLatitude": 55.7558,
+      "neighbors": [
+        "NO",
+        "FI",
+        "EE",
+        "LV",
+        "LT",
+        "BY",
+        "UA",
+        "GE",
+        "AZ"
+      ],
+      "cityDataPath": "Countries/RU.json",
+      "playable": true
+    },
+    {
+      "id": "CY",
+      "name": "Kıbrıs",
+      "capital": "Lefkoşa",
+      "capitalLongitude": 33.3823,
+      "capitalLatitude": 35.1856,
+      "neighbors": [],
+      "cityDataPath": "Countries/CY.json",
+      "playable": true
+    },
+    {
+      "id": "GE",
+      "name": "Gürcistan",
+      "capital": "Tiflis",
+      "capitalLongitude": 44.8271,
+      "capitalLatitude": 41.7151,
+      "neighbors": [
+        "RU",
+        "TR",
+        "AM",
+        "AZ"
+      ],
+      "cityDataPath": "Countries/GE.json",
+      "playable": true
+    },
+    {
+      "id": "AM",
+      "name": "Ermenistan",
+      "capital": "Erivan",
+      "capitalLongitude": 44.5152,
+      "capitalLatitude": 40.1792,
+      "neighbors": [
+        "GE",
+        "IR"
+      ],
+      "cityDataPath": "Countries/AM.json",
+      "playable": true
+    },
+    {
+      "id": "AZ",
+      "name": "Azerbaycan",
+      "capital": "Bakü",
+      "capitalLongitude": 49.8671,
+      "capitalLatitude": 40.4093,
+      "neighbors": [
+        "GE",
+        "RU",
+        "IR"
+      ],
+      "cityDataPath": "Countries/AZ.json",
+      "playable": true
+    },
+    {
+      "id": "AD",
+      "name": "Andorra",
+      "capital": "Andorra la Vella",
+      "capitalLongitude": 1.5218,
+      "capitalLatitude": 42.5063,
+      "neighbors": [
+        "FR",
+        "ES"
+      ],
+      "cityDataPath": "Countries/AD.json",
+      "playable": false
+    },
+    {
+      "id": "MC",
+      "name": "Monako",
+      "capital": "Monako",
+      "capitalLongitude": 7.4246,
+      "capitalLatitude": 43.7384,
+      "neighbors": [
+        "FR"
+      ],
+      "cityDataPath": "Countries/MC.json",
+      "playable": false
+    },
+    {
+      "id": "LI",
+      "name": "Lihtenştayn",
+      "capital": "Vaduz",
+      "capitalLongitude": 9.5209,
+      "capitalLatitude": 47.141,
+      "neighbors": [
+        "CH",
+        "AT"
+      ],
+      "cityDataPath": "Countries/LI.json",
+      "playable": false
+    },
+    {
+      "id": "SM",
+      "name": "San Marino",
+      "capital": "San Marino",
+      "capitalLongitude": 12.4578,
+      "capitalLatitude": 43.9424,
+      "neighbors": [
+        "IT"
+      ],
+      "cityDataPath": "Countries/SM.json",
+      "playable": false
+    },
+    {
+      "id": "VA",
+      "name": "Vatikan",
+      "capital": "Vatikan",
+      "capitalLongitude": 12.4534,
+      "capitalLatitude": 41.9029,
+      "neighbors": [
+        "IT"
+      ],
+      "cityDataPath": "Countries/VA.json",
+      "playable": false
+    }
+  ]
+}
