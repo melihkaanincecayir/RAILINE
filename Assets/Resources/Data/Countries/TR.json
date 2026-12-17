@@ -1,0 +1,86 @@
+{
+  "countryId": "TR",
+  "countryName": "Türkiye",
+  "cities": [
+    {
+      "name": "İstanbul",
+      "longitude": 28.9784,
+      "latitude": 41.0082,
+      "population": 15800000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Ankara",
+      "longitude": 32.8597,
+      "latitude": 39.9334,
+      "population": 5800000,
+      "hub": true,
+      "startingCity": false
+    },
+    {
+      "name": "İzmir",
+      "longitude": 27.1428,
+      "latitude": 38.4237,
+      "population": 4480000,
+      "hub": true,
+      "startingCity": false
+    },
+    {
+      "name": "Bursa",
+      "longitude": 29.06,
+      "latitude": 40.1885,
+      "population": 3220000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Antalya",
+      "longitude": 30.7133,
+      "latitude": 36.8969,
+      "population": 2700000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Adana",
+      "longitude": 35.3213,
+      "latitude": 37,
+      "population": 2270000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Konya",
+      "longitude": 32.4846,
+      "latitude": 37.8746,
+      "population": 2300000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gaziantep",
+      "longitude": 37.3781,
+      "latitude": 37.0662,
+      "population": 2150000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kayseri",
+      "longitude": 35.4955,
+      "latitude": 38.7205,
+      "population": 1440000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Eskişehir",
+      "longitude": 30.5206,
+      "latitude": 39.7767,
+      "population": 910000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
