@@ -113,7 +113,16 @@ namespace Railine
         public int Ix(string n) { return D.FindIndex(d => d.n == n); }
         public static double JsRound(double x) { return Math.Floor(x + 0.5); }
         public static double Nice(double x) { double m = Math.Pow(10, Math.Max(0, Math.Floor(Math.Log10(x)) - 1)); return JsRound(x / m) * m; }
-        public static string Fmt(double n) { return "₺" + Grp(Math.Floor(n)); }
+        // Oyun ekonomisi dahili olarak TL bazında kalır. Seçim yalnızca gösterimi dönüştürür.
+        public static string CurrencyCode = "TL";
+        public static string Fmt(double n)
+        {
+            double shown = (CurrencyCode == "EUR" || CurrencyCode == "USD") ? n / 50.0 : n;
+            string amount = Grp(Math.Floor(Math.Abs(shown)));
+            if (shown < 0) amount = "-" + amount;
+            string symbol = CurrencyCode == "EUR" ? "EUR " : CurrencyCode == "USD" ? "USD " : "TL ";
+            return symbol + amount;
+        }
         public static string Grp(double n)
         {
             bool neg = n < 0; string d = ((long)Math.Abs(n)).ToString(); var sb = new System.Text.StringBuilder();
