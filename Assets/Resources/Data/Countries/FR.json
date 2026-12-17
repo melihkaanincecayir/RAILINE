@@ -1,0 +1,70 @@
+{
+  "countryId": "FR",
+  "countryName": "Fransa",
+  "cities": [
+    {
+      "name": "Paris",
+      "longitude": 2.3522,
+      "latitude": 48.8566,
+      "population": 2100000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Marsilya",
+      "longitude": 5.3698,
+      "latitude": 43.2965,
+      "population": 870000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lyon",
+      "longitude": 4.8357,
+      "latitude": 45.764,
+      "population": 520000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Toulouse",
+      "longitude": 1.4442,
+      "latitude": 43.6047,
+      "population": 500000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nice",
+      "longitude": 7.262,
+      "latitude": 43.7102,
+      "population": 350000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nantes",
+      "longitude": -1.5536,
+      "latitude": 47.2184,
+      "population": 320000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Strazburg",
+      "longitude": 7.7521,
+      "latitude": 48.5734,
+      "population": 290000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bordeaux",
+      "longitude": -0.5792,
+      "latitude": 44.8378,
+      "population": 260000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
