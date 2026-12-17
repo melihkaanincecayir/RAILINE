@@ -3,76 +3,468 @@
   "countryName": "Almanya",
   "cities": [
     {
-      "name": "Berlin",
-      "longitude": 13.405,
-      "latitude": 52.52,
-      "population": 3670000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Hamburg",
-      "longitude": 9.9937,
-      "latitude": 53.5511,
-      "population": 1900000,
+      "name": "Mainz",
+      "longitude": 8.273219,
+      "latitude": 49.982473,
+      "population": 184997,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Münih",
-      "longitude": 11.582,
-      "latitude": 48.1351,
-      "population": 1500000,
+      "name": "Schwerin",
+      "longitude": 11.416699,
+      "latitude": 53.633304,
+      "population": 96641,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Köln",
-      "longitude": 6.9603,
-      "latitude": 50.9375,
-      "population": 1080000,
+      "name": "Bielefeld",
+      "longitude": 8.530011,
+      "latitude": 52.029988,
+      "population": 331906,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Frankfurt",
-      "longitude": 8.6821,
-      "latitude": 50.1109,
-      "population": 770000,
+      "name": "Dortmund",
+      "longitude": 7.450026,
+      "latitude": 51.529967,
+      "population": 588462,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Stuttgart",
-      "longitude": 9.1829,
-      "latitude": 48.7758,
-      "population": 630000,
+      "name": "Duisburg",
+      "longitude": 6.750017,
+      "latitude": 51.429973,
+      "population": 1276757,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Wuppertal",
+      "longitude": 7.169991,
+      "latitude": 51.25001,
+      "population": 776525,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Essen",
+      "longitude": 7.016615,
+      "latitude": 51.449998,
+      "population": 1742135,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Karlsruhe",
+      "longitude": 8.399993,
+      "latitude": 48.999992,
+      "population": 377487,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Heidelberg",
+      "longitude": 8.699975,
+      "latitude": 49.419992,
+      "population": 426590,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kassel",
+      "longitude": 9.50003,
+      "latitude": 51.300007,
+      "population": 289924,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oldenburg",
+      "longitude": 8.220004,
+      "latitude": 53.129999,
+      "population": 167458,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Emden",
+      "longitude": 7.216655,
+      "latitude": 53.366677,
+      "population": 51526,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Braunschweig",
+      "longitude": 10.50002,
+      "latitude": 52.249975,
+      "population": 244715,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Erfurt",
+      "longitude": 11.029962,
+      "latitude": 50.970053,
+      "population": 203254,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Coburg",
+      "longitude": 10.966607,
+      "latitude": 50.266607,
+      "population": 61054,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Augsburg",
+      "longitude": 10.899996,
+      "latitude": 48.350006,
+      "population": 358989,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Fürth",
+      "longitude": 10.99999,
+      "latitude": 49.470015,
+      "population": 237844,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chemnitz",
+      "longitude": 12.919976,
+      "latitude": 50.829984,
+      "population": 302643,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bonn",
+      "longitude": 7.080022,
+      "latitude": 50.720456,
+      "population": 680543,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Münster",
+      "longitude": 7.620041,
+      "latitude": 51.970405,
+      "population": 270184,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Düsseldorf",
-      "longitude": 6.7735,
-      "latitude": 51.2277,
-      "population": 620000,
+      "longitude": 6.779989,
+      "latitude": 51.220374,
+      "population": 1220000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ulm",
+      "longitude": 9.999999,
+      "latitude": 48.400391,
+      "population": 172955,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mannheim",
+      "longitude": 8.470015,
+      "latitude": 49.500375,
+      "population": 2362000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Freiburg",
+      "longitude": 7.869948,
+      "latitude": 48.000415,
+      "population": 254889,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gießen",
+      "longitude": 8.650004,
+      "latitude": 50.58372,
+      "population": 82358,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Wiesbaden",
+      "longitude": 8.250028,
+      "latitude": 50.080391,
+      "population": 617126,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bremerhaven",
+      "longitude": 8.579982,
+      "latitude": 53.550438,
+      "population": 137751,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Osnabrück",
+      "longitude": 8.049989,
+      "latitude": 52.280438,
+      "population": 231268,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hanover",
+      "longitude": 9.716657,
+      "latitude": 52.36697,
+      "population": 722490,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Göttingen",
+      "longitude": 9.920004,
+      "latitude": 51.520433,
+      "population": 139419,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gera",
+      "longitude": 12.070002,
+      "latitude": 50.870369,
+      "population": 104659,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Jena",
+      "longitude": 11.580006,
+      "latitude": 50.930443,
+      "population": 104712,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Flensburg",
+      "longitude": 9.433315,
+      "latitude": 54.783748,
+      "population": 97930,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lübeck",
+      "longitude": 10.669984,
+      "latitude": 53.870393,
+      "population": 235390,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kiel",
+      "longitude": 10.130017,
+      "latitude": 54.33039,
+      "population": 269427,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Koblenz",
+      "longitude": 7.599991,
+      "latitude": 50.350478,
+      "population": 312633,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saarbrücken",
+      "longitude": 6.970003,
+      "latitude": 49.25039,
+      "population": 770001,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Regensburg",
+      "longitude": 12.120025,
+      "latitude": 49.020404,
+      "population": 164359,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rosenheim",
+      "longitude": 12.133306,
+      "latitude": 47.850347,
+      "population": 92809,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hof",
+      "longitude": 11.916678,
+      "latitude": 50.317044,
+      "population": 56153,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Würzburg",
+      "longitude": 9.950028,
+      "latitude": 49.800434,
+      "population": 168561,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ingolstadt",
+      "longitude": 11.449988,
+      "latitude": 48.77042,
+      "population": 163325,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cottbus",
+      "longitude": 14.329967,
+      "latitude": 51.770418,
+      "population": 105067,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Potsdam",
+      "longitude": 13.069993,
+      "latitude": 52.400405,
+      "population": 218095,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Magdeburg",
+      "longitude": 11.620004,
+      "latitude": 52.130421,
+      "population": 229826,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Leipzig",
-      "longitude": 12.3731,
-      "latitude": 51.3397,
-      "population": 620000,
+      "longitude": 12.409981,
+      "latitude": 51.335405,
+      "population": 542529,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stralsund",
+      "longitude": 13.100017,
+      "latitude": 54.300418,
+      "population": 61368,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rostock",
+      "longitude": 12.149997,
+      "latitude": 54.07038,
+      "population": 203080,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Passau",
+      "longitude": 13.441179,
+      "latitude": 48.575462,
+      "population": 50560,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stuttgart",
+      "longitude": 9.199996,
+      "latitude": 48.77998,
+      "population": 2944700,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bremen",
+      "longitude": 8.800021,
+      "latitude": 53.080002,
+      "population": 724909,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nürnberg",
+      "longitude": 11.079985,
+      "latitude": 49.449991,
+      "population": 737304,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Köln",
+      "longitude": 6.948059,
+      "latitude": 50.93195,
+      "population": 1004000,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Dresden",
-      "longitude": 13.7373,
-      "latitude": 51.0504,
-      "population": 560000,
+      "longitude": 13.750003,
+      "latitude": 51.049971,
+      "population": 617515,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Frankfurt",
+      "longitude": 8.675015,
+      "latitude": 50.099977,
+      "population": 2895000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hamburg",
+      "longitude": 9.998053,
+      "latitude": 53.551971,
+      "population": 1757000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Münih",
+      "longitude": 11.573048,
+      "latitude": 48.131888,
+      "population": 1275000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Berlin",
+      "longitude": 13.399603,
+      "latitude": 52.523764,
+      "population": 3406000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
