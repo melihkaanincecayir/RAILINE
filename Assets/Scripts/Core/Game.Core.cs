@@ -149,6 +149,15 @@ namespace Railine
 
         public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities, CountryBorderDefinition countryBorders)
         {
+            TextAsset globalAsset = Resources.Load<TextAsset>("Data/WorldBorders");
+            if (globalAsset != null)
+            {
+                var global = JsonUtility.FromJson<WorldBordersFile>(globalAsset.text);
+                if (global != null && global.countries != null)
+                    foreach (var wc in global.countries) if (wc.polygons != null)
+                        foreach (var poly in wc.polygons) if (poly != null && poly.points != null && poly.points.Length >= 8)
+                            WorldMap.Add(new WorldMapRing { countryId = wc.countryId, countryName = wc.name, points = Enumerable.Range(0, poly.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(poly.points[i * 2], poly.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray() });
+            }
             bool useCountry = country != null && countryCities != null && countryCities.cities != null && countryCities.cities.Length > 0 && country.id != "TR";
             CountryId = useCountry ? country.id : "TR";
             CountryName = useCountry ? country.name : "Türkiye";
@@ -159,16 +168,6 @@ namespace Railine
                 CountryOutline = countryBorders != null && countryBorders.polygons != null
                     ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 8).Select(p => Enumerable.Range(0, p.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(p.points[i * 2], p.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray()).ToArray()
                     : new P2[0][];
-                TextAsset worldAsset = Resources.Load<TextAsset>("Data/WorldBorders");
-                if (worldAsset != null)
-                {
-                    var world = JsonUtility.FromJson<WorldBordersFile>(worldAsset.text);
-                    if (world != null && world.countries != null)
-                        foreach (var wc in world.countries)
-                            if (wc.polygons != null) foreach (var poly in wc.polygons)
-                                if (poly != null && poly.points != null && poly.points.Length >= 8)
-                                    WorldMap.Add(new WorldMapRing { countryId = wc.countryId, countryName = wc.name, points = Enumerable.Range(0, poly.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(poly.points[i * 2], poly.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray() });
-                }
                 foreach (var city in defs)
                 {
                     var point = CountryMapProjection.ProjectWorld(city.longitude, city.latitude, Data.MapW, Data.MapH);
@@ -197,7 +196,9 @@ namespace Railine
                 foreach (var s in Data.Cities.Split('|'))
                 {
                     var a = s.Split(',');
-                    D.Add(new City { n = a[0], X = (double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture) - Data.Lon0) * Data.Kx, Y = (Data.Lat0 - double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)) * Data.Ky });
+                    double lon = double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), lat = double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
+                    var point = CountryMapProjection.ProjectWorld(lon, lat, Data.MapW, Data.MapH);
+                    D.Add(new City { n = a[0], X = point.x, Y = point.y });
                 }
                 POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
                 var hubs = new HashSet<string>(Data.Hubs);
@@ -208,6 +209,8 @@ namespace Railine
                 TouristRoutes = Data.Tourist;
                 PORT = new HashSet<int>(Data.Ports.Select(Ix)); TOUR = new HashSet<int>(Data.SeasonTour.Select(Ix)); EAST = new HashSet<int>(Data.SeasonEast.Select(Ix));
             }
+            var activeRings = WorldMap.Where(p => p.countryId == CountryId).Select(p => p.points).ToArray();
+            if (activeRings.Length > 0) CountryOutline = activeRings;
             int N = D.Count;
             cost = new double[N];
             for (int i = 0; i < N; i++) cost[i] = S0.Contains(i) ? 0 : Nice((D[i].h ? 400 : 120) * (1 + Hy(D[i], AK) / 400));
