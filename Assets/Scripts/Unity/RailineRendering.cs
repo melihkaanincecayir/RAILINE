@@ -1004,6 +1004,47 @@ namespace Railine
             foreach (var f in g.fl) { float a = (float)((g.Now - f.t) / 1.4); if (a >= 0 && a <= 1) DrawLabel(f.s, sx(f.X), sy(f.Y) - (14 + a * 30) * z, 2, 1 - a); }
         }
 
+
+        void DrawWorldCountryLocks()
+        {
+            if (g == null || g.WorldMap == null || g.WorldMap.Count == 0) return;
+            var asset = Resources.Load<TextAsset>("Data/Countries");
+            if (asset == null) return;
+            CountryCatalogFile catalog;
+            try { catalog = CountryCatalog.Load(asset); } catch { return; }
+            var seen = new HashSet<string>();
+            foreach (var ring in g.WorldMap)
+            {
+                if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 4 || !seen.Add(ring.countryId)) continue;
+                if (ring.countryId == g.CountryId) continue;
+                var def = CountryCatalog.Find(catalog, ring.countryId);
+                if (def == null || !def.playable) continue;
+                // Bir ülkenin ilk poligonu ada olabilir; en büyük poligon merkezini kullan.
+                var largest = g.WorldMap.Where(x => x.countryId == ring.countryId).OrderByDescending(x => x.points.Length).FirstOrDefault();
+                if (largest == null) continue;
+                double wx = largest.points.Average(p => p.X), wy = largest.points.Average(p => p.Y);
+                float x = sx(wx), y = sy(wy);
+                if (!mapR.Contains(new Vector2(x, y))) continue;
+                float scale = Mathf.Clamp(MapScale, .55f, 1.15f);
+                Rect badge = new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale);
+                GUIStyle lockStyle = new GUIStyle(GUI.skin.button);
+                lockStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(17f * scale), 10, 18);
+                lockStyle.fontStyle = FontStyle.Bold;
+                lockStyle.normal.textColor = Color.white;
+                lockStyle.alignment = TextAnchor.MiddleCenter;
+                lockStyle.padding = new RectOffset(0,0,0,0);
+                GUI.Box(badge, "🔒", lockStyle);
+                if (MapScale > k0 * 1.5f)
+                {
+                    var nameStyle = new GUIStyle(GUI.skin.label);
+                    nameStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * scale), 8, 12);
+                    nameStyle.alignment = TextAnchor.MiddleCenter;
+                    nameStyle.normal.textColor = new Color(.78f,.85f,.92f,.9f);
+                    GUI.Label(new Rect(x - 55f, y + 17f * scale, 110f, 16f), def.name + " · ₺25.000", nameStyle);
+                }
+            }
+        }
+
         // Harita üstündeki ray türü açılır listesi mapR alanına taşar.
         // Popup üzerindeki fare olayları harita pan/tap kodu tarafından tüketilmemelidir.
         bool IsRailTypePopupPointer(Vector2 point)
