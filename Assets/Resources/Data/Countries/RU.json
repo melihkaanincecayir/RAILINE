@@ -1,0 +1,38 @@
+{
+  "countryId": "RU",
+  "countryName": "Rusya",
+  "cities": [
+    {
+      "name": "Moskova",
+      "longitude": 37.6173,
+      "latitude": 55.7558,
+      "population": 13100000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Sankt-Peterburg",
+      "longitude": 30.3351,
+      "latitude": 59.9343,
+      "population": 5600000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kazan",
+      "longitude": 49.1064,
+      "latitude": 55.7961,
+      "population": 1300000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Yekaterinburg",
+      "longitude": 60.5975,
+      "latitude": 56.8389,
+      "population": 1500000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
