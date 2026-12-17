@@ -698,6 +698,8 @@ namespace Railine
         }
 
         // ---- Harita çizimi ----
+        readonly Dictionary<WorldMapRing, int[]> neighborTriCache = new Dictionary<WorldMapRing, int[]>();
+
         void DrawMapShapes(float t)
         {
             float z = MapScale;
@@ -710,7 +712,20 @@ namespace Railine
                 foreach (var countryRing in g.WorldMap)
                 {
                     if (countryRing == null || countryRing.points == null || countryRing.points.Length < 3) continue;
-                    var countryTri = Triangulate(countryRing.points);
+                    float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
+                    foreach (var point in countryRing.points)
+                    {
+                        float px = sx(point.X), py = sy(point.Y);
+                        minX = Mathf.Min(minX, px); minY = Mathf.Min(minY, py);
+                        maxX = Mathf.Max(maxX, px); maxY = Mathf.Max(maxY, py);
+                    }
+                    if (!mapR.Overlaps(Rect.MinMaxRect(minX, minY, maxX, maxY))) continue;
+                    int[] countryTri;
+                    if (!neighborTriCache.TryGetValue(countryRing, out countryTri))
+                    {
+                        countryTri = Triangulate(countryRing.points);
+                        neighborTriCache[countryRing] = countryTri;
+                    }
                     Color neighborLand = dark ? C("#122a3a") : C("#d6e0e8");
                     FillWorldPoly(countryRing.points, countryTri, neighborLand);
                     Polyline(ScreenPoly(countryRing.points), 1.35f, dark ? C("#496477") : C("#8999a8"), true);
