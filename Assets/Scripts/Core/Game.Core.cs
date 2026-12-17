@@ -156,7 +156,7 @@ namespace Railine
                 var defs = countryCities.cities;
                 var projection = new CountryMapProjection(defs, countryBorders, Data.MapW, Data.MapH, 82);
                 CountryOutline = countryBorders != null && countryBorders.polygons != null
-                    ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 4).Select(p => p.points.Select(v => new P2(projection.Project(v[0], v[1]).x, projection.Project(v[0], v[1]).y)).ToArray()).ToArray()
+                    ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 8).Select(p => Enumerable.Range(0, p.points.Length / 2).Select(i => { var v = projection.Project(p.points[i * 2], p.points[i * 2 + 1]); return new P2(v.x, v.y); }).ToArray()).ToArray()
                     : new P2[0][];
                 foreach (var city in defs)
                 {
