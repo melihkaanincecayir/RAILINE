@@ -3,52 +3,332 @@
   "countryName": "Romanya",
   "cities": [
     {
-      "name": "Bükreş",
-      "longitude": 26.1025,
-      "latitude": 44.4268,
-      "population": 1800000,
-      "hub": true,
-      "startingCity": true
+      "name": "Târgu Jiu",
+      "longitude": 23.274001,
+      "latitude": 45.045,
+      "population": 97179,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Cluj-Napoca",
-      "longitude": 23.5899,
-      "latitude": 46.7712,
-      "population": 325000,
+      "name": "Slatina",
+      "longitude": 24.371002,
+      "latitude": 44.434998,
+      "population": 78988,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Alexandria",
+      "longitude": 25.329885,
+      "latitude": 43.97437,
+      "population": 49346,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Târgoviște",
+      "longitude": 25.459003,
+      "latitude": 44.937999,
+      "population": 88435,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Giurgiu",
+      "longitude": 25.966325,
+      "latitude": 43.901807,
+      "population": 69067,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Slobozia",
+      "longitude": 27.381997,
+      "latitude": 44.569998,
+      "population": 52693,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Alba Lulia",
+      "longitude": 23.580001,
+      "latitude": 46.077003,
+      "population": 66085,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bistrița",
+      "longitude": 24.513004,
+      "latitude": 47.138004,
+      "population": 81318,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Deva",
+      "longitude": 22.916674,
+      "latitude": 45.883323,
+      "population": 67802,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zalău",
+      "longitude": 23.063005,
+      "latitude": 47.175003,
+      "population": 63232,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Satu Mare",
+      "longitude": 22.885002,
+      "latitude": 47.791998,
+      "population": 112490,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rimnicu Vilcea",
+      "longitude": 24.382999,
+      "latitude": 45.109998,
+      "population": 107558,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sfintu-Gheorghe",
+      "longitude": 25.793001,
+      "latitude": 45.867996,
+      "population": 60677,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Miercurea Cuic",
+      "longitude": 25.524,
+      "latitude": 46.360998,
+      "population": 42029,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Piatra-Neamt",
+      "longitude": 26.382997,
+      "latitude": 46.940004,
+      "population": 102688,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brăila",
+      "longitude": 27.969003,
+      "latitude": 45.291996,
+      "population": 213569,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vaslui",
+      "longitude": 27.733339,
+      "latitude": 46.633329,
+      "population": 69225,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Drobeta-Turnu Severin",
+      "longitude": 22.665893,
+      "latitude": 44.645891,
+      "population": 106578,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tulcea",
+      "longitude": 28.796681,
+      "latitude": 45.199346,
+      "population": 92475,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Arad",
+      "longitude": 21.31998,
+      "latitude": 46.17001,
+      "population": 169065,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oradea",
+      "longitude": 21.919995,
+      "latitude": 47.049982,
+      "population": 213830,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sibiu",
+      "longitude": 24.137121,
+      "latitude": 45.797113,
+      "population": 155565,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Suceava",
+      "longitude": 26.259317,
+      "latitude": 47.637698,
+      "population": 105796,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Buzău",
+      "longitude": 26.806518,
+      "latitude": 45.156506,
+      "population": 130954,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Galați",
+      "longitude": 28.045874,
+      "latitude": 45.455893,
+      "population": 311156,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Focșani",
+      "longitude": 27.186547,
+      "latitude": 45.696551,
+      "population": 105112,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Craiova",
+      "longitude": 23.825874,
+      "latitude": 44.326272,
+      "population": 304142,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Călărași",
+      "longitude": 27.325918,
+      "latitude": 44.20628,
+      "population": 73224,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Reșița",
+      "longitude": 21.886509,
+      "latitude": 45.296962,
+      "population": 83324,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Timişoara",
-      "longitude": 21.2087,
-      "latitude": 45.7489,
-      "population": 250000,
+      "longitude": 21.223448,
+      "latitude": 45.758821,
+      "population": 315053,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Iaşi",
-      "longitude": 27.6014,
-      "latitude": 47.1585,
-      "population": 270000,
+      "name": "Botoșani",
+      "longitude": 26.659654,
+      "latitude": 47.748415,
+      "population": 114783,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Köstence",
-      "longitude": 28.6348,
-      "latitude": 44.1598,
-      "population": 260000,
+      "name": "Baia Mare",
+      "longitude": 23.579067,
+      "latitude": 47.659454,
+      "population": 136553,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tirgu Mures",
+      "longitude": 24.557819,
+      "latitude": 46.558203,
+      "population": 149433,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pitești",
+      "longitude": 24.875835,
+      "latitude": 44.856318,
+      "population": 171021,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Braşov",
-      "longitude": 25.6012,
-      "latitude": 45.6579,
-      "population": 250000,
+      "longitude": 25.60716,
+      "latitude": 45.647535,
+      "population": 311044,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Ploiești",
+      "longitude": 26.036488,
+      "latitude": 44.946906,
+      "population": 232542,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bacău",
+      "longitude": 26.919638,
+      "latitude": 46.578435,
+      "population": 199668,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cluj-Napoca",
+      "longitude": 23.598446,
+      "latitude": 46.788422,
+      "population": 316748,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Köstence",
+      "longitude": 28.609974,
+      "latitude": 44.202662,
+      "population": 303399,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Iaşi",
+      "longitude": 27.574947,
+      "latitude": 47.168347,
+      "population": 325914,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bükreş",
+      "longitude": 26.098001,
+      "latitude": 44.435318,
+      "population": 1942000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
