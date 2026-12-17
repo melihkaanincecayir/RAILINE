@@ -66,26 +66,6 @@ namespace Railine
         float MapScale { get { return Mathf.Clamp((float)(k / Math.Max(k0, .0001)), 1f, 8f); } }
         float acc, sv;
         const float PanelW = 410f, HudH = 62f;
-        string SavePathFor(string countryId) { return Path.Combine(Application.persistentDataPath, "railine_save_" + (string.IsNullOrEmpty(countryId) ? "TR" : countryId.ToUpperInvariant()) + ".json"); }
-        string SavePath { get { return SavePathFor(g != null ? g.CountryId : "TR"); } }
-        string SharedCompanyBalancePath { get { return Path.Combine(Application.persistentDataPath, "railine_company_balance.dat"); } }
-        double LoadSharedCompanyBalance(double fallback)
-        {
-            try
-            {
-                if (!File.Exists(SharedCompanyBalancePath)) return fallback;
-                double value;
-                return double.TryParse(File.ReadAllText(SharedCompanyBalancePath), System.Globalization.NumberStyles.Float,
-                    System.Globalization.CultureInfo.InvariantCulture, out value) ? Math.Max(0, value) : fallback;
-            }
-            catch { return fallback; }
-        }
-        void SaveSharedCompanyBalance(double value)
-        {
-            try { File.WriteAllText(SharedCompanyBalancePath, value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
-            catch (Exception ex) { Debug.LogWarning("RAILINE ortak şirket bakiyesi kaydedilemedi: " + ex.Message); }
-        }
-
         void Awake()
         {
             profile = RailineProfileStore.LoadOrMigrate();
