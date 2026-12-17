@@ -790,7 +790,7 @@ namespace Railine
             else
             {
                 var available = catalog.countries.Where(c => c != null && c.playable).OrderBy(c => c.name, StringComparer.CurrentCulture).ToArray();
-                float rowH = 54f, gap = 6f;
+                float rowH = 66f, gap = 7f;
                 Rect view = new Rect(0, 0, listRect.width - 18f, available.Length * (rowH + gap));
                 countryScroll = GUI.BeginScrollView(listRect, countryScroll, view);
                 for (int i = 0; i < available.Length; i++)
@@ -800,11 +800,11 @@ namespace Railine
                     Rect r = new Rect(8f, 8f + i * (rowH + gap), view.width - 16f, rowH);
                     GUI.Box(r, GUIContent.none, CardS(picked ? C("#183b68") : new Color(1f, 1f, 1f, .035f),
                         picked ? C("#5c91ff") : new Color(1f, 1f, 1f, .10f), 10, 0, picked ? 1.4f : .7f));
-                    GUI.Label(new Rect(r.x + 14f, r.y + 8f, r.width - 110f, 22f), country.name, sBold);
+                    GUI.Label(new Rect(r.x + 14f, r.y + 7f, r.width - 110f, 25f), country.name, sBold);
                     GUI.Label(new Rect(r.x + 14f, r.y + 29f, r.width - 110f, 17f),
                         (menuLang == "tr" ? "Başkent: " : "Capital: ") + country.capital, sSmall);
                     string stateLabel = picked ? "✓ " + (menuLang == "tr" ? "SEÇİLDİ" : "SELECTED") : country.id;
-                    GUI.Label(new Rect(r.xMax - 104f, r.y + 14f, 92f, 26f), stateLabel,
+                    GUI.Label(new Rect(r.xMax - 104f, r.y + 18f, 92f, 28f), stateLabel,
                         LabelS(11, picked ? C("#8db5ff") : C("#b8c8d9"), FontStyle.Bold, TextAnchor.MiddleRight, false));
                     if (GUI.Button(r, GUIContent.none, GUIStyle.none)) selectedCountryId = country.id;
                 }
