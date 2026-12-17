@@ -3,44 +3,196 @@
   "countryName": "Portekiz",
   "cities": [
     {
-      "name": "Lizbon",
-      "longitude": -9.1393,
-      "latitude": 38.7223,
-      "population": 550000,
-      "hub": true,
-      "startingCity": true
+      "name": "Aveiro",
+      "longitude": -8.650998,
+      "latitude": 40.641003,
+      "population": 54162,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Porto",
-      "longitude": -8.6291,
-      "latitude": 41.1579,
-      "population": 250000,
+      "name": "Leiria",
+      "longitude": -8.804996,
+      "latitude": 39.738996,
+      "population": 45112,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Viana Do Castelo",
+      "longitude": -8.844138,
+      "latitude": 41.696235,
+      "population": 15555,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Beja",
+      "longitude": -7.863002,
+      "latitude": 38.014002,
+      "population": 35854,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Évora",
+      "longitude": -7.905996,
+      "latitude": 38.559996,
+      "population": 55620,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Portalegre",
+      "longitude": -7.423001,
+      "latitude": 39.290004,
+      "population": 15581,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Santarém",
+      "longitude": -8.682003,
+      "latitude": 39.231,
+      "population": 29385,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bragança",
+      "longitude": -6.755003,
+      "latitude": 41.807997,
+      "population": 34375,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Castelo Branco",
+      "longitude": -7.488,
+      "latitude": 39.810996,
+      "population": 33479,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Guarda",
+      "longitude": -7.262001,
+      "latitude": 40.541004,
+      "population": 32111,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Viseu",
+      "longitude": -7.91,
+      "latitude": 40.656996,
+      "population": 26364,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vila Real",
+      "longitude": -7.737003,
+      "latitude": 41.293998,
+      "population": 17001,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Braga",
-      "longitude": -8.4265,
-      "latitude": 41.5454,
-      "population": 190000,
+      "longitude": -8.421331,
+      "latitude": 41.554994,
+      "population": 826833,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Coimbra",
-      "longitude": -8.4292,
-      "latitude": 40.2033,
-      "population": 140000,
+      "name": "Covilhã",
+      "longitude": -7.499992,
+      "latitude": 40.283341,
+      "population": 24828,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Horta",
+      "longitude": -28.644757,
+      "latitude": 38.534656,
+      "population": 6611,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Angra do Heroísmo",
+      "longitude": -27.21667,
+      "latitude": 38.650391,
+      "population": 12045,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Portimão",
+      "longitude": -8.533314,
+      "latitude": 37.13374,
+      "population": 61226,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Faro",
-      "longitude": -7.9304,
-      "latitude": 37.0194,
-      "population": 120000,
+      "longitude": -7.933273,
+      "latitude": 37.01708,
+      "population": 41355,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Coimbra",
+      "longitude": -8.41668,
+      "latitude": 40.200374,
+      "population": 106582,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Setúbal",
+      "longitude": -8.90001,
+      "latitude": 38.529959,
+      "population": 117974,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Porto",
+      "longitude": -8.621947,
+      "latitude": 41.151952,
+      "population": 1337000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Funchal",
+      "longitude": -16.88004,
+      "latitude": 32.649983,
+      "population": 204767,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ponta Delgada",
+      "longitude": -25.666584,
+      "latitude": 37.748302,
+      "population": 61526,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lizbon",
+      "longitude": -9.146812,
+      "latitude": 38.724669,
+      "population": 2812000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
