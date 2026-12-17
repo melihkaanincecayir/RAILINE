@@ -290,7 +290,7 @@ namespace Railine
                 {
                     "Ülkeler: yeni pazarlara açıl",
                     "RAILINE artık tek ülkelik bir oyun değil. “Ülkeler” sekmesinden şirketinin faaliyet göstereceği ülkeleri görebilirsin. Kilitli ülkeler harita üzerinde işaretlenir; yeni ülke açmak için ülkenin kilidini satın alman gerekir.\n\n" +
-                    "• Ülke açma bedeli ülkenin harita alanına göre hesaplanır. Küçük ülkeler daha ucuz, büyük ülkeler daha pahalıdır; bedel 10.000 ile 200.000 arasında değişir. Satın alma ortak şirket bakiyenden yapılır. Yeterli paran yoksa önce mevcut ağında gelirini artır.\n" +
+                    "• Ülke açma bedeli nüfusa göre üç kademelidir: 10 milyonun altındaki ülkeler 50.000 ₺, 10–50 milyon nüfuslu ülkeler 150.000 ₺, 50 milyonun üzerindeki ülkeler 250.000 ₺. Satın alma ortak şirket bakiyenden yapılır. Yeterli paran yoksa önce mevcut ağında gelirini artır.\n" +
                     "• Kilidini açtığın ülkeyi “Ülkeler” sekmesinden seçerek o ülkenin haritasına geçebilirsin. Ülke değiştirirken mevcut ülkedeki ilerlemen kaydedilir.\n" +
                     "• Her ülkenin şehirleri, istasyonları, rayları ve trenleri kendi ülke kaydında tutulur. Bir ülkeye geçtiğinde o ülkenin ağı yüklenir; diğer ülkelerde kurduğun altyapı kaybolmaz.\n" +
                     "• Ülkeler arasında geçiş yapmak yeni şirket veya yeni bakiye oluşturmaz. Tüm ülkelerde aynı demiryolu şirketini yönetirsin; para kasası ortaktır.\n\n" +
