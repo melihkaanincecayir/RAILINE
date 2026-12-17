@@ -3,10 +3,18 @@
   "countryName": "Slovenya",
   "cities": [
     {
+      "name": "Maribor",
+      "longitude": 15.650042,
+      "latitude": 46.540478,
+      "population": 114228,
+      "hub": false,
+      "startingCity": false
+    },
+    {
       "name": "Ljubljana",
-      "longitude": 14.5058,
-      "latitude": 46.0569,
-      "population": 300000,
+      "longitude": 14.514969,
+      "latitude": 46.055288,
+      "population": 314807,
       "hub": true,
       "startingCity": true
     }
