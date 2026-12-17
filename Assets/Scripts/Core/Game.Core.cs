@@ -265,8 +265,7 @@ namespace Railine
             }
             catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE komşu ülke katmanları yüklenemedi: " + ex.Message); }
 
-            // Daha önce satın alınmış ülkelerin şehirlerini de aynı oyun ağına ekle.
-            // Bu sayede iki ülkedeki şehirler açıldığında tek bir uluslararası hatta bağlanabilir.
+            // Dünya şehirlerini aynı sabit indeks düzeninde tut; kilitli ülkelerin şehirleri satın alınana kadar kullanıma kapalıdır.
             try
             {
                 var pop = POP.ToList();
@@ -280,8 +279,6 @@ namespace Railine
                         // Böylece ülke kilidi açıldığında kayıt indeksleri kaymaz; yalnızca satın alınmış ülkeler kullanılabilir.
                         foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId && x.playable && !string.IsNullOrEmpty(x.cityDataPath)).OrderBy(x => x.id, StringComparer.Ordinal))
                         {
-                            string ownedId = def.id;
-                            if (def == null) continue;
                             string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
                             var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
                             if (asset == null) continue;
