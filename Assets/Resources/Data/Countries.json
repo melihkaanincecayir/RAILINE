@@ -10,7 +10,9 @@
       "capitalLatitude": 39.9334,
       "neighbors": [
         "GR",
-        "BG"
+        "BG",
+        "GE",
+        "AM"
       ],
       "cityDataPath": "Countries/TR.json",
       "playable": true
