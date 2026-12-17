@@ -153,7 +153,7 @@ namespace Railine
             GUILayout.Label(ed == null ? "YENİ TURİSTİK HAT OLUŞTUR" : "TURİSTİK HATTI DÜZENLE", sBold);
             GUILayout.Label("Önce lokomotifi ve vagon düzenini seç; sonra kalkış/varış şehirlerini, ara durakları ve sefer saatlerini ayarla. Turistik trenler normal veya elektrikli hatta çalışır; hızlı tren ve Maglev hattını kullanamaz. Yaz aylarında turist talebi artar. Toplam turist: " + Math.Round(g.tourists), sSmall);
             if (ed != null) GUILayout.Label("Düzenleniyor: " + ed.name, sBold);
-            IntSel("Hazır şablon (isteğe bağlı)", TF.tpl, -1, Data.Tourist.Length - 1, v => v < 0 ? "— Özel hat —" : Data.Tourist[v].n, v => g.TfSet("tpl", v));
+            IntSel("Hazır şablon (isteğe bağlı)", TF.tpl, -1, g.TouristRoutes.Length - 1, v => v < 0 ? "— Özel hat —" : Data.Tourist[v].n, v => g.TfSet("tpl", v));
             if (TF.tpl >= 0) { var miss = Data.Tourist[TF.tpl].stops.Select(g.Ix).Where(i => g.lv[i] == 0).Select(i => g.D[i].n).ToList(); if (miss.Count > 0) GUILayout.Label("Şablondaki açılmamış şehirler: " + string.Join(", ", miss), sSmall); }
             string[] rqs = { "normal veya elektrikli hat", "normal veya elektrikli hat", "yalnızca elektrifikasyonlu hat" };
             IntSel("Tren tipi (lokomotif)", TF.ty, 0, 2, t => Game.TLOCO[t].n + " · " + Game.TLOCO[t].sp + " km/sa · " + rqs[t], v => g.TfSet("ty", v));
