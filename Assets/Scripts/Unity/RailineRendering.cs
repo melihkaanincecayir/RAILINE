@@ -1202,22 +1202,53 @@ namespace Railine
             }
         }
 
-        // Emoji/font bağımlılığı olmadan her Windows build'de görünen kilit simgesi.
+        static Texture2D countryLockIcon;
+
+        // Font/emoji bağımlılığı olmayan, alfa kanallı kilit ikonu.
+        Texture2D GetCountryLockIcon()
+        {
+            if (countryLockIcon != null) return countryLockIcon;
+            const int size = 64;
+            countryLockIcon = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            countryLockIcon.name = "RAILINE_CountryLock";
+            countryLockIcon.hideFlags = HideFlags.HideAndDontSave;
+            countryLockIcon.filterMode = FilterMode.Bilinear;
+            countryLockIcon.wrapMode = TextureWrapMode.Clamp;
+            Color clear = new Color(1f, 1f, 1f, 0f);
+            Color white = Color.white;
+            Color dark = new Color(.07f, .15f, .23f, 1f);
+
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float px = x + .5f, py = y + .5f;
+                float dx = px - 32f, dy = py - 34f;
+                float radius = Mathf.Sqrt(dx * dx + dy * dy);
+                bool shackle = py >= 34f && radius >= 12f && radius <= 18f && px >= 12f && px <= 52f;
+
+                float qx = Mathf.Abs(px - 32f) - 19f;
+                float qy = Mathf.Abs(py - 21f) - 14f;
+                float outside = Mathf.Sqrt(Mathf.Max(qx, 0f) * Mathf.Max(qx, 0f) + Mathf.Max(qy, 0f) * Mathf.Max(qy, 0f));
+                bool body = outside + Mathf.Min(Mathf.Max(qx, qy), 0f) <= 4f;
+                Color pixel = (shackle || body) ? white : clear;
+
+                float kx = px - 32f, ky = py - 22f;
+                bool keyHead = kx * kx + ky * ky <= 4.5f * 4.5f;
+                bool keyStem = Mathf.Abs(kx) <= 2.1f && py >= 11f && py <= 20f;
+                if (body && (keyHead || keyStem)) pixel = dark;
+                countryLockIcon.SetPixel(x, y, pixel);
+            }
+            countryLockIcon.Apply(false, true);
+            return countryLockIcon;
+        }
+
         void DrawCountryPadlock(Rect badge)
         {
-            float u = badge.width / 34f;
-            float cx = badge.center.x;
-            float top = badge.y + 7f * u;
-            float bodyW = 13f * u, bodyH = 10f * u;
-            float shackleW = 8f * u, shackleH = 8f * u, stroke = Mathf.Max(1.5f, 2f * u);
+            float side = badge.width * .76f;
+            Rect iconRect = new Rect(badge.center.x - side * .5f, badge.center.y - side * .5f, side, side);
             Color previous = GUI.color;
             GUI.color = Color.white;
-            // U biçimli kilit halkası.
-            GUI.DrawTexture(new Rect(cx - shackleW * .5f, top + shackleH - stroke, stroke, stroke * 2f), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(cx + shackleW * .5f - stroke, top + shackleH - stroke, stroke, stroke * 2f), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(cx - shackleW * .5f, top, shackleW, stroke), Texture2D.whiteTexture);
-            // Kilit gövdesi.
-            GUI.DrawTexture(new Rect(cx - bodyW * .5f, top + shackleH - stroke, bodyW, bodyH), Texture2D.whiteTexture);
+            GUI.DrawTexture(iconRect, GetCountryLockIcon(), ScaleMode.ScaleToFit, true);
             GUI.color = previous;
         }
 
