@@ -3,28 +3,52 @@
   "countryName": "Letonya",
   "cities": [
     {
-      "name": "Riga",
-      "longitude": 24.1052,
-      "latitude": 56.9496,
-      "population": 605000,
-      "hub": true,
-      "startingCity": true
+      "name": "Rēzekne",
+      "longitude": 27.316565,
+      "latitude": 56.500025,
+      "population": 38340,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Daugavpils",
-      "longitude": 26.5167,
-      "latitude": 55.8747,
-      "population": 80000,
+      "name": "Ventspils",
+      "longitude": 21.560585,
+      "latitude": 57.389868,
+      "population": 42884,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Jelgava",
+      "longitude": 23.712806,
+      "latitude": 56.652704,
+      "population": 67207,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Liepāja",
-      "longitude": 21.0108,
-      "latitude": 56.5047,
-      "population": 68000,
+      "longitude": 21.010025,
+      "latitude": 56.509973,
+      "population": 85132,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Daugavpils",
+      "longitude": 26.509999,
+      "latitude": 55.87996,
+      "population": 111564,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Riga",
+      "longitude": 24.099965,
+      "latitude": 56.950024,
+      "population": 742572,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
