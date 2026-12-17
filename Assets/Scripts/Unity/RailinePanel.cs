@@ -766,7 +766,6 @@ namespace Railine
 
         void DrawMenu()
         {
-            var T = MenuT.ContainsKey(menuLang) ? MenuT[menuLang] : MenuT["en"];
             if (choosingCountry) { DrawCountrySelection(); return; }
             if (Event.current.type == EventType.Repaint)
             {
@@ -811,13 +810,13 @@ namespace Railine
             float buttonH = 52f, buttonGap = 12f;
             float totalButtonsH = buttonH * 5f + buttonGap * 4f;
             float buttonY = card.y + (card.height - totalButtonsH) * .5f;
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), T[0], canCont, canCont))
+            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.continue"), canCont, canCont))
                 Do(() => { inMenu = false; g.paused = false; gameStarted = true; lastW = 0; });
             buttonY += buttonH + buttonGap;
 
             string nt = newConfirm
                 ? (menuLang == "tr" ? "KAYIT SİLİNECEK · TEKRAR BAS" : "SAVE WILL BE REPLACED · PRESS AGAIN")
-                : T[1];
+                : L("menu.new_game");
             if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), nt, !canCont))
                 Do(() =>
                 {
@@ -826,16 +825,16 @@ namespace Railine
                 });
             buttonY += buttonH + buttonGap;
 
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), T[2], false))
+            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.settings"), false))
                 Do(() => { inSettings = true; inControls = false; });
             buttonY += buttonH + buttonGap;
 
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), T[10], false))
+            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.controls"), false))
                 Do(() => { inControls = true; inSettings = false; });
             buttonY += buttonH + buttonGap;
 
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), T[3], false))
-                Do(() => { g.Toast(T[8]); Application.Quit(); });
+            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.exit"), false))
+                Do(() => { g.Toast(L("menu.quit_hint")); Application.Quit(); });
 
             if (inSettings)
             {
@@ -850,9 +849,9 @@ namespace Railine
                 GUI.Box(sc, GUIContent.none, CardS(C("#0b1b2d"), C("#35516c"), 20, 0, 1f));
 
                 float sy = sc.y + 26f, sx = sc.x + 28f, sww = sc.width - 56f;
-                GUI.Label(new Rect(sx, sy, sww, 30f), T[2], sSetTitle);
+                GUI.Label(new Rect(sx, sy, sww, 30f), L("menu.settings"), sSetTitle);
                 sy += 42f;
-                GUI.Label(new Rect(sx, sy, sww, 18f), T[6],
+                GUI.Label(new Rect(sx, sy, sww, 18f), L("menu.language"),
                     LabelS(13, C("#b8c8d9"), FontStyle.Normal, TextAnchor.UpperLeft, false));
                 sy += 24f;
                 int languageCount = Localization.AvailableLanguages.Count;
@@ -865,10 +864,10 @@ namespace Railine
                         Do(() => SetLanguage(languageOption.code));
                 }
                 sy += 56f;
-                bool dk = GUI.Toggle(new Rect(sx, sy, sww, 26f), dark, T[9], sToggle);
+                bool dk = GUI.Toggle(new Rect(sx, sy, sww, 26f), dark, L("menu.dark_theme"), sToggle);
                 if (dk != dark) { dark = dk; PlayerPrefs.SetInt("railine-dark", dk ? 1 : 0); SaveProfileSettings(); }
                 sy += 42f;
-                if (MBtn(new Rect(sx, sy, sww, 46f), T[7], true))
+                if (MBtn(new Rect(sx, sy, sww, 46f), L("menu.back"), true))
                     Do(() => inSettings = false);
             }
 
@@ -927,7 +926,7 @@ namespace Railine
                 }
                 GUI.EndScrollView();
 
-                if (MBtn(new Rect(px, cc.yMax - 54f, pw, 38f), T[7], true))
+                if (MBtn(new Rect(px, cc.yMax - 54f, pw, 38f), L("menu.back"), true))
                     Do(() => { inControls = false; controlsScroll = Vector2.zero; });
             }
 
