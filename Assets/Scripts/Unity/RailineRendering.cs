@@ -1104,6 +1104,20 @@ namespace Railine
             try { return CountryCatalog.Load(asset); } catch { return null; }
         }
 
+        void DrawInternationalRailLabels()
+        {
+            if (g == null) return;
+            for (int i = 0; i < g.E.Count; i++)
+            {
+                var edge = g.E[i];
+                if (!edge.done || string.IsNullOrEmpty(g.D[edge.a].countryId) || string.IsNullOrEmpty(g.D[edge.b].countryId) || g.D[edge.a].countryId == g.D[edge.b].countryId) continue;
+                var path = EPoly(i).p;
+                if (path == null || path.Length == 0) continue;
+                var mid = path[path.Length / 2];
+                if (mapR.Contains(mid)) DrawLabel("INT", mid.x, mid.y - 7f, 5, .95f);
+            }
+        }
+
         void DrawWorldCountryLocks()
         {
             if (g == null || g.WorldMap == null || g.WorldMap.Count == 0) return;
