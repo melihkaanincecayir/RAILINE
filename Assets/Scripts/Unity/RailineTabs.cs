@@ -533,7 +533,7 @@ namespace Railine
         };
         bool gameStarted; bool newConfirm;
         bool choosingCountry;
-        string selectedCountryId = "TR";
+        string selectedCountryId = "";
         CountryCatalogFile countryCatalog;
         Vector2 countryScroll;
 
@@ -579,7 +579,6 @@ namespace Railine
                 for (int i = 0; i < available.Length; i++)
                 {
                     var country = available[i];
-                    bool unlocked = IsCountryUnlocked(country.id);
                     bool picked = selectedCountryId == country.id;
                     Rect r = new Rect(8f, 8f + i * (rowH + gap), view.width - 16f, rowH);
                     GUI.Box(r, GUIContent.none, CardS(picked ? C("#183b68") : new Color(1f, 1f, 1f, .035f),
@@ -587,10 +586,10 @@ namespace Railine
                     GUI.Label(new Rect(r.x + 14f, r.y + 8f, r.width - 110f, 22f), country.name, sBold);
                     GUI.Label(new Rect(r.x + 14f, r.y + 29f, r.width - 110f, 17f),
                         (menuLang == "tr" ? "Başkent: " : "Capital: ") + country.capital, sSmall);
-                    string stateLabel = !unlocked ? "🔒 " + (menuLang == "tr" ? "KİLİTLİ" : "LOCKED") : picked ? "✓ " + (menuLang == "tr" ? "SEÇİLDİ" : "SELECTED") : country.id;
+                    string stateLabel = picked ? "✓ " + (menuLang == "tr" ? "SEÇİLDİ" : "SELECTED") : country.id;
                     GUI.Label(new Rect(r.xMax - 104f, r.y + 14f, 92f, 26f), stateLabel,
-                        LabelS(11, !unlocked ? C("#e5b66a") : picked ? C("#8db5ff") : C("#b8c8d9"), FontStyle.Bold, TextAnchor.MiddleRight, false));
-                    if (unlocked && GUI.Button(r, GUIContent.none, GUIStyle.none)) selectedCountryId = country.id;
+                        LabelS(11, picked ? C("#8db5ff") : C("#b8c8d9"), FontStyle.Bold, TextAnchor.MiddleRight, false));
+                    if (GUI.Button(r, GUIContent.none, GUIStyle.none)) selectedCountryId = country.id;
                 }
                 GUI.EndScrollView();
             }
@@ -598,7 +597,7 @@ namespace Railine
             float by = panel.yMax - 58f, bw = (contentW - 12f) * .5f;
             if (MBtn(new Rect(x, by, bw, 40f), menuLang == "tr" ? "Geri" : "Back", false))
                 Do(() => { choosingCountry = false; newConfirm = false; });
-            bool canStart = catalog != null && CountryCatalog.Find(catalog, selectedCountryId) != null && IsCountryUnlocked(selectedCountryId);
+            bool canStart = !string.IsNullOrEmpty(selectedCountryId) && catalog != null && CountryCatalog.Find(catalog, selectedCountryId) != null;
             if (MBtn(new Rect(x + bw + 12f, by, bw, 40f), menuLang == "tr" ? "ÜLKEYİ SEÇ" : "SELECT COUNTRY", true, canStart))
                 Do(() =>
                 {
