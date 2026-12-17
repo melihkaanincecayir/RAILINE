@@ -1099,11 +1099,18 @@ namespace Railine
 
         Vector2 CountryBadgeScreenPosition(string countryId)
         {
+            // Ülke merkezi ekranın dışındaysa işareti harita kenarına yapıştırma.
+            // Kenara sıkıştırmak, farklı ülkelerin kilitlerini sol/sağ kenarda üst üste yığar.
             Vector2 world = CountryBadgeAnchor(countryId);
-            float x = sx(world.x), y = sy(world.y), margin = 24f;
-            x = Mathf.Clamp(x, mapR.x + margin, mapR.xMax - margin);
-            y = Mathf.Clamp(y, mapR.y + margin, mapR.yMax - margin);
-            return new Vector2(x, y);
+            return new Vector2(sx(world.x), sy(world.y));
+        }
+
+        bool IsCountryBadgeVisible(Vector2 position, float scale)
+        {
+            float half = 19f * scale;
+            Rect visibleArea = new Rect(mapR.x + half, mapR.y + half,
+                Mathf.Max(0, mapR.width - 2 * half), Mathf.Max(0, mapR.height - 2 * half));
+            return visibleArea.Contains(position);
         }
 
         bool IsCountryBadgePointer(Vector2 point)
@@ -1117,9 +1124,10 @@ namespace Railine
                 if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 3 || !seen.Add(ring.countryId)) continue;
                 var def = CountryCatalog.Find(catalog, ring.countryId);
                 if (def == null || !def.playable) continue;
+                float scale = Mathf.Clamp(MapScale, .65f, 1.2f);
                 Vector2 badgePosition = CountryBadgeScreenPosition(ring.countryId);
+                if (!IsCountryBadgeVisible(badgePosition, scale)) continue;
                 float x = badgePosition.x, y = badgePosition.y;
-                float scale = Mathf.Clamp(MapScale, .55f, 1.15f);
                 if (new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale).Contains(point)) return true;
             }
             return false;
@@ -1161,10 +1169,10 @@ namespace Railine
                 if (ring.countryId == g.CountryId) continue;
                 var def = CountryCatalog.Find(catalog, ring.countryId);
                 if (def == null || !def.playable) continue;
-                Vector2 badgePosition = CountryBadgeScreenPosition(def.id);
-                float x = badgePosition.x, y = badgePosition.y;
-                if (!mapR.Contains(badgePosition)) continue;
                 float scale = Mathf.Clamp(MapScale, .65f, 1.2f);
+                Vector2 badgePosition = CountryBadgeScreenPosition(def.id);
+                if (!IsCountryBadgeVisible(badgePosition, scale)) continue;
+                float x = badgePosition.x, y = badgePosition.y;
                 Rect badge = new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale);
                 GUIStyle lockStyle = new GUIStyle(GUI.skin.button);
                 lockStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(17f * scale), 10, 18);
