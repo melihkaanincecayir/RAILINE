@@ -87,6 +87,8 @@ namespace Railine
         public HashSet<int> PORT, TOUR, EAST;
         public CargoDef[] CG; public int[][] CGfi, CGti;
         public Geo geo;
+        public string CountryId = "TR";
+        public string CountryName = "Türkiye";
         public Random rng = new Random();
         int rid, lastDay = -1, ckc; double costAcc;
 
@@ -138,45 +140,73 @@ namespace Railine
         public TInfo TY(Train t) { return t.kind == 'f' ? FR[t.ty] : t.kind == 't' ? t.spec : TT[t.ty]; }
 
         // ---- Başlatma ----
-        public Game(SaveData sv)
+        public Game(SaveData sv) : this(sv, null, null) { }
+
+        public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities)
         {
-            foreach (var s in Data.Cities.Split('|'))
+            bool useCountry = country != null && countryCities != null && countryCities.cities != null && countryCities.cities.Length > 0 && country.id != "TR";
+            CountryId = useCountry ? country.id : "TR";
+            CountryName = useCountry ? country.name : "Türkiye";
+            if (useCountry)
             {
-                var a = s.Split(',');
-                D.Add(new City
+                var defs = countryCities.cities;
+                var projection = new CountryMapProjection(defs, Data.MapW, Data.MapH, 82);
+                foreach (var city in defs)
                 {
-                    n = a[0],
-                    X = (double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture) - Data.Lon0) * Data.Kx,
-                    Y = (Data.Lat0 - double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)) * Data.Ky
-                });
+                    var point = projection.Project(city.longitude, city.latitude);
+                    D.Add(new City { n = city.name, X = point.x, Y = point.y, h = city.hub });
+                }
+                POP = defs.Select(x => x.population >= 100000 ? x.population / 1000.0 : Math.Max(1, x.population)).ToArray();
+                var starts = defs.Select((x, i) => new { x, i }).Where(x => x.x.startingCity).Select(x => x.i).ToArray();
+                if (starts.Length == 0)
+                {
+                    int capital = defs.ToList().FindIndex(x => string.Equals(x.name, country.capital, StringComparison.OrdinalIgnoreCase));
+                    starts = new[] { capital >= 0 ? capital : Array.IndexOf(POP, POP.Max()) };
+                }
+                S0 = starts;
+                AK = D[S0[0]];
+                CG = new[]
+                {
+                    new CargoDef { n = "Hammadde", col = "#b7793e", rate = .004, from = defs.Take(Math.Max(1, defs.Length / 2)).Select(x => x.name).ToArray(), to = defs.Skip(Math.Max(1, defs.Length / 2)).Select(x => x.name).DefaultIfEmpty(defs[defs.Length - 1].name).ToArray() },
+                    new CargoDef { n = "Tarım Ürünleri", col = "#d4a017", rate = .005, from = defs.OrderByDescending(x => x.population).Take(Math.Max(1, defs.Length / 3)).Select(x => x.name).ToArray(), to = defs.Select(x => x.name).ToArray() },
+                    new CargoDef { n = "Sanayi Yükü", col = "#2563eb", rate = .008, from = defs.Select(x => x.name).ToArray(), to = defs.OrderByDescending(x => x.population).Take(Math.Max(1, defs.Length / 2)).Select(x => x.name).ToArray() }
+                };
+                PORT = new HashSet<int>(); TOUR = new HashSet<int>(); EAST = new HashSet<int>();
             }
-            POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
-            var hubs = new HashSet<string>(Data.Hubs);
-            foreach (var d in D) d.h = hubs.Contains(d.n);
+            else
+            {
+                foreach (var s in Data.Cities.Split('|'))
+                {
+                    var a = s.Split(',');
+                    D.Add(new City { n = a[0], X = (double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture) - Data.Lon0) * Data.Kx, Y = (Data.Lat0 - double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)) * Data.Ky });
+                }
+                POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                var hubs = new HashSet<string>(Data.Hubs);
+                foreach (var d in D) d.h = hubs.Contains(d.n);
+                S0 = Data.StartCities.Select(Ix).ToArray();
+                AK = D[Ix(Data.StartRef)];
+                CG = Data.Cargo;
+                PORT = new HashSet<int>(Data.Ports.Select(Ix)); TOUR = new HashSet<int>(Data.SeasonTour.Select(Ix)); EAST = new HashSet<int>(Data.SeasonEast.Select(Ix));
+            }
             int N = D.Count;
-            S0 = Data.StartCities.Select(Ix).ToArray();
-            AK = D[Ix(Data.StartRef)];
             cost = new double[N];
             for (int i = 0; i < N; i++) cost[i] = S0.Contains(i) ? 0 : Nice((D[i].h ? 400 : 120) * (1 + Hy(D[i], AK) / 400));
             eid = new SortedDictionary<int, int>[N]; eidT = new SortedDictionary<int, List<int>>[N];
             for (int i = 0; i < N; i++) { eid[i] = new SortedDictionary<int, int>(); eidT[i] = new SortedDictionary<int, List<int>>(); }
             lv = new int[N]; for (int i = 0; i < N; i++) lv[i] = S0.Contains(i) ? 1 : 0;
-            w = new double[N];
-            wq = new double[N][]; stk = new double[N][];
+            w = new double[N]; wq = new double[N][]; stk = new double[N][];
             for (int i = 0; i < N; i++) { wq[i] = new double[N]; stk[i] = new double[3]; }
             plat = new int[N]; for (int i = 0; i < N; i++) plat[i] = D[i].h ? 2 : 1;
             money = Data.StartMoney;
-            PORT = new HashSet<int>(Data.Ports.Select(Ix)); TOUR = new HashSet<int>(Data.SeasonTour.Select(Ix)); EAST = new HashSet<int>(Data.SeasonEast.Select(Ix));
-            CG = Data.Cargo; CGfi = CG.Select(c => c.from.Select(Ix).ToArray()).ToArray(); CGti = CG.Select(c => c.to.Select(Ix).ToArray()).ToArray();
+            CGfi = CG.Select(c => c.from.Select(Ix).Where(i => i >= 0).ToArray()).ToArray();
+            CGti = CG.Select(c => c.to.Select(Ix).Where(i => i >= 0).ToArray()).ToArray();
             geo = new Geo(this);
             F.a = S0[0]; F.b = S0[S0.Length - 1];
             TF.a = S0[0]; TF.b = S0[S0.Length - 1];
-            FF.home = S0[0];
-            RB.a = S0[S0.Length - 1]; RB.b = S0[0];
-            for (int i = 0; i < 20; i++) { }
+            FF.home = S0[0]; RB.a = S0[S0.Length - 1]; RB.b = S0[0];
             ApplySave(sv);
             CalcND();
-            if (sv != null && sv.tr != null) foreach (var s in sv.tr) LoadTrain(s);
+            if (sv != null && sv.tr != null) foreach (var train in sv.tr) LoadTrain(train);
             BuildAch();
         }
 
