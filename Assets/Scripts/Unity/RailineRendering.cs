@@ -830,7 +830,9 @@ namespace Railine
             var TSx = g.TS(); var st2 = g.tu < TSx.Length ? TSx[g.tu] : null;
             for (int i = 0; i < D.Count; i++)
             {
-                var d = D[i]; float x = sx(d.X), y = sy(d.Y), r = (d.h ? 8 : 4.5f) * z; bool u = g.lv[i] > 0;
+                var d = D[i];
+                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId && !IsCountryUnlocked(d.countryId)) continue;
+                float x = sx(d.X), y = sy(d.Y), r = (d.h ? 8 : 4.5f) * z; bool u = g.lv[i] > 0;
                 if (u) { float f = Mathf.Min(1, (float)(g.w[i] / g.Cap(i))); if (f > 0) Arc(new Vector2(x, y), r + 4 * z, -Mathf.PI / 2, -Mathf.PI / 2 + 6.283f * f, 2.5f * z, pal.acc); }
                 Vector2 c = new Vector2(x, y);
                 if (u)
@@ -1023,6 +1025,7 @@ namespace Railine
             {
                 foreach (var city in g.WorldMapCities)
                 {
+                    if (!IsCountryUnlocked(city.countryId)) continue;
                     float cx = sx(city.point.X), cy = sy(city.point.Y);
                     if (!mapR.Contains(new Vector2(cx, cy))) continue;
                     float cr = Mathf.Clamp(2.2f * MapScale, 2f, 4f);
@@ -1041,11 +1044,18 @@ namespace Railine
             }
             var pl = new List<float[]>();
             float z = MapScale;
-            for (int i = 0; i < D.Count; i++) { float r = (D[i].h ? 8 : 4.5f) * z, x = sx(D[i].X), y = sy(D[i].Y); pl.Add(new[] { x - r - 2 * z, y - r - 2 * z, x + r + 2 * z, y + r + 2 * z }); }
+            for (int i = 0; i < D.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(D[i].countryId) && D[i].countryId != g.CountryId && !IsCountryUnlocked(D[i].countryId)) continue;
+                float r = (D[i].h ? 8 : 4.5f) * z, x = sx(D[i].X), y = sy(D[i].Y);
+                pl.Add(new[] { x - r - 2 * z, y - r - 2 * z, x + r + 2 * z, y + r + 2 * z });
+            }
             var order = Enumerable.Range(0, D.Count).OrderByDescending(i => D[i].h ? 1 : 0).ThenByDescending(i => g.lv[i] > 0 ? 1 : 0).ThenByDescending(i => g.POP[i]).ToList();
             foreach (int i in order)
             {
-                var d = D[i]; float r = (d.h ? 8 : 4.5f) * z, x = sx(d.X), y = sy(d.Y), hg = (d.h ? 17 : 13) * z;
+                var d = D[i];
+                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId && !IsCountryUnlocked(d.countryId)) continue;
+                float r = (d.h ? 8 : 4.5f) * z, x = sx(d.X), y = sy(d.Y), hg = (d.h ? 17 : 13) * z;
                 lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((d.h ? 16 : 12) * z), 8, 104); lblS.fontStyle = FontStyle.Bold;
                 float tw = lblS.CalcSize(new GUIContent(d.n)).x;
                 var cd = new[] { new Vector2(x, y - r - 5 * z), new Vector2(x, y + r + hg + 3 * z), new Vector2(x + r + 4 * z + tw / 2, y + hg / 3), new Vector2(x - r - 4 * z - tw / 2, y + hg / 3), new Vector2(x, y - r - 5 * z - hg), new Vector2(x, y + r + hg * 2 + 4 * z) };
