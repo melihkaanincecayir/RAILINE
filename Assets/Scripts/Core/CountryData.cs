@@ -127,8 +127,12 @@ namespace Railine
 
         public Vector2 Project(double longitude, double latitude)
         {
-            double x = (longitude - minLon) * Math.PI / 180.0 * EarthRadiusKm * scale + offsetX;
-            double y = (MercatorY(maxLat) - MercatorY(latitude)) * scale + offsetY;
+            // Tek ve sabit dünya koordinat sistemi:
+            // Türkiye'nin orijinal harita ölçeği tüm ülkeler için referans alınır.
+            // Böylece aynı ülke, hangi başlangıç ülkesinden bakılırsa bakılsın
+            // aynı boyutta ve aynı coğrafi konumda çizilir.
+            double x = (longitude - 25.6) * 86.5;
+            double y = (42.4 - latitude) * 111.0;
             return new Vector2((float)x, (float)y);
         }
     }
