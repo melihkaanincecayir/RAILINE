@@ -1,0 +1,14 @@
+{
+  "countryId": "VA",
+  "countryName": "Vatikan",
+  "cities": [
+    {
+      "name": "Vatikan",
+      "longitude": 12.4534,
+      "latitude": 41.9029,
+      "population": 800,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
