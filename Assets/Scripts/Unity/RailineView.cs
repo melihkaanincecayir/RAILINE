@@ -559,8 +559,31 @@ namespace Railine
         float sy(double Y) { return (float)(Y * k + oy); }
         void Fit()
         {
+            // Dünya koordinatları bütün ülkeler için ortaktır. Haritayı (0,0)'a
+            // sabitlemek yerine aktif ülkenin sınırlarının merkezine odaklan.
+            // Böylece Almanya ile başlayan oyun Almanya'yı, Türkiye ile başlayan
+            // oyun Türkiye'yi gösterir; başka ülkeye kaydırınca geometri değişmez.
             k = k0 = Math.Min(cw / (Data.MapW + 50), ch / (Data.MapH + 47));
-            ox = mapR.x + (cw - Data.MapW * k) / 2; oy = mapR.y + (ch - Data.MapH * k) / 2 + 10 * k;
+            double minX = 0, maxX = Data.MapW, minY = 0, maxY = Data.MapH;
+            if (g != null && g.geo != null && g.geo.Outlines != null && g.geo.Outlines.Length > 0)
+            {
+                minX = minY = double.PositiveInfinity;
+                maxX = maxY = double.NegativeInfinity;
+                foreach (var ring in g.geo.Outlines)
+                {
+                    if (ring == null) continue;
+                    foreach (var point in ring)
+                    {
+                        minX = Math.Min(minX, point.X); maxX = Math.Max(maxX, point.X);
+                        minY = Math.Min(minY, point.Y); maxY = Math.Max(maxY, point.Y);
+                    }
+                }
+                if (double.IsInfinity(minX)) { minX = 0; maxX = Data.MapW; minY = 0; maxY = Data.MapH; }
+            }
+            double centerX = (minX + maxX) * .5;
+            double centerY = (minY + maxY) * .5;
+            ox = mapR.x + cw * .5 - centerX * k;
+            oy = mapR.y + ch * .5 - centerY * k;
         }
         // Yerleşim: tüm pencere genişliği; başlık, HUD kartları, araç çubuğu + harita | yan panel (haritayla aynı yükseklik)
         Rect hdrR, hudR, tbR, panelR; bool wideL;
