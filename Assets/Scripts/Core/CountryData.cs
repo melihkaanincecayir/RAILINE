@@ -38,6 +38,43 @@ namespace Railine
     public class CountryBorderPolygon { public double[] points; }
 
     [Serializable]
+    public class RailwayHubCatalogFile { public int schemaVersion; public string description; public RailwayHubCountry[] countries; }
+    [Serializable]
+    public class RailwayHubCountry { public string countryId; public string[] cities; }
+
+    public static class CountryRailHubs
+    {
+        static bool loaded;
+        static readonly HashSet<string> keys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        static void EnsureLoaded()
+        {
+            if (loaded) return;
+            loaded = true;
+            var asset = Resources.Load<TextAsset>("Data/RailwayHubs");
+            if (asset == null) return;
+            try
+            {
+                var data = JsonUtility.FromJson<RailwayHubCatalogFile>(asset.text);
+                if (data == null || data.countries == null) return;
+                foreach (var country in data.countries)
+                    if (country != null && !string.IsNullOrEmpty(country.countryId) && country.cities != null)
+                        foreach (var city in country.cities)
+                            if (!string.IsNullOrWhiteSpace(city))
+                                keys.Add(country.countryId + "|" + city.Trim());
+            }
+            catch (Exception ex) { Debug.LogWarning("RAILINE hub kataloğu yüklenemedi: " + ex.Message); }
+        }
+
+        public static bool Contains(string countryId, string cityName)
+        {
+            if (string.IsNullOrEmpty(countryId) || string.IsNullOrEmpty(cityName)) return false;
+            EnsureLoaded();
+            return keys.Contains(countryId + "|" + cityName.Trim());
+        }
+    }
+
+    [Serializable]
     public class CountryCityFile
     {
         public string countryId;
