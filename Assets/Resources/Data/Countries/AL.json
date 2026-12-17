@@ -3,10 +3,210 @@
   "countryName": "Arnavutluk",
   "cities": [
     {
+      "name": "Krujë",
+      "longitude": 19.797004,
+      "latitude": 41.518998,
+      "population": 21286,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Fier",
+      "longitude": 19.573003,
+      "latitude": 40.730004,
+      "population": 82297,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lushnjë",
+      "longitude": 19.716003,
+      "latitude": 40.940001,
+      "population": 41469,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pukë",
+      "longitude": 19.883305,
+      "latitude": 42.033303,
+      "population": 6495,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bajram Curri",
+      "longitude": 20.083303,
+      "latitude": 42.3333,
+      "population": 7967,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kukës",
+      "longitude": 20.433996,
+      "latitude": 42.083001,
+      "population": 17832,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sarandë",
+      "longitude": 19.999999,
+      "latitude": 39.877002,
+      "population": 15147,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ersekë",
+      "longitude": 20.683297,
+      "latitude": 40.333302,
+      "population": 7890,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pogradec",
+      "longitude": 20.664001,
+      "latitude": 40.899996,
+      "population": 40000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Korçë",
+      "longitude": 20.766663,
+      "latitude": 40.616676,
+      "population": 58259,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Berat",
+      "longitude": 19.972,
+      "latitude": 40.709997,
+      "population": 46866,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Çorovodë",
+      "longitude": 20.233297,
+      "latitude": 40.516704,
+      "population": 14046,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gramsh",
+      "longitude": 20.199997,
+      "latitude": 40.866696,
+      "population": 11556,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Librazhd",
+      "longitude": 20.366704,
+      "latitude": 41.200002,
+      "population": 12691,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tepelenë",
+      "longitude": 20.033299,
+      "latitude": 40.283298,
+      "population": 11955,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Përmet",
+      "longitude": 20.351998,
+      "latitude": 40.233996,
+      "population": 10686,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gjirokastër",
+      "longitude": 20.149003,
+      "latitude": 40.078998,
+      "population": 23437,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Peshkopi",
+      "longitude": 20.433304,
+      "latitude": 41.683302,
+      "population": 14848,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Burrel",
+      "longitude": 20.016001,
+      "latitude": 41.625999,
+      "population": 15405,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lezhë",
+      "longitude": 19.654003,
+      "latitude": 41.787999,
+      "population": 18695,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rrëshen",
+      "longitude": 19.816705,
+      "latitude": 41.783301,
+      "population": 10064,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vlorë",
+      "longitude": 19.498231,
+      "latitude": 40.47736,
+      "population": 89546,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Elbasan",
+      "longitude": 20.083828,
+      "latitude": 41.121507,
+      "population": 165010,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Durrës",
+      "longitude": 19.448208,
+      "latitude": 41.3178,
+      "population": 142432,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shkodër",
+      "longitude": 19.51885,
+      "latitude": 42.068452,
+      "population": 155767,
+      "hub": false,
+      "startingCity": false
+    },
+    {
       "name": "Tiran",
-      "longitude": 19.8187,
-      "latitude": 41.3275,
-      "population": 300000,
+      "longitude": 19.818883,
+      "latitude": 41.327541,
+      "population": 895350,
       "hub": true,
       "startingCity": true
     }
