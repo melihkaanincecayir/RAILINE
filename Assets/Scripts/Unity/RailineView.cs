@@ -293,7 +293,8 @@ namespace Railine
             if (countryId == "TR") return new Game(save);
             TextAsset catalogAsset = Resources.Load<TextAsset>("Data/Countries");
             TextAsset cityAsset = Resources.Load<TextAsset>("Data/Countries/" + countryId);
-            if (catalogAsset == null || cityAsset == null)
+            TextAsset borderAsset = Resources.Load<TextAsset>("Data/CountryBorders");
+            if (catalogAsset == null || cityAsset == null || borderAsset == null)
             {
                 Debug.LogError("RAILINE ülke verisi bulunamadı: " + countryId);
                 return new Game(null);
@@ -303,9 +304,14 @@ namespace Railine
                 var catalog = CountryCatalog.Load(catalogAsset);
                 var definition = CountryCatalog.Find(catalog, countryId);
                 var cities = JsonUtility.FromJson<CountryCityFile>(cityAsset.text);
+                var borderCatalog = JsonUtility.FromJson<CountryBordersFile>(borderAsset.text);
+                var borders = borderCatalog != null && borderCatalog.countries != null
+                    ? borderCatalog.countries.FirstOrDefault(x => x.countryId == countryId) : null;
                 if (definition == null || cities == null || cities.cities == null || cities.cities.Length == 0)
                     throw new Exception("Ülke şehir verisi boş veya geçersiz.");
-                return new Game(save, definition, cities);
+                if (borders == null || borders.polygons == null || borders.polygons.Length == 0)
+                    throw new Exception("Seçilen ülkenin sınır verisi bulunamadı: " + countryId);
+                return new Game(save, definition, cities, borders);
             }
             catch (Exception ex)
             {
