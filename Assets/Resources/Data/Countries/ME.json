@@ -1,0 +1,14 @@
+{
+  "countryId": "ME",
+  "countryName": "Karadağ",
+  "cities": [
+    {
+      "name": "Podgorica",
+      "longitude": 19.2594,
+      "latitude": 42.4304,
+      "population": 300000,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
