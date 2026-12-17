@@ -179,7 +179,7 @@ namespace Railine
                 foreach (var city in defs)
                 {
                     var point = projection.Project(city.longitude, city.latitude);
-                    D.Add(new City { n = city.name, countryId = CountryId, X = point.x, Y = point.y, h = city.hub });
+                    D.Add(new City { n = city.name, countryId = CountryId, X = point.x, Y = point.y, h = city.hub || CountryRailHubs.Contains(CountryId, city.name) });
                 }
                 POP = defs.Select(x => x.population >= 100000 ? x.population / 1000.0 : Math.Max(1, x.population)).ToArray();
                 var starts = defs.Select((x, i) => new { x, i }).Where(x => x.x.startingCity).Select(x => x.i).ToArray();
@@ -212,7 +212,7 @@ namespace Railine
                 mapProject = (lon, lat) => new P2((lon - Data.Lon0) * Data.Kx, (Data.Lat0 - lat) * Data.Ky);
                 POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
                 var hubs = new HashSet<string>(Data.Hubs);
-                foreach (var d in D) d.h = hubs.Contains(d.n);
+                foreach (var d in D) d.h = hubs.Contains(d.n) || CountryRailHubs.Contains("TR", d.n);
                 S0 = Data.StartCities.Select(Ix).ToArray();
                 AK = D[Ix(Data.StartRef)];
                 CG = Data.Cargo;
@@ -288,7 +288,7 @@ namespace Railine
                             {
                                 var p = mapProject(city.longitude, city.latitude);
                                 string label = city.name + " (" + def.id + ")";
-                                D.Add(new City { n = label, countryId = def.id, X = p.X, Y = p.Y, h = city.hub });
+                                D.Add(new City { n = label, countryId = def.id, X = p.X, Y = p.Y, h = city.hub || CountryRailHubs.Contains(def.id, city.name) });
                                 pop.Add(city.population >= 100000 ? city.population / 1000.0 : Math.Max(1, city.population));
                             }
                         }
