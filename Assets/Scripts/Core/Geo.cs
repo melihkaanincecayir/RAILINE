@@ -263,6 +263,14 @@ namespace Railine
 
         public LandPathResult LandPath(int a, int b)
         {
+            // Uluslararası bağlantı komşu ülkeler arasında sınır geçişi olarak çizilir.
+            // Ülke projeksiyonları farklı olabildiğinden sınır ötesi hat düz çizgiyle kurulur.
+            if (!string.IsNullOrEmpty(g.D[a].countryId) && !string.IsNullOrEmpty(g.D[b].countryId) && g.D[a].countryId != g.D[b].countryId)
+            {
+                var A = new P2(g.D[a].X, g.D[a].Y);
+                var B = new P2(g.D[b].X, g.D[b].Y);
+                return new LandPathResult { Pts = new List<P2>(), Len = PLen(A, null, B) };
+            }
             int lo = Math.Min(a, b), hi = Math.Max(a, b);
             string key = lo + "_" + hi;
             LandPathResult r;
