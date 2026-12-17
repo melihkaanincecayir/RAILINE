@@ -32,7 +32,7 @@ namespace Railine
         public Geo(Game game)
         {
             g = game;
-            if (game.CountryId != "TR" && game.CountryOutline != null && game.CountryOutline.Length > 0)
+            if (game.CountryOutline != null && game.CountryOutline.Length > 0)
             {
                 Outlines = game.CountryOutline;
                 Out = Outlines.OrderByDescending(p => p.Length).First();
