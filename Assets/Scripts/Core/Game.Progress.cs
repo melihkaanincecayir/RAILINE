@@ -291,7 +291,8 @@ namespace Railine
         {
             return new SaveData
             {
-                m = money,\n                countryId = CountryId,
+                m = money,
+                countryId = CountryId,
                 d = delivered,
                 gt = gT,
                 ftons = ftons,
