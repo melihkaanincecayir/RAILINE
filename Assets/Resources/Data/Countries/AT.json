@@ -3,44 +3,76 @@
   "countryName": "Avusturya",
   "cities": [
     {
-      "name": "Viyana",
-      "longitude": 16.3738,
-      "latitude": 48.2082,
-      "population": 2000000,
-      "hub": true,
-      "startingCity": true
+      "name": "Bregenz",
+      "longitude": 9.766702,
+      "latitude": 47.516697,
+      "population": 26928,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Eisenstadt",
+      "longitude": 16.533297,
+      "latitude": 47.833299,
+      "population": 13165,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Wiener Neustadt",
+      "longitude": 16.249954,
+      "latitude": 47.815982,
+      "population": 82762,
+      "hub": false,
+      "startingCity": false
     },
     {
       "name": "Graz",
-      "longitude": 15.4395,
-      "latitude": 47.0707,
-      "population": 300000,
+      "longitude": 15.410005,
+      "latitude": 47.077758,
+      "population": 263234,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Klagenfurt",
+      "longitude": 14.31002,
+      "latitude": 46.620344,
+      "population": 90610,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Linz",
-      "longitude": 14.2858,
-      "latitude": 48.3069,
-      "population": 210000,
+      "longitude": 14.288781,
+      "latitude": 48.319233,
+      "population": 349161,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Salzburg",
-      "longitude": 13.055,
-      "latitude": 47.8095,
-      "population": 155000,
+      "longitude": 13.04002,
+      "latitude": 47.810478,
+      "population": 206279,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Innsbruck",
-      "longitude": 11.4041,
-      "latitude": 47.2692,
-      "population": 130000,
+      "longitude": 11.409991,
+      "latitude": 47.280407,
+      "population": 155214,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Viyana",
+      "longitude": 16.364693,
+      "latitude": 48.201961,
+      "population": 2400000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
