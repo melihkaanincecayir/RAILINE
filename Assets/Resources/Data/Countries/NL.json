@@ -1,0 +1,54 @@
+{
+  "countryId": "NL",
+  "countryName": "Hollanda",
+  "cities": [
+    {
+      "name": "Amsterdam",
+      "longitude": 4.9041,
+      "latitude": 52.3676,
+      "population": 920000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Rotterdam",
+      "longitude": 4.4777,
+      "latitude": 51.9244,
+      "population": 670000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lahey",
+      "longitude": 4.3007,
+      "latitude": 52.0705,
+      "population": 560000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Utrecht",
+      "longitude": 5.1214,
+      "latitude": 52.0907,
+      "population": 370000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Eindhoven",
+      "longitude": 5.4697,
+      "latitude": 51.4416,
+      "population": 245000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Groningen",
+      "longitude": 6.5665,
+      "latitude": 53.2194,
+      "population": 240000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
