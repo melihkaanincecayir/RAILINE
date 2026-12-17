@@ -37,6 +37,27 @@ namespace Railine
             for (int i = 0; i < Strait.Length; i++) Strait[i] = PJ(Data.Straits[i]);
         }
 
+        static P2[] ConvexHull(P2[] points)
+        {
+            var p = points.OrderBy(v => v.X).ThenBy(v => v.Y).ToList();
+            if (p.Count == 0) return new[] { new P2(100,100), new P2(300,100), new P2(300,300), new P2(100,300) };
+            if (p.Count == 1)
+            {
+                var c = p[0]; var ring = new P2[20];
+                for (int i=0;i<ring.Length;i++){double a=i*Math.PI*2/ring.Length;ring[i]=new P2(c.X+55*Math.Cos(a),c.Y+55*Math.Sin(a));}
+                return ring;
+            }
+            var lower = new List<P2>();
+            foreach (var v in p) { while (lower.Count >= 2 && Cross(lower[lower.Count-2], lower[lower.Count-1], v) <= 0) lower.RemoveAt(lower.Count-1); lower.Add(v); }
+            var upper = new List<P2>();
+            for (int i=p.Count-1;i>=0;i--) { var v=p[i]; while (upper.Count>=2 && Cross(upper[upper.Count-2],upper[upper.Count-1],v)<=0) upper.RemoveAt(upper.Count-1); upper.Add(v); }
+            lower.RemoveAt(lower.Count-1); upper.RemoveAt(upper.Count-1); lower.AddRange(upper);
+            if (lower.Count < 3) return ConvexHull(new[] { new P2(p[0].X-40,p[0].Y-40), new P2(p[0].X+40,p[0].Y+40), new P2(p[p.Count-1].X+40,p[p.Count-1].Y-40) });
+            double cx=lower.Average(v=>v.X), cy=lower.Average(v=>v.Y);
+            return lower.Select(v=>new P2(cx+(v.X-cx)*1.16,cy+(v.Y-cy)*1.16)).ToArray();
+        }
+        static double Cross(P2 o, P2 a, P2 b) { return (a.X-o.X)*(b.Y-o.Y)-(a.Y-o.Y)*(b.X-o.X); }
+
         static double D(string s) { return double.Parse(s, System.Globalization.CultureInfo.InvariantCulture); }
 
         public static P2[] PJ(string str)
