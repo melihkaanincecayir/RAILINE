@@ -214,8 +214,8 @@ namespace Railine
             sHud = sHudSmall; sHudBig = sHudVal;
 
             sTutBox = CardS(dark ? new Color(.035f, .075f, .12f, .97f) : new Color(.98f, .99f, 1f, .97f), acc, 16, 14, 1.5f);
-            sTutTitle = LabelS(17, dark ? C("#a9bcff") : C("#284fc0"), FontStyle.Bold);
-            sTutText = LabelS(15, dark ? C("#edf3fa") : C("#1c3046"), FontStyle.Normal);
+            sTutTitle = LabelS(18, dark ? C("#a9bcff") : C("#284fc0"), FontStyle.Bold);
+            sTutText = LabelS(16, dark ? C("#edf3fa") : C("#1c3046"), FontStyle.Normal);
             sToast = CardS(ink, Color.clear, 18, 12, 0f); sToast.normal.textColor = bg; sToast.fontSize = 14; sToast.alignment = TextAnchor.MiddleCenter; sToast.wordWrap = false;
             sPillAcc = CardS(acc, Color.clear, 14, 12, 0f); sPillAcc.normal.textColor = Color.white; sPillAcc.fontSize = 13; sPillAcc.fontStyle = FontStyle.Bold; sPillAcc.alignment = TextAnchor.MiddleCenter; sPillAcc.wordWrap = false; sPillAcc.padding = new RectOffset(14, 14, 5, 5);
             sPillDark = CardS(C("#0b1b2b"), Color.clear, 14, 12, 0f); sPillDark.normal.textColor = Color.white; sPillDark.fontSize = 13; sPillDark.fontStyle = FontStyle.Bold; sPillDark.alignment = TextAnchor.MiddleCenter; sPillDark.wordWrap = false; sPillDark.padding = new RectOffset(14, 14, 5, 5);
@@ -416,7 +416,7 @@ namespace Railine
             string[] step = steps[g.tu];
             float cardW = Mathf.Min(700f, mapR.width * .70f);
             cardW = Mathf.Min(mapR.width - 20f, Mathf.Max(280f, cardW));
-            float cardH = Mathf.Min(236f, Mathf.Max(176f, mapR.height * .32f));
+            float cardH = Mathf.Min(280f, Mathf.Max(196f, mapR.height * .38f));
             cardH = Mathf.Min(cardH, mapR.height - 20f);
             cardW = Mathf.Max(220f, cardW);
             cardH = Mathf.Max(150f, cardH);
