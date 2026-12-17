@@ -63,6 +63,22 @@ namespace Railine
                 catch (Exception ex) { Debug.LogWarning("RAILINE profil dosyası okunamadı: " + ex.Message); }
             }
 
+            // Ana dosya bozuksa, eski sağlam yedek yeni bir migrasyondan önce denenir.
+            if (File.Exists(backupPath))
+            {
+                try
+                {
+                    RailineProfile backup = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(backupPath));
+                    if (backup != null && backup.schemaVersion == 1)
+                    {
+                        Normalize(backup);
+                        File.Copy(backupPath, path, true);
+                        return backup;
+                    }
+                }
+                catch (Exception ex) { Debug.LogWarning("RAILINE profil yedeği okunamadı: " + ex.Message); }
+            }
+
             RailineProfile profile = new RailineProfile();
             profile.selectedCountry = PlayerPrefs.GetString(SelectedKey, "TR");
             profile.language = PlayerPrefs.GetString(LanguageKey, "en");
