@@ -11,6 +11,13 @@ namespace Railine
         public string countryName;
         public P2[] points;
     }
+    public sealed class WorldMapCity
+    {
+        public string countryId;
+        public string countryName;
+        public string cityName;
+        public P2 point;
+    }
 
     public partial class Game
     {
@@ -99,6 +106,7 @@ namespace Railine
         public string CountryName = "Türkiye";
         public P2[][] CountryOutline = new P2[0][];
         public List<WorldMapRing> WorldMap = new List<WorldMapRing>();
+        public List<WorldMapCity> WorldMapCities = new List<WorldMapCity>();
         public Random rng = new Random();
         int rid, lastDay = -1, ckc; double costAcc;
 
@@ -156,6 +164,7 @@ namespace Railine
 
         public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities, CountryBorderDefinition countryBorders)
         {
+            Func<double, double, P2> mapProject = null;
             bool useCountry = country != null && countryCities != null && countryCities.cities != null && countryCities.cities.Length > 0 && country.id != "TR";
             CountryId = useCountry ? country.id : "TR";
             CountryName = useCountry ? country.name : "Türkiye";
@@ -163,6 +172,7 @@ namespace Railine
             {
                 var defs = countryCities.cities;
                 var projection = new CountryMapProjection(defs, countryBorders, Data.MapW, Data.MapH, 82);
+                mapProject = (lon, lat) => { var p = projection.Project(lon, lat); return new P2(p.x, p.y); };
                 CountryOutline = countryBorders != null && countryBorders.polygons != null
                     ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 8).Select(p => Enumerable.Range(0, p.points.Length / 2).Select(i => { var v = projection.Project(p.points[i * 2], p.points[i * 2 + 1]); return new P2(v.x, v.y); }).ToArray()).ToArray()
                     : new P2[0][];
@@ -199,6 +209,7 @@ namespace Railine
                     double y = (Data.Lat0 - lat) * Data.Ky;
                     D.Add(new City { n = a[0], X = x, Y = y });
                 }
+                mapProject = (lon, lat) => new P2((lon - Data.Lon0) * Data.Kx, (Data.Lat0 - lat) * Data.Ky);
                 POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
                 var hubs = new HashSet<string>(Data.Hubs);
                 foreach (var d in D) d.h = hubs.Contains(d.n);
@@ -208,6 +219,47 @@ namespace Railine
                 TouristRoutes = Data.Tourist;
                 PORT = new HashSet<int>(Data.Ports.Select(Ix)); TOUR = new HashSet<int>(Data.SeasonTour.Select(Ix)); EAST = new HashSet<int>(Data.SeasonEast.Select(Ix));
             }
+            // Başlangıç ülkesinin komşularını aynı yerel projeksiyonda harita katmanı olarak yükle.
+            // Böylece başlangıç yakınlaştırması korunur; sol tuşla sürükleyince komşu ülkelere geçilir.
+            try
+            {
+                UnityEngine.TextAsset catalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
+                UnityEngine.TextAsset borderAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/CountryBorders");
+                if (catalogAsset != null && borderAsset != null && mapProject != null)
+                {
+                    var catalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(catalogAsset.text);
+                    var borderCatalog = UnityEngine.JsonUtility.FromJson<CountryBordersFile>(borderAsset.text);
+                    var current = catalog != null && catalog.countries != null ? catalog.countries.FirstOrDefault(x => x.id == CountryId) : null;
+                    if (current != null && current.neighbors != null && borderCatalog != null && borderCatalog.countries != null)
+                    {
+                        foreach (string neighborId in current.neighbors)
+                        {
+                            var def = catalog.countries.FirstOrDefault(x => x.id == neighborId && x.playable && !string.IsNullOrEmpty(x.cityDataPath));
+                            var border = borderCatalog.countries.FirstOrDefault(x => x.countryId == neighborId);
+                            if (def == null || border == null || border.polygons == null) continue;
+                            foreach (var poly in border.polygons)
+                            {
+                                if (poly == null || poly.points == null || poly.points.Length < 8) continue;
+                                var pts = new P2[poly.points.Length / 2];
+                                for (int pi = 0; pi < pts.Length; pi++) pts[pi] = mapProject(poly.points[pi * 2], poly.points[pi * 2 + 1]);
+                                WorldMap.Add(new WorldMapRing { countryId = neighborId, countryName = def.name, points = pts });
+                            }
+                            string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
+                            UnityEngine.TextAsset cityAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
+                            if (cityAsset == null) continue;
+                            var cityFile = UnityEngine.JsonUtility.FromJson<CountryCityFile>(cityAsset.text);
+                            if (cityFile == null || cityFile.cities == null) continue;
+                            foreach (var city in cityFile.cities)
+                            {
+                                var p = mapProject(city.longitude, city.latitude);
+                                WorldMapCities.Add(new WorldMapCity { countryId = neighborId, countryName = def.name, cityName = city.name, point = p });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE komşu ülke katmanları yüklenemedi: " + ex.Message); }
+
             var activeRings = WorldMap.Where(p => p.countryId == CountryId).Select(p => p.points).ToArray();
             if (activeRings.Length > 0) CountryOutline = activeRings;
             int N = D.Count;
