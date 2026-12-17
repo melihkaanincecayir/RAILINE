@@ -704,6 +704,18 @@ namespace Railine
             var D = g.D; var E = g.E; var geo = g.geo; SetPal();
             if (outTri == null) { outTri = Triangulate(geo.Out); seaTri = geo.Sea.Select(Triangulate).ToArray(); }
             FillRect(mapR.x, mapR.y, mapR.width, mapR.height, pal.sea);
+            // Komşu ülkeler seçili ülkenin projeksiyonunda çizilir; sürükleyince görünürler.
+            if (g.WorldMap != null && g.WorldMap.Count > 0)
+            {
+                foreach (var countryRing in g.WorldMap)
+                {
+                    if (countryRing == null || countryRing.points == null || countryRing.points.Length < 3) continue;
+                    var countryTri = Triangulate(countryRing.points);
+                    Color neighborLand = dark ? C("#122a3a") : C("#d6e0e8");
+                    FillWorldPoly(countryRing.points, countryTri, neighborLand);
+                    Polyline(ScreenPoly(countryRing.points), 1.35f, dark ? C("#496477") : C("#8999a8"), true);
+                }
+            }
             FillWorldPoly(geo.Out, outTri, pal.land);
             if (geo.Outlines != null && geo.Outlines.Length > 0)
                 foreach (var border in geo.Outlines) Polyline(ScreenPoly(border), 2.4f, pal.edge, true);
