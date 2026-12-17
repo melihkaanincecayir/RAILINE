@@ -289,7 +289,7 @@ namespace Railine
 
         Game CreateCountryGame(SaveData save, string countryId)
         {
-            if (string.IsNullOrEmpty(countryId)) countryId = "TR";
+            countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
             if (countryId == "TR") return new Game(save);
             TextAsset catalogAsset = Resources.Load<TextAsset>("Data/Countries");
             TextAsset cityAsset = Resources.Load<TextAsset>("Data/Countries/" + countryId);
@@ -308,10 +308,16 @@ namespace Railine
                 var borders = borderCatalog != null && borderCatalog.countries != null
                     ? borderCatalog.countries.FirstOrDefault(x => x.countryId == countryId) : null;
                 if (definition == null || cities == null || cities.cities == null || cities.cities.Length == 0)
-                    throw new Exception("Ülke şehir verisi boş veya geçersiz.");
+                    throw new Exception("Ülke şehir verisi boş veya geçersiz: " + countryId);
+                if (!string.Equals(cities.countryId, countryId, StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Ülke şehir dosyasının countryId alanı eşleşmiyor: " + cities.countryId);
                 if (borders == null || borders.polygons == null || borders.polygons.Length == 0)
                     throw new Exception("Seçilen ülkenin sınır verisi bulunamadı: " + countryId);
-                return new Game(save, definition, cities, borders);
+                var game = new Game(save, definition, cities, borders);
+                if (game.CountryId != countryId || game.D.Count != cities.cities.Length || game.geo.Outlines == null || game.geo.Outlines.Length == 0)
+                    throw new Exception("Ülke haritası oluşturulamadı: " + countryId);
+                Debug.Log("RAILINE ülke haritası yüklendi: " + countryId + " / " + game.CountryName + " / " + game.D.Count + " şehir / " + game.geo.Outlines.Length + " sınır poligonu");
+                return game;
             }
             catch (Exception ex)
             {
@@ -320,10 +326,12 @@ namespace Railine
             }
         }
 
-        void StartNew()
+        void StartNew(string countryId)
         {
             try { if (File.Exists(SavePath)) File.Delete(SavePath); } catch (Exception) { }
-            saved = null; g = CreateCountryGame(null, PlayerPrefs.GetString("railine-selected-country-v1", "TR")); outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
+            countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
+            PlayerPrefs.SetString("railine-selected-country-v1", countryId);
+            saved = null; g = CreateCountryGame(null, countryId); outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
             EnsureMusic();
             if (music != null) music.Muted = false;
             ResetGameAudioCounters();
