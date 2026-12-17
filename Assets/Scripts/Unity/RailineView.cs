@@ -81,7 +81,7 @@ namespace Railine
             var ownedCountries = new HashSet<string>(profile.unlockedCountries ?? new string[0]);
             ownedCountries.Add(initialCountry);
             profile.unlockedCountries = ownedCountries.ToArray();
-            RailineProfileStore.MirrorPreferences(profile);
+            RailineProfileStore.Save(profile);
             g = CreateCountryGame(saved, initialCountry);
             g.money = profile.companyBalance;
             g.paused = true;
@@ -344,7 +344,7 @@ namespace Railine
             if (g != null) SaveNow();
             profile.selectedCountry = countryId;
             saved = RailineProfileStore.GetCountry(profile, countryId);
-            RailineProfileStore.MirrorPreferences(profile);
+            RailineProfileStore.Save(profile);
             g = CreateCountryGame(saved, countryId);
             g.money = profile.companyBalance;
             g.paused = false;
