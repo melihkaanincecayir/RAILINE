@@ -3,42 +3,226 @@
   "countryName": "İsviçre",
   "cities": [
     {
-      "name": "Bern",
-      "longitude": 7.4474,
-      "latitude": 46.948,
-      "population": 135000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Zürih",
-      "longitude": 8.5417,
-      "latitude": 47.3769,
-      "population": 430000,
+      "name": "Delémont",
+      "longitude": 7.345,
+      "latitude": 47.369997,
+      "population": 11315,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Cenevre",
-      "longitude": 6.1432,
-      "latitude": 46.2044,
-      "population": 205000,
+      "name": "Neuchâtel",
+      "longitude": 6.922999,
+      "latitude": 46.998999,
+      "population": 31270,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aarau",
+      "longitude": 8.034004,
+      "latitude": 47.390004,
+      "population": 15501,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stans",
+      "longitude": 8.383302,
+      "latitude": 46.950003,
+      "population": 7475,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sion",
+      "longitude": 7.353999,
+      "latitude": 46.239003,
+      "population": 28045,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Herisau",
+      "longitude": 9.283302,
+      "latitude": 47.383299,
+      "population": 15438,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Saint Gallen",
+      "longitude": 9.361999,
+      "latitude": 47.422998,
+      "population": 70572,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bellinzona",
+      "longitude": 9.019999,
+      "latitude": 46.197,
+      "population": 16572,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Glarus",
+      "longitude": 9.0667,
+      "latitude": 47.050002,
+      "population": 5681,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Schaffhausen",
+      "longitude": 8.632998,
+      "latitude": 47.706003,
+      "population": 33863,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Schwyz",
+      "longitude": 8.648002,
+      "latitude": 47.019996,
+      "population": 14177,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Frauenfeld",
+      "longitude": 8.904888,
+      "latitude": 47.552619,
+      "population": 21979,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Altdorf",
+      "longitude": 8.638003,
+      "latitude": 46.879002,
+      "population": 8678,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zug",
+      "longitude": 8.487001,
+      "latitude": 47.178999,
+      "population": 23435,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Fribourg",
+      "longitude": 7.149997,
+      "latitude": 46.8,
+      "population": 32827,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Basel",
-      "longitude": 7.5886,
-      "latitude": 47.5596,
-      "population": 175000,
+      "longitude": 7.737004,
+      "latitude": 47.483001,
+      "population": 12832,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Solothurn",
+      "longitude": 7.536997,
+      "latitude": 47.212002,
+      "population": 14853,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sarnen",
+      "longitude": 8.243002,
+      "latitude": 46.899,
+      "population": 9410,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Appenzell",
+      "longitude": 9.4167,
+      "latitude": 47.333304,
+      "population": 5649,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chur",
+      "longitude": 9.50003,
+      "latitude": 46.85002,
+      "population": 38293,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Biel",
+      "longitude": 7.250038,
+      "latitude": 47.16659,
+      "population": 78708,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Luzern",
+      "longitude": 8.280001,
+      "latitude": 47.050421,
+      "population": 250000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lugano",
+      "longitude": 8.966677,
+      "latitude": 46.000382,
+      "population": 105388,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Lozan",
-      "longitude": 6.6323,
-      "latitude": 46.5197,
-      "population": 140000,
+      "longitude": 6.650023,
+      "latitude": 46.530427,
+      "population": 265702,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Basel",
+      "longitude": 7.590017,
+      "latitude": 47.580389,
+      "population": 830000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bern",
+      "longitude": 7.466976,
+      "latitude": 46.916683,
+      "population": 275329,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Zürih",
+      "longitude": 8.548064,
+      "latitude": 47.381934,
+      "population": 1108000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cenevre",
+      "longitude": 6.140028,
+      "latitude": 46.210008,
+      "population": 1240000,
       "hub": false,
       "startingCity": false
     }
