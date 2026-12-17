@@ -697,17 +697,32 @@ namespace Railine
             }
         }
 
+        int[][] worldTri;
+
         // ---- Harita çizimi ----
         void DrawMapShapes(float t)
         {
             float z = MapScale;
             var D = g.D; var E = g.E; var geo = g.geo; SetPal();
             if (outTri == null) { outTri = Triangulate(geo.Out); seaTri = geo.Sea.Select(Triangulate).ToArray(); }
+            if (worldTri == null || worldTri.Length != g.WorldMap.Count) worldTri = g.WorldMap.Select(p => Triangulate(p.points)).ToArray();
             FillRect(mapR.x, mapR.y, mapR.width, mapR.height, pal.sea);
-            FillWorldPoly(geo.Out, outTri, pal.land);
-            if (geo.Outlines != null && geo.Outlines.Length > 0)
-                foreach (var border in geo.Outlines) Polyline(ScreenPoly(border), 2.4f, pal.edge, true);
-            else Polyline(ScreenPoly(geo.Out), 2f, pal.edge, true);
+            if (g.WorldMap.Count > 0)
+            {
+                for (int wi = 0; wi < g.WorldMap.Count; wi++)
+                {
+                    var ring = g.WorldMap[wi];
+                    Color land = ring.countryId == g.CountryId ? pal.land : (dark ? C("#142b3b") : C("#d6e0e8"));
+                    FillWorldPoly(ring.points, worldTri[wi], land);
+                    Polyline(ScreenPoly(ring.points), ring.countryId == g.CountryId ? 2.5f : 1.1f, ring.countryId == g.CountryId ? pal.edge : (dark ? C("#456477") : C("#8999a8")), true);
+                }
+            }
+            else
+            {
+                FillWorldPoly(geo.Out, outTri, pal.land);
+                if (geo.Outlines != null && geo.Outlines.Length > 0) foreach (var border in geo.Outlines) Polyline(ScreenPoly(border), 2.4f, pal.edge, true);
+                else Polyline(ScreenPoly(geo.Out), 2f, pal.edge, true);
+            }
             for (int s = 0; s < geo.Sea.Length; s++) { FillWorldPoly(geo.Sea[s], seaTri[s], pal.sea); Polyline(ScreenPoly(geo.Sea[s]), 1.2f, pal.edge, true); }
             foreach (var st in geo.Strait) Polyline(ScreenPoly(st), (float)Math.Max(2.5, 6 * k), pal.sea);
 
