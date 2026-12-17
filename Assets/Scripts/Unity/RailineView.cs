@@ -89,8 +89,16 @@ namespace Railine
             {
                 string countrySave = SavePathFor(initialCountry);
                 if (File.Exists(countrySave)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(countrySave));
-                else if (initialCountry == "TR" && File.Exists(Path.Combine(Application.persistentDataPath, "railine_save.json")))
-                    saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(Path.Combine(Application.persistentDataPath, "railine_save.json")));
+                else
+                {
+                    string legacySavePath = Path.Combine(Application.persistentDataPath, "railine_save.json");
+                    if (File.Exists(legacySavePath))
+                    {
+                        var legacy = JsonUtility.FromJson<SaveData>(File.ReadAllText(legacySavePath));
+                        string legacyCountry = legacy != null && !string.IsNullOrEmpty(legacy.countryId) ? legacy.countryId : "TR";
+                        if (legacyCountry == initialCountry) saved = legacy;
+                    }
+                }
             }
             catch (Exception) { saved = null; }
             PlayerPrefs.SetString("railine-selected-country-v1", initialCountry);
