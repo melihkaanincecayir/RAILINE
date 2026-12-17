@@ -191,8 +191,8 @@ namespace Railine
                     "Şimdi ilk iki şehri birbirine bağlayacaksın. Eğitim sırasında haritada pembe halkayla işaretlenen şehir hedefini takip et.\n\n" +
                     "1. Haritanın üstündeki “Ray çiz: Kapalı” düğmesine bas. Düğme “Açık” olur; hat türü ve renk seçenekleri görünür.\n" +
                     "2. İlk deneme için “Normal” hat türünü ve istediğin ray rengini seç.\n" +
-                    "3. Önce " + Data.TutHub + " şehrine bir kez tıkla. Bu, hattın başlangıç noktasıdır.\n" +
-                    "4. Ardından " + Data.TutCity + " şehrine tıkla. İmleci oynattığında geçici ray çizgisi fareyi takip eder; ikinci şehre tıklayınca hat inşaatı başlar.\n" +
+                    "3. Önce " + D[S0[0]].n + " şehrine bir kez tıkla. Bu, hattın başlangıç noktasıdır.\n" +
+                    "4. Ardından " + D[S0[S0.Length - 1]].n + " şehrine tıkla. İmleci oynattığında geçici ray çizgisi fareyi takip eder; ikinci şehre tıklayınca hat inşaatı başlar.\n" +
                     "5. Haritada çizginin yanında maliyet ve tahmini süre gösterilir. Aynı türde hat zaten varsa yeniden çizilemez.\n\n" +
                     "Ray çizimini bitirmek veya vazgeçmek için “İptal” düğmesine basabilir ya da Esc tuşunu kullanabilirsin. R ray modunu açıp kapatır; Esc ray modu açıksa çizimi iptal eder, kapalıysa sağ üstteki ☰ oyun menüsünü açar.",
                     null, Data.TutHub
@@ -231,7 +231,7 @@ namespace Railine
                 new[]
                 {
                     "Ağını büyüt ve zamanı yönet",
-                    "Ağın büyüdükçe yeni şehirleri açman gerekir. Haritadaki kilitli bir şehre ilk kez tıkladığında açılış bedeli görünür. Aynı şehre üç saniye içinde tekrar tıklarsan ve yeterli paran varsa şehir açılır. Eğitimde pembe halkayla işaretlenen " + Data.TutUnlock + " şehrinde deneyebilirsin.\n\n" +
+                    "Ağın büyüdükçe yeni şehirleri açman gerekir. Haritadaki kilitli bir şehre ilk kez tıkladığında açılış bedeli görünür. Aynı şehre üç saniye içinde tekrar tıklarsan ve yeterli paran varsa şehir açılır. Eğitimde pembe halkayla işaretlenen " + D[Math.Min(D.Count - 1, S0[S0.Length - 1] + 1)].n + " şehrinde deneyebilirsin.\n\n" +
                     "“Şehirler” bölümünde açık şehirlerin kartlarında üç geliştirme bulunur:\n" +
                     "• Hub: Şehri ana aktarma merkezi yapar veya Hub özelliğini kapatır. Büyük kare simge Hub şehrini gösterir.\n" +
                     "• Peron: İstasyonda aynı anda hizmet verebilecek tren sayısını artırır.\n" +
