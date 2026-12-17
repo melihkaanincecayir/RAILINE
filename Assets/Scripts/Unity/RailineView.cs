@@ -66,7 +66,8 @@ namespace Railine
         float MapScale { get { return Mathf.Clamp((float)(k / Math.Max(k0, .0001)), 1f, 8f); } }
         float acc, sv;
         const float PanelW = 410f, HudH = 62f;
-        string SavePath { get { return Path.Combine(Application.persistentDataPath, "railine_save.json"); } }
+        string SavePathFor(string countryId) { return Path.Combine(Application.persistentDataPath, "railine_save_" + (string.IsNullOrEmpty(countryId) ? "TR" : countryId.ToUpperInvariant()) + ".json"); }
+        string SavePath { get { return SavePathFor(g != null ? g.CountryId : "TR"); } }
 
         void Awake()
         {
@@ -77,8 +78,22 @@ namespace Railine
             introPlaying = true;
             introStartedAt = -1f;
             menuRevealStartedAt = -1f;
-            try { if (File.Exists(SavePath)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath)); } catch (Exception) { saved = null; }
-            string initialCountry = saved != null ? (string.IsNullOrEmpty(saved.countryId) ? "TR" : saved.countryId) : PlayerPrefs.GetString("railine-selected-country-v1", "TR");
+            string initialCountry = PlayerPrefs.GetString("railine-selected-country-v1", "");
+            if (string.IsNullOrEmpty(initialCountry))
+            {
+                try { if (File.Exists(SavePathFor("TR"))) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePathFor("TR"))); } catch (Exception) { saved = null; }
+                initialCountry = saved != null && !string.IsNullOrEmpty(saved.countryId) ? saved.countryId : "TR";
+            }
+            saved = null;
+            try
+            {
+                string countrySave = SavePathFor(initialCountry);
+                if (File.Exists(countrySave)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(countrySave));
+                else if (initialCountry == "TR" && File.Exists(Path.Combine(Application.persistentDataPath, "railine_save.json")))
+                    saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(Path.Combine(Application.persistentDataPath, "railine_save.json")));
+            }
+            catch (Exception) { saved = null; }
+            PlayerPrefs.SetString("railine-selected-country-v1", initialCountry);
             g = CreateCountryGame(saved, initialCountry);
             g.paused = true;
             music = GetComponent<LofiMusic>();
@@ -328,8 +343,8 @@ namespace Railine
 
         void StartNew(string countryId)
         {
-            try { if (File.Exists(SavePath)) File.Delete(SavePath); } catch (Exception) { }
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
+            try { string targetSave = SavePathFor(countryId); if (File.Exists(targetSave)) File.Delete(targetSave); } catch (Exception) { }
             PlayerPrefs.SetString("railine-selected-country-v1", countryId);
             saved = null; g = CreateCountryGame(null, countryId); outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
             EnsureMusic();
