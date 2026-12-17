@@ -1,0 +1,12 @@
+{
+  "languages": [
+    {
+      "code": "tr",
+      "displayName": "Türkçe"
+    },
+    {
+      "code": "en",
+      "displayName": "English"
+    }
+  ]
+}
