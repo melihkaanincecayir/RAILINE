@@ -62,8 +62,16 @@ namespace Railine
     /// </summary>
     public sealed class CountryMapProjection
     {
-        readonly double minLon, maxLon, minLat, maxLat, meanLat;
-        readonly double width, height, padding, xScale, yScale, scale, offsetX, offsetY;
+        readonly double minLon, maxLon, minLat, maxLat;
+        readonly double width, height, padding, scale, offsetX, offsetY;
+        const double EarthRadiusKm = 6371.0088;
+
+        static double MercatorY(double latitude)
+        {
+            double clamped = Math.Max(-85.0, Math.Min(85.0, latitude));
+            double radians = clamped * Math.PI / 180.0;
+            return EarthRadiusKm * Math.Log(Math.Tan(Math.PI * .25 + radians * .5));
+        }
 
         public CountryMapProjection(IList<CountryCityDefinition> cities, CountryBorderDefinition borders, double targetWidth, double targetHeight, double mapPadding)
         {
@@ -91,17 +99,14 @@ namespace Railine
                             minLon = Math.Min(minLon, polygon.points[i]); maxLon = Math.Max(maxLon, polygon.points[i]);
                             minLat = Math.Min(minLat, polygon.points[i + 1]); maxLat = Math.Max(maxLat, polygon.points[i + 1]);
                         }
-            meanLat = (minLat + maxLat) * .5;
             width = targetWidth;
             height = targetHeight;
             padding = Math.Max(0, mapPadding);
 
-            // Equirectangular yaklaşım: boylam mesafesi enlemle daralır.
-            xScale = 111.32 * Math.Cos(meanLat * Math.PI / 180.0);
-            yScale = 111.32;
-
-            double worldWidth = Math.Max(1, (maxLon - minLon) * xScale);
-            double worldHeight = Math.Max(1, (maxLat - minLat) * yScale);
+            // Bütün ülkeler aynı küresel Mercator projeksiyonunu kullanır.
+            // Böylece Almanya haritasından Türkiye'ye kaydırıldığında kıyı ve ülke oranları bozulmaz.
+            double worldWidth = Math.Max(1, (maxLon - minLon) * Math.PI / 180.0 * EarthRadiusKm);
+            double worldHeight = Math.Max(1, MercatorY(maxLat) - MercatorY(minLat));
             double usableWidth = Math.Max(1, width - 2 * padding);
             double usableHeight = Math.Max(1, height - 2 * padding);
             scale = Math.Min(usableWidth / worldWidth, usableHeight / worldHeight);
@@ -122,8 +127,8 @@ namespace Railine
 
         public Vector2 Project(double longitude, double latitude)
         {
-            double x = (longitude - minLon) * xScale * scale + offsetX;
-            double y = (maxLat - latitude) * yScale * scale + offsetY;
+            double x = (longitude - minLon) * Math.PI / 180.0 * EarthRadiusKm * scale + offsetX;
+            double y = (MercatorY(maxLat) - MercatorY(latitude)) * scale + offsetY;
             return new Vector2((float)x, (float)y);
         }
     }
