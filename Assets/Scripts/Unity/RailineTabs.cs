@@ -14,6 +14,58 @@ namespace Railine
         int internationalFromCity = -1;
         int internationalToCity = -1;
 
+        // Tek şirketin tüm açık ülkelerdeki kayıtlarını salt okunur biçimde toplar.
+        List<Tuple<string, string, SaveData>> GetCompanyCountrySaves()
+        {
+            var result = new List<Tuple<string, string, SaveData>>();
+            var catalog = GetCountryCatalog();
+            if (catalog == null || catalog.countries == null) return result;
+            foreach (var country in catalog.countries)
+            {
+                if (country == null || !country.playable || !IsCountryUnlocked(country.id)) continue;
+                SaveData data = null;
+                if (g != null && string.Equals(g.CountryId, country.id, StringComparison.OrdinalIgnoreCase))
+                    data = g.ToSave();
+                else
+                {
+                    try
+                    {
+                        string file = SavePathFor(country.id);
+                        if (File.Exists(file)) data = JsonUtility.FromJson<SaveData>(File.ReadAllText(file));
+                    }
+                    catch (Exception ex) { Debug.LogWarning("Şirket ülke özeti okunamadı (" + country.id + "): " + ex.Message); }
+                }
+                if (data != null) result.Add(Tuple.Create(country.id, country.name, data));
+            }
+            return result;
+        }
+
+        void DrawCompanyOverview()
+        {
+            var countries = GetCompanyCountrySaves();
+            int trains = countries.Sum(x => x.Item3.tr == null ? 0 : x.Item3.tr.Length);
+            int stations = countries.Sum(x => x.Item3.lv == null ? 0 : x.Item3.lv.Count(v => v > 0));
+            int rails = countries.Sum(x => x.Item3.E == null ? 0 : x.Item3.E.Count(e => e != null && e.done != 0));
+            double earned = countries.Sum(x => x.Item3.st == null ? 0 : x.Item3.st.earn);
+            var achievements = new HashSet<string>(countries.Where(x => x.Item3.ach != null).SelectMany(x => x.Item3.ach));
+            GUILayout.Label("TEK ŞİRKET · GENEL DURUM", sBold);
+            GUILayout.BeginVertical(sBox);
+            GUILayout.Label("Ortak bakiye: " + Game.Fmt(g.money), sBold);
+            GUILayout.Label("Açık ülke: " + countries.Count + " · Açık istasyon: " + stations + " · Tamamlanan hat: " + rails, sSmall);
+            GUILayout.Label("Toplam tren filosu: " + trains + " · Şirket genelinde kazanılan: " + Game.Fmt(earned), sSmall);
+            GUILayout.Label("Tamamlanan başarımlar: " + achievements.Count, sSmall);
+            GUILayout.EndVertical();
+            foreach (var country in countries)
+            {
+                var data = country.Item3;
+                int countryTrains = data.tr == null ? 0 : data.tr.Length;
+                int countryStations = data.lv == null ? 0 : data.lv.Count(v => v > 0);
+                int countryRails = data.E == null ? 0 : data.E.Count(e => e != null && e.done != 0);
+                GUILayout.Label(country.Item2 + " · " + countryStations + " istasyon · " + countryRails + " hat · " + countryTrains + " tren", sSmall);
+            }
+            GUILayout.Space(6);
+        }
+
         // ---- Sekme: Uluslararası trenler ----
         void TabInternational()
         {
@@ -638,6 +690,7 @@ namespace Railine
         // ---- Sekme: Rapor ----
         void TabReport()
         {
+            DrawCompanyOverview();
             var T = g.trains.Select((t, i) => new { t, i, r = t.age > 8 ? (double?)((t.rev - t.cost) / t.age * 60) : null }).OrderByDescending(x => x.r ?? -1e18).ToList();
             var Eg = g.E.Select((e, i) => new { e, i, r = g.gT - e.t0 > 8 ? (double?)(e.rev / (g.gT - e.t0) * 60) : null }).OrderByDescending(x => x.r ?? -1e18).ToList();
             double tot = T.Sum(x => x.r ?? 0);
@@ -668,6 +721,7 @@ namespace Railine
         // ---- Sekme: Başarımlar ----
         void TabAch()
         {
+            DrawCompanyOverview();
             int done = g.AC.Count(a => g.AU.Contains(a.id));
             GUILayout.Label("Başarımlar: " + done + " / " + g.AC.Count + " · görev tamamlama: " + g.ST.qdone + " · Başarım ve görevler tamamlanınca ödül otomatik verilir.", sBold);
             Bar((float)done / g.AC.Count, dark ? C("#4f74ff") : C("#2b59ff"));
