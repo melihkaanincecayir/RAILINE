@@ -67,14 +67,14 @@ namespace Railine
             A("y2", "Ağ", "Hızlı Tren Ağı", "Toplam 1000 km hızlı tren hattı döşe", () => V(ST.yhtKm, 1000), 15000);
             A("m1", "Ağ", "Geleceğin Rayı", "İlk maglev hattını tamamla", () => V(ST.magKm > 0 ? 1 : 0, 1), 8000);
             A("m2", "Ağ", "Maglev Ağı", "Toplam 500 km maglev hattı döşe", () => V(ST.magKm, 500), 30000);
-            foreach (var c in Data.Corridors) { string a = c[0], b = c[1]; A("co" + a + b, "Ağ", a + "–" + b + " Hızlı Koridoru", a + " ile " + b + " arasında kesintisiz hızlı tren hattı kur", () => V(PathF(Ix(a), Ix(b), 2) != null ? 1 : 0, 1), 8000); }
+            if (CountryId == "TR") foreach (var c in Data.Corridors) { string a = c[0], b = c[1]; A("co" + a + b, "Ağ", a + "–" + b + " Hızlı Koridoru", a + " ile " + b + " arasında kesintisiz hızlı tren hattı kur", () => V(PathF(Ix(a), Ix(b), 2) != null ? 1 : 0, 1), 8000); }
             A("d2", "Ağ", "Çift Hat", "Aynı iki şehir arasında 2 farklı hat türü kur", () => V(MaxTracks(), 2), 2000);
             A("d3", "Ağ", "Üçlü Koridor", "Aynı iki şehir arasında normal, hızlı ve maglev hat kur", () => V(MaxTracks(), 3), 10000);
             foreach (var q in new object[][] { new object[] { 1, "İlk Tren", 200 }, new object[] { 5, "Küçük Filo", 1200 }, new object[] { 10, "Filo", 4000 }, new object[] { 25, "Büyük Filo", 15000 }, new object[] { 50, "Demiryolu İmparatorluğu", 50000 } })
             { int n = (int)q[0]; A("tn" + n, "Trenler", (string)q[1], n + " tren işlet", () => V(trains.Count, n), (int)q[2]); }
             foreach (var q in new object[][] { new object[] { 1, "Dizel Çağı", "Bir dizel tren işlet", 1500 }, new object[] { 2, "Elektrikli Tren", "Bir elektrikli tren işlet", 4000 }, new object[] { 3, "Hızlı Tren Sahibi", "Bir hızlı tren işlet", 12000 }, new object[] { 4, "Maglev Sahibi", "Bir maglev tren işlet", 40000 } })
             { int ty = (int)q[0]; A("ty" + ty, "Trenler", (string)q[1], (string)q[2], () => V(Own(ty) ? 1 : 0, 1), (int)q[3]); }
-            foreach (var lt in Data.LongTrips) { string a = lt[0], b = lt[1]; A("lt" + a + b, "Trenler", a + "–" + b + " Tek Trenle", a + " ve " + b + " şehirlerini tek trenin durakları yap", () => V(Tsv(a, b, '\0') ? 1 : 0, 1), Nice(Hy(D[Ix(a)], D[Ix(b)]) * 20)); }
+            if (CountryId == "TR") foreach (var lt in Data.LongTrips) { string a = lt[0], b = lt[1]; A("lt" + a + b, "Trenler", a + "–" + b + " Tek Trenle", a + " ve " + b + " şehirlerini tek trenin durakları yap", () => V(Tsv(a, b, '\0') ? 1 : 0, 1), Nice(Hy(D[Ix(a)], D[Ix(b)]) * 20)); }
             A("tar", "Trenler", "Tarife Ustası", "Bir trene 3 farklı sefer saati ekle", () => V(Big(trains.Select(t => (double)t.sched.Count)), 3), 2000);
             A("kar", "Trenler", "Kârlı Sefer", "Tek bir trenle 10.000 ₺ net kâr yap", () => V(Big(trains.Select(t => t.rev - t.cost)), 10000), 3000);
             A("dol", "Trenler", "Dolu Dolu", "10 seferde ortalama %90 doluluğa ulaş", () => V(trains.Any(t => t.kind == 'p' && t.dep >= 10 && t.lsum / t.dep >= .9) ? 1 : 0, 1), 4000);
