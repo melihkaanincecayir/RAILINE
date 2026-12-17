@@ -39,7 +39,7 @@ namespace Railine
             foreach (var q in new object[][] { new object[] { 3, "İlk Adım", 300 }, new object[] { 10, "Genişleyen Ufuk", 800 }, new object[] { 25, "Bölgesel Ağ", 2500 }, new object[] { 40, "Ülke Ağı", 6000 }, new object[] { 60, "Neredeyse Hepsi", 15000 } })
             { int n = (int)q[0]; A("c" + n, "Şehirler", (string)q[1], n + " ili aç", () => V(NUnl(), n), (int)q[2]); }
             A("c81", "Şehirler", "Tüm İller Açık", D.Count + " ilin hepsini aç", () => V(NUnl(), D.Count), 100000);
-            for (int ri = 0; ri < Data.RegionNames.Length; ri++)
+            if (CountryId == "TR") for (int ri = 0; ri < Data.RegionNames.Length; ri++)
             {
                 string rn = Data.RegionNames[ri]; var ids = Data.RegionCities[ri].Select(Ix).ToList();
                 A("ro" + rn, "Şehirler", rn + " Bölgesi Açık", rn + " bölgesindeki " + ids.Count + " ilin hepsini aç", () => V(ids.Count(i => lv[i] > 0), ids.Count), ids.Count * 300);
@@ -291,7 +291,7 @@ namespace Railine
         {
             return new SaveData
             {
-                m = money,
+                m = money,\n                countryId = CountryId,
                 d = delivered,
                 gt = gT,
                 ftons = ftons,
