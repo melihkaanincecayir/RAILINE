@@ -1,0 +1,38 @@
+{
+  "countryId": "IE",
+  "countryName": "İrlanda",
+  "cities": [
+    {
+      "name": "Dublin",
+      "longitude": -6.2603,
+      "latitude": 53.3498,
+      "population": 590000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Cork",
+      "longitude": -8.4756,
+      "latitude": 51.8985,
+      "population": 225000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Limerick",
+      "longitude": -8.6267,
+      "latitude": 52.6638,
+      "population": 105000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Galway",
+      "longitude": -9.0568,
+      "latitude": 53.2707,
+      "population": 85000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
