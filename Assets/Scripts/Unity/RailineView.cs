@@ -421,6 +421,18 @@ namespace Railine
             catch (Exception ex) { Debug.LogWarning("RAILINE birleşik profil kaydı yazılamadı: " + ex.Message); }
         }
 
+        void SaveProfileSettings()
+        {
+            try
+            {
+                if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
+                profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
+                profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+                RailineProfileStore.Save(profile);
+            }
+            catch (Exception ex) { Debug.LogWarning("RAILINE profil ayarları kaydedilemedi: " + ex.Message); }
+        }
+
         void OnApplicationPause(bool p) { if (p && g != null && !inMenu) SaveNow(); }
         void OnApplicationQuit() { if (g != null && !inMenu) SaveNow(); }
 
