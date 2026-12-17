@@ -15,6 +15,7 @@ namespace Railine
         public string selectedCountry = "TR";
         public string language = "en";
         public int darkMode = 1;
+        public string currency = "TL";
         public string[] unlockedCountries = new string[0];
         public double companyBalance;
         public List<RailineCountrySave> countries = new List<RailineCountrySave>();
@@ -200,6 +201,7 @@ namespace Railine
             profile.unlockedCountries = profile.unlockedCountries.Select(NormalizeId)
                 .Where(x => x.Length > 0).Distinct().ToArray();
             if (profile.language != "tr" && profile.language != "en") profile.language = "en";
+            if (profile.currency != "TL" && profile.currency != "EUR" && profile.currency != "USD") profile.currency = "TL";
             profile.companyBalance = Math.Max(0, profile.companyBalance);
         }
 
