@@ -7,6 +7,21 @@ namespace Railine
 {
     public partial class Game
     {
+        // Step() saniyede 60 kez çağrılır. Bu tamponlar olay ve peron durumlarını
+        // her adımda yeniden LINQ ile taramak yerine tekrar kullanır.
+        bool[] stepOpeningCities, stepFestivalCities, stepPowerOutCities, stepWaitingAtPlatform;
+        readonly HashSet<string> stepBlockedEdges = new HashSet<string>();
+
+        void EnsureStepBuffers()
+        {
+            int count = D.Count;
+            if (stepOpeningCities != null && stepOpeningCities.Length == count) return;
+            stepOpeningCities = new bool[count];
+            stepFestivalCities = new bool[count];
+            stepPowerOutCities = new bool[count];
+            stepWaitingAtPlatform = new bool[count];
+        }
+
         // ---- Turistik tren yardımcıları ----
         public static TInfo TSpec(int ty, TX x)
         {
@@ -61,7 +76,9 @@ namespace Railine
         public void Board(Train t)
         {
             int i = t.idx, c = t.P[i], n = t.P.Count - 1, N = D.Count; double cp = TT[t.ty].cap;
-            double free = cp - t.g.Sum(g => g.m);
+            double occupied = 0;
+            for (int q = 0; q < t.g.Count; q++) occupied += t.g[q].m;
+            double free = cp - occupied;
             var T = new List<int>();
             for (int j = i + t.dir; j >= 0 && j <= n; j += t.dir) if (t.st[j]) T.Add(j);
             if (free > 0 && T.Count > 0)
@@ -86,7 +103,9 @@ namespace Railine
             if (t.kind == 'f') { FArrive(t); return; }
             if (t.kind == 't') { TArrive(t); return; }
             int i = t.idx, c = t.P[i], n = t.P.Count - 1; double earn = 0;
-            bool bay = EV.Any(x => x.t == "bayram");
+            bool bay = false;
+            for (int q = 0; q < EV.Count; q++)
+                if (EV[q].t == "bayram") { bay = true; break; }
             var keep = new List<Pax>();
             foreach (var g in t.g)
             {
@@ -406,20 +425,68 @@ namespace Railine
                 }
             }
             bool night = (m % 1440) < 360;
-            bool strike = Has("grev"), snow = Has("kar"), bay = Has("bayram"), hot = Has("sicak");
-            var cel = EV.Where(e => e.t == "acilis").ToList(); var fest = EV.Where(e => e.t == "festival").ToList();
-            var blk = new HashSet<string>(EV.Where(e => e.k != null).Select(e => e.k));
-            var outS = new HashSet<int>(EV.Where(e => e.t == "elektrik" && e.c != null).SelectMany(e => e.c));
+            EnsureStepBuffers();
+            Array.Clear(stepOpeningCities, 0, stepOpeningCities.Length);
+            Array.Clear(stepFestivalCities, 0, stepFestivalCities.Length);
+            Array.Clear(stepPowerOutCities, 0, stepPowerOutCities.Length);
+            Array.Clear(stepWaitingAtPlatform, 0, stepWaitingAtPlatform.Length);
+            stepBlockedEdges.Clear();
+
+            bool strike = false, snow = false, bay = false, hot = false;
+            for (int eventIndex = 0; eventIndex < EV.Count; eventIndex++)
+            {
+                var activeEvent = EV[eventIndex];
+                switch (activeEvent.t)
+                {
+                    case "grev": strike = true; break;
+                    case "kar": snow = true; break;
+                    case "bayram": bay = true; break;
+                    case "sicak": hot = true; break;
+                }
+
+                if (activeEvent.k != null) stepBlockedEdges.Add(activeEvent.k);
+                if (activeEvent.c == null) continue;
+
+                if (activeEvent.t == "acilis")
+                    for (int q = 0; q < activeEvent.c.Length; q++)
+                    {
+                        int city = activeEvent.c[q];
+                        if (city >= 0 && city < stepOpeningCities.Length) stepOpeningCities[city] = true;
+                    }
+                else if (activeEvent.t == "festival")
+                    for (int q = 0; q < activeEvent.c.Length; q++)
+                    {
+                        int city = activeEvent.c[q];
+                        if (city >= 0 && city < stepFestivalCities.Length) stepFestivalCities[city] = true;
+                    }
+                else if (activeEvent.t == "elektrik")
+                    for (int q = 0; q < activeEvent.c.Length; q++)
+                    {
+                        int city = activeEvent.c[q];
+                        if (city >= 0 && city < stepPowerOutCities.Length) stepPowerOutCities[city] = true;
+                    }
+            }
+
+            // Mevcut peron doluluğunu bir kez hesapla. Kuyruk açılıp kapanırken
+            // aynı sayaç güncellenir; her tren için tekrar tüm tren listesini taramayız.
+            for (int trainIndex = 0; trainIndex < trains.Count; trainIndex++)
+            {
+                var waitingTrain = trains[trainIndex];
+                if (waitingTrain.state != TState.Wait || waitingTrain.P == null ||
+                    waitingTrain.idx < 0 || waitingTrain.idx >= waitingTrain.P.Count) continue;
+                int city = waitingTrain.P[waitingTrain.idx];
+                if (city >= 0 && city < stepWaitingAtPlatform.Length) stepWaitingAtPlatform[city]++;
+            }
             for (int i = 0; i < D.Count; i++)
             {
-                if (lv[i] == 0 || outS.Contains(i)) continue;
+                if (lv[i] == 0 || stepPowerOutCities[i]) continue;
                 double room = Cap(i) - w[i];
                 if (WTs[i] <= 0 || room <= 0) continue;
                 double mu = 1;
                 if (TOUR.Contains(i) && mo >= 5 && mo <= 8) mu = 2.2; else if (EAST.Contains(i) && (mo >= 11 || mo <= 1)) mu = .55;
                 if (bay) mu *= 2;
-                if (cel.Any(e => e.c.Contains(i))) mu *= 1.6;
-                if (fest.Any(e => e.c.Contains(i))) mu *= 2.5;
+                if (stepOpeningCities[i]) mu *= 1.6;
+                if (stepFestivalCities[i]) mu *= 2.5;
                 double a = Math.Min(room, Spawn(i) * dt * mu), f = a / WTs[i];
                 var ww = WTw[i];
                 for (int j = 0; j < ww.Length; j++) if (ww[j] != 0) wq[i][j] += ww[j] * f;
@@ -427,8 +494,9 @@ namespace Railine
             }
             for (int ci = 0; ci < CG.Length; ci++) foreach (int i in CGfi[ci]) if (lv[i] > 0) stk[i][ci] = Math.Min(2000, stk[i][ci] + 8 * dt);
 
-            foreach (var tr in trains.ToList())
+            for (int trainIndex = 0; trainIndex < trains.Count; trainIndex++)
             {
+                var tr = trains[trainIndex];
                 tr.age += dt;
                 if (tr.kind == 't')
                 {
@@ -439,11 +507,18 @@ namespace Railine
                 int c = tr.P[tr.idx];
                 if (tr.state == TState.Queue)
                 {
-                    if (outS.Contains(c)) continue;
-                    if (trains.Count(x => x.state == TState.Wait && x.P[x.idx] == c) < plat[c])
+                    if (stepPowerOutCities[c]) continue;
+                    if (stepWaitingAtPlatform[c] < plat[c])
                     {
                         Arrive(tr);
-                        if (tr.state == TState.Queue) { tr.state = TState.Wait; tr.dwell = .8; }
+                        if (tr.state == TState.Queue)
+                        {
+                            tr.state = TState.Wait;
+                            tr.dwell = .8;
+                            stepWaitingAtPlatform[c]++;
+                        }
+                        else if (tr.state == TState.Wait)
+                            stepWaitingAtPlatform[c]++;
                     }
                     continue;
                 }
@@ -459,22 +534,34 @@ namespace Railine
                             {
                                 if (term) { double q = Math.Min(tr.spec.cap, Math.Floor(tr.ts[ei])); tr.ts[ei] -= q; tr.load = q; }
                                 tr.hold = false; tr.state = TState.Run;
+                                if (stepWaitingAtPlatform[c] > 0) stepWaitingAtPlatform[c]--;
                             }
                         }
                         else
                         {
                             bool nbP = night && tr.kind == 'p' && tr.ty >= 3;
-                            if (m >= tr.next && !nbP) { tr.hold = false; if (tr.kind == 'p') Board(tr); tr.state = TState.Run; }
+                            if (m >= tr.next && !nbP)
+                            {
+                                tr.hold = false;
+                                if (tr.kind == 'p') Board(tr);
+                                tr.state = TState.Run;
+                                if (stepWaitingAtPlatform[c] > 0) stepWaitingAtPlatform[c]--;
+                            }
                         }
                         continue;
                     }
-                    tr.dwell -= dt; if (tr.dwell <= 0) tr.state = TState.Run;
+                    tr.dwell -= dt;
+                    if (tr.dwell <= 0)
+                    {
+                        tr.state = TState.Run;
+                        if (stepWaitingAtPlatform[c] > 0) stepWaitingAtPlatform[c]--;
+                    }
                     continue;
                 }
                 if (strike) continue;
                 int nIdx = tr.idx + tr.dir; if (nIdx < 0 || nIdx >= tr.P.Count) continue;
                 int nx = tr.P[nIdx];
-                if (blk.Contains(Ek(c, nx))) continue;
+                if (stepBlockedEdges.Contains(Ek(c, nx))) continue;
                 int eIdx = EAt(c, nx, ReqT(tr)); if (eIdx < 0) continue;
                 var ed = E[eIdx];
                 double sl = (snow && (EAST.Contains(c) || EAST.Contains(nx)) ? .45 : 1) * (hot ? .75 : 1);
@@ -489,12 +576,25 @@ namespace Railine
         // Her ~0.25 sn'de görünüm tarafından çağrılır
         public void Housekeeping()
         {
-            hist = hist.Where(h => Now - h[0] < 8).ToList();
-            if (EV.Any(e => e.until <= Gm())) EV = EV.Where(e => e.until > Gm()).ToList();
+            for (int i = hist.Count - 1; i >= 0; i--)
+                if (Now - hist[i][0] >= 8) hist.RemoveAt(i);
+
+            double gameMinute = Gm();
+            for (int i = EV.Count - 1; i >= 0; i--)
+                if (EV[i].until <= gameMinute) EV.RemoveAt(i);
+
             if (++ckc % 4 == 0) CheckAch();
-            fl = fl.Where(f => Now - f.t < 1.4).ToList();
+
+            for (int i = fl.Count - 1; i >= 0; i--)
+                if (Now - fl[i].t >= 1.4) fl.RemoveAt(i);
         }
-        public double NetPerSec() { return hist.Sum(h => h[1]) / 8; }
+
+        public double NetPerSec()
+        {
+            double total = 0;
+            for (int i = 0; i < hist.Count; i++) total += hist[i][1];
+            return total / 8;
+        }
         public string BpText(Edge e) { return "🚧 %" + (int)Math.Floor(Math.Max(0, Math.Min(1, (Gm() - e.bs) / (e.be - e.bs))) * 100) + " · kalan " + FmtDur(e.be - Gm()); }
         public string EpText(Edge e) { return "%" + (int)Math.Floor(Math.Max(0, Math.Min(1, (Gm() - e.eb) / (e.ee - e.eb))) * 100) + " · kalan " + FmtDur(e.ee - Gm()); }
     }
