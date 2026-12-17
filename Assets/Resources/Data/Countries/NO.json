@@ -3,36 +3,276 @@
   "countryName": "Norveç",
   "cities": [
     {
-      "name": "Oslo",
-      "longitude": 10.7522,
-      "latitude": 59.9139,
-      "population": 720000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Bergen",
-      "longitude": 5.3221,
-      "latitude": 60.3913,
-      "population": 290000,
+      "name": "Arendal",
+      "longitude": 8.766001,
+      "latitude": 58.464756,
+      "population": 30916,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Trondheim",
-      "longitude": 10.3951,
-      "latitude": 63.4305,
-      "population": 215000,
+      "name": "Vossavangen",
+      "longitude": 6.441003,
+      "latitude": 60.630003,
+      "population": 5571,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Leikanger",
+      "longitude": 6.85,
+      "latitude": 61.183296,
+      "population": 1965,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bærum",
+      "longitude": 11.347236,
+      "latitude": 59.913486,
+      "population": 113659,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hamar",
+      "longitude": 11.069002,
+      "latitude": 60.820002,
+      "population": 29479,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tønsberg",
+      "longitude": 10.421001,
+      "latitude": 59.264001,
+      "population": 38914,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Finnsnes",
+      "longitude": 18.008606,
+      "latitude": 69.240617,
+      "population": 3907,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gjøvik",
+      "longitude": 10.700008,
+      "latitude": 60.800021,
+      "population": 22719,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rørvik",
+      "longitude": 11.2053,
+      "latitude": 64.868016,
+      "population": 2615,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Harstad",
+      "longitude": 16.51557,
+      "latitude": 68.787906,
+      "population": 19433,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ålesund",
+      "longitude": 6.26328,
+      "latitude": 62.459799,
+      "population": 47772,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Stavanger",
-      "longitude": 5.7331,
-      "latitude": 58.969,
-      "population": 145000,
+      "longitude": 5.69003,
+      "latitude": 58.845412,
+      "population": 46911,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Drammen",
+      "longitude": 10.199232,
+      "latitude": 59.738481,
+      "population": 90722,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Moss",
+      "longitude": 10.669157,
+      "latitude": 59.436978,
+      "population": 36901,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Steinkjer",
+      "longitude": 11.500011,
+      "latitude": 64.01706,
+      "population": 11274,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Svolvær",
+      "longitude": 14.566697,
+      "latitude": 68.233289,
+      "population": 4197,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mo i Rana",
+      "longitude": 14.16667,
+      "latitude": 66.31661,
+      "population": 20409,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Narvik",
+      "longitude": 17.289993,
+      "latitude": 68.38315,
+      "population": 20000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bodø",
+      "longitude": 14.429285,
+      "latitude": 67.276435,
+      "population": 34073,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Haugesund",
+      "longitude": 5.277497,
+      "latitude": 59.411915,
+      "population": 40321,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Stavanger",
+      "longitude": 5.680004,
+      "latitude": 58.970004,
+      "population": 173132,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Skien",
+      "longitude": 9.600024,
+      "latitude": 59.19999,
+      "population": 73330,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Namsos",
+      "longitude": 11.500011,
+      "latitude": 64.483311,
+      "population": 9035,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Alta",
+      "longitude": 23.241671,
+      "latitude": 69.966645,
+      "population": 12077,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vadsø",
+      "longitude": 29.765749,
+      "latitude": 70.096597,
+      "population": 5139,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Molde",
+      "longitude": 7.183324,
+      "latitude": 62.7483,
+      "population": 18594,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lillehammer",
+      "longitude": 10.50002,
+      "latitude": 61.133283,
+      "population": 19542,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirkenes",
+      "longitude": 30.051643,
+      "latitude": 69.725006,
+      "population": 3282,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kristiansand",
+      "longitude": 7.974984,
+      "latitude": 58.14562,
+      "population": 63814,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Hammerfest",
+      "longitude": 23.688001,
+      "latitude": 70.66128,
+      "population": 10000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tromsø",
+      "longitude": 18.992025,
+      "latitude": 69.635076,
+      "population": 52436,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Trondheim",
+      "longitude": 10.416666,
+      "latitude": 63.416657,
+      "population": 147139,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bergen",
+      "longitude": 5.324522,
+      "latitude": 60.391002,
+      "population": 213585,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oslo",
+      "longitude": 10.748033,
+      "latitude": 59.918636,
+      "population": 835000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
