@@ -3,10 +3,50 @@
   "countryName": "Bosna-Hersek",
   "cities": [
     {
+      "name": "Zenica",
+      "longitude": 17.919981,
+      "latitude": 44.219974,
+      "population": 164423,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mostar",
+      "longitude": 17.820039,
+      "latitude": 43.350492,
+      "population": 163067,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tuzla",
+      "longitude": 18.680038,
+      "latitude": 44.550471,
+      "population": 144334,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Prijedor",
+      "longitude": 16.700004,
+      "latitude": 44.980393,
+      "population": 104858,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Banja Luka",
+      "longitude": 17.179974,
+      "latitude": 44.780405,
+      "population": 221738,
+      "hub": false,
+      "startingCity": false
+    },
+    {
       "name": "Saraybosna",
-      "longitude": 18.4131,
-      "latitude": 43.8563,
-      "population": 300000,
+      "longitude": 18.383002,
+      "latitude": 43.850022,
+      "population": 696731,
       "hub": true,
       "startingCity": true
     }
