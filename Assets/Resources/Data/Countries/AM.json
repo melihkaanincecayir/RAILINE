@@ -1,0 +1,30 @@
+{
+  "countryId": "AM",
+  "countryName": "Ermenistan",
+  "cities": [
+    {
+      "name": "Erivan",
+      "longitude": 44.5152,
+      "latitude": 40.1792,
+      "population": 1100000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Gümrü",
+      "longitude": 43.8453,
+      "latitude": 40.7894,
+      "population": 115000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vanadzor",
+      "longitude": 44.4939,
+      "latitude": 40.8128,
+      "population": 80000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
