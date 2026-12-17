@@ -68,6 +68,23 @@ namespace Railine
         const float PanelW = 410f, HudH = 62f;
         string SavePathFor(string countryId) { return Path.Combine(Application.persistentDataPath, "railine_save_" + (string.IsNullOrEmpty(countryId) ? "TR" : countryId.ToUpperInvariant()) + ".json"); }
         string SavePath { get { return SavePathFor(g != null ? g.CountryId : "TR"); } }
+        string SharedCompanyBalancePath { get { return Path.Combine(Application.persistentDataPath, "railine_company_balance.dat"); } }
+        double LoadSharedCompanyBalance(double fallback)
+        {
+            try
+            {
+                if (!File.Exists(SharedCompanyBalancePath)) return fallback;
+                double value;
+                return double.TryParse(File.ReadAllText(SharedCompanyBalancePath), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out value) ? Math.Max(0, value) : fallback;
+            }
+            catch { return fallback; }
+        }
+        void SaveSharedCompanyBalance(double value)
+        {
+            try { File.WriteAllText(SharedCompanyBalancePath, value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
+            catch (Exception ex) { Debug.LogWarning("RAILINE ortak şirket bakiyesi kaydedilemedi: " + ex.Message); }
+        }
 
         void Awake()
         {
@@ -411,7 +428,13 @@ namespace Railine
         void StartNew(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
-            try { string targetSave = SavePathFor(countryId); if (File.Exists(targetSave)) File.Delete(targetSave); } catch (Exception) { }
+            try
+            {
+                string targetSave = SavePathFor(countryId);
+                if (File.Exists(targetSave)) File.Delete(targetSave);
+                if (File.Exists(SharedCompanyBalancePath)) File.Delete(SharedCompanyBalancePath);
+            }
+            catch (Exception) { }
             PlayerPrefs.SetString("railine-selected-country-v1", countryId);
             // Yeni kariyerin başlangıç ülkesi ücretsiz olarak açık olsun.
             // Başlangıç menüsünde ülke kilidi bulunmadığı için seçilen ülke sahipliğe eklenir.
@@ -421,7 +444,7 @@ namespace Railine
             var unlockedCountries = new HashSet<string> { countryId };
             PlayerPrefs.SetString("railine-unlocked-countries-v3", string.Join(",", unlockedCountries.ToArray()));
             PlayerPrefs.Save();
-            saved = null; g = CreateCountryGame(null, countryId); outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
+            saved = null; g = CreateCountryGame(null, countryId); SaveSharedCompanyBalance(g.money); outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
             EnsureMusic();
             if (music != null) music.Muted = false;
             ResetGameAudioCounters();
@@ -429,7 +452,14 @@ namespace Railine
 
         void SaveNow()
         {
-            try { File.WriteAllText(SavePath, JsonUtility.ToJson(g.ToSave())); saved = g.ToSave(); } catch (Exception) { }
+            try
+            {
+                // Ülke kayıtları altyapıyı ayrı tutar; şirket kasası tüm ülkelerde ortaktır.
+                SaveSharedCompanyBalance(g.money);
+                File.WriteAllText(SavePath, JsonUtility.ToJson(g.ToSave()));
+                saved = g.ToSave();
+            }
+            catch (Exception ex) { Debug.LogWarning("RAILINE kaydı yazılamadı: " + ex.Message); }
         }
 
         void OnApplicationPause(bool p) { if (p && g != null && !inMenu) SaveNow(); }
