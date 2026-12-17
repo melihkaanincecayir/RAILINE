@@ -1,0 +1,38 @@
+{
+  "countryId": "DK",
+  "countryName": "Danimarka",
+  "cities": [
+    {
+      "name": "Kopenhag",
+      "longitude": 12.5683,
+      "latitude": 55.6761,
+      "population": 660000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Aarhus",
+      "longitude": 10.2039,
+      "latitude": 56.1629,
+      "population": 290000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Odense",
+      "longitude": 10.3883,
+      "latitude": 55.4038,
+      "population": 180000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Aalborg",
+      "longitude": 9.9217,
+      "latitude": 57.0488,
+      "population": 120000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
