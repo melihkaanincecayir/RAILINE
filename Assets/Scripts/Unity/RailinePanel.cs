@@ -759,7 +759,8 @@ namespace Railine
 
         void DrawMenu()
         {
-            var T = MenuT.ContainsKey(menuLang) ? MenuT[menuLang] : MenuT["en"];\n            if (choosingCountry) { DrawCountrySelection(); return; }
+            var T = MenuT.ContainsKey(menuLang) ? MenuT[menuLang] : MenuT["en"];
+            if (choosingCountry) { DrawCountrySelection(); return; }
             if (Event.current.type == EventType.Repaint)
             {
                 GUI.color = C("#071021");
