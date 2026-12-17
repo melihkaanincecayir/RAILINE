@@ -234,18 +234,21 @@ namespace Railine
                     {
                         // Bütün katalog ülkeleri yüklenir fakat harita başlangıçta seçili ülkeye yakınlaştırılmış kalır.
                         // Böylece kullanıcı sürükleyerek ülkeler arasında kesintisiz gezebilir.
-                        foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId && x.playable && !string.IsNullOrEmpty(x.cityDataPath)))
+                        foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId))
                         {
                             string neighborId = def.id;
                             var border = borderCatalog.countries.FirstOrDefault(x => x.countryId == neighborId);
-                            if (def == null || border == null || border.polygons == null) continue;
-                            foreach (var poly in border.polygons)
+                            if (border != null && border.polygons != null)
                             {
-                                if (poly == null || poly.points == null || poly.points.Length < 8) continue;
-                                var pts = new P2[poly.points.Length / 2];
-                                for (int pi = 0; pi < pts.Length; pi++) pts[pi] = mapProject(poly.points[pi * 2], poly.points[pi * 2 + 1]);
-                                WorldMap.Add(new WorldMapRing { countryId = neighborId, countryName = def.name, points = pts });
+                                foreach (var poly in border.polygons)
+                                {
+                                    if (poly == null || poly.points == null || poly.points.Length < 8) continue;
+                                    var pts = new P2[poly.points.Length / 2];
+                                    for (int pi = 0; pi < pts.Length; pi++) pts[pi] = mapProject(poly.points[pi * 2], poly.points[pi * 2 + 1]);
+                                    WorldMap.Add(new WorldMapRing { countryId = neighborId, countryName = def.name, points = pts });
+                                }
                             }
+                            if (!def.playable || string.IsNullOrEmpty(def.cityDataPath)) continue;
                             string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
                             UnityEngine.TextAsset cityAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
                             if (cityAsset == null) continue;
