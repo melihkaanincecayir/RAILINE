@@ -27,6 +27,13 @@ namespace Railine
     }
 
     [Serializable]
+    public class CountryBordersFile { public int schemaVersion; public string source; public CountryBorderDefinition[] countries; }
+    [Serializable]
+    public class CountryBorderDefinition { public string countryId; public CountryBorderPolygon[] polygons; }
+    [Serializable]
+    public class CountryBorderPolygon { public double[][] points; }
+
+    [Serializable]
     public class CountryCityFile
     {
         public string countryId;
@@ -54,7 +61,7 @@ namespace Railine
         readonly double minLon, maxLon, minLat, maxLat, meanLat;
         readonly double width, height, padding, xScale, yScale, scale, offsetX, offsetY;
 
-        public CountryMapProjection(IList<CountryCityDefinition> cities, double targetWidth, double targetHeight, double mapPadding)
+        public CountryMapProjection(IList<CountryCityDefinition> cities, CountryBorderDefinition borders, double targetWidth, double targetHeight, double mapPadding)
         {
             if (cities == null || cities.Count == 0) throw new ArgumentException("Harita için en az bir şehir gerekli.", nameof(cities));
             if (targetWidth <= 0 || targetHeight <= 0) throw new ArgumentOutOfRangeException("Harita boyutları pozitif olmalı.");
@@ -72,7 +79,16 @@ namespace Railine
                 latSum += city.latitude;
             }
 
-            meanLat = latSum / cities.Count;
+            if (borders != null && borders.polygons != null)
+                foreach (var polygon in borders.polygons)
+                    if (polygon != null && polygon.points != null)
+                        foreach (var point in polygon.points)
+                            if (point != null && point.Length >= 2)
+                            {
+                                minLon = Math.Min(minLon, point[0]); maxLon = Math.Max(maxLon, point[0]);
+                                minLat = Math.Min(minLat, point[1]); maxLat = Math.Max(maxLat, point[1]);
+                            }
+            meanLat = (minLat + maxLat) * .5;
             width = targetWidth;
             height = targetHeight;
             padding = Math.Max(0, mapPadding);
