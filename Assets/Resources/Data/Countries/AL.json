@@ -1,0 +1,14 @@
+{
+  "countryId": "AL",
+  "countryName": "Arnavutluk",
+  "cities": [
+    {
+      "name": "Tiran",
+      "longitude": 19.8187,
+      "latitude": 41.3275,
+      "population": 300000,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
