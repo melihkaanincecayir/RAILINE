@@ -5,6 +5,13 @@ using System.Linq;
 
 namespace Railine
 {
+    public sealed class WorldMapRing
+    {
+        public string countryId;
+        public string countryName;
+        public P2[] points;
+    }
+
     public partial class Game
     {
         // ---- Sabitler ----
