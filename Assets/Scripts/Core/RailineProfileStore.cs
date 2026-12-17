@@ -200,7 +200,8 @@ namespace Railine
             if (profile.selectedCountry.Length == 0) profile.selectedCountry = "TR";
             profile.unlockedCountries = profile.unlockedCountries.Select(NormalizeId)
                 .Where(x => x.Length > 0).Distinct().ToArray();
-            if (profile.language != "tr" && profile.language != "en") profile.language = "en";
+            if (string.IsNullOrEmpty(profile.language)) profile.language = "en";
+            profile.language = profile.language.Trim().ToLowerInvariant();
             if (profile.currency != "TL" && profile.currency != "EUR" && profile.currency != "USD") profile.currency = "TL";
             profile.companyBalance = Math.Max(0, profile.companyBalance);
         }
