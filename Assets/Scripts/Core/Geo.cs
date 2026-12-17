@@ -276,7 +276,7 @@ namespace Railine
             {
                 var A = new P2(g.D[a].X, g.D[a].Y);
                 var B = new P2(g.D[b].X, g.D[b].Y);
-                return new LandPathResult { Pts = new List<P2>(), Len = PLen(A, null, B) };
+                return new LandPathResult { Pts = new List<P2>(), Len = PLen(A, new List<P2>(), B) };
             }
             int lo = Math.Min(a, b), hi = Math.Max(a, b);
             string key = lo + "_" + hi;
