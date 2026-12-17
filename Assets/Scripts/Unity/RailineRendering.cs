@@ -1045,7 +1045,7 @@ namespace Railine
             foreach (int i in order)
             {
                 var d = D[i];
-                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId && !IsCountryUnlocked(d.countryId)) continue;
+                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId) continue;
                 float r = (d.h ? 8 : 4.5f) * z, x = sx(d.X), y = sy(d.Y), hg = (d.h ? 17 : 13) * z;
                 lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((d.h ? 16 : 12) * z), 8, 104); lblS.fontStyle = FontStyle.Bold;
                 float tw = lblS.CalcSize(new GUIContent(d.n)).x;
