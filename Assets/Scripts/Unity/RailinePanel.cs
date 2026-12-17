@@ -815,7 +815,7 @@ namespace Railine
             buttonY += buttonH + buttonGap;
 
             string nt = newConfirm
-                ? (menuLang == "tr" ? "KAYIT SİLİNECEK · TEKRAR BAS" : "SAVE WILL BE REPLACED · PRESS AGAIN")
+                ? L("menu.save_replaced")
                 : L("menu.new_game");
             if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), nt, !canCont))
                 Do(() =>
