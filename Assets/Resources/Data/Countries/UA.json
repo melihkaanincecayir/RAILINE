@@ -1,0 +1,38 @@
+{
+  "countryId": "UA",
+  "countryName": "Ukrayna",
+  "cities": [
+    {
+      "name": "Kyiv",
+      "longitude": 30.5234,
+      "latitude": 50.4501,
+      "population": 2950000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Harkiv",
+      "longitude": 36.2304,
+      "latitude": 49.9935,
+      "population": 1400000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Odesa",
+      "longitude": 30.7233,
+      "latitude": 46.4825,
+      "population": 1010000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lviv",
+      "longitude": 24.0297,
+      "latitude": 49.8397,
+      "population": 720000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
