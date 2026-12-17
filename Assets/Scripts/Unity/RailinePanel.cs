@@ -854,12 +854,12 @@ namespace Railine
                 sy += 24f;
                 float hw = (sww - 8f) / 2f;
                 if (MBtn(new Rect(sx, sy, hw, 42f), "English", menuLang == "en"))
-                    Do(() => { menuLang = "en"; PlayerPrefs.SetString("railine-menu-language-v1", "en"); });
+                    Do(() => { menuLang = "en"; PlayerPrefs.SetString("railine-menu-language-v1", "en"); SaveProfileSettings(); });
                 if (MBtn(new Rect(sx + hw + 8f, sy, hw, 42f), "Türkçe", menuLang == "tr"))
-                    Do(() => { menuLang = "tr"; PlayerPrefs.SetString("railine-menu-language-v1", "tr"); });
+                    Do(() => { menuLang = "tr"; PlayerPrefs.SetString("railine-menu-language-v1", "tr"); SaveProfileSettings(); });
                 sy += 56f;
                 bool dk = GUI.Toggle(new Rect(sx, sy, sww, 26f), dark, T[9], sToggle);
-                if (dk != dark) { dark = dk; PlayerPrefs.SetInt("railine-dark", dk ? 1 : 0); }
+                if (dk != dark) { dark = dk; PlayerPrefs.SetInt("railine-dark", dk ? 1 : 0); SaveProfileSettings(); }
                 sy += 42f;
                 if (MBtn(new Rect(sx, sy, sww, 46f), T[7], true))
                     Do(() => inSettings = false);
