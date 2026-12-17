@@ -87,6 +87,7 @@ namespace Railine
         public HashSet<int> PORT, TOUR, EAST;
         public CargoDef[] CG; public int[][] CGfi, CGti;
         public Geo geo;
+        public TouristDef[] TouristRoutes = Data.Tourist;
         public string CountryId = "TR";
         public string CountryName = "Türkiye";
         public Random rng = new Random();
@@ -172,6 +173,7 @@ namespace Railine
                     new CargoDef { n = "Sanayi Yükü", col = "#2563eb", rate = .008, from = defs.Select(x => x.name).ToArray(), to = defs.OrderByDescending(x => x.population).Take(Math.Max(1, defs.Length / 2)).Select(x => x.name).ToArray() }
                 };
                 PORT = new HashSet<int>(); TOUR = new HashSet<int>(); EAST = new HashSet<int>();
+                TouristRoutes = defs.Length >= 2 ? new[] { new TouristDef { n = country.name + " Keşif Ekspresi", desc = country.name + " şehirleri arasında turistik sefer.", stops = defs.Take(Math.Min(5, defs.Length)).Select(x => x.name).ToArray() } } : new TouristDef[0];
             }
             else
             {
@@ -186,6 +188,7 @@ namespace Railine
                 S0 = Data.StartCities.Select(Ix).ToArray();
                 AK = D[Ix(Data.StartRef)];
                 CG = Data.Cargo;
+                TouristRoutes = Data.Tourist;
                 PORT = new HashSet<int>(Data.Ports.Select(Ix)); TOUR = new HashSet<int>(Data.SeasonTour.Select(Ix)); EAST = new HashSet<int>(Data.SeasonEast.Select(Ix));
             }
             int N = D.Count;
