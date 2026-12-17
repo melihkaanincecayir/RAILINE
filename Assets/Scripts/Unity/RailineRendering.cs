@@ -974,6 +974,17 @@ namespace Railine
             var D = g.D;
             foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
             EnsureLblStyle();
+            // Haritada görünen komşu ülkenin adı, o ülkenin en büyük kara parçasına yerleştirilir.
+            if (g.WorldMap != null && g.WorldMap.Count > 0)
+            {
+                foreach (var group in g.WorldMap.GroupBy(x => x.countryId))
+                {
+                    var largest = group.OrderByDescending(x => x.points != null ? x.points.Length : 0).FirstOrDefault();
+                    if (largest == null || largest.points == null || largest.points.Length < 3) continue;
+                    float cx = sx(largest.points.Average(p => p.X)), cy = sy(largest.points.Average(p => p.Y));
+                    if (mapR.Contains(new Vector2(cx, cy))) DrawLabel(largest.countryName, cx, cy, 3, .9f);
+                }
+            }
             // Komşu ülkelerin şehirleri yalnızca haritaya yaklaşınca görünür; başlangıç görünümünü kalabalıklaştırmaz.
             if (MapScale > 1.25f && g.WorldMapCities != null)
             {
