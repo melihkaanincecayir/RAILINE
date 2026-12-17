@@ -90,6 +90,7 @@ namespace Railine
         public TouristDef[] TouristRoutes = Data.Tourist;
         public string CountryId = "TR";
         public string CountryName = "Türkiye";
+        public P2[][] CountryOutline = new P2[0][];
         public Random rng = new Random();
         int rid, lastDay = -1, ckc; double costAcc;
 
@@ -141,9 +142,11 @@ namespace Railine
         public TInfo TY(Train t) { return t.kind == 'f' ? FR[t.ty] : t.kind == 't' ? t.spec : TT[t.ty]; }
 
         // ---- Başlatma ----
-        public Game(SaveData sv) : this(sv, null, null) { }
+        public Game(SaveData sv) : this(sv, null, null, null) { }
 
-        public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities)
+        public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities) : this(sv, country, countryCities, null) { }
+
+        public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities, CountryBorderDefinition countryBorders)
         {
             bool useCountry = country != null && countryCities != null && countryCities.cities != null && countryCities.cities.Length > 0 && country.id != "TR";
             CountryId = useCountry ? country.id : "TR";
@@ -151,7 +154,10 @@ namespace Railine
             if (useCountry)
             {
                 var defs = countryCities.cities;
-                var projection = new CountryMapProjection(defs, Data.MapW, Data.MapH, 82);
+                var projection = new CountryMapProjection(defs, countryBorders, Data.MapW, Data.MapH, 82);
+                CountryOutline = countryBorders != null && countryBorders.polygons != null
+                    ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 4).Select(p => p.points.Select(v => new P2(projection.Project(v[0], v[1]).x, projection.Project(v[0], v[1]).y)).ToArray()).ToArray()
+                    : new P2[0][];
                 foreach (var city in defs)
                 {
                     var point = projection.Project(city.longitude, city.latitude);
