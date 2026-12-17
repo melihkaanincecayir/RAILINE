@@ -1,0 +1,204 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+namespace Railine
+{
+    // Tek dosyalı profil: şirket bilgileri ortak, ülke ilerlemeleri birbirinden bağımsızdır.
+    [Serializable]
+    public class RailineProfile
+    {
+        public int schemaVersion = 1;
+        public string selectedCountry = "TR";
+        public string language = "en";
+        public int darkMode = 1;
+        public string[] unlockedCountries = new string[0];
+        public double companyBalance;
+        public List<RailineCountrySave> countries = new List<RailineCountrySave>();
+    }
+
+    [Serializable]
+    public class RailineCountrySave
+    {
+        public string countryId;
+        public SaveData data;
+    }
+
+    public static class RailineProfileStore
+    {
+        const string ProfileFile = "railine_profile_v1.json";
+        const string TempFile = "railine_profile_v1.json.tmp";
+        const string BackupFile = "railine_profile_v1.json.bak";
+        const string BalanceFile = "railine_company_balance.dat";
+        const string SelectedKey = "railine-selected-country-v1";
+        const string UnlockedKey = "railine-unlocked-countries-v3";
+        const string LanguageKey = "railine-menu-language-v1";
+        const string ThemeKey = "railine-dark";
+
+        static string PathFor(string file) { return Path.Combine(Application.persistentDataPath, file); }
+
+        public static RailineProfile LoadOrMigrate()
+        {
+            string path = PathFor(ProfileFile);
+            if (File.Exists(path))
+            {
+                try
+                {
+                    RailineProfile existing = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(path));
+                    if (existing != null && existing.schemaVersion == 1)
+                    {
+                        Normalize(existing);
+                        return existing;
+                    }
+                }
+                catch (Exception ex) { Debug.LogWarning("RAILINE profil dosyası okunamadı: " + ex.Message); }
+            }
+
+            RailineProfile profile = new RailineProfile();
+            profile.selectedCountry = PlayerPrefs.GetString(SelectedKey, "TR");
+            profile.language = PlayerPrefs.GetString(LanguageKey, "en");
+            profile.darkMode = PlayerPrefs.GetInt(ThemeKey, 1);
+            profile.unlockedCountries = PlayerPrefs.GetString(UnlockedKey, "")
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(NormalizeId).Where(x => x.Length > 0).Distinct().ToArray();
+
+            string root = Application.persistentDataPath;
+            foreach (string file in Directory.GetFiles(root, "railine_save_*.json"))
+            {
+                try
+                {
+                    SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(file));
+                    if (data == null) continue;
+                    string id = NormalizeId(data.countryId);
+                    if (id.Length == 0)
+                    {
+                        string name = System.IO.Path.GetFileNameWithoutExtension(file);
+                        id = NormalizeId(name.Substring("railine_save_".Length));
+                    }
+                    if (id.Length > 0) PutCountry(profile, id, data);
+                }
+                catch (Exception ex) { Debug.LogWarning("RAILINE eski ülke kaydı atlandı (" + file + "): " + ex.Message); }
+            }
+
+            string legacyPath = PathFor("railine_save.json");
+            if (File.Exists(legacyPath))
+            {
+                try
+                {
+                    SaveData legacy = JsonUtility.FromJson<SaveData>(File.ReadAllText(legacyPath));
+                    if (legacy != null)
+                    {
+                        string id = NormalizeId(legacy.countryId);
+                        PutCountry(profile, id.Length == 0 ? "TR" : id, legacy);
+                    }
+                }
+                catch (Exception ex) { Debug.LogWarning("RAILINE eski kayıt aktarılamadı: " + ex.Message); }
+            }
+
+            double fallback = 0;
+            RailineCountrySave selected = FindCountry(profile, profile.selectedCountry);
+            if (selected == null && profile.countries.Count > 0) selected = profile.countries[0];
+            if (selected != null && selected.data != null) fallback = selected.data.m;
+            string balancePath = PathFor(BalanceFile);
+            if (File.Exists(balancePath))
+            {
+                double parsed;
+                if (double.TryParse(File.ReadAllText(balancePath), NumberStyles.Float, CultureInfo.InvariantCulture, out parsed))
+                    fallback = Math.Max(0, parsed);
+            }
+            profile.companyBalance = fallback;
+            if (profile.unlockedCountries.Length == 0)
+                profile.unlockedCountries = new[] { NormalizeId(profile.selectedCountry) };
+            if (string.IsNullOrEmpty(profile.selectedCountry)) profile.selectedCountry = "TR";
+            Normalize(profile);
+
+            // Eski dosyalar silinmez. Önce doğrulanmış yeni profil yazılır; başarısızlıkta eski kayıtlar kalır.
+            Save(profile);
+            return profile;
+        }
+
+        public static SaveData GetCountry(RailineProfile profile, string countryId)
+        {
+            RailineCountrySave entry = FindCountry(profile, countryId);
+            return entry != null ? entry.data : null;
+        }
+
+        public static void SetCountry(RailineProfile profile, string countryId, SaveData data)
+        {
+            if (profile == null || data == null) return;
+            string id = NormalizeId(countryId);
+            data.countryId = id;
+            PutCountry(profile, id, data);
+        }
+
+        public static void Save(RailineProfile profile)
+        {
+            if (profile == null) throw new ArgumentNullException("profile");
+            Normalize(profile);
+            string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
+            string json = JsonUtility.ToJson(profile);
+            File.WriteAllText(temp, json);
+            RailineProfile check = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(temp));
+            if (check == null || check.schemaVersion != 1 || check.countries == null)
+                throw new IOException("Yeni RAILINE profili doğrulanamadı.");
+
+            if (File.Exists(path))
+            {
+                if (File.Exists(backup)) File.Delete(backup);
+                File.Copy(path, backup, true);
+                File.Delete(path);
+            }
+            try { File.Move(temp, path); }
+            catch
+            {
+                if (!File.Exists(path) && File.Exists(backup)) File.Copy(backup, path, true);
+                throw;
+            }
+            MirrorPreferences(profile);
+        }
+
+        public static void MirrorPreferences(RailineProfile profile)
+        {
+            PlayerPrefs.SetString(SelectedKey, profile.selectedCountry ?? "TR");
+            PlayerPrefs.SetString(UnlockedKey, string.Join(",", profile.unlockedCountries ?? new string[0]));
+            PlayerPrefs.SetString(LanguageKey, profile.language ?? "en");
+            PlayerPrefs.SetInt(ThemeKey, profile.darkMode);
+            PlayerPrefs.Save();
+        }
+
+        static void Normalize(RailineProfile profile)
+        {
+            if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
+            if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
+            profile.selectedCountry = NormalizeId(profile.selectedCountry);
+            if (profile.selectedCountry.Length == 0) profile.selectedCountry = "TR";
+            profile.unlockedCountries = profile.unlockedCountries.Select(NormalizeId)
+                .Where(x => x.Length > 0).Distinct().ToArray();
+            if (profile.language != "tr" && profile.language != "en") profile.language = "en";
+            profile.companyBalance = Math.Max(0, profile.companyBalance);
+        }
+
+        static string NormalizeId(string id) { return (id ?? "").Trim().ToUpperInvariant(); }
+
+        static RailineCountrySave FindCountry(RailineProfile profile, string id)
+        {
+            if (profile == null || profile.countries == null) return null;
+            string normalized = NormalizeId(id);
+            return profile.countries.FirstOrDefault(x => x != null && NormalizeId(x.countryId) == normalized);
+        }
+
+        static void PutCountry(RailineProfile profile, string id, SaveData data)
+        {
+            id = NormalizeId(id);
+            if (id.Length == 0 || data == null) return;
+            RailineCountrySave entry = FindCountry(profile, id);
+            if (entry == null) { entry = new RailineCountrySave(); profile.countries.Add(entry); }
+            entry.countryId = id;
+            entry.data = data;
+            data.countryId = id;
+        }
+    }
+}
