@@ -289,7 +289,7 @@ namespace Railine
                 {
                     List<P2> pts = null;
                     if (s.pts != null && s.pts.Length > 0) { pts = new List<P2>(); for (int q = 0; q + 1 < s.pts.Length; q += 2) pts.Add(new P2(s.pts[q], s.pts[q + 1])); }
-                    AddE(s.a, s.b, s.kl, string.IsNullOrEmpty(s.col) ? null : s.col, s.bs, s.done != 0 ? -1 : s.be, s.el, s.eb, s.ee, pts);
+                    AddE(s.a, s.b, s.kl, string.IsNullOrEmpty(s.col) ? null : s.col, s.bs, s.done != 0 ? -1 : s.be, s.el, s.eb, s.ee, pts, s.seaCrossing);
                 }
             }
         }
@@ -317,6 +317,7 @@ namespace Railine
                     a = e.a,
                     b = e.b,
                     kl = e.kl,
+                    seaCrossing = e.seaCrossing,
                     col = e.col ?? "",
                     bs = e.bs,
                     be = e.be,
