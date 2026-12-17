@@ -982,7 +982,10 @@ namespace Railine
                     float cx = sx(city.point.X), cy = sy(city.point.Y);
                     if (!mapR.Contains(new Vector2(cx, cy))) continue;
                     float cr = Mathf.Clamp(2.2f * MapScale, 2f, 4f);
-                    Circle(new Vector2(cx, cy), cr, dark ? C("#91a7b8") : C("#637789"));
+                    var dotStyle = new GUIStyle(GUI.skin.label);
+                    dotStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * MapScale), 9, 15);
+                    dotStyle.normal.textColor = dark ? C("#91a7b8") : C("#637789");
+                    GUI.Label(new Rect(cx - cr, cy - cr - 2, cr * 2 + 2, cr * 2 + 4), "•", dotStyle);
                     if (MapScale > 1.8f)
                     {
                         lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt(9f * MapScale), 8, 13);
