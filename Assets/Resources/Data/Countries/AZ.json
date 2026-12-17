@@ -1,0 +1,30 @@
+{
+  "countryId": "AZ",
+  "countryName": "Azerbaycan",
+  "cities": [
+    {
+      "name": "Bakü",
+      "longitude": 49.8671,
+      "latitude": 40.4093,
+      "population": 2300000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Gence",
+      "longitude": 46.3606,
+      "latitude": 40.6828,
+      "population": 330000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sumgayıt",
+      "longitude": 49.6317,
+      "latitude": 40.5897,
+      "population": 340000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
