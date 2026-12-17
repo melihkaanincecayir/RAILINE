@@ -1,0 +1,30 @@
+{
+  "countryId": "LT",
+  "countryName": "Litvanya",
+  "cities": [
+    {
+      "name": "Vilnius",
+      "longitude": 25.2797,
+      "latitude": 54.6872,
+      "population": 590000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Kaunas",
+      "longitude": 23.9036,
+      "latitude": 54.8985,
+      "population": 300000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Klaipėda",
+      "longitude": 21.1443,
+      "latitude": 55.7033,
+      "population": 150000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
