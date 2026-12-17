@@ -1,0 +1,46 @@
+{
+  "countryId": "HU",
+  "countryName": "Macaristan",
+  "cities": [
+    {
+      "name": "Budapeşte",
+      "longitude": 19.0402,
+      "latitude": 47.4979,
+      "population": 1700000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Debrecen",
+      "longitude": 21.6273,
+      "latitude": 47.5316,
+      "population": 200000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Szeged",
+      "longitude": 20.1414,
+      "latitude": 46.253,
+      "population": 160000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Miskolc",
+      "longitude": 20.7784,
+      "latitude": 48.1035,
+      "population": 150000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pécs",
+      "longitude": 18.228,
+      "latitude": 46.0727,
+      "population": 140000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
