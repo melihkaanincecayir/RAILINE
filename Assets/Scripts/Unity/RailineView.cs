@@ -685,6 +685,21 @@ namespace Railine
             for (int i = 0; i < D.Count; i++) { float q = Mathf.Sqrt(Mathf.Pow(sx(D[i].X) - pos.x, 2) + Mathf.Pow(sy(D[i].Y) - pos.y, 2)); if (q < bd) { bd = q; bi = i; } }
             if (bi < 0)
             {
+                // Boş alana değil, komşu ülke silüetine tıklandıysa o ülkeyi görünümün merkezine al.
+                if (!dm && g.WorldMap != null)
+                {
+                    foreach (var ring in g.WorldMap)
+                    {
+                        if (ring == null || ring.points == null || ring.points.Length < 3) continue;
+                        var polygon = ScreenPoly(ring.points);
+                        if (!CursorInsidePolygon(pos, polygon)) continue;
+                        float cx = sx(ring.points.Average(p => p.X)), cy = sy(ring.points.Average(p => p.Y));
+                        ox += mapR.center.x - cx;
+                        oy += mapR.center.y - cy;
+                        g.Toast(ring.countryName + " haritası");
+                        return;
+                    }
+                }
                 if (dm) return;
                 epc.Clear(); int be = -1; float bq = 10;
                 for (int j = 0; j < g.E.Count; j++)
