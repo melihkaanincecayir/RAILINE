@@ -266,9 +266,6 @@ namespace Railine
             // Bu sayede iki ülkedeki şehirler açıldığında tek bir uluslararası hatta bağlanabilir.
             try
             {
-                string ownedRaw = UnityEngine.PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR");
-                var ownedIds = new HashSet<string>(ownedRaw.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-                ownedIds.Add(CountryId);
                 var pop = POP.ToList();
                 UnityEngine.TextAsset catalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
                 if (catalogAsset != null)
@@ -276,10 +273,11 @@ namespace Railine
                     var catalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(catalogAsset.text);
                     if (catalog != null && catalog.countries != null)
                     {
-                        foreach (var ownedId in ownedIds)
+                        // Bütün ülke şehirleri her kayıtta aynı sayıda ve sırada tutulur.
+                        // Böylece ülke kilidi açıldığında kayıt indeksleri kaymaz; yalnızca satın alınmış ülkeler kullanılabilir.
+                        foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId && x.playable && !string.IsNullOrEmpty(x.cityDataPath)).OrderBy(x => x.id, StringComparer.Ordinal))
                         {
-                            if (ownedId == CountryId) continue;
-                            var def = catalog.countries.FirstOrDefault(x => x != null && x.id == ownedId && x.playable && !string.IsNullOrEmpty(x.cityDataPath));
+                            string ownedId = def.id;
                             if (def == null) continue;
                             string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
                             var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
@@ -298,7 +296,7 @@ namespace Railine
                 }
                 POP = pop.ToArray();
             }
-            catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE satın alınan ülke şehirleri yüklenemedi: " + ex.Message); }
+            catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE dünya şehir ağı yüklenemedi: " + ex.Message); }
 
             var activeRings = WorldMap.Where(p => p.countryId == CountryId).Select(p => p.points).ToArray();
             if (activeRings.Length > 0) CountryOutline = activeRings;
