@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Railine
 {
-    public class City { public string n; public double X, Y; public bool h; }
+    public class City { public string n; public string countryId; public double X, Y; public bool h; }
 
     public class Edge
     {
