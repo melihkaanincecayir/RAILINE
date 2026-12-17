@@ -370,10 +370,10 @@ namespace Railine
         {
             GUI.Label(new Rect(hdrR.x, hdrR.y, 220, hdrR.height), "RAILINE", sBrand);
             GUILayout.BeginArea(hdrR); GUILayout.BeginHorizontal(); GUILayout.FlexibleSpace();
-            if (Btn(g.paused ? "▶ Devam" : "⏸ Duraklat", sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
-            if (Btn("⏩ " + g.speed + "×", sIb, true, GUILayout.Height(34))) Do(() => CycleGameSpeed());
-            if (Btn(g.muted != 0 ? "♪ Müzik kapalı" : "♪ Müzik açık", sIb, true, GUILayout.Height(34))) Do(() => ToggleMusic());
-            if (Btn("☰", sIb, true, GUILayout.Height(34), GUILayout.Width(40))) Do(() => OpenGameMenu());
+            if (Btn(g.paused ? "DEVAM ET" : "DURAKLAT", sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
+            if (Btn("HIZ  " + g.speed + "x", sIb, true, GUILayout.Height(34))) Do(() => CycleGameSpeed());
+            if (Btn(g.muted != 0 ? "MÜZİK KAPALI" : "MÜZİK AÇIK", sIb, true, GUILayout.Height(34))) Do(() => ToggleMusic());
+            if (Btn("MENÜ", sIb, true, GUILayout.Height(34), GUILayout.Width(58))) Do(() => OpenGameMenu());
             GUILayout.EndHorizontal(); GUILayout.EndArea();
 
             string[] lab = { "Bakiye", "Net kazanç / sn", "Taşınan yolcu", "Tren", "Bağlı il", "Saat · tarih" };
@@ -533,7 +533,7 @@ namespace Railine
                 string rm = sel < 0 ? "Ray çiz modu açık · ilk şehri seç" : g.D[sel].n + " → ikinci şehri seç";
                 GUI.Box(PillRect(rm, sPillAcc, mapR.x + 10, mapR.y + 10), rm, sPillAcc);
             }
-            if (g.paused && !inMenu) { string ps = "⏸ Duraklatıldı"; var pr = PillRect(ps, sPillDark, 0, mapR.y + 12); pr.x = mapR.center.x - pr.width / 2; GUI.Box(pr, ps, sPillDark); }
+            if (g.paused && !inMenu) { string ps = "DURAKLATILDI"; var pr = PillRect(ps, sPillDark, 0, mapR.y + 12); pr.x = mapR.center.x - pr.width / 2; GUI.Box(pr, ps, sPillDark); }
 
             // olaylar: haritanın sağ üstünde kırmızı hap rozetler
             float yy = mapR.y + 10;
