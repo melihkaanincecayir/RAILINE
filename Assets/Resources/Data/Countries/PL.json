@@ -1,0 +1,70 @@
+{
+  "countryId": "PL",
+  "countryName": "Polonya",
+  "cities": [
+    {
+      "name": "Varşova",
+      "longitude": 21.0122,
+      "latitude": 52.2297,
+      "population": 1860000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Krakov",
+      "longitude": 19.9445,
+      "latitude": 50.0647,
+      "population": 800000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Łódź",
+      "longitude": 19.455,
+      "latitude": 51.7592,
+      "population": 650000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Wrocław",
+      "longitude": 17.0385,
+      "latitude": 51.1079,
+      "population": 675000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Poznań",
+      "longitude": 16.9252,
+      "latitude": 52.4064,
+      "population": 540000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Gdańsk",
+      "longitude": 18.6466,
+      "latitude": 54.352,
+      "population": 490000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Szczecin",
+      "longitude": 14.5528,
+      "latitude": 53.4285,
+      "population": 390000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lublin",
+      "longitude": 22.5684,
+      "latitude": 51.2465,
+      "population": 330000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
