@@ -116,6 +116,39 @@ namespace Railine
             foreach (var q in new object[][] { new object[] { 5, "Görev Avcısı", 1000 }, new object[] { 25, "Görev Ustası", 8000 }, new object[] { 100, "Görev Efsanesi", 40000 } })
             { int n = (int)q[0]; A("qd" + n, "Zaman", (string)q[1], n + " günlük görev tamamla", () => V(ST.qdone, n), (int)q[2]); }
 
+            // Ülkeye özel başarımlar: her şirketin kendi şehir ağı ve ülke kimliği üzerinden hesaplanır.
+            var nationalCities = Enumerable.Range(0, D.Count)
+                .Where(i => string.IsNullOrEmpty(D[i].countryId) ? CountryId == "TR" : D[i].countryId == CountryId)
+                .ToList();
+            string capitalName = null;
+            var countryCatalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
+            if (countryCatalogAsset != null)
+            {
+                try
+                {
+                    var countryCatalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(countryCatalogAsset.text);
+                    var countryDefinition = CountryCatalog.Find(countryCatalog, CountryId);
+                    if (countryDefinition != null) capitalName = countryDefinition.capital;
+                }
+                catch { }
+            }
+            int capitalIndex = -1;
+            if (!string.IsNullOrEmpty(capitalName))
+                capitalIndex = nationalCities.FirstOrDefault(i => D[i].n == capitalName, -1);
+            string nationalPrefix = "nat_" + CountryId + "_";
+            A(nationalPrefix + "capital", "Ülkeye Özel", CountryName + " Başkenti",
+                (capitalName ?? "Başkent") + " şehrinde istasyon aç",
+                () => V(capitalIndex >= 0 && lv[capitalIndex] > 0 ? 1 : 0, 1), 3500);
+            A(nationalPrefix + "cities", "Ülkeye Özel", CountryName + " Ağı",
+                CountryName + " içinde 10 şehirde istasyon aç",
+                () => V(nationalCities.Count(i => lv[i] > 0), Math.Min(10, nationalCities.Count)), 6000);
+            A(nationalPrefix + "rails", "Ülkeye Özel", CountryName + " Demir Omurgası",
+                CountryName + " içinde 500 km ray tamamla",
+                () => V(E.Where(x => x.done && nationalCities.Contains(x.a) && nationalCities.Contains(x.b)).Sum(x => (double)x.km), 500), 9000);
+            A(nationalPrefix + "tour", "Ülkeye Özel", CountryName + " Turizm Rotası",
+                CountryName + " şehirleri arasında turistik tren işlet",
+                () => V(trains.Any(t => t.kind == 't' && t.P.Count >= 2 && t.P.All(nationalCities.Contains)) ? 1 : 0, 1), 5000);
+
             QV = new Dictionary<string, Func<double>>
             {
                 {"pax",()=>delivered},{"earn",()=>ST.earn},{"ton",()=>ftons},{"tur",()=>tourists},{"rail",()=>ST.rails},{"km",()=>ST.km},
