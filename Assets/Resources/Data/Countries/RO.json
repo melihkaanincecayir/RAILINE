@@ -1,0 +1,54 @@
+{
+  "countryId": "RO",
+  "countryName": "Romanya",
+  "cities": [
+    {
+      "name": "Bükreş",
+      "longitude": 26.1025,
+      "latitude": 44.4268,
+      "population": 1800000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Cluj-Napoca",
+      "longitude": 23.5899,
+      "latitude": 46.7712,
+      "population": 325000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Timişoara",
+      "longitude": 21.2087,
+      "latitude": 45.7489,
+      "population": 250000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Iaşi",
+      "longitude": 27.6014,
+      "latitude": 47.1585,
+      "population": 270000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Köstence",
+      "longitude": 28.6348,
+      "latitude": 44.1598,
+      "population": 260000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Braşov",
+      "longitude": 25.6012,
+      "latitude": 45.6579,
+      "population": 250000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
