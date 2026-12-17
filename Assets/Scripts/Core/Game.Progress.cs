@@ -10,7 +10,7 @@ namespace Railine
 
     public partial class Game
     {
-        public static readonly string[] CATS = { "Şehirler", "Hub", "Ağ", "Trenler", "Ekonomi", "Yük", "Turistik", "Zaman" };
+        public static readonly string[] CATS = { "Şehirler", "Hub", "Ağ", "Trenler", "Ekonomi", "Yük", "Turistik", "Zaman", "Ülkeye Özel" };
         public List<Ach> AC = new List<Ach>();
         public Dictionary<string, Func<double>> QV;
         public Dictionary<string, QDef> QD;
@@ -134,7 +134,7 @@ namespace Railine
             }
             int capitalIndex = -1;
             if (!string.IsNullOrEmpty(capitalName))
-                capitalIndex = nationalCities.FirstOrDefault(i => D[i].n == capitalName, -1);
+                capitalIndex = nationalCities.Where(i => D[i].n == capitalName).DefaultIfEmpty(-1).First();
             string nationalPrefix = "nat_" + CountryId + "_";
             A(nationalPrefix + "capital", "Ülkeye Özel", CountryName + " Başkenti",
                 (capitalName ?? "Başkent") + " şehrinde istasyon aç",
