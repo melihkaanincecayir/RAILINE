@@ -3,44 +3,100 @@
   "countryName": "Çekya",
   "cities": [
     {
-      "name": "Prag",
-      "longitude": 14.4378,
-      "latitude": 50.0755,
-      "population": 1380000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Brno",
-      "longitude": 16.6068,
-      "latitude": 49.1951,
-      "population": 380000,
+      "name": "Usti Nad Labem",
+      "longitude": 14.081005,
+      "latitude": 50.662998,
+      "population": 94105,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Ostrava",
-      "longitude": 18.2625,
-      "latitude": 49.8209,
-      "population": 285000,
+      "name": "Hradec Králové",
+      "longitude": 15.812001,
+      "latitude": 50.205996,
+      "population": 95195,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Plzeň",
-      "longitude": 13.3776,
-      "latitude": 49.7384,
-      "population": 185000,
+      "name": "České Budějovice",
+      "longitude": 14.460037,
+      "latitude": 48.980019,
+      "population": 98851,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Liberec",
-      "longitude": 15.0562,
-      "latitude": 50.7671,
-      "population": 105000,
+      "longitude": 15.079999,
+      "latitude": 50.79996,
+      "population": 102175,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Olomouc",
+      "longitude": 17.256796,
+      "latitude": 49.586661,
+      "population": 101268,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Plzeň",
+      "longitude": 13.360001,
+      "latitude": 49.740438,
+      "population": 164180,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Jihlava",
+      "longitude": 15.583328,
+      "latitude": 49.400381,
+      "population": 53921,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zlín",
+      "longitude": 17.650023,
+      "latitude": 49.230418,
+      "population": 124610,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brno",
+      "longitude": 16.609983,
+      "latitude": 49.200393,
+      "population": 388277,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pardubice",
+      "longitude": 15.760009,
+      "latitude": 50.04042,
+      "population": 107064,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ostrava",
+      "longitude": 18.249986,
+      "latitude": 49.830355,
+      "population": 478963,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Prag",
+      "longitude": 14.422939,
+      "latitude": 50.086967,
+      "population": 1162000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
