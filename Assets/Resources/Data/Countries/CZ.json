@@ -1,0 +1,46 @@
+{
+  "countryId": "CZ",
+  "countryName": "Çekya",
+  "cities": [
+    {
+      "name": "Prag",
+      "longitude": 14.4378,
+      "latitude": 50.0755,
+      "population": 1380000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Brno",
+      "longitude": 16.6068,
+      "latitude": 49.1951,
+      "population": 380000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ostrava",
+      "longitude": 18.2625,
+      "latitude": 49.8209,
+      "population": 285000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Plzeň",
+      "longitude": 13.3776,
+      "latitude": 49.7384,
+      "population": 185000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Liberec",
+      "longitude": 15.0562,
+      "latitude": 50.7671,
+      "population": 105000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
