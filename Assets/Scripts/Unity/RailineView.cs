@@ -393,7 +393,7 @@ namespace Railine
             g.money -= CountryUnlockPrice;
             g.NeedSave = true;
             SaveNow();
-            var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR")
+            var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v1", "")
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
             ids.Add(countryId);
             PlayerPrefs.SetString("railine-unlocked-countries-v1", string.Join(",", ids.ToArray()));
