@@ -3,28 +3,60 @@
   "countryName": "Estonya",
   "cities": [
     {
-      "name": "Tallinn",
-      "longitude": 24.7536,
-      "latitude": 59.437,
-      "population": 460000,
-      "hub": true,
-      "startingCity": true
+      "name": "Haapsalu",
+      "longitude": 23.541389,
+      "latitude": 58.943056,
+      "population": 11805,
+      "hub": false,
+      "startingCity": false
     },
     {
-      "name": "Tartu",
-      "longitude": 26.729,
-      "latitude": 58.378,
-      "population": 98000,
+      "name": "Viljandi",
+      "longitude": 25.59,
+      "latitude": 58.363889,
+      "population": 20309,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kohtla-Järve",
+      "longitude": 27.283337,
+      "latitude": 59.399978,
+      "population": 46060,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Narva",
-      "longitude": 28.1903,
-      "latitude": 59.3797,
-      "population": 54000,
+      "longitude": 28.160286,
+      "latitude": 59.377628,
+      "population": 66980,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Tartu",
+      "longitude": 26.709884,
+      "latitude": 58.383941,
+      "population": 101092,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Pärnu",
+      "longitude": 24.513583,
+      "latitude": 58.374743,
+      "population": 44192,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Tallinn",
+      "longitude": 24.728041,
+      "latitude": 59.433877,
+      "population": 394024,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
