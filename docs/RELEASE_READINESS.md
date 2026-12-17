@@ -10,35 +10,23 @@ This document separates behavior verified by source inspection from work that st
 
 ## 2. Save-data consolidation
 
-### Current behavior observed in source
+### Current behavior after the profile refactor
 
-- Country network state is written as one JSON file per country: `railine_save_<COUNTRY>.json`.
-- The shared company balance is written separately to `railine_company_balance.dat`.
-- Selected country is stored in PlayerPrefs key `railine-selected-country-v1`.
-- Unlocked countries are stored in PlayerPrefs key `railine-unlocked-countries-v3`.
-- Menu language is stored in `railine-menu-language-v1`.
-- Theme is stored in `railine-dark`.
-- A legacy `railine_save.json` path is still checked during startup.
+- The active profile is stored in `railine_profile_v1.json`.
+- The profile contains selected country, unlocked countries, language, theme, shared company balance and a list of country-specific `SaveData` entries.
+- Country-specific networks and progression remain separate inside the profile.
+- Startup migration imports every `railine_save_*.json`, the legacy `railine_save.json`, the shared balance file and existing PlayerPrefs values.
+- Legacy files are intentionally retained; the new profile has a temporary write file and a backup.
+- If the main profile is missing or invalid, startup attempts to restore the backup.
 
-### Risks to address
+### Remaining risks and verification
 
-- A partial deletion or failed write can leave company balance, ownership and country progress out of sync.
-- Country switching writes the active country before loading the target country; this path needs regression tests.
-- New career creation resets the active country file and shared balance and replaces the unlocked-country list. This must be treated as a deliberate destructive operation.
-- Save writes currently use direct file writes rather than an atomic temp-file/replace strategy.
+- Migration has been reviewed in source but has not yet been exercised against real player data in Unity.
+- Country switching, unlock purchases, settings persistence, backup recovery and new-career behavior need regression tests.
+- The save format currently uses schema version 1; future format changes must add explicit migrations.
+- Save writes use a validated temporary file and backup copy. A Unity Editor run is still required to verify platform-specific filesystem behavior.
 
-### Planned target
-
-Introduce a versioned root profile envelope with:
-- `schemaVersion` and save-format metadata.
-- Selected country, unlocked country IDs, language and theme.
-- Shared company balance.
-- A country-ID keyed collection of each country's `SaveData`.
-- Migration from the current per-country JSON files, shared-balance file, legacy save file and PlayerPrefs keys.
-- Atomic write strategy (write temporary file, validate, then replace the previous profile).
-- Backup of the pre-migration files until the new profile has been read back successfully.
-
-**Important:** Do not remove the old files or PlayerPrefs keys until migration has been verified against real existing player data and a rollback path has been tested.
+See [SAVE_SYSTEM.md](SAVE_SYSTEM.md) for the profile layout and migration details.
 
 ## 3. Deterministic randomness and tests
 
