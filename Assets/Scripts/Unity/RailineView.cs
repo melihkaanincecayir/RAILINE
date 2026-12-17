@@ -71,6 +71,7 @@ namespace Railine
             profile = RailineProfileStore.LoadOrMigrate();
             menuLang = profile.language;
             dark = profile.darkMode == 1;
+            Game.CurrencyCode = profile.currency;
             menuLogo = Resources.Load<Texture2D>("RAILINE_Logo_Menu");
             introPlaying = true;
             introStartedAt = -1f;
@@ -388,6 +389,7 @@ namespace Railine
             profile.unlockedCountries = new[] { countryId };
             profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
             profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+            profile.currency = Game.CurrencyCode;
             profile.countries.RemoveAll(x => x == null || string.Equals(x.countryId, countryId, StringComparison.OrdinalIgnoreCase));
             saved = null;
             g = CreateCountryGame(null, countryId);
@@ -411,6 +413,7 @@ namespace Railine
                 profile.companyBalance = g.money;
                 profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
                 profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+                profile.currency = Game.CurrencyCode;
                 profile.unlockedCountries = PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
                     .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                 if (!profile.unlockedCountries.Contains(g.CountryId))
@@ -428,6 +431,7 @@ namespace Railine
                 if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
                 profile.language = PlayerPrefs.GetString("railine-menu-language-v1", menuLang);
                 profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+                profile.currency = Game.CurrencyCode;
                 RailineProfileStore.Save(profile);
             }
             catch (Exception ex) { Debug.LogWarning("RAILINE profil ayarları kaydedilemedi: " + ex.Message); }
