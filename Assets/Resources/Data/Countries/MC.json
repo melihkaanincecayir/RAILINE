@@ -1,0 +1,14 @@
+{
+  "countryId": "MC",
+  "countryName": "Monako",
+  "cities": [
+    {
+      "name": "Monako",
+      "longitude": 7.4246,
+      "latitude": 43.7384,
+      "population": 39000,
+      "hub": true,
+      "startingCity": true
+    }
+  ]
+}
