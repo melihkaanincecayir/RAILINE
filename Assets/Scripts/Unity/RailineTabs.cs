@@ -8,6 +8,90 @@ namespace Railine
 {
     public partial class RailineView
     {
+        int internationalFromCountryIndex = -1;
+        int internationalToCountryIndex = -1;
+        int internationalFromCity = -1;
+        int internationalToCity = -1;
+
+        // ---- Sekme: Uluslararası trenler ----
+        void TabInternational()
+        {
+            var catalog = GetCountryCatalog();
+            if (catalog == null || catalog.countries == null)
+            {
+                GUILayout.Label("Ülke kataloğu yüklenemedi.", sSmall);
+                return;
+            }
+
+            var countryOptions = Enumerable.Range(0, catalog.countries.Length)
+                .Where(i => catalog.countries[i] != null && catalog.countries[i].playable && IsCountryUnlocked(catalog.countries[i].id))
+                .ToList();
+
+            GUILayout.Label("Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur.", sSmall);
+            GUILayout.Label("Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir.", sSmall);
+            if (countryOptions.Count < 2)
+            {
+                GUILayout.Label("Uluslararası hat kurmak için en az iki ülke açmalısın.", sItem);
+                return;
+            }
+
+            if (!countryOptions.Contains(internationalFromCountryIndex))
+                internationalFromCountryIndex = countryOptions.FirstOrDefault(i => catalog.countries[i].id == g.CountryId);
+            if (!countryOptions.Contains(internationalFromCountryIndex))
+                internationalFromCountryIndex = countryOptions[0];
+            if (!countryOptions.Contains(internationalToCountryIndex) || internationalToCountryIndex == internationalFromCountryIndex)
+                internationalToCountryIndex = countryOptions.First(i => i != internationalFromCountryIndex);
+
+            ListSel("Kalkış ülkesi", internationalFromCountryIndex, countryOptions,
+                i => catalog.countries[i].name, v => { internationalFromCountryIndex = v; internationalFromCity = -1; });
+            ListSel("Varış ülkesi", internationalToCountryIndex, countryOptions.Where(i => i != internationalFromCountryIndex).ToList(),
+                i => catalog.countries[i].name, v => { internationalToCountryIndex = v; internationalToCity = -1; });
+
+            string fromId = catalog.countries[internationalFromCountryIndex].id;
+            string toId = catalog.countries[internationalToCountryIndex].id;
+            var fromCities = Enumerable.Range(0, g.D.Count).Where(i => g.D[i].countryId == fromId && g.lv[i] > 0).ToList();
+            var toCities = Enumerable.Range(0, g.D.Count).Where(i => g.D[i].countryId == toId && g.lv[i] > 0).ToList();
+
+            GUILayout.Space(6);
+            GUILayout.Label("İstasyon seçimi", sBold);
+            if (fromCities.Count == 0 || toCities.Count == 0)
+            {
+                GUILayout.Label(fromCities.Count == 0
+                    ? catalog.countries[internationalFromCountryIndex].name + " içinde henüz açılmış istasyon yok."
+                    : catalog.countries[internationalToCountryIndex].name + " içinde henüz açılmış istasyon yok.", sSmall);
+                GUILayout.Label("Önce o ülkede en az bir şehirde istasyon kurmalısın.", sSmall);
+                return;
+            }
+
+            if (!fromCities.Contains(internationalFromCity)) internationalFromCity = fromCities[0];
+            if (!toCities.Contains(internationalToCity)) internationalToCity = toCities[0];
+            CitySel("Kalkış istasyonu", internationalFromCity, fromCities, v => internationalFromCity = v);
+            CitySel("Varış istasyonu", internationalToCity, toCities, v => internationalToCity = v);
+            IntSel("Hat türü", g.bt, 0, 2, i => Game.BTN[i], v => g.bt = v);
+
+            bool same = internationalFromCity == internationalToCity;
+            bool already = false;
+            List<int> existing;
+            if (!same && g.eidT[internationalFromCity].TryGetValue(internationalToCity, out existing))
+                already = existing.Any(i => g.E[i].kl == g.bt);
+            double price = same ? 0 : Game.Nice(g.Rcost(internationalFromCity, internationalToCity, g.bt) * 1.25);
+            GUILayout.Space(5);
+            GUILayout.Label("Uluslararası bağlantı", sBold);
+            GUILayout.Label(catalog.countries[internationalFromCountryIndex].name + " · " + g.D[internationalFromCity].n
+                + "  →  " + catalog.countries[internationalToCountryIndex].name + " · " + g.D[internationalToCity].n, sSmall);
+            GUILayout.Label("Tahmini maliyet: " + Game.Fmt(price) + " · %25 sınır geçiş bedeli dahil.", sSmall);
+
+            bool canBuild = !same && !already && g.money >= price;
+            string buttonText = same ? "Farklı istasyonlar seç" : already ? "Bu türde bağlantı zaten var"
+                : "Uluslararası hattı inşa et · " + Game.Fmt(price);
+            if (BuyBtn(buttonText, price, !canBuild))
+            {
+                int a = internationalFromCity, b = internationalToCity;
+                Do(() => g.Build(a, b));
+            }
+            GUILayout.Label("İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı.", sSmall);
+        }
+
         // ---- Sekme: Ülkeler ----
         void TabCountries()
         {
