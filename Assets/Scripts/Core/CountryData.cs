@@ -31,7 +31,7 @@ namespace Railine
     [Serializable]
     public class CountryBorderDefinition { public string countryId; public CountryBorderPolygon[] polygons; }
     [Serializable]
-    public class CountryBorderPolygon { public double[][] points; }
+    public class CountryBorderPolygon { public double[] points; }
 
     [Serializable]
     public class CountryCityFile
@@ -82,12 +82,11 @@ namespace Railine
             if (borders != null && borders.polygons != null)
                 foreach (var polygon in borders.polygons)
                     if (polygon != null && polygon.points != null)
-                        foreach (var point in polygon.points)
-                            if (point != null && point.Length >= 2)
-                            {
-                                minLon = Math.Min(minLon, point[0]); maxLon = Math.Max(maxLon, point[0]);
-                                minLat = Math.Min(minLat, point[1]); maxLat = Math.Max(maxLat, point[1]);
-                            }
+                        for (int i = 0; i + 1 < polygon.points.Length; i += 2)
+                        {
+                            minLon = Math.Min(minLon, polygon.points[i]); maxLon = Math.Max(maxLon, polygon.points[i]);
+                            minLat = Math.Min(minLat, polygon.points[i + 1]); maxLat = Math.Max(maxLat, polygon.points[i + 1]);
+                        }
             meanLat = (minLat + maxLat) * .5;
             width = targetWidth;
             height = targetHeight;
