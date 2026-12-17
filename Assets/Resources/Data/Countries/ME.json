@@ -4,9 +4,9 @@
   "cities": [
     {
       "name": "Podgorica",
-      "longitude": 19.2594,
-      "latitude": 42.4304,
-      "population": 300000,
+      "longitude": 19.266307,
+      "latitude": 42.465972,
+      "population": 145850,
       "hub": true,
       "startingCity": true
     }
