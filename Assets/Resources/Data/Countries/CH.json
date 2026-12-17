@@ -1,0 +1,46 @@
+{
+  "countryId": "CH",
+  "countryName": "İsviçre",
+  "cities": [
+    {
+      "name": "Bern",
+      "longitude": 7.4474,
+      "latitude": 46.948,
+      "population": 135000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Zürih",
+      "longitude": 8.5417,
+      "latitude": 47.3769,
+      "population": 430000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cenevre",
+      "longitude": 6.1432,
+      "latitude": 46.2044,
+      "population": 205000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Basel",
+      "longitude": 7.5886,
+      "latitude": 47.5596,
+      "population": 175000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lozan",
+      "longitude": 6.6323,
+      "latitude": 46.5197,
+      "population": 140000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
