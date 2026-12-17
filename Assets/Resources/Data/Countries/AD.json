@@ -1,0 +1,22 @@
+{
+  "countryId": "AD",
+  "countryName": "Andorra",
+  "cities": [
+    {
+      "name": "Andorra la Vella",
+      "longitude": 1.5218,
+      "latitude": 42.5063,
+      "population": 23000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Escaldes-Engordany",
+      "longitude": 1.5341,
+      "latitude": 42.5085,
+      "population": 17000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
