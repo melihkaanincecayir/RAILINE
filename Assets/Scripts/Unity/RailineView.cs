@@ -353,8 +353,8 @@ namespace Railine
 
         bool IsCountryUnlocked(string countryId)
         {
-            if (string.IsNullOrEmpty(countryId) || countryId == "TR" || (g != null && countryId == g.CountryId)) return true;
-            var ids = PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR")
+            if (string.IsNullOrEmpty(countryId) || (g != null && countryId == g.CountryId)) return true;
+            var ids = PlayerPrefs.GetString("railine-unlocked-countries-v1", "")
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
             return ids.Contains(countryId);
         }
@@ -395,7 +395,7 @@ namespace Railine
             SaveNow();
             var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR")
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-            ids.Add("TR"); ids.Add(countryId);
+            ids.Add(countryId);
             PlayerPrefs.SetString("railine-unlocked-countries-v1", string.Join(",", ids.ToArray()));
             PlayerPrefs.Save();
             OpenCountry(countryId);
