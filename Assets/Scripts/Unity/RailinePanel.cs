@@ -375,7 +375,7 @@ namespace Railine
             if (Btn(g.paused ? L("hud.resume") : L("hud.pause"), sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
             if (Btn(L("hud.speed") + "  " + g.speed + "x", sIb, true, GUILayout.Height(34))) Do(() => CycleGameSpeed());
             if (Btn(g.muted != 0 ? L("hud.music_off") : L("hud.music_on"), sIb, true, GUILayout.Height(34))) Do(() => ToggleMusic());
-            if (Btn(L("hud.currency") + ": " + Game.CurrencyCode, sIb, true, GUILayout.Height(34), GUILayout.Width(130))) Do(() => CycleCurrency());
+            if (Btn(L("hud.currency") + ": " + Game.CurrencyCode, sIb, true, GUILayout.Height(34), GUILayout.Width(170))) Do(() => CycleCurrency());
             if (Btn(L("hud.menu"), sIb, true, GUILayout.Height(34), GUILayout.Width(72))) Do(() => OpenGameMenu());
             GUILayout.EndHorizontal(); GUILayout.EndArea();
 
