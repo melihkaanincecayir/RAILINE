@@ -3,36 +3,396 @@
   "countryName": "Ukrayna",
   "cities": [
     {
-      "name": "Kyiv",
-      "longitude": 30.5234,
-      "latitude": 50.4501,
-      "population": 2950000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Harkiv",
-      "longitude": 36.2304,
-      "latitude": 49.9935,
-      "population": 1400000,
+      "name": "Mykolayiv",
+      "longitude": 31.984342,
+      "latitude": 46.967739,
+      "population": 510840,
       "hub": false,
       "startingCity": false
     },
     {
-      "name": "Odesa",
-      "longitude": 30.7233,
-      "latitude": 46.4825,
-      "population": 1010000,
+      "name": "Chernihiv",
+      "longitude": 31.301541,
+      "latitude": 51.50493,
+      "population": 307684,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Khmelnytskyy",
+      "longitude": 27.001545,
+      "latitude": 49.424928,
+      "population": 398346,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kamyanets-Podilskyy",
+      "longitude": 26.580899,
+      "latitude": 48.684301,
+      "population": 114658,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Drohobych",
+      "longitude": 23.499382,
+      "latitude": 49.344364,
+      "population": 124269,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uzhgorod",
+      "longitude": 22.250001,
+      "latitude": 48.629989,
+      "population": 150832,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Uman",
+      "longitude": 30.21091,
+      "latitude": 48.754297,
+      "population": 87658,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brovary",
+      "longitude": 30.780901,
+      "latitude": 50.49432,
+      "population": 88506,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bila Tserkva",
+      "longitude": 30.130915,
+      "latitude": 49.774312,
+      "population": 199163,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Illichivsk",
+      "longitude": 30.666593,
+      "latitude": 46.300002,
+      "population": 54102,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Konotop",
+      "longitude": 33.209022,
+      "latitude": 51.242388,
+      "population": 103547,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kryvyy Rih",
+      "longitude": 33.344983,
+      "latitude": 47.928326,
+      "population": 652380,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Makiyivka",
+      "longitude": 37.974622,
+      "latitude": 48.029664,
+      "population": 376610,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Horlivka",
+      "longitude": 38.054669,
+      "latitude": 48.299647,
+      "population": 396885,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kramatorsk",
+      "longitude": 37.534391,
+      "latitude": 48.719363,
+      "population": 184105,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Berdyansk",
+      "longitude": 36.78684,
+      "latitude": 46.756822,
+      "population": 118284,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kherson",
+      "longitude": 32.600665,
+      "latitude": 46.632537,
+      "population": 320477,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Voznesensk",
+      "longitude": 31.333322,
+      "latitude": 47.550365,
+      "population": 43996,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nizhyn",
+      "longitude": 31.890291,
+      "latitude": 51.054079,
+      "population": 116288,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Rivne",
+      "longitude": 26.252806,
+      "latitude": 50.616586,
+      "population": 255106,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chernivtsi",
+      "longitude": 25.92156,
+      "latitude": 48.305306,
+      "population": 298251,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ivano-Frankivsk",
+      "longitude": 24.709385,
+      "latitude": 48.934751,
+      "population": 241239,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Ternopil",
+      "longitude": 25.582149,
+      "latitude": 49.53598,
+      "population": 244768,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lutsk",
+      "longitude": 25.333378,
+      "latitude": 50.747198,
+      "population": 213661,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kovel",
+      "longitude": 24.71662,
+      "latitude": 51.217066,
+      "population": 71301,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Cherkasy",
+      "longitude": 32.0709,
+      "latitude": 49.43472,
+      "population": 297568,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kirovohrad",
+      "longitude": 32.260294,
+      "latitude": 48.504054,
+      "population": 249454,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Izmayil",
+      "longitude": 28.837351,
+      "latitude": 45.350344,
+      "population": 83194,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Vinnytsya",
+      "longitude": 28.481558,
+      "latitude": 49.225379,
+      "population": 352115,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Korosten",
+      "longitude": 28.650024,
+      "latitude": 50.950416,
+      "population": 72984,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Shostka",
+      "longitude": 33.479651,
+      "latitude": 51.873409,
+      "population": 96825,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Nikopol",
+      "longitude": 34.40621,
+      "latitude": 47.566591,
+      "population": 130500,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kupyansk",
+      "longitude": 37.598056,
+      "latitude": 49.721783,
+      "population": 78870,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lysychansk",
+      "longitude": 38.42736,
+      "latitude": 48.920411,
+      "population": 124421,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Luhansk",
+      "longitude": 39.334384,
+      "latitude": 48.56976,
+      "population": 452000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Poltava",
+      "longitude": 34.570282,
+      "latitude": 49.57404,
+      "population": 317847,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kremenchuk",
+      "longitude": 33.429628,
+      "latitude": 49.083527,
+      "population": 232742,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Melitopol",
+      "longitude": 35.377468,
+      "latitude": 46.837825,
+      "population": 158000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zaporizhzhya",
+      "longitude": 35.174863,
+      "latitude": 47.859243,
+      "population": 788000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Chernobyl",
+      "longitude": 30.098876,
+      "latitude": 51.389407,
+      "population": 1000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Sumy",
+      "longitude": 34.780864,
+      "latitude": 50.924293,
+      "population": 294456,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mariupol",
+      "longitude": 37.556198,
+      "latitude": 47.096181,
+      "population": 481626,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Lviv",
-      "longitude": 24.0297,
-      "latitude": 49.8397,
-      "population": 720000,
+      "longitude": 24.029995,
+      "latitude": 49.83498,
+      "population": 803880,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Odesa",
+      "longitude": 30.708055,
+      "latitude": 46.491962,
+      "population": 991000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Zhytomyr",
+      "longitude": 28.662167,
+      "latitude": 50.245575,
+      "population": 282192,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Dnipro",
+      "longitude": 34.998078,
+      "latitude": 48.481918,
+      "population": 1050000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Donetsk",
+      "longitude": 37.828034,
+      "latitude": 48.001947,
+      "population": 988000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Harkiv",
+      "longitude": 36.248079,
+      "latitude": 50.001929,
+      "population": 1461000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kyiv",
+      "longitude": 30.514682,
+      "latitude": 50.435313,
+      "population": 2709000,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
