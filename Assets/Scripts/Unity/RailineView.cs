@@ -353,7 +353,7 @@ namespace Railine
 
         bool IsCountryUnlocked(string countryId)
         {
-            if (string.IsNullOrEmpty(countryId) || countryId == "TR") return true;
+            if (string.IsNullOrEmpty(countryId) || countryId == "TR" || (g != null && countryId == g.CountryId)) return true;
             var ids = PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR")
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
             return ids.Contains(countryId);
@@ -406,6 +406,13 @@ namespace Railine
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
             try { string targetSave = SavePathFor(countryId); if (File.Exists(targetSave)) File.Delete(targetSave); } catch (Exception) { }
             PlayerPrefs.SetString("railine-selected-country-v1", countryId);
+            // Yeni kariyerin başlangıç ülkesi ücretsiz olarak açık olsun.
+            // Başlangıç menüsünde ülke kilidi bulunmadığı için seçilen ülke sahipliğe eklenir.
+            var unlockedCountries = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR")
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+            unlockedCountries.Add(countryId);
+            PlayerPrefs.SetString("railine-unlocked-countries-v1", string.Join(",", unlockedCountries.ToArray()));
+            PlayerPrefs.Save();
             saved = null; g = CreateCountryGame(null, countryId); outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
             EnsureMusic();
             if (music != null) music.Muted = false;
