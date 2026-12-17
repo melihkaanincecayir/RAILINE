@@ -91,6 +91,7 @@ namespace Railine
         public string CountryId = "TR";
         public string CountryName = "Türkiye";
         public P2[][] CountryOutline = new P2[0][];
+        public List<WorldMapRing> WorldMap = new List<WorldMapRing>();
         public Random rng = new Random();
         int rid, lastDay = -1, ckc; double costAcc;
 
@@ -156,11 +157,21 @@ namespace Railine
                 var defs = countryCities.cities;
                 var projection = new CountryMapProjection(defs, countryBorders, Data.MapW, Data.MapH, 82);
                 CountryOutline = countryBorders != null && countryBorders.polygons != null
-                    ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 8).Select(p => Enumerable.Range(0, p.points.Length / 2).Select(i => { var v = projection.Project(p.points[i * 2], p.points[i * 2 + 1]); return new P2(v.x, v.y); }).ToArray()).ToArray()
+                    ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 8).Select(p => Enumerable.Range(0, p.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(p.points[i * 2], p.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray()).ToArray()
                     : new P2[0][];
+                TextAsset worldAsset = Resources.Load<TextAsset>("Data/WorldBorders");
+                if (worldAsset != null)
+                {
+                    var world = JsonUtility.FromJson<WorldBordersFile>(worldAsset.text);
+                    if (world != null && world.countries != null)
+                        foreach (var wc in world.countries)
+                            if (wc.polygons != null) foreach (var poly in wc.polygons)
+                                if (poly != null && poly.points != null && poly.points.Length >= 8)
+                                    WorldMap.Add(new WorldMapRing { countryId = wc.countryId, countryName = wc.name, points = Enumerable.Range(0, poly.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(poly.points[i * 2], poly.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray() });
+                }
                 foreach (var city in defs)
                 {
-                    var point = projection.Project(city.longitude, city.latitude);
+                    var point = CountryMapProjection.ProjectWorld(city.longitude, city.latitude, Data.MapW, Data.MapH);
                     D.Add(new City { n = city.name, X = point.x, Y = point.y, h = city.hub });
                 }
                 POP = defs.Select(x => x.population >= 100000 ? x.population / 1000.0 : Math.Max(1, x.population)).ToArray();
