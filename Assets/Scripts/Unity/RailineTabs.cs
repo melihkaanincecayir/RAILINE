@@ -743,11 +743,7 @@ namespace Railine
         }
 
         // ---- Ana menü ----
-        static readonly Dictionary<string, string[]> MenuT = new Dictionary<string, string[]>
-        {
-            {"en", new[]{"Continue","New Game","Settings","Exit","Railway Network Simulator","BUILD YOUR NETWORK · CONNECT THE COUNTRY","Language","Back","You can close the game window to exit.","Dark theme","Controls"}},
-            {"tr", new[]{"Devam Et","Yeni Oyun","Ayarlar","Çıkış","Demiryolu Ağı Simülatörü","AĞINI KUR · ÜLKEYİ BİRLEŞTİR","Dil","Geri","Oyundan çıkmak için oyun penceresini kapatabilirsin.","Koyu tema","Kontroller"}}
-        };
+        
         bool gameStarted; bool newConfirm;
         bool choosingCountry;
         string selectedCountryId = "";
@@ -775,9 +771,9 @@ namespace Railine
 
             float x = panel.x + 28f, contentW = panel.width - 56f;
             GUI.Label(new Rect(x, panel.y + 22f, contentW, 34f),
-                menuLang == "tr" ? "Başlangıç ülkeni seç" : "Choose your starting country", sSetTitle);
+                L("menu.choose_country"), sSetTitle);
             GUI.Label(new Rect(x, panel.y + 58f, contentW, 24f),
-                menuLang == "tr" ? "Demiryolu şirketini kuracağın ülkeyi belirle." : "Choose the country where you will build your railway company.",
+                L("menu.country_subtitle"),
                 LabelS(13, C("#b8c8d9"), FontStyle.Normal, TextAnchor.UpperLeft, false));
 
             Rect listRect = new Rect(x, panel.y + 94f, contentW, h - 172f);
@@ -785,7 +781,7 @@ namespace Railine
             if (catalog == null || catalog.countries == null)
             {
                 GUI.Label(new Rect(x + 14f, listRect.y + 16f, contentW - 28f, 30f),
-                    menuLang == "tr" ? "Ülke verileri yüklenemedi. Countries.json dosyasını kontrol et." : "Country data could not be loaded. Check Countries.json.", sSmall);
+                    L("menu.country_data_error"), sSmall);
             }
             else
             {
@@ -802,8 +798,8 @@ namespace Railine
                         picked ? C("#5c91ff") : new Color(1f, 1f, 1f, .10f), 10, 0, picked ? 1.4f : .7f));
                     GUI.Label(new Rect(r.x + 14f, r.y + 7f, r.width - 110f, 25f), country.name, sBold);
                     GUI.Label(new Rect(r.x + 14f, r.y + 29f, r.width - 110f, 17f),
-                        (menuLang == "tr" ? "Başkent: " : "Capital: ") + country.capital, sSmall);
-                    string stateLabel = picked ? "✓ " + (menuLang == "tr" ? "SEÇİLDİ" : "SELECTED") : country.id;
+                        (L("menu.capital") + ": ") + country.capital, sSmall);
+                    string stateLabel = picked ? "✓ " + L("menu.selected") : country.id;
                     GUI.Label(new Rect(r.xMax - 104f, r.y + 18f, 92f, 28f), stateLabel,
                         LabelS(11, picked ? C("#8db5ff") : C("#b8c8d9"), FontStyle.Bold, TextAnchor.MiddleRight, false));
                     if (GUI.Button(r, GUIContent.none, GUIStyle.none)) selectedCountryId = country.id;
@@ -812,10 +808,10 @@ namespace Railine
             }
 
             float by = panel.yMax - 58f, bw = (contentW - 12f) * .5f;
-            if (MBtn(new Rect(x, by, bw, 40f), menuLang == "tr" ? "Geri" : "Back", false))
+            if (MBtn(new Rect(x, by, bw, 40f), L("menu.back"), false))
                 Do(() => { choosingCountry = false; newConfirm = false; });
             bool canStart = !string.IsNullOrEmpty(selectedCountryId) && catalog != null && CountryCatalog.Find(catalog, selectedCountryId) != null;
-            if (MBtn(new Rect(x + bw + 12f, by, bw, 40f), menuLang == "tr" ? "ÜLKEYİ SEÇ" : "SELECT COUNTRY", true, canStart))
+            if (MBtn(new Rect(x + bw + 12f, by, bw, 40f), L("menu.select_country"), true, canStart))
                 Do(() =>
                 {
                     PlayerPrefs.SetString("railine-selected-country-v1", selectedCountryId);
