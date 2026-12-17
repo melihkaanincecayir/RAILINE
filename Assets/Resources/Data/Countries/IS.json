@@ -1,0 +1,22 @@
+{
+  "countryId": "IS",
+  "countryName": "İzlanda",
+  "cities": [
+    {
+      "name": "Reykjavik",
+      "longitude": -21.9426,
+      "latitude": 64.1466,
+      "population": 140000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Akureyri",
+      "longitude": -18.0878,
+      "latitude": 65.6885,
+      "population": 19000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
