@@ -29,6 +29,10 @@ namespace Railine
     [Serializable]
     public class CountryBordersFile { public int schemaVersion; public string source; public CountryBorderDefinition[] countries; }
     [Serializable]
+    public class WorldBordersFile { public int schemaVersion; public string source; public WorldCountryDefinition[] countries; }
+    [Serializable]
+    public class WorldCountryDefinition { public string countryId; public string name; public CountryBorderPolygon[] polygons; }
+    [Serializable]
     public class CountryBorderDefinition { public string countryId; public CountryBorderPolygon[] polygons; }
     [Serializable]
     public class CountryBorderPolygon { public double[] points; }
@@ -106,6 +110,14 @@ namespace Railine
             double renderedHeight = worldHeight * scale;
             offsetX = (width - renderedWidth) * .5;
             offsetY = (height - renderedHeight) * .5;
+        }
+
+        public static Vector2 ProjectWorld(double longitude, double latitude, double targetWidth, double targetHeight)
+        {
+            double x = (longitude + 180.0) / 360.0 * targetWidth;
+            double clampedLat = Math.Max(-60.0, Math.Min(85.0, latitude));
+            double y = (85.0 - clampedLat) / 145.0 * targetHeight;
+            return new Vector2((float)x, (float)y);
         }
 
         public Vector2 Project(double longitude, double latitude)
