@@ -881,7 +881,7 @@ namespace Railine
                 // IMGUI MouseDown olayıyla satırın tamamını tıklanabilir yap.
                 // Böylece GUI.Toggle/GUI.Button stillerinin hit-test davranışına bağlı kalmaz.
                 if (Event.current.type == EventType.MouseDown &&
-                    themeRow.Contains(Event.current.mousePosition))
+                    themeTrack.Contains(Event.current.mousePosition))
                 {
                     dark = !dark;
                     PlayerPrefs.SetInt("railine-dark", dark ? 1 : 0);
