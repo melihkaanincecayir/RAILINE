@@ -759,7 +759,7 @@ namespace Railine
 
         void DrawMenu()
         {
-            var T = MenuT.ContainsKey(menuLang) ? MenuT[menuLang] : MenuT["en"];
+            var T = MenuT.ContainsKey(menuLang) ? MenuT[menuLang] : MenuT["en"];\n            if (choosingCountry) { DrawCountrySelection(); return; }
             if (Event.current.type == EventType.Repaint)
             {
                 GUI.color = C("#071021");
@@ -814,7 +814,7 @@ namespace Railine
                 Do(() =>
                 {
                     if ((saved != null || gameStarted) && !newConfirm) newConfirm = true;
-                    else { newConfirm = false; StartNew(); gameStarted = true; }
+                    else { newConfirm = false; choosingCountry = true; selectedCountryId = PlayerPrefs.GetString("railine-selected-country-v1", "TR"); countryScroll = Vector2.zero; }
                 });
             buttonY += buttonH + buttonGap;
 
