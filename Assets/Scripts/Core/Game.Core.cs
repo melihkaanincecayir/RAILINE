@@ -157,13 +157,18 @@ namespace Railine
         public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities, CountryBorderDefinition countryBorders)
         {
             UnityEngine.TextAsset globalAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/WorldBorders");
-            if (globalAsset != null)
+            UnityEngine.TextAsset catalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
+            if (globalAsset != null && catalogAsset != null)
             {
                 var global = UnityEngine.JsonUtility.FromJson<WorldBordersFile>(globalAsset.text);
+                var catalog = CountryCatalog.Load(catalogAsset);
+                var supportedIds = new HashSet<string>(catalog.countries.Where(x => x != null && x.playable && !string.IsNullOrEmpty(x.cityDataPath)).Select(x => x.id));
                 if (global != null && global.countries != null)
-                    foreach (var wc in global.countries) if (wc.polygons != null)
-                        foreach (var poly in wc.polygons) if (poly != null && poly.points != null && poly.points.Length >= 8)
-                            WorldMap.Add(new WorldMapRing { countryId = wc.countryId, countryName = wc.name, points = Enumerable.Range(0, poly.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(poly.points[i * 2], poly.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray() });
+                    foreach (var wc in global.countries)
+                        if (wc != null && supportedIds.Contains(wc.countryId) && wc.polygons != null)
+                            foreach (var poly in wc.polygons)
+                                if (poly != null && poly.points != null && poly.points.Length >= 8)
+                                    WorldMap.Add(new WorldMapRing { countryId = wc.countryId, countryName = wc.name, points = Enumerable.Range(0, poly.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(poly.points[i * 2], poly.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray() });
             }
             bool useCountry = country != null && countryCities != null && countryCities.cities != null && countryCities.cities.Length > 0 && country.id != "TR";
             CountryId = useCountry ? country.id : "TR";
