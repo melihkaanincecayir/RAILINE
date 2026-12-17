@@ -705,7 +705,9 @@ namespace Railine
             if (outTri == null) { outTri = Triangulate(geo.Out); seaTri = geo.Sea.Select(Triangulate).ToArray(); }
             FillRect(mapR.x, mapR.y, mapR.width, mapR.height, pal.sea);
             FillWorldPoly(geo.Out, outTri, pal.land);
-            Polyline(ScreenPoly(geo.Out), 2f, pal.edge, true);
+            if (geo.Outlines != null && geo.Outlines.Length > 0)
+                foreach (var border in geo.Outlines) Polyline(ScreenPoly(border), 2.4f, pal.edge, true);
+            else Polyline(ScreenPoly(geo.Out), 2f, pal.edge, true);
             for (int s = 0; s < geo.Sea.Length; s++) { FillWorldPoly(geo.Sea[s], seaTri[s], pal.sea); Polyline(ScreenPoly(geo.Sea[s]), 1.2f, pal.edge, true); }
             foreach (var st in geo.Strait) Polyline(ScreenPoly(st), (float)Math.Max(2.5, 6 * k), pal.sea);
 
