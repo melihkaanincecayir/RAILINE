@@ -974,6 +974,24 @@ namespace Railine
             var D = g.D;
             foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
             EnsureLblStyle();
+            // Komşu ülkelerin şehirleri yalnızca haritaya yaklaşınca görünür; başlangıç görünümünü kalabalıklaştırmaz.
+            if (MapScale > 1.25f && g.WorldMapCities != null)
+            {
+                foreach (var city in g.WorldMapCities)
+                {
+                    float cx = sx(city.point.X), cy = sy(city.point.Y);
+                    if (!mapR.Contains(new Vector2(cx, cy))) continue;
+                    float cr = Mathf.Clamp(2.2f * MapScale, 2f, 4f);
+                    Circle(new Vector2(cx, cy), cr, dark ? C("#91a7b8") : C("#637789"));
+                    if (MapScale > 1.8f)
+                    {
+                        lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt(9f * MapScale), 8, 13);
+                        lblS.fontStyle = FontStyle.Normal;
+                        lblS.normal.textColor = dark ? C("#aab9c7") : C("#34495b");
+                        GUI.Label(new Rect(cx + cr + 2, cy - 8, 100, 16), city.cityName, lblS);
+                    }
+                }
+            }
             var pl = new List<float[]>();
             float z = MapScale;
             for (int i = 0; i < D.Count; i++) { float r = (D[i].h ? 8 : 4.5f) * z, x = sx(D[i].X), y = sy(D[i].Y); pl.Add(new[] { x - r - 2 * z, y - r - 2 * z, x + r + 2 * z, y + r + 2 * z }); }
