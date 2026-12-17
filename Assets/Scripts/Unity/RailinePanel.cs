@@ -373,7 +373,8 @@ namespace Railine
             if (Btn(g.paused ? "DEVAM ET" : "DURAKLAT", sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
             if (Btn("HIZ  " + g.speed + "x", sIb, true, GUILayout.Height(34))) Do(() => CycleGameSpeed());
             if (Btn(g.muted != 0 ? "MÜZİK KAPALI" : "MÜZİK AÇIK", sIb, true, GUILayout.Height(34))) Do(() => ToggleMusic());
-            if (Btn("MENÜ", sIb, true, GUILayout.Height(34), GUILayout.Width(58))) Do(() => OpenGameMenu());
+            if (Btn("PARA: " + Game.CurrencyCode, sIb, true, GUILayout.Height(34), GUILayout.Width(104))) Do(() => CycleCurrency());
+            if (Btn("MENÜ", sIb, true, GUILayout.Height(34), GUILayout.Width(84))) Do(() => OpenGameMenu());
             GUILayout.EndHorizontal(); GUILayout.EndArea();
 
             string[] lab = { "Bakiye", "Net kazanç / sn", "Taşınan yolcu", "Tren", "Bağlı il", "Saat · tarih" };
