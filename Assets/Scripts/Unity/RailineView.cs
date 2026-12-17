@@ -610,6 +610,11 @@ namespace Railine
                 IsRailTypePopupPointer(e.mousePosition))
                 return;
 
+            // Ülke kilidi düğmeleri kendi GUI tıklamalarını alabilsin; harita pan/tap bunları tüketmesin.
+            if ((e.type == EventType.MouseDown || e.type == EventType.MouseUp ||
+                 e.type == EventType.MouseDrag) && IsCountryBadgePointer(e.mousePosition))
+                return;
+
             // Mouse event koordinatları mapR ve GL çizim koordinatlarıyla aynıdır.
             if (e.type == EventType.MouseMove)
             {
@@ -867,8 +872,8 @@ namespace Railine
                 GUI.color = PageBg; GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
                 GlBegin(); DrawMapShapes(t); GlEnd();
                 DrawMapLabels(t);
-                DrawWorldCountryLocks();
             }
+            DrawWorldCountryLocks();
             DrawMapMasks();
             DrawHud(); DrawMapOverlays();
             DrawPanel(panelR);
