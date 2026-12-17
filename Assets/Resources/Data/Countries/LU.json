@@ -4,10 +4,26 @@
   "cities": [
     {
       "name": "Lüksemburg",
-      "longitude": 6.1296,
-      "latitude": 49.8153,
-      "population": 300000,
+      "longitude": 6.166702,
+      "latitude": 49.883301,
+      "population": 6242,
       "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Grevenmacher",
+      "longitude": 6.425599,
+      "latitude": 49.679753,
+      "population": 3958,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Luxembourg",
+      "longitude": 6.130003,
+      "latitude": 49.61166,
+      "population": 107260,
+      "hub": false,
       "startingCity": true
     }
   ]
