@@ -96,7 +96,6 @@ namespace Railine
             GUILayout.Space(14);
             GUILayout.Label("Tüm ülkelerdeki trenler", sBold);
             GUILayout.Label("Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir.", sSmall);
-            if (g != null) SaveNow();
             int totalInternational = 0;
             foreach (int countryIndex in countryOptions)
             {
