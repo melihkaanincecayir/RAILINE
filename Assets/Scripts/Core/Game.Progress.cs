@@ -276,10 +276,7 @@ namespace Railine
             if (sv.ach != null) AU = new HashSet<string>(sv.ach);
             if (sv.q != null) QS = sv.q.ToList();
             if (sv.pl != null && sv.pl.Length <= D.Count)
-            {
-                plat = new int[D.Count];
                 Array.Copy(sv.pl, plat, sv.pl.Length);
-            }
             if (sv.hubs != null)
             {
                 var h = new HashSet<int>(sv.hubs);
