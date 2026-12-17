@@ -878,23 +878,10 @@ namespace Railine
                 float knobX = dark ? themeTrack.xMax - 23f : themeTrack.x + 3f;
                 GUI.Box(new Rect(knobX, themeTrack.y + 3f, 20f, 20f), GUIContent.none,
                     CardS(Color.white, new Color(1f, 1f, 1f, .75f), 10, 0, .5f));
-                // Anahtarın kendisi gerçek Toggle kontrolüdür; satırın tamamı görünmez
-                // bir butonla kapatılmadığı için tıklama alanı güvenilir çalışır.
-                bool nextDark = GUI.Toggle(themeTrack, dark, GUIContent.none, GUIStyle.none);
-                if (nextDark != dark)
-                {
-                    dark = nextDark;
-                    PlayerPrefs.SetInt("railine-dark", dark ? 1 : 0);
-                    PlayerPrefs.Save();
-                    SaveProfileSettings();
-                    stylesInit = false;
-                    InitStyles();
-                    Repaint();
-                }
-                // Etiket ve kart satırına tıklamak da anahtarı değiştirsin.
-                if (Event.current.type == EventType.MouseUp &&
-                    themeRow.Contains(Event.current.mousePosition) &&
-                    !themeTrack.Contains(Event.current.mousePosition))
+                // IMGUI MouseDown olayıyla satırın tamamını tıklanabilir yap.
+                // Böylece GUI.Toggle/GUI.Button stillerinin hit-test davranışına bağlı kalmaz.
+                if (Event.current.type == EventType.MouseDown &&
+                    themeRow.Contains(Event.current.mousePosition))
                 {
                     dark = !dark;
                     PlayerPrefs.SetInt("railine-dark", dark ? 1 : 0);
@@ -902,7 +889,6 @@ namespace Railine
                     SaveProfileSettings();
                     stylesInit = false;
                     InitStyles();
-                    Repaint();
                     Event.current.Use();
                 }
                 sy += 54f;
