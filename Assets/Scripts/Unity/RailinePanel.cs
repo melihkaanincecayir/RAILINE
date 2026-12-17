@@ -375,8 +375,8 @@ namespace Railine
             if (Btn(g.paused ? L("hud.resume") : L("hud.pause"), sIb, true, GUILayout.Height(34))) Do(() => SetPause(!g.paused));
             if (Btn(L("hud.speed") + "  " + g.speed + "x", sIb, true, GUILayout.Height(34))) Do(() => CycleGameSpeed());
             if (Btn(g.muted != 0 ? L("hud.music_off") : L("hud.music_on"), sIb, true, GUILayout.Height(34))) Do(() => ToggleMusic());
-            if (Btn(L("hud.currency") + ": " + Game.CurrencyCode, sIb, true, GUILayout.Height(34), GUILayout.Width(104))) Do(() => CycleCurrency());
-            if (Btn(L("hud.menu"), sIb, true, GUILayout.Height(34), GUILayout.Width(84))) Do(() => OpenGameMenu());
+            if (Btn(L("hud.currency") + ": " + Game.CurrencyCode, sIb, true, GUILayout.Height(34), GUILayout.Width(130))) Do(() => CycleCurrency());
+            if (Btn(L("hud.menu"), sIb, true, GUILayout.Height(34), GUILayout.Width(72))) Do(() => OpenGameMenu());
             GUILayout.EndHorizontal(); GUILayout.EndArea();
 
             string[] lab = { L("hud.balance"), L("hud.net_income"), L("hud.passengers"), L("hud.trains"), L("hud.connected_cities"), L("hud.time_date") };
@@ -864,9 +864,27 @@ namespace Railine
                         Do(() => SetLanguage(languageOption.code));
                 }
                 sy += 56f;
-                bool dk = GUI.Toggle(new Rect(sx, sy, sww, 26f), dark, L("menu.dark_theme"), sToggle);
-                if (dk != dark) { dark = dk; PlayerPrefs.SetInt("railine-dark", dk ? 1 : 0); SaveProfileSettings(); }
-                sy += 42f;
+                // Özel tema anahtarı: varsayılan checkbox yerine kart içinde net bir aç/kapat kontrolü.
+                Rect themeRow = new Rect(sx, sy, sww, 42f);
+                GUI.Box(themeRow, GUIContent.none, CardS(new Color(1f, 1f, 1f, .045f),
+                    new Color(1f, 1f, 1f, .12f), 11, 0, .8f));
+                GUI.Label(new Rect(themeRow.x + 13f, themeRow.y + 1f, themeRow.width - 92f, 40f),
+                    L("menu.dark_theme"), LabelS(13, C("#dce7f5"), FontStyle.Medium,
+                    TextAnchor.MiddleLeft, false));
+                Rect themeTrack = new Rect(themeRow.xMax - 67f, themeRow.y + 8f, 54f, 26f);
+                Color trackFill = dark ? C("#3569ed") : new Color(.22f, .29f, .38f, .95f);
+                GUI.Box(themeTrack, GUIContent.none, CardS(trackFill,
+                    dark ? C("#6790ff") : C("#53657a"), 14, 0, 1f));
+                float knobX = dark ? themeTrack.xMax - 23f : themeTrack.x + 3f;
+                GUI.Box(new Rect(knobX, themeTrack.y + 3f, 20f, 20f), GUIContent.none,
+                    CardS(Color.white, new Color(1f, 1f, 1f, .75f), 10, 0, .5f));
+                if (GUI.Button(themeRow, GUIContent.none, GUIStyle.none))
+                {
+                    dark = !dark;
+                    PlayerPrefs.SetInt("railine-dark", dark ? 1 : 0);
+                    SaveProfileSettings();
+                }
+                sy += 54f;
                 if (MBtn(new Rect(sx, sy, sww, 46f), L("menu.back"), true))
                     Do(() => inSettings = false);
             }
