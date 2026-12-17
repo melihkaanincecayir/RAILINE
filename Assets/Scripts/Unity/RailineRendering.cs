@@ -1061,11 +1061,13 @@ namespace Railine
         bool IsCountryBadgePointer(Vector2 point)
         {
             if (g == null || g.WorldMap == null) return false;
+            var catalog = GetCountryCatalogForMap();
+            if (catalog == null) return false;
             var seen = new HashSet<string>();
             foreach (var ring in g.WorldMap)
             {
                 if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 3 || !seen.Add(ring.countryId)) continue;
-                var def = CountryCatalog.Find(GetCountryCatalogForMap(), ring.countryId);
+                var def = CountryCatalog.Find(catalog, ring.countryId);
                 if (def == null || !def.playable) continue;
                 var largest = g.WorldMap.Where(x => x.countryId == ring.countryId).OrderByDescending(x => x.points.Length).FirstOrDefault();
                 if (largest == null) continue;
