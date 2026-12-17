@@ -877,6 +877,7 @@ namespace Railine
                 GUI.color = PageBg; GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
                 GlBegin(); DrawMapShapes(t); GlEnd();
                 DrawMapLabels(t);
+                DrawInternationalRailLabels();
             }
             DrawWorldCountryLocks();
             DrawMapMasks();
