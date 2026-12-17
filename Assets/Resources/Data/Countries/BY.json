@@ -1,0 +1,38 @@
+{
+  "countryId": "BY",
+  "countryName": "Belarus",
+  "cities": [
+    {
+      "name": "Minsk",
+      "longitude": 27.5615,
+      "latitude": 53.9006,
+      "population": 2000000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Gomel",
+      "longitude": 30.9754,
+      "latitude": 52.4345,
+      "population": 500000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Mogilev",
+      "longitude": 30.3364,
+      "latitude": 53.9007,
+      "population": 350000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Brest",
+      "longitude": 23.6878,
+      "latitude": 52.0976,
+      "population": 340000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
