@@ -806,35 +806,39 @@ namespace Railine
             float rightX = card.x + leftW + 42f;
             float rightW = card.xMax - rightX - 42f;
 
-            bool canCont = saved != null || gameStarted;
-            float buttonH = 52f, buttonGap = 12f;
-            float totalButtonsH = buttonH * 5f + buttonGap * 4f;
-            float buttonY = card.y + (card.height - totalButtonsH) * .5f;
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.continue"), canCont, canCont))
-                Do(() => { inMenu = false; g.paused = false; gameStarted = true; lastW = 0; });
-            buttonY += buttonH + buttonGap;
-
-            string nt = newConfirm
-                ? (menuLang == "tr" ? "KAYIT SİLİNECEK · TEKRAR BAS" : "SAVE WILL BE REPLACED · PRESS AGAIN")
-                : L("menu.new_game");
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), nt, !canCont))
-                Do(() =>
-                {
-                    if ((saved != null || gameStarted) && !newConfirm) newConfirm = true;
-                    else { newConfirm = false; choosingCountry = true; selectedCountryId = ""; countryScroll = Vector2.zero; }
-                });
-            buttonY += buttonH + buttonGap;
-
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.settings"), false))
-                Do(() => { inSettings = true; inControls = false; });
-            buttonY += buttonH + buttonGap;
-
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.controls"), false))
-                Do(() => { inControls = true; inSettings = false; });
-            buttonY += buttonH + buttonGap;
-
-            if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.exit"), false))
-                Do(() => { g.Toast(L("menu.quit_hint")); Application.Quit(); });
+            // Ayarlar/kontroller açıkken ana menü butonlarını çizme; tıklama arkaya geçmesin.
+            if (!inSettings && !inControls)
+            {
+                bool canCont = saved != null || gameStarted;
+                float buttonH = 52f, buttonGap = 12f;
+                float totalButtonsH = buttonH * 5f + buttonGap * 4f;
+                float buttonY = card.y + (card.height - totalButtonsH) * .5f;
+                if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.continue"), canCont, canCont))
+                    Do(() => { inMenu = false; g.paused = false; gameStarted = true; lastW = 0; });
+                buttonY += buttonH + buttonGap;
+    
+                string nt = newConfirm
+                    ? (menuLang == "tr" ? "KAYIT SİLİNECEK · TEKRAR BAS" : "SAVE WILL BE REPLACED · PRESS AGAIN")
+                    : L("menu.new_game");
+                if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), nt, !canCont))
+                    Do(() =>
+                    {
+                        if ((saved != null || gameStarted) && !newConfirm) newConfirm = true;
+                        else { newConfirm = false; choosingCountry = true; selectedCountryId = ""; countryScroll = Vector2.zero; }
+                    });
+                buttonY += buttonH + buttonGap;
+    
+                if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.settings"), false))
+                    Do(() => { inSettings = true; inControls = false; });
+                buttonY += buttonH + buttonGap;
+    
+                if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.controls"), false))
+                    Do(() => { inControls = true; inSettings = false; });
+                buttonY += buttonH + buttonGap;
+    
+                if (MBtn(new Rect(rightX, buttonY, rightW, buttonH), L("menu.exit"), false))
+                    Do(() => { g.Toast(L("menu.quit_hint")); Application.Quit(); });
+            }
 
             if (inSettings)
             {
