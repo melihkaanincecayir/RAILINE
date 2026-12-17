@@ -815,7 +815,7 @@ namespace Railine
                 Do(() =>
                 {
                     if ((saved != null || gameStarted) && !newConfirm) newConfirm = true;
-                    else { newConfirm = false; choosingCountry = true; selectedCountryId = PlayerPrefs.GetString("railine-selected-country-v1", "TR"); countryScroll = Vector2.zero; }
+                    else { newConfirm = false; choosingCountry = true; selectedCountryId = ""; countryScroll = Vector2.zero; }
                 });
             buttonY += buttonH + buttonGap;
 
