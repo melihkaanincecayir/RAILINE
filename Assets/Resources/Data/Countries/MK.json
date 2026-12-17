@@ -3,10 +3,26 @@
   "countryName": "Kuzey Makedonya",
   "cities": [
     {
+      "name": "Tetovo",
+      "longitude": 20.970079,
+      "latitude": 42.00923,
+      "population": 119132,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Bitola",
+      "longitude": 21.339514,
+      "latitude": 41.039057,
+      "population": 86528,
+      "hub": false,
+      "startingCity": false
+    },
+    {
       "name": "Üsküp",
-      "longitude": 21.4254,
-      "latitude": 41.9981,
-      "population": 300000,
+      "longitude": 21.433461,
+      "latitude": 42.000006,
+      "population": 494087,
       "hub": true,
       "startingCity": true
     }
