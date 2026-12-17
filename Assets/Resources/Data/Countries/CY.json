@@ -3,36 +3,36 @@
   "countryName": "Kıbrıs",
   "cities": [
     {
-      "name": "Lefkoşa",
-      "longitude": 33.3823,
-      "latitude": 35.1856,
-      "population": 330000,
-      "hub": true,
-      "startingCity": true
-    },
-    {
-      "name": "Limasol",
-      "longitude": 33.0333,
-      "latitude": 34.675,
-      "population": 240000,
-      "hub": false,
-      "startingCity": false
-    },
-    {
       "name": "Larnaka",
-      "longitude": 33.6232,
-      "latitude": 34.9229,
-      "population": 85000,
+      "longitude": 33.635998,
+      "latitude": 34.917003,
+      "population": 48947,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Baf",
-      "longitude": 32.4218,
-      "latitude": 34.7754,
-      "population": 65000,
+      "longitude": 32.422457,
+      "latitude": 34.755915,
+      "population": 35961,
       "hub": false,
       "startingCity": false
+    },
+    {
+      "name": "Limasol",
+      "longitude": 33.033322,
+      "latitude": 34.675414,
+      "population": 154000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Lefkoşa",
+      "longitude": 33.366635,
+      "latitude": 35.166677,
+      "population": 224300,
+      "hub": true,
+      "startingCity": true
     }
   ]
 }
