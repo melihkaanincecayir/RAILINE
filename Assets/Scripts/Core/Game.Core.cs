@@ -195,8 +195,9 @@ namespace Railine
                 {
                     var a = s.Split(',');
                     double lon = double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), lat = double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
-                    var point = new Vector2((float)((lon - Data.Lon0) * Data.Kx), (float)((Data.Lat0 - lat) * Data.Ky));
-                    D.Add(new City { n = a[0], X = point.x, Y = point.y });
+                    double x = (lon - Data.Lon0) * Data.Kx;
+                    double y = (Data.Lat0 - lat) * Data.Ky;
+                    D.Add(new City { n = a[0], X = x, Y = y });
                 }
                 POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
                 var hubs = new HashSet<string>(Data.Hubs);
