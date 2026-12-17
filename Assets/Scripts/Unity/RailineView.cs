@@ -341,6 +341,58 @@ namespace Railine
             }
         }
 
+        const double CountryUnlockPrice = 25000;
+
+        bool IsCountryUnlocked(string countryId)
+        {
+            if (string.IsNullOrEmpty(countryId) || countryId == "TR") return true;
+            var ids = PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR")
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            return ids.Contains(countryId);
+        }
+
+        void OpenCountry(string countryId)
+        {
+            countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
+            if (g != null) SaveNow();
+            PlayerPrefs.SetString("railine-selected-country-v1", countryId);
+            saved = null;
+            try
+            {
+                string target = SavePathFor(countryId);
+                if (File.Exists(target)) saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(target));
+            }
+            catch (Exception ex) { Debug.LogWarning("RAILINE ülke kaydı okunamadı: " + ex.Message); }
+            g = CreateCountryGame(saved, countryId);
+            g.paused = false;
+            inMenu = false;
+            outTri = null; seaTri = null; lastW = 0; tab = 1; scroll = Vector2.zero;
+            EnsureMusic();
+            if (music != null) music.Muted = false;
+            ResetGameAudioCounters();
+            g.Toast(g.CountryName + " şirketine hoş geldin!");
+        }
+
+        void UnlockCountryFromMap(string countryId)
+        {
+            if (IsCountryUnlocked(countryId)) { OpenCountry(countryId); return; }
+            if (g == null) return;
+            if (g.money < CountryUnlockPrice)
+            {
+                g.Toast("Ülkeyi açmak için " + Game.Fmt(CountryUnlockPrice) + " gerekiyor.");
+                return;
+            }
+            g.money -= CountryUnlockPrice;
+            g.NeedSave = true;
+            SaveNow();
+            var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v1", "TR")
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+            ids.Add("TR"); ids.Add(countryId);
+            PlayerPrefs.SetString("railine-unlocked-countries-v1", string.Join(",", ids.ToArray()));
+            PlayerPrefs.Save();
+            OpenCountry(countryId);
+        }
+
         void StartNew(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
