@@ -1,0 +1,38 @@
+{
+  "countryId": "RS",
+  "countryName": "Sırbistan",
+  "cities": [
+    {
+      "name": "Belgrad",
+      "longitude": 20.4489,
+      "latitude": 44.7866,
+      "population": 1400000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Novi Sad",
+      "longitude": 19.8335,
+      "latitude": 45.2671,
+      "population": 300000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Niş",
+      "longitude": 21.8958,
+      "latitude": 43.3209,
+      "population": 185000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Kragujevac",
+      "longitude": 20.9167,
+      "latitude": 44.0128,
+      "population": 150000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
