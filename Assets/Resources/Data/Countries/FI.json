@@ -1,0 +1,38 @@
+{
+  "countryId": "FI",
+  "countryName": "Finlandiya",
+  "cities": [
+    {
+      "name": "Helsinki",
+      "longitude": 24.9384,
+      "latitude": 60.1699,
+      "population": 675000,
+      "hub": true,
+      "startingCity": true
+    },
+    {
+      "name": "Tampere",
+      "longitude": 23.761,
+      "latitude": 61.4981,
+      "population": 250000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Turku",
+      "longitude": 22.2666,
+      "latitude": 60.4518,
+      "population": 195000,
+      "hub": false,
+      "startingCity": false
+    },
+    {
+      "name": "Oulu",
+      "longitude": 25.4651,
+      "latitude": 65.0121,
+      "population": 215000,
+      "hub": false,
+      "startingCity": false
+    }
+  ]
+}
