@@ -156,20 +156,6 @@ namespace Railine
 
         public Game(SaveData sv, CountryDefinition country, CountryCityFile countryCities, CountryBorderDefinition countryBorders)
         {
-            UnityEngine.TextAsset globalAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/WorldBorders");
-            UnityEngine.TextAsset catalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
-            if (globalAsset != null && catalogAsset != null)
-            {
-                var global = UnityEngine.JsonUtility.FromJson<WorldBordersFile>(globalAsset.text);
-                var catalog = CountryCatalog.Load(catalogAsset);
-                var supportedIds = new HashSet<string>(catalog.countries.Where(x => x != null && x.playable && !string.IsNullOrEmpty(x.cityDataPath)).Select(x => x.id));
-                if (global != null && global.countries != null)
-                    foreach (var wc in global.countries)
-                        if (wc != null && supportedIds.Contains(wc.countryId) && wc.polygons != null)
-                            foreach (var poly in wc.polygons)
-                                if (poly != null && poly.points != null && poly.points.Length >= 8)
-                                    WorldMap.Add(new WorldMapRing { countryId = wc.countryId, countryName = wc.name, points = Enumerable.Range(0, poly.points.Length / 2).Select(i => { var v = CountryMapProjection.ProjectWorld(poly.points[i * 2], poly.points[i * 2 + 1], Data.MapW, Data.MapH); return new P2(v.x, v.y); }).ToArray() });
-            }
             bool useCountry = country != null && countryCities != null && countryCities.cities != null && countryCities.cities.Length > 0 && country.id != "TR";
             CountryId = useCountry ? country.id : "TR";
             CountryName = useCountry ? country.name : "Türkiye";
@@ -182,7 +168,7 @@ namespace Railine
                     : new P2[0][];
                 foreach (var city in defs)
                 {
-                    var point = CountryMapProjection.ProjectWorld(city.longitude, city.latitude, Data.MapW, Data.MapH);
+                    var point = projection.Project(city.longitude, city.latitude);
                     D.Add(new City { n = city.name, X = point.x, Y = point.y, h = city.hub });
                 }
                 POP = defs.Select(x => x.population >= 100000 ? x.population / 1000.0 : Math.Max(1, x.population)).ToArray();
@@ -209,7 +195,7 @@ namespace Railine
                 {
                     var a = s.Split(',');
                     double lon = double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), lat = double.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
-                    var point = CountryMapProjection.ProjectWorld(lon, lat, Data.MapW, Data.MapH);
+                    var point = new Vector2((float)((lon - Data.Lon0) * Data.Kx), (float)((Data.Lat0 - lat) * Data.Ky));
                     D.Add(new City { n = a[0], X = point.x, Y = point.y });
                 }
                 POP = Data.Pop.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
