@@ -992,15 +992,15 @@
     },
     {
       "key": "legacy. yolcu taşı",
-      "value": " carry passengers"
+      "value": " passengers"
     },
     {
       "key": "legacy. ton yük taşı",
-      "value": " transport tons of freight"
+      "value": " tons of freight"
     },
     {
       "key": "legacy. turist taşı",
-      "value": " carry tourists"
+      "value": " tourists"
     },
     {
       "key": "legacy. siparişi süresinde teslim et",
@@ -1020,7 +1020,7 @@
     },
     {
       "key": "legacy. olağandışı olay atlat",
-      "value": " incidents survived"
+      "value": " unusual incidents"
     },
     {
       "key": "legacy. yeni il aç",
@@ -1349,6 +1349,278 @@
     {
       "key": "legacy.Kilidi aç",
       "value": "Unlock"
+    },
+    {
+      "key": "legacy.3 hub şehrini aç",
+      "value": "Unlock 3 hub cities"
+    },
+    {
+      "key": "legacy.6 hub şehrini aç",
+      "value": "Unlock 6 hub cities"
+    },
+    {
+      "key": "legacy.Tüm hub şehirlerini aç",
+      "value": "Unlock all hub cities"
+    },
+    {
+      "key": "legacy.Tüm hub şehirlerini tek bir ağda birleştir",
+      "value": "Connect all hub cities into one network"
+    },
+    {
+      "key": "legacy.Hub’lar arasında 3 hızlı tren hattı tamamla",
+      "value": "Complete 3 high-speed lines between hubs"
+    },
+    {
+      "key": "legacy.Hub’lar arasında 2 maglev hattı tamamla",
+      "value": "Complete 2 maglev lines between hubs"
+    },
+    {
+      "key": "legacy.Bir şehri hub yap",
+      "value": "Turn a city into a hub"
+    },
+    {
+      "key": "legacy.5 kez bir şehri hub yap",
+      "value": "Turn 5 cities into hubs"
+    },
+    {
+      "key": "legacy.İlk hattı elektrifiye et",
+      "value": "Electrify your first line"
+    },
+    {
+      "key": "legacy.Toplam 1000 km hattı elektrifiye et",
+      "value": "Electrify 1,000 km of track"
+    },
+    {
+      "key": "legacy.İlk hızlı tren hattını tamamla",
+      "value": "Complete your first high-speed line"
+    },
+    {
+      "key": "legacy.Toplam 1000 km hızlı tren hattı döşe",
+      "value": "Build 1,000 km of high-speed track"
+    },
+    {
+      "key": "legacy.İlk maglev hattını tamamla",
+      "value": "Complete your first maglev line"
+    },
+    {
+      "key": "legacy.Toplam 500 km maglev hattı döşe",
+      "value": "Build 500 km of maglev track"
+    },
+    {
+      "key": "legacy.Aynı iki şehir arasında 2 farklı hat türü kur",
+      "value": "Build two different track types between the same cities"
+    },
+    {
+      "key": "legacy.Aynı iki şehir arasında normal, hızlı ve maglev hat kur",
+      "value": "Build normal, high-speed, and maglev lines between the same cities"
+    },
+    {
+      "key": "legacy.Bir dizel tren işlet",
+      "value": "Operate a diesel train"
+    },
+    {
+      "key": "legacy.Bir elektrikli tren işlet",
+      "value": "Operate an electric train"
+    },
+    {
+      "key": "legacy.Bir hızlı tren işlet",
+      "value": "Operate a high-speed train"
+    },
+    {
+      "key": "legacy.Bir maglev tren işlet",
+      "value": "Operate a maglev train"
+    },
+    {
+      "key": "legacy.Bir trene 3 farklı sefer saati ekle",
+      "value": "Add 3 different departure times to a train"
+    },
+    {
+      "key": "legacy.Tek bir trenle 10.000 ₺ net kâr yap",
+      "value": "Earn 10,000 TL net profit with a single train"
+    },
+    {
+      "key": "legacy.10 seferde ortalama %90 doluluğa ulaş",
+      "value": "Reach 90% average occupancy over 10 trips"
+    },
+    {
+      "key": "legacy.Toplam 20 tren satın al",
+      "value": "Purchase a total of 20 trains"
+    },
+    {
+      "key": "legacy.Toplam ",
+      "value": "Total "
+    },
+    {
+      "key": "legacy. gelir elde et",
+      "value": " earn in revenue"
+    },
+    {
+      "key": "legacy.Bayram sırasında 500 yolcu taşı",
+      "value": "Carry 500 passengers during a holiday"
+    },
+    {
+      "key": "legacy.Bir istasyonda 4 peron",
+      "value": "Have 4 platforms at one station"
+    },
+    {
+      "key": "legacy.Bir istasyonda 6 peron",
+      "value": "Have 6 platforms at one station"
+    },
+    {
+      "key": "legacy.Kömür, tahıl ve konteyner teslim et",
+      "value": "Deliver coal, grain, and containers"
+    },
+    {
+      "key": "legacy.Bir yük treni satın al",
+      "value": "Purchase a freight train"
+    },
+    {
+      "key": "legacy.Bir ağır yük treni satın al",
+      "value": "Purchase a heavy freight train"
+    },
+    {
+      "key": "legacy.Bir turistik tren kur",
+      "value": "Create a tourist train"
+    },
+    {
+      "key": "legacy.Ankara ve Kars duraklı bir turistik tren işlet",
+      "value": "Operate a tourist train stopping in Ankara and Kars"
+    },
+    {
+      "key": "legacy.Elektrikli lokomotifli bir turistik tren kur",
+      "value": "Create a tourist train with an electric locomotive"
+    },
+    {
+      "key": "legacy.Aynı anda 3 turistik tren işlet",
+      "value": "Operate 3 tourist trains at the same time"
+    },
+    {
+      "key": "legacy.hub şehrini aç",
+      "value": "hub cities"
+    },
+    {
+      "key": "legacy.hub şehrini",
+      "value": "hub cities"
+    },
+    {
+      "key": "legacy. km ray döşe",
+      "value": " km of track"
+    },
+    {
+      "key": "legacy. km hızlı tren hattı döşe",
+      "value": " km of high-speed track"
+    },
+    {
+      "key": "legacy. km maglev hattı döşe",
+      "value": " km of maglev track"
+    },
+    {
+      "key": "legacy. bakiyeye ulaş",
+      "value": " in balance"
+    },
+    {
+      "key": "legacy. seviyeye yükselt",
+      "value": " to level"
+    },
+    {
+      "key": "legacy. hub hattı açılış kutlaması yap",
+      "value": " hub line opening celebrations"
+    },
+    {
+      "key": "legacy. günlük görev tamamla",
+      "value": " daily quests"
+    },
+    {
+      "key": "legacy. şehrini aç",
+      "value": " cities unlocked"
+    },
+    {
+      "key": "legacy. şehirde istasyon aç",
+      "value": " cities with a station"
+    },
+    {
+      "key": "legacy. içinde 10 şehirde istasyon aç",
+      "value": " cities in the country"
+    },
+    {
+      "key": "legacy. içinde 500 km ray tamamla",
+      "value": " km of track in the country"
+    },
+    {
+      "key": "legacy. şehirleri arasında turistik tren işlet",
+      "value": " operate a tourist train between cities"
+    },
+    {
+      "key": "legacy. · +",
+      "value": " · +"
+    },
+    {
+      "key": "legacy.Şehir aç",
+      "value": "Unlock city"
+    },
+    {
+      "key": "legacy.İstasyon kur",
+      "value": "Build station"
+    },
+    {
+      "key": "legacy.İstasyon yükselt",
+      "value": "Upgrade station"
+    },
+    {
+      "key": "legacy.Tren satın al",
+      "value": "Buy train"
+    },
+    {
+      "key": "legacy.Yeni hat",
+      "value": "New line"
+    },
+    {
+      "key": "legacy.Hat inşaatı",
+      "value": "Track construction"
+    },
+    {
+      "key": "legacy.Hat tamamlandı",
+      "value": "Track completed"
+    },
+    {
+      "key": "legacy.Hat silindi",
+      "value": "Track removed"
+    },
+    {
+      "key": "legacy.Yolcu talebi haritası",
+      "value": "Passenger demand map"
+    },
+    {
+      "key": "legacy.Sefer saatleri",
+      "value": "Departure times"
+    },
+    {
+      "key": "legacy.Yük sözleşmeleri",
+      "value": "Freight contracts"
+    },
+    {
+      "key": "legacy.Turistik trenler",
+      "value": "Tourist trains"
+    },
+    {
+      "key": "legacy.Uluslararası hatlar",
+      "value": "International lines"
+    },
+    {
+      "key": "legacy.Ülke seçimi",
+      "value": "Country selection"
+    },
+    {
+      "key": "legacy.Ülke açma bedeli",
+      "value": "Country unlock cost"
+    },
+    {
+      "key": "legacy.Şirket özeti",
+      "value": "Company overview"
+    },
+    {
+      "key": "legacy.Şirket durumu",
+      "value": "Company status"
     }
   ]
 }
