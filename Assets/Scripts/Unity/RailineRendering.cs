@@ -748,6 +748,7 @@ namespace Railine
             public double minX, minY, maxX, maxY;
         }
         readonly Dictionary<WorldMapRing, CachedWorldRing> worldRingCache = new Dictionary<WorldMapRing, CachedWorldRing>();
+        readonly Dictionary<P2[], CachedWorldRing> activeOutlineCache = new Dictionary<P2[], CachedWorldRing>();
 
         static double SegmentDistanceSquared(P2 p, P2 a, P2 b)
         {
@@ -763,7 +764,7 @@ namespace Railine
         static P2[] SimplifyWorldRing(P2[] source)
         {
             if (source == null || source.Length <= 3) return source;
-            const int maxPoints = 5000;
+            const int maxPoints = 350;
             double tolerance = .12;
             while (true)
             {
@@ -821,6 +822,25 @@ namespace Railine
             return cached;
         }
 
+        CachedWorldRing GetCachedActiveOutline(P2[] source)
+        {
+            CachedWorldRing cached;
+            if (activeOutlineCache.TryGetValue(source, out cached)) return cached;
+            P2[] points = SimplifyWorldRing(source);
+            cached = new CachedWorldRing { points = points };
+            cached.minX = cached.maxX = points[0].X;
+            cached.minY = cached.maxY = points[0].Y;
+            for (int i = 1; i < points.Length; i++)
+            {
+                cached.minX = Math.Min(cached.minX, points[i].X);
+                cached.maxX = Math.Max(cached.maxX, points[i].X);
+                cached.minY = Math.Min(cached.minY, points[i].Y);
+                cached.maxY = Math.Max(cached.maxY, points[i].Y);
+            }
+            activeOutlineCache[source] = cached;
+            return cached;
+        }
+
         readonly Dictionary<WorldMapRing, int[]> neighborTriCache = new Dictionary<WorldMapRing, int[]>();
         readonly Dictionary<P2[], int[]> activeCountryTriCache = new Dictionary<P2[], int[]>();
 
@@ -853,14 +873,10 @@ namespace Railine
                 foreach (var landRing in geo.Outlines)
                 {
                     if (landRing == null || landRing.Length < 3) continue;
-                    int[] landTri;
-                    if (!activeCountryTriCache.TryGetValue(landRing, out landTri))
-                    {
-                        landTri = Triangulate(landRing);
-                        activeCountryTriCache[landRing] = landTri;
-                    }
-                    FillWorldPoly(landRing, landTri, pal.land);
-                    Polyline(ScreenPoly(landRing), 2.2f, pal.edge, true);
+                    var cachedLand = GetCachedActiveOutline(landRing);
+                    if (cachedLand.triangles == null) cachedLand.triangles = Triangulate(cachedLand.points);
+                    FillWorldPoly(cachedLand.points, cachedLand.triangles, pal.land);
+                    Polyline(ScreenPoly(cachedLand.points), 2.2f, pal.edge, true);
                 }
             }
             else
@@ -1195,7 +1211,8 @@ namespace Railine
                 int style = g.lv[i] > 0 ? (city.h ? 1 : 0) : (city.h ? 4 : 3);
                 lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((city.h ? 16f : 12f) * z), 8, 104);
                 lblS.fontStyle = FontStyle.Bold;
-                float textWidth = lblS.CalcSize(new GUIContent(city.n)).x;
+                string displayName = Localization.TranslateLegacy(city.n);
+                float textWidth = lblS.CalcSize(new GUIContent(displayName)).x;
                 Vector2[] candidates =
                 {
                     new Vector2(x, y - radius - 5 * z),
@@ -1221,7 +1238,7 @@ namespace Railine
                     occupied.Add(labelRect);
                     cachedCityLabels.Add(new CachedCityLabel
                     {
-                        text = city.n,
+                        text = displayName,
                         rect = new Rect(c.x - textWidth / 2, c.y - lblS.fontSize - z,
                             textWidth, lblS.fontSize + 6 * z),
                         style = style
