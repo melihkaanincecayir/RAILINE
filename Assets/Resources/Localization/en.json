@@ -3245,6 +3245,10 @@
     {
       "key": "language.name.en",
       "value": "English"
+    },
+    {
+      "key": "status.save_failed",
+      "value": "The save failed. The action was cancelled; check available disk space and write permissions, then try again."
     }
   ]
 }
