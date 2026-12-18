@@ -351,18 +351,6 @@ namespace Railine
                 },
                 new[]
                 {
-                    "İlk yolcu trenini işlet",
-                    "En az üç istasyon açtıktan sonra ilk yolcu seferini oluşturalım. Sağdaki panelden “Yolcu Trenleri” sekmesini aç.\n\n" +
-                    "1. “Nereden” alanından kalkış şehrini, “Nereye” alanından varış şehrini seç. Bu iki şehir güzergâhın başlangıç ve bitiş noktalarıdır.\n" +
-                    "2. Hemen altındaki “Ara duraklar” listesine bak. Trenin uğramasını istediğin şehir satırına tıkla. Satırın işaretlenmesi ve ✓ simgesi, durağın seçildiği anlamına gelir. Tekrar tıklarsan seçim kaldırılır.\n" +
-                    "3. Şimdi üçüncü açtığın şehri ara durak olarak seçmeyi dene. Kalkış ve varış şehirleri zaten otomatik belirlendiği için yalnızca arada uğramasını istediğin şehirleri seçmelisin.\n" +
-                    "4. Tren tipini seç. Elektrikli tren için elektrifikasyon; hızlı tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
-                    "5. İstersen tren adı ve sefer saatleri belirle, ardından satın alma düğmesine bas. Tren seçtiğin duraklara sırayla uğrar.\n\n" +
-                    "Bir şehir listede görünmüyorsa istasyonunun açık ve tamamlanmış, uyumlu raylarla güzergâha bağlı olduğundan emin ol.",
-                    null, null
-                },
-                new[]
-                {
                     "Yolcu talebi ve şirket geliri",
                     "Açık şehirlerde yolcular zamanla birikir. Yolcuların gitmek istedikleri şehirler vardır; trenler uygun güzergâhlarda bu yolcuları taşır.\n\n" +
                     "• “Yolcu Talebi” sekmesinde bekleyen yolcu sayılarını ve hedeflerini incele. Doğrudan bağlantı yoksa yolcular uygun Hub merkezlerinde aktarma yapabilir.\n" +
@@ -382,6 +370,18 @@ namespace Railine
                     "• Yükselt: Şehir seviyesini artırarak yolcu kapasitesini ve üretimini geliştirir.\n\n" +
                     "Tüm geliştirmeler ücretlidir. Satın almadan önce gösterilen maliyeti ve şirket bakiyeni kontrol et.",
                     null, TutorialNextCityName()
+                },
+                new[]
+                {
+                    "İlk yolcu trenini işlet",
+                    "En az üç istasyon açtıktan sonra ilk yolcu seferini oluşturalım. Sağdaki panelden “Yolcu Trenleri” sekmesini aç.\n\n" +
+                    "1. “Nereden” alanından kalkış şehrini, “Nereye” alanından varış şehrini seç. Bu iki şehir güzergâhın başlangıç ve bitiş noktalarıdır.\n" +
+                    "2. Hemen altındaki “Ara duraklar” listesine bak. Trenin uğramasını istediğin şehir satırına tıkla. Satırın işaretlenmesi ve ✓ simgesi, durağın seçildiği anlamına gelir. Tekrar tıklarsan seçim kaldırılır.\n" +
+                    "3. Şimdi üçüncü açtığın şehri ara durak olarak seçmeyi dene. Kalkış ve varış şehirleri zaten otomatik belirlendiği için yalnızca arada uğramasını istediğin şehirleri seçmelisin.\n" +
+                    "4. Tren tipini seç. Elektrikli tren için elektrifikasyon; hızlı tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
+                    "5. İstersen tren adı ve sefer saatleri belirle, ardından satın alma düğmesine bas. Tren seçtiğin duraklara sırayla uğrar.\n\n" +
+                    "Bir şehir listede görünmüyorsa istasyonunun açık ve tamamlanmış, uyumlu raylarla güzergâha bağlı olduğundan emin ol.",
+                    null, null
                 },
                 new[]
                 {
