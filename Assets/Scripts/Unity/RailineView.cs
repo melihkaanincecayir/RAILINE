@@ -465,6 +465,15 @@ namespace Railine
             if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
             current = targetGame.ToSave();
             RailineProfileStore.SetCountry(profile, targetGame.CountryId, current);
+            // World snapshot is stored alongside untouched country progress. It is not
+            // yet used to restore/simulate the world, so legacy country saves remain authoritative.
+            RailineWorldSessionSave worldSnapshot = RailineWorldSnapshot.Capture(targetGame);
+            RailineProfileStore.SetWorldSave(profile, new RailineWorldSave
+            {
+                cityIds = worldSnapshot.cities.Select(city => city.cityId).ToArray(),
+                snapshot = worldSnapshot,
+                migrationComplete = false
+            });
             profile.selectedCountry = targetGame.CountryId;
             profile.companyBalance = targetGame.money;
             profile.language = menuLang;
