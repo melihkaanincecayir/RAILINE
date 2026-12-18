@@ -80,6 +80,7 @@ namespace Railine
                     {
                         if (backup.schemaVersion < 2) MigrateV1ToV2(backup);
                         Normalize(backup);
+                        File.Copy(backupPath, path, true);
                         Save(backup);
                         return backup;
                     }
@@ -257,11 +258,11 @@ namespace Railine
             if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
             if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
             profile.schemaVersion = 2;
-            profile.schemaVersion = 2;
         }
 
         static void Normalize(RailineProfile profile)
         {
+            profile.schemaVersion = 2;
             if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
             if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
             profile.selectedCountry = NormalizeId(profile.selectedCountry);
