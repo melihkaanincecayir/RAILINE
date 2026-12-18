@@ -1124,6 +1124,7 @@ namespace Railine
         CountryCatalogFile worldCatalogCache;
         bool worldCatalogLoaded;
         readonly List<string> worldBadgeIds = new List<string>();
+        readonly HashSet<string> worldUnlockedCountryIds = new HashSet<string>();
         readonly Dictionary<string, string> worldBadgeNames = new Dictionary<string, string>();
         readonly Dictionary<string, Vector2> worldBadgeAnchors = new Dictionary<string, Vector2>();
         readonly Dictionary<string, Vector2> worldLabelAnchors = new Dictionary<string, Vector2>();
@@ -1135,7 +1136,7 @@ namespace Railine
         {
             if (worldCacheGame == g) return;
             worldCacheGame = g;
-            worldBadgeIds.Clear(); worldBadgeNames.Clear(); worldBadgeAnchors.Clear();
+            worldBadgeIds.Clear(); worldBadgeNames.Clear(); worldBadgeAnchors.Clear(); worldUnlockedCountryIds.Clear();
             worldLabelAnchors.Clear(); worldLabelNames.Clear();
             if (g == null || g.WorldMap == null || g.WorldMap.Count == 0) return;
 
@@ -1147,6 +1148,9 @@ namespace Railine
                 if (!largest.TryGetValue(ring.countryId, out old) || old.points == null || ring.points.Length > old.points.Length)
                     largest[ring.countryId] = ring;
             }
+
+            var unlockedIds = PlayerPrefs.GetString("railine-unlocked-countries-v3", "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < unlockedIds.Length; i++) worldUnlockedCountryIds.Add(unlockedIds[i]);
 
             var catalog = GetCountryCatalogForMap();
             foreach (var pair in largest)
@@ -1348,7 +1352,7 @@ namespace Railine
                 Vector2 pos = CountryBadgeScreenPosition(countryId);
                 if (!IsCountryBadgeVisible(pos, scale)) continue;
                 Rect badge = new Rect(pos.x - 17f * scale, pos.y - 17f * scale, 34f * scale, 34f * scale);
-                bool unlocked = IsCountryUnlocked(countryId);
+                bool unlocked = worldUnlockedCountryIds.Contains(countryId);
                 worldBadgeButtonStyle.normal.textColor = unlocked ? C("#8ee0b0") : Color.white;
                 worldBadgeButtonStyle.hover.textColor = Color.white;
                 if (GUI.Button(badge, unlocked ? new GUIContent("✓") : GUIContent.none, worldBadgeButtonStyle))
