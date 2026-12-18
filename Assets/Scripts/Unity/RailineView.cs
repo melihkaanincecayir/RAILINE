@@ -28,7 +28,7 @@ namespace Railine
 
             // Sahne kamerasını kullan; kamera yoksa runtime kamerası oluştur.
             // Devre dışı bırakılmış bir kamera yüzünden Game penceresinin boş kalmasını önle.
-            var cameras = FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var cameras = FindObjectsByType<Camera>(FindObjectsInactive.Include);
             Camera mainCamera = cameras.FirstOrDefault(c => c != null);
             if (mainCamera == null)
             {
