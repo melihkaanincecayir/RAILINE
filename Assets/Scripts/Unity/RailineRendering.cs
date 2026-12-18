@@ -1029,7 +1029,7 @@ namespace Railine
             for (int i = 0; i < D.Count; i++)
             {
                 var d = D[i];
-                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId) continue;
+                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId && !IsCountryUnlocked(d.countryId)) continue;
                 float x = sx(d.X), y = sy(d.Y), r = (d.h ? 8 : 4.5f) * z; bool u = g.lv[i] > 0;
                 if (u) { float f = Mathf.Min(1, (float)(g.w[i] / g.Cap(i))); if (f > 0) Arc(new Vector2(x, y), r + 4 * z, -Mathf.PI / 2, -Mathf.PI / 2 + 6.283f * f, 2.5f * z, pal.acc); }
                 Vector2 c = new Vector2(x, y);
@@ -1252,7 +1252,7 @@ namespace Railine
             for (int i = 0; i < D.Count; i++)
             {
                 var city = D[i];
-                if (!string.IsNullOrEmpty(city.countryId) && city.countryId != g.CountryId) continue;
+                if (!string.IsNullOrEmpty(city.countryId) && city.countryId != g.CountryId && !IsCountryUnlocked(city.countryId)) continue;
                 float radius = (city.h ? 8f : 4.5f) * z;
                 float x = sx(city.X), y = sy(city.Y);
                 occupied.Add(new Rect(x - radius - 2 * z, y - radius - 2 * z,
@@ -1268,7 +1268,7 @@ namespace Railine
             {
                 int i = order[oi];
                 var city = D[i];
-                if (!string.IsNullOrEmpty(city.countryId) && city.countryId != g.CountryId) continue;
+                if (!string.IsNullOrEmpty(city.countryId) && city.countryId != g.CountryId && !IsCountryUnlocked(city.countryId)) continue;
                 float radius = (city.h ? 8f : 4.5f) * z;
                 float x = sx(city.X), y = sy(city.Y), height = (city.h ? 17f : 13f) * z;
                 int style = g.lv[i] > 0 ? (city.h ? 1 : 0) : (city.h ? 4 : 3);
