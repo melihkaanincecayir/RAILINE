@@ -113,10 +113,15 @@ namespace Railine
             for (int q = 0; q < EV.Count; q++)
                 if (EV[q].t == "bayram") { bay = true; break; }
             var keep = new List<Pax>();
+            var countryRevenue = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
             foreach (var g in t.g)
             {
                 if (g.bs != i) { keep.Add(g); continue; }
                 double e = JsRound(g.m * Math.Abs(t.K[i] - g.k) * FARE); earn += e; t.rev += e;
+                string deliveryCountry = string.IsNullOrEmpty(D[g.j].countryId) ? CountryId : D[g.j].countryId;
+                double countryEarn;
+                countryRevenue.TryGetValue(deliveryCountry, out countryEarn);
+                countryRevenue[deliveryCountry] = countryEarn + e;
                 for (int q = Math.Min(g.i, i); q < Math.Max(g.i, i); q++)
                 {
                     int ei = EAt(t.P[q], t.P[q + 1], ReqT(t));
@@ -126,7 +131,12 @@ namespace Railine
                 else { wq[c][g.j] += g.m; w[c] += g.m; }
             }
             t.g = keep;
-            if (earn > 0) { money += earn; ST.earn += earn; hist.Add(new[] { Now, earn }); Floater_(c, "+" + Fmt(earn)); }
+            if (earn > 0)
+            {
+                money += earn;
+                foreach (var revenue in countryRevenue) AddCountryRevenue(revenue.Key, revenue.Value);
+                hist.Add(new[] { Now, earn }); Floater_(c, "+" + Fmt(earn));
+            }
             if (i == 0) t.dir = 1; else if (i == n) t.dir = -1;
             if (i == 0 || i == n) { t.next = NextDep(t.sched.Count > 0 ? t.sched : (IList<int>)DEF); t.hold = true; }
             else Board(t);
@@ -140,7 +150,10 @@ namespace Railine
                 if (t.load > 0)
                 {
                     double e = JsRound(t.load * t.K[n] * FARE * t.spec.fm); int c = t.P[i];
-                    money += e; ST.earn += e; t.rev += e; tourists += t.load; hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e)); t.load = 0;
+                    money += e;
+                    string revenueCountry = string.IsNullOrEmpty(D[c].countryId) ? CountryId : D[c].countryId;
+                    AddCountryRevenue(revenueCountry, e);
+                    t.rev += e; tourists += t.load; hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e)); t.load = 0;
                 }
                 t.dir = i == 0 ? 1 : -1;
             }
@@ -159,9 +172,32 @@ namespace Railine
                                : t.req.tier == 2 ? (on ? 1.75 : 1.20)
                                : (on ? 1.40 : 1.00);
             e = JsRound(e * rewardFactor);
-            money += e; ST.earn += e; t.rev += e; ftons += t.load; ST.orders++; ST.cargo[t.req.ci] += t.load;
-            if (PORT.Contains(c)) ST.port++;
-            if (on) ST.ontime++;
+            money += e;
+            string deliveryCountry = string.IsNullOrEmpty(D[c].countryId) ? CountryId : D[c].countryId;
+            AddCountryRevenue(deliveryCountry, e);
+            t.rev += e; ftons += t.load;
+            if (string.Equals(deliveryCountry, CountryId, StringComparison.OrdinalIgnoreCase))
+            {
+                ST.orders++;
+                if (ST.cargo == null || ST.cargo.Length < 3) ST.cargo = new double[3];
+                if (t.req.ci >= 0 && t.req.ci < ST.cargo.Length) ST.cargo[t.req.ci] += t.load;
+                if (PORT.Contains(c)) ST.port++;
+                if (on) ST.ontime++;
+            }
+            else
+            {
+                RailineCountryRuntimeState deliveryState;
+                if (!countryRuntimeStates.TryGetValue(deliveryCountry, out deliveryState) || deliveryState == null)
+                {
+                    deliveryState = new RailineCountryRuntimeState { countryId = deliveryCountry, stats = new Stats() };
+                    countryRuntimeStates[deliveryCountry] = deliveryState;
+                }
+                if (deliveryState.stats == null) deliveryState.stats = new Stats();
+                deliveryState.stats.orders++;
+                if (deliveryState.stats.cargo == null || deliveryState.stats.cargo.Length < 3) deliveryState.stats.cargo = new double[3];
+                if (t.req.ci >= 0 && t.req.ci < deliveryState.stats.cargo.Length) deliveryState.stats.cargo[t.req.ci] += t.load;
+                if (on) deliveryState.stats.ontime++;
+            }
             hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e));
             string rewardNote = t.req.tier == 1 ? (on ? " (acil sözleşme bonusu +%90)" : " (gecikme indirimi)")
                                : t.req.tier == 2 ? (on ? " (uzun mesafe bonusu +%75)" : " (gecikme indirimi)")
