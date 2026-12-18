@@ -168,6 +168,28 @@ namespace Railine
             }).ToArray();
         }
 
+        // Geliri şirketin ortak bakiyesine eklemeden, faaliyetin gerçekleştiği ülkenin istatistiğine yazar.
+        // Aktif ülke bellekteki ST üzerinden; diğer ülkeler kayıtlı CountryRuntimeState üzerinden güncellenir.
+        void AddCountryRevenue(string countryId, double amount)
+        {
+            if (amount <= 0) return;
+            if (string.IsNullOrWhiteSpace(countryId)) countryId = CountryId;
+            if (string.Equals(countryId, CountryId, StringComparison.OrdinalIgnoreCase))
+            {
+                ST.earn += amount;
+                return;
+            }
+
+            RailineCountryRuntimeState state;
+            if (!countryRuntimeStates.TryGetValue(countryId, out state) || state == null)
+            {
+                state = new RailineCountryRuntimeState { countryId = countryId, stats = new Stats() };
+                countryRuntimeStates[countryId] = state;
+            }
+            if (state.stats == null) state.stats = new Stats();
+            state.stats.earn += amount;
+        }
+
         // Aktif ülkenin yönetim verilerini kararlı kimliklerle belleğe al.
         // Dünya simülasyonuna ait para, şehirler, raylar ve trenler özellikle dışarıda bırakılır.
         public RailineCountryRuntimeState CaptureCountryRuntimeState()
