@@ -22,7 +22,7 @@ namespace Railine
     [Serializable]
     public sealed class RailineCountryEventState
     {
-        public string type, message, edgeKey, targetTrainId;
+        public string type, message, edgeCityAId, edgeCityBId, targetTrainId;
         public double until, actionCost;
         public string[] cityIds = Array.Empty<string>();
     }
@@ -59,7 +59,8 @@ namespace Railine
             {
                 type = ev.t,
                 message = ev.msg,
-                edgeKey = ev.k,
+                edgeCityAId = EventEdgeCityId(ev.k, 0),
+                edgeCityBId = EventEdgeCityId(ev.k, 1),
                 targetTrainId = ev.targetTrain == null ? null : ev.targetTrain.trainId,
                 until = ev.until,
                 actionCost = ev.actionCost,
@@ -121,7 +122,8 @@ namespace Railine
 
                 restoredEvents.Add(new Ev
                 {
-                    t = saved.type, msg = saved.message, k = saved.edgeKey,
+                    t = saved.type, msg = saved.message,
+                    k = RestoreEventEdgeKey(saved.edgeCityAId, saved.edgeCityBId, cityById),
                     targetTrain = target, until = saved.until, actionCost = saved.actionCost,
                     c = cities.Count == 0 ? null : cities.ToArray()
                 });
@@ -158,6 +160,25 @@ namespace Railine
             if (countryRing != null && !string.IsNullOrEmpty(countryRing.countryName)) CountryName = countryRing.countryName;
             NeedSave = true;
             return true;
+        }
+
+        string EventEdgeCityId(string edgeKey, int endpoint)
+        {
+            if (string.IsNullOrEmpty(edgeKey)) return null;
+            var parts = edgeKey.Split('_');
+            int index;
+            if (parts.Length != 2 || !int.TryParse(parts[endpoint], out index) || index < 0 || index >= D.Count)
+                return null;
+            return WorldCityId.FromRuntimeCity(D[index]);
+        }
+
+        string RestoreEventEdgeKey(string cityAId, string cityBId, Dictionary<string, int> cityById)
+        {
+            if (string.IsNullOrEmpty(cityAId) || string.IsNullOrEmpty(cityBId)) return null;
+            int a, b;
+            if (!cityById.TryGetValue(cityAId, out a) || !cityById.TryGetValue(cityBId, out b))
+                return null;
+            return Ek(a, b);
         }
 
         static Quest CloneQuest(Quest q)
