@@ -1336,6 +1336,8 @@ namespace Railine
         {
             if (worldCacheGame == g) return;
             worldCacheGame = g;
+            worldRingCache.Clear();
+            activeOutlineCache.Clear();
             worldBadgeIds.Clear(); worldBadgeNames.Clear(); worldBadgeAnchors.Clear(); worldUnlockedCountryIds.Clear();
             worldLabelAnchors.Clear(); worldLabelNames.Clear();
             if (g == null || g.WorldMap == null || g.WorldMap.Count == 0) return;
