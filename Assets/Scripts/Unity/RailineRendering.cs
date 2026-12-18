@@ -1122,6 +1122,51 @@ namespace Railine
         }
 
 
+        static bool CountryPointInRing(P2[] points, double x, double y)
+        {
+            bool inside = false;
+            for (int i = 0, j = points.Length - 1; i < points.Length; j = i++)
+            {
+                var a = points[i]; var b = points[j];
+                if ((a.Y > y) != (b.Y > y) &&
+                    x < (b.X - a.X) * (y - a.Y) / (b.Y - a.Y) + a.X)
+                    inside = !inside;
+            }
+            return inside;
+        }
+
+        static P2 CountryRingInteriorPoint(P2[] points)
+        {
+            double minX = points.Min(p => p.X), maxX = points.Max(p => p.X);
+            double minY = points.Min(p => p.Y), maxY = points.Max(p => p.Y);
+            double bestWidth = -1;
+            P2 best = new P2((minX + maxX) * .5, (minY + maxY) * .5);
+            const int scanLines = 96;
+            for (int row = 0; row < scanLines; row++)
+            {
+                double y = minY + (maxY - minY) * (row + .5) / scanLines;
+                var intersections = new List<double>();
+                for (int i = 0, j = points.Length - 1; i < points.Length; j = i++)
+                {
+                    var a = points[j]; var b = points[i];
+                    if ((a.Y > y) == (b.Y > y)) continue;
+                    double x = a.X + (y - a.Y) * (b.X - a.X) / (b.Y - a.Y);
+                    intersections.Add(x);
+                }
+                intersections.Sort();
+                for (int i = 0; i + 1 < intersections.Count; i += 2)
+                {
+                    double width = intersections[i + 1] - intersections[i];
+                    if (width > bestWidth)
+                    {
+                        bestWidth = width;
+                        best = new P2((intersections[i] + intersections[i + 1]) * .5, y);
+                    }
+                }
+            }
+            return best;
+        }
+
         Vector2 CountryBadgeAnchor(string countryId)
         {
             var rings = g.WorldMap.Where(x => x != null && x.countryId == countryId && x.points != null && x.points.Length >= 3).ToList();
@@ -1147,8 +1192,13 @@ namespace Railine
                 crossSum += cross; cx += (a.X + b.X) * cross; cy += (a.Y + b.Y) * cross;
             }
             if (Math.Abs(crossSum) > 1e-8)
-                return new Vector2((float)(cx / (3 * crossSum)), (float)(cy / (3 * crossSum)));
-            return new Vector2((float)best.Average(p => p.X), (float)best.Average(p => p.Y));
+            {
+                var centroid = new P2(cx / (3 * crossSum), cy / (3 * crossSum));
+                if (CountryPointInRing(best, centroid.X, centroid.Y))
+                    return new Vector2((float)centroid.X, (float)centroid.Y);
+            }
+            var interior = CountryRingInteriorPoint(best);
+            return new Vector2((float)interior.X, (float)interior.Y);
         }
 
         Vector2 CountryBadgeScreenPosition(string countryId)
