@@ -525,8 +525,8 @@ namespace Railine
         {
             if (g == null) return;
             lastAudioTrainCount = g.trains.Count;
-            lastAudioOpenCities = g.lv.Length(x => x > 0);
-            lastAudioCompletedRails = g.E.Length(x => x.done);
+            lastAudioOpenCities = g.lv.Count(x => x > 0);
+            lastAudioCompletedRails = g.E.Count(x => x.done);
             audioTrainStates.Clear();
             foreach (var train in g.trains) audioTrainStates[train] = train.state;
         }
@@ -547,7 +547,7 @@ namespace Railine
             lastAudioTrainCount = trainCount;
 
             int completedRails = 0;
-            for (int i = 0; i < g.E.Length; i++) if (g.E[i].done) completedRails++;
+            for (int i = 0; i < g.E.Count; i++) if (g.E[i].done) completedRails++;
             if (lastAudioCompletedRails >= 0 && completedRails > lastAudioCompletedRails)
                 music.PlayRailComplete();
             lastAudioCompletedRails = completedRails;
@@ -867,7 +867,7 @@ namespace Railine
                 }
                 if (dm) return;
                 epc.Clear(); int be = -1; float bq = 10;
-                for (int j = 0; j < g.E.Length; j++)
+                for (int j = 0; j < g.E.Count; j++)
                 {
                     var pp = EPoly(j).p;
                     for (int s2 = 1; s2 < pp.Length; s2++)
