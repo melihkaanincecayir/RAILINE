@@ -147,3 +147,11 @@ After commit, the runtime edge lookup tables and shortest-path/demand matrices a
 The reconstruction restores stable train ID and owner country, route city indices, stop flags, cumulative route distances, current route position/direction/progress, operating state, dwell and departure timing, revenue/cost/age, schedule, breakdown timer, tourist configuration and stock, passenger manifests, and freight order destination. Passenger and freight destinations are resolved from stable city IDs. Route distance is rebuilt from the matching completed rail type in the restored network; a missing compatible rail aborts before replacing the train list.
 
 The required order is: construct the target country's `Game`, call `RestoreWorldInfrastructure(snapshot)`, then call `RestoreWorldTrains(snapshot)`. These methods are not yet called by `RailineView`; automatic profile migration, country switching, and the shared live simulation remain deliberately disabled until the complete restore path is tested in Unity. No Unity compile or runtime test is claimed for this phase.
+
+## Startup and country-load integration (phase 3.3)
+
+`RailineView.CreateCountryGameWithWorldSnapshot` now attempts to apply the saved shared-world snapshot after constructing the selected country's legacy game. It first validates the complete city/rail/train mapping, then restores infrastructure and replaces the train list with the side-effect-free reconstructed trains. The same path is used on startup and when opening another unlocked country, so the latest shared network and train fleet are presented in either country context.
+
+If validation or application fails, the partially modified `Game` instance is discarded and recreated from the untouched country `SaveData`; a warning is written to the Unity Console. The world snapshot remains optional, and a missing snapshot continues to use the legacy load path. New careers still start from a clean profile and do not import an old world snapshot.
+
+This integration does not yet create a persistent single `Game` instance across country switches: each switch still constructs a new `Game` and rehydrates it from the same saved world snapshot. It is a safe persistence bridge, not yet continuous background simulation. Unity compilation and runtime tests have not been run in this environment.
