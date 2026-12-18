@@ -3245,6 +3245,10 @@
     {
       "key": "language.name.en",
       "value": "İngilizce"
+    },
+    {
+      "key": "status.save_failed",
+      "value": "Kayıt yapılamadı. İşleminiz iptal edildi; disk alanını ve kayıt izinlerini kontrol edip tekrar deneyin."
     }
   ]
 }
