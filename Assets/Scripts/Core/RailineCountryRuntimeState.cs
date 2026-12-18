@@ -47,6 +47,7 @@ namespace Railine
 
         public static void ImportCountryRuntimeStates(IEnumerable<RailineCountryRuntimeState> states)
         {
+            countryRuntimeStates.Clear();
             if (states == null) return;
             foreach (var state in states)
             {
