@@ -615,19 +615,19 @@ namespace Railine
 
             string currentName = tab == 9 ? "Ülkeler" : "İstasyonlar";
             for (int q = 0; q < TabOrder.Length; q++) if (TabOrder[q] == tab) { currentName = TabNames[q]; break; }
-            if (Btn("☰  " + currentName + "   ▾", openDropdown == "panel-tabs" ? sSectionDropOn : sSectionDrop, true, GUILayout.ExpandWidth(true), GUILayout.Height(46)))
+            if (Btn(Localization.TranslateLegacy("☰  " + currentName + "   ▾"), openDropdown == "panel-tabs" ? sSectionDropOn : sSectionDrop, true, GUILayout.ExpandWidth(true), GUILayout.Height(46)))
                 ToggleDropdown("panel-tabs");
 
             // Ana panel bölümleri tek bir aşağı açılır listede sunulur.
             if (openDropdown == "panel-tabs")
             {
                 GUILayout.BeginVertical(sDropBox);
-                if (Btn("Ülkeler", tab == 9 ? sDropOn : sDropItem, true, GUILayout.ExpandWidth(true), GUILayout.Height(34)))
+                if (Btn(Localization.TranslateLegacy("Ülkeler"), tab == 9 ? sDropOn : sDropItem, true, GUILayout.ExpandWidth(true), GUILayout.Height(34)))
                     Do(() => { tab = 9; scroll = Vector2.zero; openDropdown = ""; dropdownScroll = Vector2.zero; });
                 for (int q = 0; q < TabOrder.Length; q++)
                 {
                     int tt = TabOrder[q];
-                    if (Btn(TabNames[q], tab == tt ? sDropOn : sDropItem, true, GUILayout.ExpandWidth(true), GUILayout.Height(34)))
+                    if (Btn(Localization.TranslateLegacy(TabNames[q]), tab == tt ? sDropOn : sDropItem, true, GUILayout.ExpandWidth(true), GUILayout.Height(34)))
                         Do(() => { tab = tt; scroll = Vector2.zero; openDropdown = ""; dropdownScroll = Vector2.zero; });
                 }
                 GUILayout.EndVertical();
