@@ -146,7 +146,7 @@ namespace Railine
         {
             byte[] png = Convert.FromBase64String(HandCursorPngBase64);
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
-            if (!texture.LoadImage(png, true))
+            if (!texture.LoadImage(png, false))
             {
                 Destroy(texture);
                 throw new InvalidOperationException("RAILINE el imleci görseli yüklenemedi.");
@@ -196,7 +196,7 @@ namespace Railine
             texture.filterMode = FilterMode.Point;
             texture.wrapMode = TextureWrapMode.Clamp;
             texture.SetPixels32(pixels);
-            texture.Apply(false, true);
+            texture.Apply(false, false);
             return texture;
         }
 
