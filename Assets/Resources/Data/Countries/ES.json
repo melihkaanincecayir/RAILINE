@@ -299,22 +299,6 @@
       "startingCity": false
     },
     {
-      "name": "Melilla",
-      "longitude": -2.950011,
-      "latitude": 35.300002,
-      "population": 141308,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Palma",
-      "longitude": 2.654246,
-      "latitude": 39.574263,
-      "population": 375773,
-      "hub": false,
-      "startingCity": false
-    },
-    {
       "name": "Zaragoza",
       "longitude": -0.889982,
       "latitude": 41.650002,
