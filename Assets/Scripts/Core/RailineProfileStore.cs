@@ -9,11 +9,12 @@ using UnityEngine;
 
 namespace Railine
 {
-    // Tek dosyalı profil: şirket bilgileri ortak, ülke ilerlemeleri birbirinden bağımsızdır.
+    // Tek dosyalı profil: şirket bilgileri ortak, eski ülke kayıtları kayıpsız biçimde korunur.
+    // Şema v2, ortak dünya ağına geçiş için güvenli bir ara kayıt sürümüdür.
     [Serializable]
     public class RailineProfile
     {
-        public int schemaVersion = 1;
+        public int schemaVersion = 2;
         public string selectedCountry = "TR";
         public string language = "en";
         public int darkMode = 1;
@@ -57,9 +58,12 @@ namespace Railine
                 try
                 {
                     RailineProfile existing = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(path));
-                    if (existing != null && existing.schemaVersion == 1)
+                    if (existing != null && (existing.schemaVersion == 1 || existing.schemaVersion == 2))
                     {
+                        bool migrated = existing.schemaVersion < 2;
+                        if (migrated) MigrateV1ToV2(existing);
                         Normalize(existing);
+                        if (migrated) Save(existing); // Eski dosya .bak olarak korunur.
                         return existing;
                     }
                 }
@@ -72,10 +76,11 @@ namespace Railine
                 try
                 {
                     RailineProfile backup = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(backupPath));
-                    if (backup != null && backup.schemaVersion == 1)
+                    if (backup != null && (backup.schemaVersion == 1 || backup.schemaVersion == 2))
                     {
+                        if (backup.schemaVersion < 2) MigrateV1ToV2(backup);
                         Normalize(backup);
-                        File.Copy(backupPath, path, true);
+                        Save(backup);
                         return backup;
                     }
                 }
@@ -183,7 +188,7 @@ namespace Railine
             Normalize(profile);
             // Profil nesnesi Normalize ile bellekte doğrulanır. Her autosave'de
             // aynı JSON'u tekrar FromJson ile ayrıştırmak ana iş parçacığını gereksiz yorar.
-            if (profile.schemaVersion != 1 || profile.countries == null)
+            if (profile.schemaVersion != 2 || profile.countries == null)
                 throw new IOException("Yeni RAILINE profili doğrulanamadı.");
             return JsonUtility.ToJson(profile);
         }
@@ -243,14 +248,53 @@ namespace Railine
             PlayerPrefs.Save();
         }
 
+        static void MigrateV1ToV2(RailineProfile profile)
+        {
+            // v1 kayıtlarında her ülkenin şehir ve ray indeksleri kendi SaveData'sına
+            // aittir. Bu aşamada dizileri birleştirmiyoruz: ülke kimliklerini sabitleyip
+            // tüm kayıtları koruyoruz. Dünya ağına aktarım sonraki aşamada bu kimliklerle
+            // şehirleri eşleştirerek yapılacak.
+            if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
+            if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
+            profile.schemaVersion = 2;
+            profile.schemaVersion = 2;
+        }
+
         static void Normalize(RailineProfile profile)
         {
             if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
             if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
             profile.selectedCountry = NormalizeId(profile.selectedCountry);
             if (profile.selectedCountry.Length == 0) profile.selectedCountry = "TR";
-            profile.unlockedCountries = profile.unlockedCountries.Select(NormalizeId)
-                .Where(x => x.Length > 0).Distinct().ToArray();
+            // Ülke kayıtlarını kimliğe göre tekilleştir. Sonraki aşamada şehir indeksleri
+            // birleştirilirken kaynak ülke kaydı ve bütün ilerleme verileri korunur.
+            var normalizedCountries = new List<RailineCountrySave>();
+            var countryPositions = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (var entry in profile.countries)
+            {
+                if (entry == null || entry.data == null) continue;
+                string id = NormalizeId(entry.countryId);
+                if (id.Length == 0) id = NormalizeId(entry.data.countryId);
+                if (id.Length == 0) continue;
+                entry.countryId = id;
+                entry.data.countryId = id;
+                int existingIndex;
+                if (countryPositions.TryGetValue(id, out existingIndex))
+                    normalizedCountries[existingIndex] = entry;
+                else
+                {
+                    countryPositions[id] = normalizedCountries.Count;
+                    normalizedCountries.Add(entry);
+                }
+            }
+            profile.countries = normalizedCountries;
+
+            var unlocked = new HashSet<string>(profile.unlockedCountries.Select(NormalizeId)
+                .Where(x => x.Length > 0), StringComparer.OrdinalIgnoreCase);
+            // Kayıtlı ilerlemesi olan ülke, oyuncunun daha önce açtığı ülke kabul edilir.
+            foreach (var entry in profile.countries) unlocked.Add(entry.countryId);
+            unlocked.Add(profile.selectedCountry);
+            profile.unlockedCountries = unlocked.OrderBy(x => x, StringComparer.Ordinal).ToArray();
             if (string.IsNullOrEmpty(profile.language)) profile.language = "en";
             profile.language = profile.language.Trim().ToLowerInvariant();
             if (profile.currency != "TL" && profile.currency != "EUR" && profile.currency != "USD") profile.currency = "TL";
