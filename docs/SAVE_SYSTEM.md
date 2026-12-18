@@ -128,3 +128,8 @@ World snapshot validation now checks city queue and freight-stock dimensions and
 ## Stable destination references
 
 Passenger manifests and freight orders now store both their legacy runtime destination index and a canonical `destinationCityId` (`COUNTRY|CITY`). The stable ID is captured from the same ordered city table used by the snapshot and is validated against the world city set. Restore code should resolve the stable ID through a freshly built ID-to-runtime-index dictionary and must not trust the saved numeric position after country ordering changes. The numeric fields remain for v2 compatibility and diagnostics; they are not the authoritative cross-session identity.
+
+
+## Side-effect-free restore index plan
+
+`RailineWorldRestorePlan.Build(game, snapshot)` now prepares the index remapping needed by a future runtime restore without mutating the running `Game`. It resolves every saved city ID against the current map, maps rail endpoints, converts each train route to runtime city indices, and resolves passenger/freight destinations from stable IDs. It fails before application if any saved city cannot be found. This separation is intentional: the plan can be inspected and validated before any live state is replaced. Runtime application, train reconstruction, and country-switch behavior are still not wired.
