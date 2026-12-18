@@ -965,6 +965,390 @@
     {
       "key": "legacy.Ülkeye Özel",
       "value": "Ülkeye Özel"
+    },
+    {
+      "key": "legacy.Görev: ",
+      "value": "Görev: "
+    },
+    {
+      "key": "legacy. ili aç",
+      "value": " ili aç"
+    },
+    {
+      "key": "legacy. ray tamamla",
+      "value": " ray tamamla"
+    },
+    {
+      "key": "legacy. ray döşe",
+      "value": " ray döşe"
+    },
+    {
+      "key": "legacy. tren işlet",
+      "value": " tren işlet"
+    },
+    {
+      "key": "legacy. tren satın al",
+      "value": " tren satın al"
+    },
+    {
+      "key": "legacy. yolcu taşı",
+      "value": " yolcu taşı"
+    },
+    {
+      "key": "legacy. ton yük taşı",
+      "value": " ton yük taşı"
+    },
+    {
+      "key": "legacy. turist taşı",
+      "value": " turist taşı"
+    },
+    {
+      "key": "legacy. siparişi süresinde teslim et",
+      "value": " siparişi süresinde teslim et"
+    },
+    {
+      "key": "legacy. yük siparişi teslim et",
+      "value": " yük siparişi teslim et"
+    },
+    {
+      "key": "legacy. km hattı elektrifiye et",
+      "value": " km hattı elektrifiye et"
+    },
+    {
+      "key": "legacy. gün oyun günü hayatta kal",
+      "value": " gün oyun günü hayatta kal"
+    },
+    {
+      "key": "legacy. olağandışı olay atlat",
+      "value": " olağandışı olay atlat"
+    },
+    {
+      "key": "legacy. yeni il aç",
+      "value": " yeni il aç"
+    },
+    {
+      "key": "legacy. bir şehri yükselt",
+      "value": " bir şehri yükselt"
+    },
+    {
+      "key": "legacy. bir istasyona peron ekle",
+      "value": " bir istasyona peron ekle"
+    },
+    {
+      "key": "legacy.Limana ",
+      "value": "Limana "
+    },
+    {
+      "key": "legacy. kez yük teslim et",
+      "value": " kez yük teslim et"
+    },
+    {
+      "key": "legacy. demiryollarında personel grevi: seferler yarım gün durdu",
+      "value": " demiryollarında personel grevi: seferler yarım gün durdu"
+    },
+    {
+      "key": "legacy. sinyalizasyon arızası: ",
+      "value": " sinyalizasyon arızası: "
+    },
+    {
+      "key": "legacy. hattı 8 saat kapalı",
+      "value": " hattı 8 saat kapalı"
+    },
+    {
+      "key": "legacy.Dağ geçidinde heyelan",
+      "value": "Dağ geçidinde heyelan"
+    },
+    {
+      "key": "legacy.Şiddetli yağış ve zemin kayması",
+      "value": "Şiddetli yağış ve zemin kayması"
+    },
+    {
+      "key": "legacy.: ",
+      "value": ": "
+    },
+    {
+      "key": "legacy. hattı 1,5 gün kapalı",
+      "value": " hattı 1,5 gün kapalı"
+    },
+    {
+      "key": "legacy. seferinde ",
+      "value": " seferinde "
+    },
+    {
+      "key": "legacy. teknik arıza nedeniyle 8 saat durdu",
+      "value": " teknik arıza nedeniyle 8 saat durdu"
+    },
+    {
+      "key": "legacy. istasyonunda bölgesel elektrik kesintisi (12 saat)",
+      "value": " istasyonunda bölgesel elektrik kesintisi (12 saat)"
+    },
+    {
+      "key": "legacy.Aşırı soğuk ve buzlanma",
+      "value": "Aşırı soğuk ve buzlanma"
+    },
+    {
+      "key": "legacy.Sıcak hava dalgası",
+      "value": "Sıcak hava dalgası"
+    },
+    {
+      "key": "legacy. genelinde trenler yavaşladı (1 gün)",
+      "value": " genelinde trenler yavaşladı (1 gün)"
+    },
+    {
+      "key": "legacy. şehrinde ",
+      "value": " şehrinde "
+    },
+    {
+      "key": "legacy. yolcu talebi 2,5 kat arttı (2 gün)",
+      "value": " yolcu talebi 2,5 kat arttı (2 gün)"
+    },
+    {
+      "key": "legacy.Yeni hat açılışı: ",
+      "value": "Yeni hat açılışı: "
+    },
+    {
+      "key": "legacy. kutlanıyor! +",
+      "value": " kutlanıyor! +"
+    },
+    {
+      "key": "legacy.Ramazan Bayramı: yolcu yoğunluğu 2 kat!",
+      "value": "Ramazan Bayramı: yolcu yoğunluğu 2 kat!"
+    },
+    {
+      "key": "legacy.Kurban Bayramı: yolcu yoğunluğu 2 kat!",
+      "value": "Kurban Bayramı: yolcu yoğunluğu 2 kat!"
+    },
+    {
+      "key": "legacy.Oktoberfest dönemi: şehirler arası yolcu talebi 2 kat!",
+      "value": "Oktoberfest dönemi: şehirler arası yolcu talebi 2 kat!"
+    },
+    {
+      "key": "legacy.Sakura sezonu: turistik yolcu talebi 2 kat!",
+      "value": "Sakura sezonu: turistik yolcu talebi 2 kat!"
+    },
+    {
+      "key": "legacy.Diwali dönemi: yolcu yoğunluğu 2 kat!",
+      "value": "Diwali dönemi: yolcu yoğunluğu 2 kat!"
+    },
+    {
+      "key": "legacy. demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı",
+      "value": " demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı"
+    },
+    {
+      "key": "legacy. yaz sezonu başladı: turistik hatlarda yolcu artışı!",
+      "value": " yaz sezonu başladı: turistik hatlarda yolcu artışı!"
+    },
+    {
+      "key": "legacy. kış sezonuna giriyor: hava koşullarını takip et.",
+      "value": " kış sezonuna giriyor: hava koşullarını takip et."
+    },
+    {
+      "key": "legacy.RAILINE'e hoş geldin",
+      "value": "RAILINE'e hoş geldin"
+    },
+    {
+      "key": "legacy.HARİTAYI OKU",
+      "value": "HARİTAYI OKU"
+    },
+    {
+      "key": "legacy.ÜST BİLGİLER",
+      "value": "ÜST BİLGİLER"
+    },
+    {
+      "key": "legacy.İlk demiryolu hattını çiz",
+      "value": "İlk demiryolu hattını çiz"
+    },
+    {
+      "key": "legacy.Hat türleri ve inşaat",
+      "value": "Hat türleri ve inşaat"
+    },
+    {
+      "key": "legacy.İlk yolcu trenini işlet",
+      "value": "İlk yolcu trenini işlet"
+    },
+    {
+      "key": "legacy.Yolcu talebi ve şirket geliri",
+      "value": "Yolcu talebi ve şirket geliri"
+    },
+    {
+      "key": "legacy.Şehirleri aç ve geliştir",
+      "value": "Şehirleri aç ve geliştir"
+    },
+    {
+      "key": "legacy.Zaman, yük ve turistik seferler",
+      "value": "Zaman, yük ve turistik seferler"
+    },
+    {
+      "key": "legacy.Ülkeler: yeni pazarlara açıl",
+      "value": "Ülkeler: yeni pazarlara açıl"
+    },
+    {
+      "key": "legacy.Uluslararası demiryolu bağlantıları",
+      "value": "Uluslararası demiryolu bağlantıları"
+    },
+    {
+      "key": "legacy.Tek şirket: küresel yönetim",
+      "value": "Tek şirket: küresel yönetim"
+    },
+    {
+      "key": "legacy.Olaylar, başarımlar ve görevler",
+      "value": "Olaylar, başarımlar ve görevler"
+    },
+    {
+      "key": "legacy.Başla",
+      "value": "Başla"
+    },
+    {
+      "key": "legacy.Devam",
+      "value": "Devam"
+    },
+    {
+      "key": "legacy.Bitir",
+      "value": "Bitir"
+    },
+    {
+      "key": "legacy.Hub",
+      "value": "Hub"
+    },
+    {
+      "key": "legacy.Turistik",
+      "value": "Turistik"
+    },
+    {
+      "key": "legacy.Başarımlar",
+      "value": "Başarımlar"
+    },
+    {
+      "key": "legacy.Günlük görevler (her biri 3 oyun günü sürer)",
+      "value": "Günlük görevler (her biri 3 oyun günü sürer)"
+    },
+    {
+      "key": "legacy.Şu an görev yok, yarın yenileri gelecek.",
+      "value": "Şu an görev yok, yarın yenileri gelecek."
+    },
+    {
+      "key": "legacy.Tamamlandı",
+      "value": "Tamamlandı"
+    },
+    {
+      "key": "legacy.Ödül",
+      "value": "Ödül"
+    },
+    {
+      "key": "legacy.İlerleme",
+      "value": "İlerleme"
+    },
+    {
+      "key": "legacy.Yük trenleri",
+      "value": "Yük trenleri"
+    },
+    {
+      "key": "legacy.Henüz turistik hat oluşturmadın. Yeni turistik hat oluşturma formunu yukarıdan doldur.",
+      "value": "Henüz turistik hat oluşturmadın. Yeni turistik hat oluşturma formunu yukarıdan doldur."
+    },
+    {
+      "key": "legacy.Şu anda aktif olay yok.",
+      "value": "Şu anda aktif olay yok."
+    },
+    {
+      "key": "legacy.Yeni bir olay oluştuğunda burada müdahale seçenekleriyle görünecek.",
+      "value": "Yeni bir olay oluştuğunda burada müdahale seçenekleriyle görünecek."
+    },
+    {
+      "key": "legacy.Henüz yük talebi yok. Şehirleri ağa bağladıkça yeni talepler oluşur.",
+      "value": "Henüz yük talebi yok. Şehirleri ağa bağladıkça yeni talepler oluşur."
+    },
+    {
+      "key": "legacy.Henüz yük trenin yok.",
+      "value": "Henüz yük trenin yok."
+    },
+    {
+      "key": "legacy.Şu anda boşta yük treni yok.",
+      "value": "Şu anda boşta yük treni yok."
+    },
+    {
+      "key": "legacy.Önce yük treni seç",
+      "value": "Önce yük treni seç"
+    },
+    {
+      "key": "legacy.Çıkış şehri seç",
+      "value": "Çıkış şehri seç"
+    },
+    {
+      "key": "legacy.Yeterli yük stoku yok",
+      "value": "Yeterli yük stoku yok"
+    },
+    {
+      "key": "legacy.Yük treni al",
+      "value": "Yük treni al"
+    },
+    {
+      "key": "legacy.Boşta",
+      "value": "Boşta"
+    },
+    {
+      "key": "legacy.SEFERDE",
+      "value": "SEFERDE"
+    },
+    {
+      "key": "legacy.ARIZALI",
+      "value": "ARIZALI"
+    },
+    {
+      "key": "legacy.BEKLİYOR",
+      "value": "BEKLİYOR"
+    },
+    {
+      "key": "legacy.Sil",
+      "value": "Sil"
+    },
+    {
+      "key": "legacy.Kaldır",
+      "value": "Kaldır"
+    },
+    {
+      "key": "legacy.Düzenle",
+      "value": "Düzenle"
+    },
+    {
+      "key": "legacy.Kaydet",
+      "value": "Kaydet"
+    },
+    {
+      "key": "legacy.Vazgeç",
+      "value": "Vazgeç"
+    },
+    {
+      "key": "legacy.Yeni turistik hat oluştur",
+      "value": "Yeni turistik hat oluştur"
+    },
+    {
+      "key": "legacy.Yeni ray döşe",
+      "value": "Yeni ray döşe"
+    },
+    {
+      "key": "legacy.Raylar",
+      "value": "Raylar"
+    },
+    {
+      "key": "legacy.Rapor",
+      "value": "Rapor"
+    },
+    {
+      "key": "legacy.Yükselt",
+      "value": "Yükselt"
+    },
+    {
+      "key": "legacy.Bağla",
+      "value": "Bağla"
+    },
+    {
+      "key": "legacy.Bağlı",
+      "value": "Bağlı"
+    },
+    {
+      "key": "legacy.Kilidi aç",
+      "value": "Kilidi aç"
     }
   ]
 }
