@@ -286,15 +286,15 @@ namespace Railine
                     new[] { "Track types and construction",
                         "Infrastructure must match the train type.\n\n• Standard track: steam and diesel trains can use it. Electric trains require electrification on a completed standard line.\n• High-speed track: dedicated infrastructure for high-speed trains.\n• Maglev track: separate, more expensive infrastructure for maglev trains.\n\nThe progress line on the map shows construction progress. Use the Rail Network section to review, remove, or electrify your lines. Check the track type before starting construction.",
                         null, null },
-                    new[] { "Run your first passenger train",
-                        "When the track is complete, open the Passenger Trains section in the side panel.\n\n1. Choose two open, connected cities in the From and To fields.\n2. Select a train type. Electric trains need electrification; high-speed and maglev trains need their matching tracks.\n3. Select any intermediate stops. The departure and destination cities are set automatically. Hubs are useful for transfers.\n4. Optionally enter a train name and departure times. A default timetable is used if you leave the schedule empty.\n5. If your balance and route are valid, press the train purchase button. The train will be purchased and begin service.\n\nIf a train does not run, check that every route segment is complete and compatible with its type.",
-                        null, null },
                     new[] { "Passenger demand and company income",
                         "Passengers accumulate in open cities and want to travel to specific destinations. Trains carry them when a suitable route is available.\n\n• Use the Passenger Demand section to review waiting passengers and destinations. Passengers can transfer at suitable hubs when there is no direct route.\n• Make sure train stops and track connections are correct. Incompatible or unfinished tracks cannot be used.\n• Trains, track construction, electrification, and station upgrades cost money; transport services generate income.\n• Review your performance in the Performance section and adjust routes with low demand or poor profitability.\n\nYour company has one shared balance. Switching countries does not reset it; all income and expenses affect the same company budget.",
                         "Continue", null },
                     new[] { "Unlock and upgrade cities",
                         "As your network grows, unlock more cities. Select a locked city on the map to see its purchase price. Select it again within three seconds to unlock it if you have enough money. During the tutorial, try this with " + TutorialNextCityName() + ".\n\nManage open cities in the Cities section:\n• Hub: turn a city into a major interchange or disable its hub status.\n• Platforms: increase the number of trains that can be served at once.\n• Upgrade: improve a city's level, passenger capacity, and generation.\n\nAll upgrades cost money. Check the displayed price and your company balance before purchasing.",
                         null, TutorialNextCityName() },
+                    new[] { "Run your first passenger train",
+                        "After opening at least three stations, build your first passenger service. Open the Passenger Trains section in the side panel.\n\n1. Choose the departure city in From and the destination city in To. These two cities define the ends of the route.\n2. Look at the Intermediate Stops list below the route. Click the city rows you want the train to stop at. A check mark and highlighted row mean the stop is selected; click again to remove it.\n3. Try selecting your third open city as an intermediate stop. The departure and destination are selected automatically, so you only choose the cities between them.\n4. Select a train type. Electric trains need electrification; high-speed and maglev trains need their matching tracks.\n5. Optionally enter a train name and departure times, then press the purchase button. The train will follow the selected stops in order.\n\nIf a city does not appear in the list, make sure its station is open and it is reachable through completed, compatible tracks.",
+                        null, null },
                     new[] { "Time, freight, and tourist services",
                         "Game time moves faster than real time. Pause stops the simulation; 1× / 2× / 4× / 8× changes its speed. Unless scheduled otherwise, passenger trains depart every two hours between 06:00 and 22:00. High-speed and maglev trains do not start between 00:00 and 06:00; freight trains operate during that period.\n\nFREIGHT\n• Select a contract in Freight & Logistics. Standard contracts allow 3 days, urgent contracts 1 day, and long-distance contracts 5 days.\n• Choose an origin city and an idle freight train, then press Dispatch. The producer city needs stock and a valid route to the destination.\n\nTOURIST SERVICES\n• In the Tourist Routes section, choose a locomotive, carriage layout, origin and destination, intermediate stops, and departure times.\n• Select an existing route to edit or remove it.\n\nSeasons, holidays, and random incidents can affect passenger demand and operating conditions.",
                         null, null },
@@ -352,13 +352,13 @@ namespace Railine
                 new[]
                 {
                     "İlk yolcu trenini işlet",
-                    "Rayın tamamen bittiğinde sağdaki panelden “Yolcu Trenleri” sekmesini aç.\n\n" +
-                    "1. “Nereden” ve “Nereye” alanlarından açık ve birbirine bağlı iki şehir seç.\n" +
-                    "2. Tren tipini seç. Elektrikli tren için elektrifikasyon; hızlı tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
-                    "3. Güzergâhtaki ara durakları işaretle. Kalkış ve varış şehirleri otomatik belirlenir. Hub şehirleri aktarma için kullanışlıdır.\n" +
-                    "4. İstersen tren adı ve sefer saatleri belirle. Saat tanımlamazsan varsayılan tarife kullanılır.\n" +
-                    "5. Bakiye ve hat uygunluğu yeterliyse tren satın alma düğmesine bas. Tren satın alınır ve seferlerine başlar.\n\n" +
-                    "Tren çalışmıyorsa ilk olarak güzergâhtaki rayların tamamlandığını ve tren tipiyle uyumlu olduğunu kontrol et.",
+                    "En az üç istasyon açtıktan sonra ilk yolcu seferini oluşturalım. Sağdaki panelden “Yolcu Trenleri” sekmesini aç.\n\n" +
+                    "1. “Nereden” alanından kalkış şehrini, “Nereye” alanından varış şehrini seç. Bu iki şehir güzergâhın başlangıç ve bitiş noktalarıdır.\n" +
+                    "2. Hemen altındaki “Ara duraklar” listesine bak. Trenin uğramasını istediğin şehir satırına tıkla. Satırın işaretlenmesi ve ✓ simgesi, durağın seçildiği anlamına gelir. Tekrar tıklarsan seçim kaldırılır.\n" +
+                    "3. Şimdi üçüncü açtığın şehri ara durak olarak seçmeyi dene. Kalkış ve varış şehirleri zaten otomatik belirlendiği için yalnızca arada uğramasını istediğin şehirleri seçmelisin.\n" +
+                    "4. Tren tipini seç. Elektrikli tren için elektrifikasyon; hızlı tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
+                    "5. İstersen tren adı ve sefer saatleri belirle, ardından satın alma düğmesine bas. Tren seçtiğin duraklara sırayla uğrar.\n\n" +
+                    "Bir şehir listede görünmüyorsa istasyonunun açık ve tamamlanmış, uyumlu raylarla güzergâha bağlı olduğundan emin ol.",
                     null, null
                 },
                 new[]
