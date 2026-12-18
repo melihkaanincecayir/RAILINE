@@ -698,7 +698,7 @@
         "ES"
       ],
       "cityDataPath": "Countries/AD.json",
-      "playable": false
+      "playable": true
     },
     {
       "id": "MC",
@@ -710,7 +710,7 @@
         "FR"
       ],
       "cityDataPath": "Countries/MC.json",
-      "playable": false
+      "playable": true
     },
     {
       "id": "LI",
@@ -723,7 +723,7 @@
         "AT"
       ],
       "cityDataPath": "Countries/LI.json",
-      "playable": false
+      "playable": true
     },
     {
       "id": "SM",
@@ -735,7 +735,7 @@
         "IT"
       ],
       "cityDataPath": "Countries/SM.json",
-      "playable": false
+      "playable": true
     },
     {
       "id": "VA",
@@ -747,7 +747,7 @@
         "IT"
       ],
       "cityDataPath": "Countries/VA.json",
-      "playable": false
+      "playable": true
     }
   ]
 }
