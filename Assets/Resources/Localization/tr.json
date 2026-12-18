@@ -348,7 +348,7 @@
     },
     {
       "key": "controls.escape",
-      "value": "Ray modu açıksa çizimi iptal eder; kapalıysa sağ üstteki ☰ menüsünü açar."
+      "value": "Ray çizimi açıksa iptal eder. Oyun ekranında menüyü açar; menü açıkken tekrar basarsan Devam Et gibi oyuna dönersin. Ayarlar ve Kontroller ekranlarında ana menüye geri döner."
     },
     {
       "key": "controls.pause",
