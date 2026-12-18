@@ -330,7 +330,7 @@ namespace Railine
                 }
             }
             else GUILayout.Label(Localization.TranslateLegacy(Pa != null ? "Bu tren tipi için " + Game.RQN[rq] + " gerekli (Raylar sekmesinden inşa et / elektrifiye et)." : "Bu iki şehir arasında açık bir hat yok."), sSmall);
-            SchedEditor(Localization.TranslateLegacy(F.sched), g.AddTime, x => F.sched.Remove(x), "(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)" + (F.ty >= 3 ? " · hızlı tren ve maglev 00:00–06:00 arası çalışmaz" : ""));
+            SchedEditor(F.sched, g.AddTime, x => F.sched.Remove(x), Localization.TranslateLegacy("(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)" + (F.ty >= 3 ? " · hızlı tren ve maglev 00:00–06:00 arası çalışmaz" : "")));
             F.name = TrainNameField("railine-passenger-train-name", F.name, 24);
             IntSel(Localization.TranslateLegacy("Tren tipi"), F.ty, 0, Game.TT.Length - 1, t => Game.TT[t].n + " · " + Game.TT[t].cap + " yolcu · " + Game.TT[t].sp + " km/sa · " + Game.Fmt(g.PriceJs(t)) + (Game.RQT[t] > 0 ? " · " + Game.RQN[Game.RQT[t]] : ""), v => F.ty = v);
             double p = g.PriceJs(F.ty), dif = ed != null && F.ty != ed.ty ? p - Game.Nice(Game.TT[ed.ty].cost / 2) : 0;
@@ -396,7 +396,7 @@ namespace Railine
                 }
             }
             else GUILayout.Label(Localization.TranslateLegacy("Bu tren tipi için " + (TF.ty == 2 ? "elektrifikasyonlu" : "normal veya elektrikli") + " hatta bu iki şehir arasında yol yok (hat tamamlanmış olmalı)."), sSmall);
-            SchedEditor(Localization.TranslateLegacy(TF.sched), g.TAddTime, v => TF.sched.Remove(v), "(boş: 06:00–24:00 arası turist birikince kalkar)");
+            SchedEditor(TF.sched, g.TAddTime, v => TF.sched.Remove(v), Localization.TranslateLegacy("(boş: 06:00–24:00 arası turist birikince kalkar)"));
             TF.name = TrainNameField("railine-tourist-train-name", TF.name, 28);
             if (ed != null)
             {
