@@ -67,6 +67,45 @@ namespace Railine
             FR = Data.FreightTypes.Select(f => new TInfo { n = f.n, cap = f.cap, sp = f.sp, cost = f.cost, ox = f.ox, col = f.col }).ToArray();
         }
 
+        // Ülke JSON dosyaları bir kez ayrıştırılır; ülke değişimlerinde yeniden parse edilmez.
+        static CountryCatalogFile cachedCountryCatalog;
+        static CountryBordersFile cachedCountryBorders;
+        static readonly Dictionary<string, CountryCityFile> cachedCountryCities =
+            new Dictionary<string, CountryCityFile>(StringComparer.OrdinalIgnoreCase);
+
+        public static CountryCatalogFile GetCountryCatalogData()
+        {
+            if (cachedCountryCatalog != null) return cachedCountryCatalog;
+            var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
+            if (asset == null) return null;
+            cachedCountryCatalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(asset.text);
+            return cachedCountryCatalog;
+        }
+
+        public static CountryBordersFile GetCountryBordersData()
+        {
+            if (cachedCountryBorders != null) return cachedCountryBorders;
+            var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/CountryBorders");
+            if (asset == null) return null;
+            cachedCountryBorders = UnityEngine.JsonUtility.FromJson<CountryBordersFile>(asset.text);
+            return cachedCountryBorders;
+        }
+
+        public static CountryCityFile GetCountryCitiesData(string countryId, string cityDataPath = null)
+        {
+            if (string.IsNullOrEmpty(countryId)) return null;
+            string resourcePath = string.IsNullOrEmpty(cityDataPath)
+                ? "Data/Countries/" + countryId.Trim().ToUpperInvariant()
+                : "Data/" + cityDataPath.Replace("\\", "/").Replace(".json", "");
+            CountryCityFile cached;
+            if (cachedCountryCities.TryGetValue(resourcePath, out cached)) return cached;
+            var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
+            if (asset == null) return null;
+            cached = UnityEngine.JsonUtility.FromJson<CountryCityFile>(asset.text);
+            if (cached != null) cachedCountryCities[resourcePath] = cached;
+            return cached;
+        }
+
         // ---- Durum ----
         public List<City> D = new List<City>();
         public double[] POP;
@@ -236,12 +275,10 @@ namespace Railine
             // Böylece başlangıç yakınlaştırması korunur; sol tuşla sürükleyince komşu ülkelere geçilir.
             try
             {
-                UnityEngine.TextAsset catalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
-                UnityEngine.TextAsset borderAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/CountryBorders");
-                if (catalogAsset != null && borderAsset != null && mapProject != null)
+                var catalog = GetCountryCatalogData();
+                var borderCatalog = GetCountryBordersData();
+                if (catalog != null && borderCatalog != null && mapProject != null)
                 {
-                    var catalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(catalogAsset.text);
-                    var borderCatalog = UnityEngine.JsonUtility.FromJson<CountryBordersFile>(borderAsset.text);
                     var current = catalog != null && catalog.countries != null ? catalog.countries.FirstOrDefault(x => x.id == CountryId) : null;
                     if (current != null && borderCatalog != null && borderCatalog.countries != null)
                     {
@@ -263,9 +300,7 @@ namespace Railine
                             }
                             if (!def.playable || string.IsNullOrEmpty(def.cityDataPath)) continue;
                             string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
-                            UnityEngine.TextAsset cityAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
-                            if (cityAsset == null) continue;
-                            var cityFile = UnityEngine.JsonUtility.FromJson<CountryCityFile>(cityAsset.text);
+                            var cityFile = GetCountryCitiesData(neighborId, def.cityDataPath);
                             if (cityFile == null || cityFile.cities == null) continue;
                             foreach (var city in cityFile.cities)
                             {
@@ -282,10 +317,9 @@ namespace Railine
             try
             {
                 var pop = POP.ToList();
-                UnityEngine.TextAsset catalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
-                if (catalogAsset != null)
+                var catalog = GetCountryCatalogData();
+                if (catalog != null)
                 {
-                    var catalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(catalogAsset.text);
                     if (catalog != null && catalog.countries != null)
                     {
                         // Bütün ülke şehirleri her kayıtta aynı sayıda ve sırada tutulur.
@@ -293,9 +327,7 @@ namespace Railine
                         foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId && x.playable && !string.IsNullOrEmpty(x.cityDataPath)).OrderBy(x => x.id, StringComparer.Ordinal))
                         {
                             string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
-                            var asset = UnityEngine.Resources.Load<UnityEngine.TextAsset>(resourcePath);
-                            if (asset == null) continue;
-                            var file = UnityEngine.JsonUtility.FromJson<CountryCityFile>(asset.text);
+                            var file = GetCountryCitiesData(def.id, def.cityDataPath);
                             if (file == null || file.cities == null) continue;
                             foreach (var city in file.cities)
                             {
