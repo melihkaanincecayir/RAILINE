@@ -1,0 +1,10 @@
+{
+  "name": "RAILINE.EditModeTests",
+  "references": [],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}
