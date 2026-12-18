@@ -808,10 +808,10 @@ namespace Railine
             }
 
             float by = panel.yMax - 58f, bw = (contentW - 12f) * .5f;
-            if (MBtn(Localization.TranslateLegacy(new Rect(x, by, bw, 40f)), L("menu.back"), false))
+            if (MBtn(new Rect(x, by, bw, 40f), L("menu.back"), false))
                 Do(() => { choosingCountry = false; newConfirm = false; });
             bool canStart = !string.IsNullOrEmpty(selectedCountryId) && catalog != null && CountryCatalog.Find(catalog, selectedCountryId) != null;
-            if (MBtn(Localization.TranslateLegacy(new Rect(x + bw + 12f, by, bw, 40f)), L("menu.select_country"), true, canStart))
+            if (MBtn(new Rect(x + bw + 12f, by, bw, 40f), L("menu.select_country"), true, canStart))
                 Do(() =>
                 {
                     PlayerPrefs.SetString("railine-selected-country-v1", selectedCountryId);
@@ -837,7 +837,7 @@ namespace Railine
         }
         readonly Dictionary<string, float> hov = new Dictionary<string, float>();
         // Menü düğmesi: üzerine gelince 0.15 sn'de 2px yukarı kalkar ve parlar
-        bool MBtn(Localization.TranslateLegacy(Rect r), string txt, bool primary, bool enabled = true)
+        bool MBtn(Rect r, string txt, bool primary, bool enabled = true)
         {
             float a; hov.TryGetValue(txt, out a);
             bool over = enabled && r.Contains(Event.current.mousePosition);
