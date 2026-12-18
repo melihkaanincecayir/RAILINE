@@ -1029,6 +1029,36 @@ namespace Railine
             // menünün arkasında görünmez.
             if (inMenu)
             {
+                // Menü açıkken Esc, alt ekranlarda Geri; ana menüde Devam Et gibi çalışır.
+                var menuEvent = Event.current;
+                if (menuEvent != null && menuEvent.type == EventType.KeyDown &&
+                    menuEvent.keyCode == KeyCode.Escape)
+                {
+                    if (choosingCountry)
+                    {
+                        choosingCountry = false;
+                        selectedCountryId = "";
+                        countryScroll = Vector2.zero;
+                    }
+                    else if (inSettings || inControls)
+                    {
+                        inSettings = false;
+                        inControls = false;
+                        controlsScroll = Vector2.zero;
+                    }
+                    else if (saved != null || gameStarted)
+                    {
+                        inMenu = false;
+                        inSettings = false;
+                        inControls = false;
+                        g.paused = false;
+                        gameStarted = true;
+                        lastW = 0;
+                    }
+                    PlayUiSfx();
+                    menuEvent.Use();
+                }
+
                 DrawMenu();
                 RunPending();
                 return;
