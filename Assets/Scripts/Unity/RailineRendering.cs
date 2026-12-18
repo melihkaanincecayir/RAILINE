@@ -622,7 +622,7 @@ namespace Railine
         {
             demandHeatmapRefreshAt = Time.unscaledTime + 1.25f;
             int n = g.D.Count;
-            edgePassengerDemand = new double[g.E.Count];
+            edgePassengerDemand = new double[g.E.Length];
             demandHeatmapMax = 0;
             if (g.WTw == null || g.WTs == null) return;
 
@@ -665,7 +665,7 @@ namespace Railine
                         double bestLength = double.MaxValue;
                         foreach (int edgeIndex in adjacent.Value)
                         {
-                            if (edgeIndex < 0 || edgeIndex >= g.E.Count) continue;
+                            if (edgeIndex < 0 || edgeIndex >= g.E.Length) continue;
                             var edge = g.E[edgeIndex];
                             if (edge.done && edge.km < bestLength)
                             {
@@ -725,7 +725,7 @@ namespace Railine
         void DrawDemandHeatmap()
         {
             if (edgePassengerDemand == null || demandHeatmapMax <= 0) return;
-            int count = Math.Min(g.E.Count, edgePassengerDemand.Length);
+            int count = Math.Min(g.E.Length, edgePassengerDemand.Length);
             for (int i = 0; i < count; i++)
             {
                 var edge = g.E[i];
@@ -1185,7 +1185,7 @@ namespace Railine
             cachedLabelK = k; cachedLabelOx = ox; cachedLabelOy = oy;
             cachedLabelWidth = mapR.width; cachedLabelHeight = mapR.height;
             cachedOpenCityCount = 0;
-            for (int i = 0; i < g.lv.Count; i++) if (g.lv[i] > 0) cachedOpenCityCount++;
+            for (int i = 0; i < g.lv.Length; i++) if (g.lv[i] > 0) cachedOpenCityCount++;
             cachedLabelCountry = g.CountryId;
             nextLabelCacheRefresh = Time.unscaledTime + .18f;
         }
@@ -1196,7 +1196,7 @@ namespace Railine
             foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
 
             int openCities = 0;
-            for (int i = 0; i < g.lv.Count; i++) if (g.lv[i] > 0) openCities++;
+            for (int i = 0; i < g.lv.Length; i++) if (g.lv[i] > 0) openCities++;
             bool cameraChanged = Math.Abs(cachedLabelK - k) > .000001 ||
                                  Math.Abs(cachedLabelOx - ox) > .01 ||
                                  Math.Abs(cachedLabelOy - oy) > .01 ||
@@ -1347,7 +1347,7 @@ namespace Railine
         void DrawInternationalRailLabels()
         {
             if (g == null) return;
-            for (int i = 0; i < g.E.Count; i++)
+            for (int i = 0; i < g.E.Length; i++)
             {
                 var edge = g.E[i];
                 if (!edge.done || string.IsNullOrEmpty(g.D[edge.a].countryId) || string.IsNullOrEmpty(g.D[edge.b].countryId) || g.D[edge.a].countryId == g.D[edge.b].countryId) continue;
