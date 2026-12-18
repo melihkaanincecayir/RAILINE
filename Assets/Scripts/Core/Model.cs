@@ -52,7 +52,7 @@ namespace Railine
 
     public class Ev { public string t, msg, k, countryId; public Train targetTrain; public double until, actionCost; public int[] c; }
     // tier: 0 standart, 1 acil teslimat, 2 uzun mesafe sözleşmesi.
-    public class Req { public int id, ci, to, tier; public double tons, exp; }
+    public class Req { public int id, ci, to, tier; public string ownerCountryId, cargoName; public double tons, exp, cargoRate; }
     public class Floater { public double X, Y, t; public string s; }
 
     [Serializable]
