@@ -334,7 +334,16 @@ namespace Railine
             else GUILayout.Label(Localization.TranslateLegacy(Pa != null ? "Bu tren tipi için " + Game.RQN[rq] + " gerekli (Raylar sekmesinden inşa et / elektrifiye et)." : "Bu iki şehir arasında açık bir hat yok."), sSmall);
             SchedEditor(F.sched, g.AddTime, x => F.sched.Remove(x), Localization.TranslateLegacy("(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)" + (F.ty >= 3 ? " · hızlı tren ve maglev 00:00–06:00 arası çalışmaz" : "")));
             F.name = TrainNameField("railine-passenger-train-name", F.name, 24);
-            IntSel(Localization.TranslateLegacy("Tren tipi"), F.ty, 0, Game.TT.Length - 1, t => Game.TT[t].n + " · " + Game.TT[t].cap + " yolcu · " + Game.TT[t].sp + " km/sa · " + Game.Fmt(g.PriceJs(t)) + (Game.RQT[t] > 0 ? " · " + Game.RQN[Game.RQT[t]] : ""), v => F.ty = v, true);
+            IntSel(Localization.TranslateLegacy("Tren tipi"), F.ty, 0, Game.TT.Length - 1, t => Game.TT[t].n + " · " + (t == 2 ? Game.PassengerElectricSpec(new TX { cfg = F.cfg, exK = F.exK, exY = F.exY }).cap : Game.TT[t].cap) + " yolcu · " + Game.TT[t].sp + " km/sa · " + Game.Fmt(t == 2 ? g.PassengerElectricPrice(new TX { cfg = F.cfg, exK = F.exK, exY = F.exY }) : g.PriceJs(t)) + (Game.RQT[t] > 0 ? " · " + Game.RQN[Game.RQT[t]] : ""), v => F.ty = v, true);
+            if (F.ty == 2)
+            {
+                GUILayout.Label(Localization.TranslateLegacy("ELEKTRİKLİ TREN VAGON DÜZENİ"), sBold);
+                IntSel(Localization.TranslateLegacy("Vagon düzeni"), F.cfg, 0, Game.TCFG.Length - 1, c => Game.TCFG[c].n + " (" + (Game.TCFG[c].S + Game.TCFG[c].Z) + " yolcu)", v => F.cfg = v);
+                if (FormOptionToggle(F.exK != 0, "+1 koltuklu vagon", "+30 yolcu")) F.exK = F.exK != 0 ? 0 : 1;
+                if (FormOptionToggle(F.exY != 0, "+1 yataklı vagon", "+20 yolcu")) F.exY = F.exY != 0 ? 0 : 1;
+                var electricSpec = Game.PassengerElectricSpec(new TX { cfg = F.cfg, exK = F.exK, exY = F.exY });
+                GUILayout.Label(Localization.TranslateLegacy("Toplam kapasite: " + electricSpec.cap + " yolcu (" + electricSpec.S + " koltuklu · " + electricSpec.Z + " yataklı) · " + electricSpec.sp + " km/sa"), sSmall);
+            }
             double p = g.PriceJs(F.ty), dif = ed != null && F.ty != ed.ty ? p - Game.Nice(Game.TT[ed.ty].cost / 2) : 0;
             if (ed != null)
             {
@@ -349,7 +358,7 @@ namespace Railine
                 GUILayout.BeginVertical(g.selT == ti ? sBox : sItem);
                 GUILayout.BeginHorizontal(); Swatch(C(Game.TT[t.ty].col));
                 if (GUILayout.Button(t.name, sBold)) Do(() => { g.selT = tti; g.selE = -1; }); GUILayout.EndHorizontal();
-                GUILayout.Label(Localization.TranslateLegacy(Game.TT[t.ty].n + " · " + g.D[t.P[0]].n + " – " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : "") + (t.age > 8 ? " · kâr " + Game.Fmt(t.rev - t.cost) : "")), sSmall);
+                GUILayout.Label(Localization.TranslateLegacy(Game.TT[t.ty].n + (t.x != null ? " · " + t.spec.cap + " yolcu" : "") + " · " + g.D[t.P[0]].n + " – " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : "") + (t.age > 8 ? " · kâr " + Game.Fmt(t.rev - t.cost) : "")), sSmall);
                 GUILayout.BeginHorizontal();
                 if (Btn(Localization.TranslateLegacy("Düzenle"), sGhost)) Do(() => g.EditT(tti));
                 if (Btn(Localization.TranslateLegacy(g.cfm == "t" + ti ? "Emin misin?" : "Sil"), sDanger)) Do(() => g.DelT(tti));
