@@ -15,7 +15,7 @@ namespace Railine
         public RailineCountryEventState[] events = Array.Empty<RailineCountryEventState>();
         public RailineCountryRequestState[] requests = Array.Empty<RailineCountryRequestState>();
         public double delivered, freightTons, tourists;
-        public int tutorialProgress, nextRequestId;
+        public int tutorialProgress, nextRequestId, lastDailyDay = -1;
         public double[][] history = Array.Empty<double[]>();
     }
 
@@ -37,6 +37,41 @@ namespace Railine
 
     public partial class Game
     {
+        int lastCountryDailyDay = -1;
+        bool processingBackgroundCountryDaily;
+
+        void ProcessDailyForKnownCountries(int dayIndex)
+        {
+            CaptureCountryRuntimeState();
+            string visibleCountryId = CountryId;
+            var countryIds = countryRuntimeStates.Keys
+                .Where(x => !string.IsNullOrEmpty(x))
+                .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            processingBackgroundCountryDaily = true;
+            try
+            {
+                foreach (string countryId in countryIds)
+                {
+                    RailineCountryRuntimeState state;
+                    if (!countryRuntimeStates.TryGetValue(countryId, out state) || state == null) continue;
+                    if (!RestoreCountryRuntimeState(countryId)) continue;
+                    if (state.lastDailyDay >= dayIndex) continue;
+
+                    // Missed historical days are not replayed with fabricated random outcomes.
+                    Daily();
+                    lastCountryDailyDay = dayIndex;
+                    CaptureCountryRuntimeState();
+                }
+            }
+            finally
+            {
+                processingBackgroundCountryDaily = false;
+                RestoreCountryRuntimeState(visibleCountryId);
+            }
+        }
+
         public static RailineCountryRuntimeState[] ExportCountryRuntimeStates()
         {
             return countryRuntimeStates.Values
@@ -71,6 +106,7 @@ namespace Railine
                 tourists = tourists,
                 tutorialProgress = tu,
                 nextRequestId = rid,
+                lastDailyDay = lastCountryDailyDay,
                 history = hist.Select(x => x == null ? Array.Empty<double>() : (double[])x.Clone()).ToArray()
             };
 
@@ -172,6 +208,7 @@ namespace Railine
             tourists = state.tourists;
             tu = state.tutorialProgress;
             rid = state.nextRequestId;
+            lastCountryDailyDay = state.lastDailyDay;
             hist = (state.history ?? Array.Empty<double[]>())
                 .Select(x => x == null ? Array.Empty<double>() : (double[])x.Clone()).ToList();
             CountryId = state.countryId;
