@@ -16,7 +16,8 @@
       ],
       "cityDataPath": "Countries/TR.json",
       "playable": true,
-      "population": 85664944
+      "population": 85664944,
+      "selectableAtStart": true
     },
     {
       "id": "PL",
@@ -35,7 +36,8 @@
       ],
       "cityDataPath": "Countries/PL.json",
       "playable": true,
-      "population": 36497495
+      "population": 36497495,
+      "selectableAtStart": true
     },
     {
       "id": "DE",
@@ -56,7 +58,8 @@
       ],
       "cityDataPath": "Countries/DE.json",
       "playable": true,
-      "population": 83577140
+      "population": 83577140,
+      "selectableAtStart": true
     },
     {
       "id": "FR",
@@ -76,7 +79,8 @@
       ],
       "cityDataPath": "Countries/FR.json",
       "playable": true,
-      "population": 68882600
+      "population": 68882600,
+      "selectableAtStart": true
     },
     {
       "id": "IT",
@@ -94,7 +98,8 @@
       ],
       "cityDataPath": "Countries/IT.json",
       "playable": true,
-      "population": 58943464
+      "population": 58943464,
+      "selectableAtStart": true
     },
     {
       "id": "ES",
@@ -109,7 +114,8 @@
       ],
       "cityDataPath": "Countries/ES.json",
       "playable": true,
-      "population": 49128297
+      "population": 49128297,
+      "selectableAtStart": true
     },
     {
       "id": "PT",
@@ -122,7 +128,8 @@
       ],
       "cityDataPath": "Countries/PT.json",
       "playable": true,
-      "population": 11387222
+      "population": 11387222,
+      "selectableAtStart": true
     },
     {
       "id": "NL",
@@ -136,7 +143,8 @@
       ],
       "cityDataPath": "Countries/NL.json",
       "playable": true,
-      "population": 18044027
+      "population": 18044027,
+      "selectableAtStart": true
     },
     {
       "id": "BE",
@@ -152,7 +160,8 @@
       ],
       "cityDataPath": "Countries/BE.json",
       "playable": true,
-      "population": 11883495
+      "population": 11883495,
+      "selectableAtStart": true
     },
     {
       "id": "LU",
@@ -167,7 +176,8 @@
       ],
       "cityDataPath": "Countries/LU.json",
       "playable": true,
-      "population": 681973
+      "population": 681973,
+      "selectableAtStart": true
     },
     {
       "id": "AT",
@@ -187,7 +197,8 @@
       ],
       "cityDataPath": "Countries/AT.json",
       "playable": true,
-      "population": 9197213
+      "population": 9197213,
+      "selectableAtStart": true
     },
     {
       "id": "CH",
@@ -204,7 +215,8 @@
       ],
       "cityDataPath": "Countries/CH.json",
       "playable": true,
-      "population": 9051029
+      "population": 9051029,
+      "selectableAtStart": true
     },
     {
       "id": "CZ",
@@ -220,7 +232,8 @@
       ],
       "cityDataPath": "Countries/CZ.json",
       "playable": true,
-      "population": 10909500
+      "population": 10909500,
+      "selectableAtStart": true
     },
     {
       "id": "SK",
@@ -237,7 +250,8 @@
       ],
       "cityDataPath": "Countries/SK.json",
       "playable": true,
-      "population": 5419451
+      "population": 5419451,
+      "selectableAtStart": true
     },
     {
       "id": "HU",
@@ -256,7 +270,8 @@
       ],
       "cityDataPath": "Countries/HU.json",
       "playable": true,
-      "population": 9539502
+      "population": 9539502,
+      "selectableAtStart": true
     },
     {
       "id": "RO",
@@ -273,7 +288,8 @@
       ],
       "cityDataPath": "Countries/RO.json",
       "playable": true,
-      "population": 19043151
+      "population": 19043151,
+      "selectableAtStart": true
     },
     {
       "id": "BG",
@@ -290,7 +306,8 @@
       ],
       "cityDataPath": "Countries/BG.json",
       "playable": true,
-      "population": 6437360
+      "population": 6437360,
+      "selectableAtStart": true
     },
     {
       "id": "GR",
@@ -306,7 +323,8 @@
       ],
       "cityDataPath": "Countries/GR.json",
       "playable": true,
-      "population": 10372335
+      "population": 10372335,
+      "selectableAtStart": true
     },
     {
       "id": "RS",
@@ -326,7 +344,8 @@
       ],
       "cityDataPath": "Countries/RS.json",
       "playable": true,
-      "population": 6567783
+      "population": 6567783,
+      "selectableAtStart": true
     },
     {
       "id": "HR",
@@ -343,7 +362,8 @@
       ],
       "cityDataPath": "Countries/HR.json",
       "playable": true,
-      "population": 3874350
+      "population": 3874350,
+      "selectableAtStart": true
     },
     {
       "id": "SI",
@@ -359,7 +379,8 @@
       ],
       "cityDataPath": "Countries/SI.json",
       "playable": true,
-      "population": 2130850
+      "population": 2130850,
+      "selectableAtStart": true
     },
     {
       "id": "BA",
@@ -374,7 +395,8 @@
       ],
       "cityDataPath": "Countries/BA.json",
       "playable": true,
-      "population": 3140100
+      "population": 3140100,
+      "selectableAtStart": true
     },
     {
       "id": "ME",
@@ -390,7 +412,8 @@
       ],
       "cityDataPath": "Countries/ME.json",
       "playable": true,
-      "population": 623327
+      "population": 623327,
+      "selectableAtStart": true
     },
     {
       "id": "MK",
@@ -406,7 +429,8 @@
       ],
       "cityDataPath": "Countries/MK.json",
       "playable": true,
-      "population": 1822612
+      "population": 1822612,
+      "selectableAtStart": true
     },
     {
       "id": "AL",
@@ -422,7 +446,8 @@
       ],
       "cityDataPath": "Countries/AL.json",
       "playable": true,
-      "population": 2363314
+      "population": 2363314,
+      "selectableAtStart": true
     },
     {
       "id": "DK",
@@ -435,7 +460,8 @@
       ],
       "cityDataPath": "Countries/DK.json",
       "playable": true,
-      "population": 5992734
+      "population": 5992734,
+      "selectableAtStart": true
     },
     {
       "id": "SE",
@@ -449,7 +475,8 @@
       ],
       "cityDataPath": "Countries/SE.json",
       "playable": true,
-      "population": 10587710
+      "population": 10587710,
+      "selectableAtStart": true
     },
     {
       "id": "NO",
@@ -464,7 +491,8 @@
       ],
       "cityDataPath": "Countries/NO.json",
       "playable": true,
-      "population": 5594340
+      "population": 5594340,
+      "selectableAtStart": true
     },
     {
       "id": "FI",
@@ -479,7 +507,8 @@
       ],
       "cityDataPath": "Countries/FI.json",
       "playable": true,
-      "population": 5635971
+      "population": 5635971,
+      "selectableAtStart": true
     },
     {
       "id": "EE",
@@ -493,7 +522,8 @@
       ],
       "cityDataPath": "Countries/EE.json",
       "playable": true,
-      "population": 1369995
+      "population": 1369995,
+      "selectableAtStart": true
     },
     {
       "id": "LV",
@@ -509,7 +539,8 @@
       ],
       "cityDataPath": "Countries/LV.json",
       "playable": true,
-      "population": 1860565
+      "population": 1860565,
+      "selectableAtStart": true
     },
     {
       "id": "LT",
@@ -525,7 +556,8 @@
       ],
       "cityDataPath": "Countries/LT.json",
       "playable": true,
-      "population": 2890664
+      "population": 2890664,
+      "selectableAtStart": true
     },
     {
       "id": "IE",
@@ -536,7 +568,8 @@
       "neighbors": [],
       "cityDataPath": "Countries/IE.json",
       "playable": true,
-      "population": 5440278
+      "population": 5440278,
+      "selectableAtStart": true
     },
     {
       "id": "GB",
@@ -547,7 +580,8 @@
       "neighbors": [],
       "cityDataPath": "Countries/GB.json",
       "playable": true,
-      "population": 69931528
+      "population": 69931528,
+      "selectableAtStart": true
     },
     {
       "id": "IS",
@@ -558,7 +592,8 @@
       "neighbors": [],
       "cityDataPath": "Countries/IS.json",
       "playable": true,
-      "population": 389444
+      "population": 389444,
+      "selectableAtStart": true
     },
     {
       "id": "UA",
@@ -577,7 +612,8 @@
       ],
       "cityDataPath": "Countries/UA.json",
       "playable": true,
-      "population": 39535848
+      "population": 39535848,
+      "selectableAtStart": true
     },
     {
       "id": "MD",
@@ -591,7 +627,8 @@
       ],
       "cityDataPath": "Countries/MD.json",
       "playable": true,
-      "population": 2388571
+      "population": 2388571,
+      "selectableAtStart": true
     },
     {
       "id": "BY",
@@ -608,7 +645,8 @@
       ],
       "cityDataPath": "Countries/BY.json",
       "playable": true,
-      "population": 9086000
+      "population": 9086000,
+      "selectableAtStart": true
     },
     {
       "id": "RU",
@@ -629,7 +667,8 @@
       ],
       "cityDataPath": "Countries/RU.json",
       "playable": true,
-      "population": 143394458
+      "population": 143394458,
+      "selectableAtStart": true
     },
     {
       "id": "CY",
@@ -640,7 +679,8 @@
       "neighbors": [],
       "cityDataPath": "Countries/CY.json",
       "playable": true,
-      "population": 982966
+      "population": 982966,
+      "selectableAtStart": true
     },
     {
       "id": "GE",
@@ -656,7 +696,8 @@
       ],
       "cityDataPath": "Countries/GE.json",
       "playable": true,
-      "population": 3700000
+      "population": 3700000,
+      "selectableAtStart": true
     },
     {
       "id": "AM",
@@ -670,7 +711,8 @@
       ],
       "cityDataPath": "Countries/AM.json",
       "playable": true,
-      "population": 3000000
+      "population": 3000000,
+      "selectableAtStart": true
     },
     {
       "id": "AZ",
@@ -685,7 +727,8 @@
       ],
       "cityDataPath": "Countries/AZ.json",
       "playable": true,
-      "population": 10200000
+      "population": 10200000,
+      "selectableAtStart": true
     },
     {
       "id": "AD",
@@ -698,7 +741,8 @@
         "ES"
       ],
       "cityDataPath": "Countries/AD.json",
-      "playable": true
+      "playable": true,
+      "selectableAtStart": false
     },
     {
       "id": "MC",
@@ -710,7 +754,8 @@
         "FR"
       ],
       "cityDataPath": "Countries/MC.json",
-      "playable": true
+      "playable": true,
+      "selectableAtStart": false
     },
     {
       "id": "LI",
@@ -723,7 +768,8 @@
         "AT"
       ],
       "cityDataPath": "Countries/LI.json",
-      "playable": true
+      "playable": true,
+      "selectableAtStart": false
     },
     {
       "id": "SM",
@@ -735,7 +781,8 @@
         "IT"
       ],
       "cityDataPath": "Countries/SM.json",
-      "playable": true
+      "playable": true,
+      "selectableAtStart": false
     },
     {
       "id": "VA",
@@ -747,7 +794,8 @@
         "IT"
       ],
       "cityDataPath": "Countries/VA.json",
-      "playable": true
+      "playable": true,
+      "selectableAtStart": false
     }
   ]
 }
