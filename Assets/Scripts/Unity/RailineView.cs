@@ -382,6 +382,8 @@ namespace Railine
         void StartNew(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
+            // Başlangıç ülkesi varsayılan para birimini belirler: Türkiye TL, diğer ülkeler EUR.
+            Game.CurrencyCode = countryId == "TR" ? "TL" : "EUR";
             // Yeni kariyer, önceki kariyerin tüm ülke ilerlemesini sıfırlar.
             // Dil, tema ve para birimi gibi kullanıcı tercihleri korunur.
             if (profile == null) profile = new RailineProfile();
