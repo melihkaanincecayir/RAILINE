@@ -10,11 +10,11 @@ using UnityEngine;
 namespace Railine
 {
     // Tek dosyalı profil: şirket bilgileri ortak, eski ülke kayıtları kayıpsız biçimde korunur.
-    // Şema v2, ortak dünya ağına geçiş için güvenli bir ara kayıt sürümüdür.
+    // Şema v3, doğrulanmış ortak dünya kaydı için ayrı bir alan sağlar; eski kayıtlar korunur.
     [Serializable]
     public class RailineProfile
     {
-        public int schemaVersion = 2;
+        public int schemaVersion = 3;
         public string selectedCountry = "TR";
         public string language = "en";
         public int darkMode = 1;
@@ -22,6 +22,7 @@ namespace Railine
         public string[] unlockedCountries = new string[0];
         public double companyBalance;
         public List<RailineCountrySave> countries = new List<RailineCountrySave>();
+        public RailineWorldSave worldSave;
     }
 
     [Serializable]
@@ -29,6 +30,15 @@ namespace Railine
     {
         public string countryId;
         public SaveData data;
+    }
+
+    [Serializable]
+    public class RailineWorldSave
+    {
+        // cityIds dizisinin sırası, data.lv/data.pl ve tüm şehir indeksli referansların sırasıdır.
+        public string[] cityIds = new string[0];
+        public SaveData data;
+        public bool migrationComplete;
     }
 
     public static class RailineProfileStore
@@ -58,10 +68,10 @@ namespace Railine
                 try
                 {
                     RailineProfile existing = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(path));
-                    if (existing != null && (existing.schemaVersion == 1 || existing.schemaVersion == 2))
+                    if (existing != null && (existing.schemaVersion == 1 || existing.schemaVersion == 2 || existing.schemaVersion == 3))
                     {
-                        bool migrated = existing.schemaVersion < 2;
-                        if (migrated) MigrateV1ToV2(existing);
+                        bool migrated = existing.schemaVersion < 3;
+                        MigrateToV3(existing);
                         Normalize(existing);
                         if (migrated) Save(existing); // Eski dosya .bak olarak korunur.
                         return existing;
@@ -76,12 +86,14 @@ namespace Railine
                 try
                 {
                     RailineProfile backup = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(backupPath));
-                    if (backup != null && (backup.schemaVersion == 1 || backup.schemaVersion == 2))
+                    if (backup != null && (backup.schemaVersion == 1 || backup.schemaVersion == 2 || backup.schemaVersion == 3))
                     {
-                        if (backup.schemaVersion < 2) MigrateV1ToV2(backup);
+                        bool migrated = backup.schemaVersion < 3;
+                        MigrateToV3(backup);
                         Normalize(backup);
                         File.Copy(backupPath, path, true);
-                        Save(backup);
+                        if (migrated) Save(backup);
+                        else Save(backup);
                         return backup;
                     }
                 }
@@ -163,6 +175,7 @@ namespace Railine
             profile.unlockedCountries = new[] { id };
             if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
             else profile.countries.Clear();
+            profile.worldSave = null;
         }
 
         public static SaveData GetCountry(RailineProfile profile, string countryId)
@@ -179,6 +192,30 @@ namespace Railine
             PutCountry(profile, id, data);
         }
 
+        public static RailineWorldSave GetWorldSave(RailineProfile profile)
+        {
+            return profile != null ? profile.worldSave : null;
+        }
+
+        // Dünya kaydı yalnızca şehir kimlikleri ve şehir dizileri birebir eşleştiğinde kabul edilir.
+        // Kaynak ülke kayıtları bu işlem sırasında silinmez veya değiştirilmez.
+        public static void SetWorldSave(RailineProfile profile, RailineWorldSave worldSave)
+        {
+            if (profile == null) throw new ArgumentNullException("profile");
+            if (worldSave == null) { profile.worldSave = null; return; }
+            if (worldSave.data == null || worldSave.cityIds == null || worldSave.data.lv == null ||
+                worldSave.data.lv.Length != worldSave.cityIds.Length)
+                throw new InvalidOperationException("Dünya kaydı şehir kimlikleriyle eşleşmiyor.");
+            if (worldSave.data.pl != null && worldSave.data.pl.Length != worldSave.cityIds.Length)
+                throw new InvalidOperationException("Dünya kaydı peron dizisi şehir kimlikleriyle eşleşmiyor.");
+            var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string cityId in worldSave.cityIds)
+                if (string.IsNullOrWhiteSpace(cityId) || !ids.Add(cityId.Trim()))
+                    throw new InvalidOperationException("Dünya kaydında boş veya yinelenen şehir kimliği var.");
+            worldSave.data.countryId = "WORLD";
+            profile.worldSave = worldSave;
+        }
+
         static readonly object SaveFileLock = new object();
         static long saveSequence;
         static long lastWrittenSequence;
@@ -189,7 +226,7 @@ namespace Railine
             Normalize(profile);
             // Profil nesnesi Normalize ile bellekte doğrulanır. Her autosave'de
             // aynı JSON'u tekrar FromJson ile ayrıştırmak ana iş parçacığını gereksiz yorar.
-            if (profile.schemaVersion != 2 || profile.countries == null)
+            if (profile.schemaVersion != 3 || profile.countries == null)
                 throw new IOException("Yeni RAILINE profili doğrulanamadı.");
             return JsonUtility.ToJson(profile);
         }
@@ -249,20 +286,25 @@ namespace Railine
             PlayerPrefs.Save();
         }
 
-        static void MigrateV1ToV2(RailineProfile profile)
+        static void MigrateToV3(RailineProfile profile)
         {
-            // v1 kayıtlarında her ülkenin şehir ve ray indeksleri kendi SaveData'sına
-            // aittir. Bu aşamada dizileri birleştirmiyoruz: ülke kimliklerini sabitleyip
-            // tüm kayıtları koruyoruz. Dünya ağına aktarım sonraki aşamada bu kimliklerle
-            // şehirleri eşleştirerek yapılacak.
-            if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
-            if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
-            profile.schemaVersion = 2;
+            if (profile.schemaVersion <= 1)
+            {
+                // v1 kayıtları önceki koruma adımından geçirilir; şehir indeksleri değiştirilmez.
+                if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
+                if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
+            }
+            // v2 -> v3: Dünya kaydı henüz güvenli biçimde üretilemiyorsa boş bırakılır.
+            // Eski ülke kayıtlarına dokunulmaz; canlı oyunda doğrulanmış dünya kaydı
+            // oluşturulduğunda worldSave alanı ayrıca doldurulur.
+            if (profile.worldSave != null && profile.worldSave.cityIds == null)
+                profile.worldSave.cityIds = new string[0];
+            profile.schemaVersion = 3;
         }
 
         static void Normalize(RailineProfile profile)
         {
-            profile.schemaVersion = 2;
+            profile.schemaVersion = 3;
             if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
             if (profile.unlockedCountries == null) profile.unlockedCountries = new string[0];
             profile.selectedCountry = NormalizeId(profile.selectedCountry);
@@ -289,6 +331,8 @@ namespace Railine
                 }
             }
             profile.countries = normalizedCountries;
+            if (profile.worldSave != null && profile.worldSave.cityIds == null)
+                profile.worldSave.cityIds = new string[0];
 
             var unlocked = new HashSet<string>(profile.unlockedCountries.Select(NormalizeId)
                 .Where(x => x.Length > 0), StringComparer.OrdinalIgnoreCase);
