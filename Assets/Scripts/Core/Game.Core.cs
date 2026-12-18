@@ -17,6 +17,8 @@ namespace Railine
         public string countryName;
         public string cityName;
         public P2 point;
+        public double population;
+        public bool hub;
     }
 
     public partial class Game
@@ -104,6 +106,71 @@ namespace Railine
             cached = UnityEngine.JsonUtility.FromJson<CountryCityFile>(asset.text);
             if (cached != null) cachedCountryCities[resourcePath] = cached;
             return cached;
+        }
+
+        static bool worldMapDataReady;
+        static readonly List<WorldMapRing> cachedWorldMapRings = new List<WorldMapRing>();
+        static readonly List<WorldMapCity> cachedWorldMapCities = new List<WorldMapCity>();
+        static readonly Dictionary<string, List<WorldMapCity>> cachedWorldCitiesByCountry =
+            new Dictionary<string, List<WorldMapCity>>(StringComparer.OrdinalIgnoreCase);
+
+        static void EnsureWorldMapDataCache(Func<double, double, P2> project)
+        {
+            if (worldMapDataReady) return;
+            var catalog = GetCountryCatalogData();
+            var borders = GetCountryBordersData();
+            if (catalog == null || catalog.countries == null || borders == null || borders.countries == null)
+                throw new InvalidOperationException("Dünya haritası ülke verileri yüklenemedi.");
+
+            cachedWorldMapRings.Clear();
+            cachedWorldMapCities.Clear();
+            cachedWorldCitiesByCountry.Clear();
+            var borderByCountry = new Dictionary<string, CountryBorderDefinition>(StringComparer.OrdinalIgnoreCase);
+            foreach (var border in borders.countries)
+                if (border != null && !string.IsNullOrEmpty(border.countryId))
+                    borderByCountry[border.countryId] = border;
+
+            foreach (var definition in catalog.countries)
+            {
+                if (definition == null || string.IsNullOrEmpty(definition.id)) continue;
+                CountryBorderDefinition border;
+                if (borderByCountry.TryGetValue(definition.id, out border) && border.polygons != null)
+                {
+                    foreach (var polygon in border.polygons)
+                    {
+                        if (polygon == null || polygon.points == null || polygon.points.Length < 8) continue;
+                        var points = new P2[polygon.points.Length / 2];
+                        for (int i = 0; i < points.Length; i++)
+                            points[i] = project(polygon.points[i * 2], polygon.points[i * 2 + 1]);
+                        cachedWorldMapRings.Add(new WorldMapRing
+                        {
+                            countryId = definition.id, countryName = definition.name, points = points
+                        });
+                    }
+                }
+
+                if (!definition.playable || string.IsNullOrEmpty(definition.cityDataPath)) continue;
+                var cityFile = GetCountryCitiesData(definition.id, definition.cityDataPath);
+                if (cityFile == null || cityFile.cities == null) continue;
+                List<WorldMapCity> countryCities = new List<WorldMapCity>(cityFile.cities.Length);
+                foreach (var city in cityFile.cities)
+                {
+                    P2 point = project(city.longitude, city.latitude);
+                    var worldCity = new WorldMapCity
+                    {
+                        countryId = definition.id,
+                        countryName = definition.name,
+                        cityName = city.name,
+                        point = point,
+                        population = city.population,
+                        hub = city.hub || CountryRailHubs.Contains(definition.id, city.name)
+                    };
+                    countryCities.Add(worldCity);
+                    cachedWorldMapCities.Add(worldCity);
+                }
+                cachedWorldCitiesByCountry[definition.id] = countryCities;
+            }
+            worldMapDataReady = true;
         }
 
         // ---- Durum ----
@@ -271,77 +338,40 @@ namespace Railine
                 TouristRoutes = Data.Tourist;
                 PORT = new HashSet<int>(Data.Ports.Select(Ix)); TOUR = new HashSet<int>(Data.SeasonTour.Select(Ix)); EAST = new HashSet<int>(Data.SeasonEast.Select(Ix));
             }
-            // Başlangıç ülkesinin komşularını aynı yerel projeksiyonda harita katmanı olarak yükle.
-            // Böylece başlangıç yakınlaştırması korunur; sol tuşla sürükleyince komşu ülkelere geçilir.
+            // Ülke sınırları ve şehir koordinatları tüm oyun oturumu boyunca
+            // bir kez projekte edilir. Yeni ülke açılışında yalnızca hazır referanslar
+            // seçilir; 2.2 MB sınır JSON'u tekrar ayrıştırılmaz.
             try
             {
-                var catalog = GetCountryCatalogData();
-                var borderCatalog = GetCountryBordersData();
-                if (catalog != null && borderCatalog != null && mapProject != null)
-                {
-                    var current = catalog != null && catalog.countries != null ? catalog.countries.FirstOrDefault(x => x.id == CountryId) : null;
-                    if (current != null && borderCatalog != null && borderCatalog.countries != null)
-                    {
-                        // Bütün katalog ülkeleri yüklenir fakat harita başlangıçta seçili ülkeye yakınlaştırılmış kalır.
-                        // Böylece kullanıcı sürükleyerek ülkeler arasında kesintisiz gezebilir.
-                        foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId))
-                        {
-                            string neighborId = def.id;
-                            var border = borderCatalog.countries.FirstOrDefault(x => x.countryId == neighborId);
-                            if (border != null && border.polygons != null)
-                            {
-                                foreach (var poly in border.polygons)
-                                {
-                                    if (poly == null || poly.points == null || poly.points.Length < 8) continue;
-                                    var pts = new P2[poly.points.Length / 2];
-                                    for (int pi = 0; pi < pts.Length; pi++) pts[pi] = mapProject(poly.points[pi * 2], poly.points[pi * 2 + 1]);
-                                    WorldMap.Add(new WorldMapRing { countryId = neighborId, countryName = def.name, points = pts });
-                                }
-                            }
-                            if (!def.playable || string.IsNullOrEmpty(def.cityDataPath)) continue;
-                            string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
-                            var cityFile = GetCountryCitiesData(neighborId, def.cityDataPath);
-                            if (cityFile == null || cityFile.cities == null) continue;
-                            foreach (var city in cityFile.cities)
-                            {
-                                var p = mapProject(city.longitude, city.latitude);
-                                WorldMapCities.Add(new WorldMapCity { countryId = neighborId, countryName = def.name, cityName = city.name, point = p });
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE komşu ülke katmanları yüklenemedi: " + ex.Message); }
+                EnsureWorldMapDataCache(mapProject);
+                foreach (var ring in cachedWorldMapRings)
+                    if (ring.countryId != CountryId) WorldMap.Add(ring);
+                foreach (var city in cachedWorldMapCities)
+                    if (city.countryId != CountryId) WorldMapCities.Add(city);
 
-            // Dünya şehirlerini aynı sabit indeks düzeninde tut; kilitli ülkelerin şehirleri satın alınana kadar kullanıma kapalıdır.
-            try
-            {
                 var pop = POP.ToList();
-                var catalog = GetCountryCatalogData();
-                if (catalog != null)
+                foreach (var definition in GetCountryCatalogData().countries
+                    .Where(x => x != null && x.id != CountryId && x.playable && !string.IsNullOrEmpty(x.cityDataPath))
+                    .OrderBy(x => x.id, StringComparer.Ordinal))
                 {
-                    if (catalog != null && catalog.countries != null)
+                    List<WorldMapCity> cities;
+                    if (!cachedWorldCitiesByCountry.TryGetValue(definition.id, out cities)) continue;
+                    foreach (var city in cities)
                     {
-                        // Bütün ülke şehirleri her kayıtta aynı sayıda ve sırada tutulur.
-                        // Böylece ülke kilidi açıldığında kayıt indeksleri kaymaz; yalnızca satın alınmış ülkeler kullanılabilir.
-                        foreach (var def in catalog.countries.Where(x => x != null && x.id != CountryId && x.playable && !string.IsNullOrEmpty(x.cityDataPath)).OrderBy(x => x.id, StringComparer.Ordinal))
+                        D.Add(new City
                         {
-                            string resourcePath = "Data/" + def.cityDataPath.Replace("\\", "/").Replace(".json", "");
-                            var file = GetCountryCitiesData(def.id, def.cityDataPath);
-                            if (file == null || file.cities == null) continue;
-                            foreach (var city in file.cities)
-                            {
-                                var p = mapProject(city.longitude, city.latitude);
-                                string label = city.name + " (" + def.id + ")";
-                                D.Add(new City { n = label, countryId = def.id, X = p.X, Y = p.Y, h = city.hub || CountryRailHubs.Contains(def.id, city.name) });
-                                pop.Add(city.population >= 100000 ? city.population / 1000.0 : Math.Max(1, city.population));
-                            }
-                        }
+                            n = city.cityName + " (" + definition.id + ")",
+                            countryId = definition.id,
+                            X = city.point.X,
+                            Y = city.point.Y,
+                            h = city.hub
+                        });
+                        pop.Add(city.population >= 100000 ? city.population / 1000.0 : Math.Max(1, city.population));
                     }
                 }
                 POP = pop.ToArray();
             }
-            catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE dünya şehir ağı yüklenemedi: " + ex.Message); }
+            catch (Exception ex) { UnityEngine.Debug.LogWarning("RAILINE dünya harita verisi yüklenemedi: " + ex.Message); }
 
             var activeRings = WorldMap.Where(p => p.countryId == CountryId).Select(p => p.points).ToArray();
             if (activeRings.Length > 0) CountryOutline = activeRings;
