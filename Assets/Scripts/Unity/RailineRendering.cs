@@ -1193,6 +1193,8 @@ namespace Railine
         }
         readonly List<CachedCityLabel> cachedCityLabels = new List<CachedCityLabel>();
         double cityLabelK = double.NaN, cityLabelOx = double.NaN, cityLabelOy = double.NaN;
+        // Son etiket yerleşiminin kamera merkezi; pan eşiği her kareye değil bu noktaya göre ölçülür.
+        double cityLabelBuildOx = double.NaN, cityLabelBuildOy = double.NaN;
         Rect cityLabelMapRect;
         int cityLabelStateHash;
         int cityLabelCityCount = -1;
@@ -1294,6 +1296,7 @@ namespace Railine
             }
 
             cityLabelK = k; cityLabelOx = ox; cityLabelOy = oy;
+            cityLabelBuildOx = ox; cityLabelBuildOy = oy;
             cityLabelMapRect = mapR;
             cityLabelStateHash = CityLabelStateHash();
             cityLabelCityCount = D.Count;
@@ -1359,10 +1362,13 @@ namespace Railine
             else if (cityLabelOx != ox || cityLabelOy != oy)
             {
                 float panX = (float)(ox - cityLabelOx), panY = (float)(oy - cityLabelOy);
-                // Küçük sürüklemelerde etiketleri taşımak yeterli; büyük sürüklemelerde
-                // yeni görünür olacak şehirler için yerleşimi geniş alanda yeniden kur.
-                if (Mathf.Abs(panX) > mapR.width * .25f || Mathf.Abs(panY) > mapR.height * .25f)
+                // Eşiği son yerleşim merkezine göre ölç: küçük karelik kaymalar birikerek
+                // yarım ekranlık payı doldurduğunda etiketler yeniden yerleştirilir.
+                if (Mathf.Abs(ox - cityLabelBuildOx) > mapR.width * .25f ||
+                    Mathf.Abs(oy - cityLabelBuildOy) > mapR.height * .25f)
+                {
                     RebuildCityLabelLayout();
+                }
                 else
                 {
                     TranslateCityLabelLayout(panX, panY);
