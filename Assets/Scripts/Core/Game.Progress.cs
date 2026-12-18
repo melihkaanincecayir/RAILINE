@@ -223,11 +223,51 @@ namespace Railine
             return Math.Max(0, Math.Min(D.Count - 1, S0[position]));
         }
 
+        int TutorialNextCityIndex()
+        {
+            if (D == null || D.Count == 0) return 0;
+
+            // Başlangıç ülkesindeki açık başlangıç şehirlerine coğrafi olarak en yakın
+            // kilitli şehri seç. Veri listesindeki sıraya bağlı seçim uzak bir şehri
+            // (ör. Gaziantep) eğitim hedefi yapabiliyordu.
+            int best = -1;
+            double bestDistance = double.MaxValue;
+            var starts = S0 != null && S0.Length > 0
+                ? S0.Where(i => i >= 0 && i < D.Count).Distinct().ToList()
+                : new List<int> { TutorialStartCityIndex(false) };
+
+            for (int i = 0; i < D.Count; i++)
+            {
+                if (lv != null && i < lv.Count && lv[i] > 0) continue;
+                if (starts.Contains(i)) continue;
+
+                double distance = double.MaxValue;
+                foreach (int startIndex in starts)
+                {
+                    var a = D[startIndex];
+                    var b = D[i];
+                    if (a == null || b == null) continue;
+                    double meanLat = (a.Y + b.Y) * 0.5 * Math.PI / 180.0;
+                    double dx = (a.X - b.X) * Math.Cos(meanLat);
+                    double dy = a.Y - b.Y;
+                    double d = dx * dx + dy * dy;
+                    if (d < distance) distance = d;
+                }
+
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    best = i;
+                }
+            }
+
+            return best >= 0 ? best : TutorialStartCityIndex(true);
+        }
+
         string TutorialNextCityName()
         {
             if (D == null || D.Count == 0) return Localization.CurrentLanguage == "en" ? "another city" : "başka bir şehir";
-            int start = TutorialStartCityIndex(true);
-            return TutorialCityName(Math.Min(D.Count - 1, start + 1));
+            return TutorialCityName(TutorialNextCityIndex());
         }
 
         // ---- Eğitim ----
