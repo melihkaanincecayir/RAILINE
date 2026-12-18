@@ -46,7 +46,7 @@ namespace Railine
     public static class CountryBorderFilter
     {
         // Keep the main landmass and substantial islands; discard tiny offshore fragments.
-        const double MinIslandAreaRatio = 0.008;
+        const double MinIslandAreaRatio = 0.08;
 
         public static CountryBorderDefinition WithoutTinyIslands(CountryBorderDefinition source)
         {
