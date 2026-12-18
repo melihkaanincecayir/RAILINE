@@ -1621,6 +1621,286 @@
     {
       "key": "legacy.Şirket durumu",
       "value": "Company status"
+    },
+    {
+      "key": "legacy.Buharlı",
+      "value": "Steam"
+    },
+    {
+      "key": "legacy.Dizel",
+      "value": "Diesel"
+    },
+    {
+      "key": "legacy.Elektrikli",
+      "value": "Electric"
+    },
+    {
+      "key": "legacy.Yüksek hızlı",
+      "value": "High-speed"
+    },
+    {
+      "key": "legacy.Yataklı",
+      "value": "Sleeper"
+    },
+    {
+      "key": "legacy.Yataklı + Koltuklu",
+      "value": "Sleeper + seats"
+    },
+    {
+      "key": "legacy.Koltuklu",
+      "value": "Seated"
+    },
+    {
+      "key": "legacy.Otomatik",
+      "value": "Automatic"
+    },
+    {
+      "key": "legacy.Gri",
+      "value": "Gray"
+    },
+    {
+      "key": "legacy.Beyaz",
+      "value": "White"
+    },
+    {
+      "key": "legacy.Sarı",
+      "value": "Yellow"
+    },
+    {
+      "key": "legacy.Turuncu",
+      "value": "Orange"
+    },
+    {
+      "key": "legacy.Yeşil",
+      "value": "Green"
+    },
+    {
+      "key": "legacy.Mavi",
+      "value": "Blue"
+    },
+    {
+      "key": "legacy.Normal hat",
+      "value": "Standard track"
+    },
+    {
+      "key": "legacy.Elektrikli (elektrifikasyonlu) hat",
+      "value": "Electrified track"
+    },
+    {
+      "key": "legacy.Hızlı tren hattı",
+      "value": "High-speed rail"
+    },
+    {
+      "key": "legacy.Maglev hattı",
+      "value": "Maglev track"
+    },
+    {
+      "key": "legacy.normal hat",
+      "value": "standard track"
+    },
+    {
+      "key": "legacy.hızlı tren hattı",
+      "value": "high-speed track"
+    },
+    {
+      "key": "legacy.maglev hattı",
+      "value": "maglev track"
+    },
+    {
+      "key": "legacy.Anahat",
+      "value": "Mainline"
+    },
+    {
+      "key": "legacy.Maglev",
+      "value": "Maglev"
+    },
+    {
+      "key": "legacy.Ocak",
+      "value": "January"
+    },
+    {
+      "key": "legacy.Şubat",
+      "value": "February"
+    },
+    {
+      "key": "legacy.Mart",
+      "value": "March"
+    },
+    {
+      "key": "legacy.Nisan",
+      "value": "April"
+    },
+    {
+      "key": "legacy.Mayıs",
+      "value": "May"
+    },
+    {
+      "key": "legacy.Haziran",
+      "value": "June"
+    },
+    {
+      "key": "legacy.Temmuz",
+      "value": "July"
+    },
+    {
+      "key": "legacy.Ağustos",
+      "value": "August"
+    },
+    {
+      "key": "legacy.Eylül",
+      "value": "September"
+    },
+    {
+      "key": "legacy.Ekim",
+      "value": "October"
+    },
+    {
+      "key": "legacy.Kasım",
+      "value": "November"
+    },
+    {
+      "key": "legacy.Aralık",
+      "value": "December"
+    },
+    {
+      "key": "legacy.Hammadde",
+      "value": "Raw materials"
+    },
+    {
+      "key": "legacy.Tarım Ürünleri",
+      "value": "Agricultural goods"
+    },
+    {
+      "key": "legacy.Sanayi Yükü",
+      "value": "Industrial freight"
+    },
+    {
+      "key": "legacy.Kömür",
+      "value": "Coal"
+    },
+    {
+      "key": "legacy.Tahıl",
+      "value": "Grain"
+    },
+    {
+      "key": "legacy.Konteyner",
+      "value": "Container"
+    },
+    {
+      "key": "legacy.Dizel Yük Lokomotifi",
+      "value": "Diesel freight locomotive"
+    },
+    {
+      "key": "legacy.Elektrikli Yük Treni",
+      "value": "Electric freight train"
+    },
+    {
+      "key": "legacy.Türk lirası",
+      "value": "Turkish lira"
+    },
+    {
+      "key": "legacy.ABD doları",
+      "value": "US dollar"
+    },
+    {
+      "key": "legacy.Euro",
+      "value": "Euro"
+    },
+    {
+      "key": "legacy.dk",
+      "value": "min"
+    },
+    {
+      "key": "legacy.sa",
+      "value": "hr"
+    },
+    {
+      "key": "legacy.gün",
+      "value": "days"
+    },
+    {
+      "key": "legacy.YOLCU",
+      "value": "PASSENGER"
+    },
+    {
+      "key": "legacy.YÜK",
+      "value": "FREIGHT"
+    },
+    {
+      "key": "legacy.TURİSTİK",
+      "value": "TOURIST"
+    },
+    {
+      "key": "legacy.Elektrikli turistik tren yalnızca elektrifikasyonlu hatta gider",
+      "value": "Electric tourist trains can only use electrified tracks"
+    },
+    {
+      "key": "legacy.Bu iki şehir arasında uygun hat yok (hat tamamlanmış olmalı)",
+      "value": "There is no suitable completed track between these cities"
+    },
+    {
+      "key": "legacy.Turistik tren için ",
+      "value": "Required for the tourist train: "
+    },
+    {
+      "key": "legacy. gerekli",
+      "value": " required"
+    },
+    {
+      "key": "legacy. seferlere başladı!",
+      "value": " has started service!"
+    },
+    {
+      "key": "legacy.Bu değişiklik için ",
+      "value": "Required for this change: "
+    },
+    {
+      "key": "legacy. güncellendi",
+      "value": " updated"
+    },
+    {
+      "key": "legacy.Kaldırmak için tekrar bas · iade ",
+      "value": "Press again to remove · refund "
+    },
+    {
+      "key": "legacy.Yük Treni ",
+      "value": "Freight Train "
+    },
+    {
+      "key": "legacy.Yük treni alındı",
+      "value": "Freight train purchased"
+    },
+    {
+      "key": "legacy.Silmek için tekrar bas · iade ",
+      "value": "Press again to delete · refund "
+    },
+    {
+      "key": "legacy.Talep ve boşta bir yük treni seç",
+      "value": "Select a freight request and an idle freight train"
+    },
+    {
+      "key": "legacy.Çıkış şehrinde yeterli yük yok",
+      "value": "Not enough freight at the origin city"
+    },
+    {
+      "key": "legacy.Bu yük treni için uygun hat yok",
+      "value": "No suitable route for this freight train"
+    },
+    {
+      "key": "legacy.Elektrifikasyon tamamlandı: ",
+      "value": "Electrification completed: "
+    },
+    {
+      "key": "legacy.Ray çiz modu açık",
+      "value": "Rail drawing mode enabled"
+    },
+    {
+      "key": "legacy.zaten var",
+      "value": "already exists"
+    },
+    {
+      "key": "legacy. (dolaylı bağlı)",
+      "value": " (indirectly connected)"
     }
   ]
 }
