@@ -289,15 +289,18 @@ namespace Railine
             if (useCountry)
             {
                 var defs = countryCities.cities;
-                var projection = new CountryMapProjection(defs, countryBorders, Data.MapW, Data.MapH, 82);
-                mapProject = (lon, lat) => { var p = projection.Project(lon, lat); return new P2(p.x, p.y); };
+                // Tüm ülkeler tek dünya koordinat sistemini kullanır. Ülke değiştirildiğinde
+                // projeksiyon değişmediği için mevcut raylar ve şehir konumları aynı haritada kalır.
+                mapProject = (lon, lat) => new P2((lon - Data.Lon0) * Data.Kx, (Data.Lat0 - lat) * Data.Ky);
                 CountryOutline = countryBorders != null && countryBorders.polygons != null
-                    ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 8).Select(p => Enumerable.Range(0, p.points.Length / 2).Select(i => { var v = projection.Project(p.points[i * 2], p.points[i * 2 + 1]); return new P2(v.x, v.y); }).ToArray()).ToArray()
+                    ? countryBorders.polygons.Where(p => p != null && p.points != null && p.points.Length >= 8)
+                        .Select(p => Enumerable.Range(0, p.points.Length / 2)
+                            .Select(i => mapProject(p.points[i * 2], p.points[i * 2 + 1])).ToArray()).ToArray()
                     : new P2[0][];
                 foreach (var city in defs)
                 {
-                    var point = projection.Project(city.longitude, city.latitude);
-                    D.Add(new City { n = city.name, countryId = CountryId, X = point.x, Y = point.y, h = city.hub || CountryRailHubs.Contains(CountryId, city.name) });
+                    var point = mapProject(city.longitude, city.latitude);
+                    D.Add(new City { n = city.name, countryId = CountryId, X = point.X, Y = point.Y, h = city.hub || CountryRailHubs.Contains(CountryId, city.name) });
                 }
                 POP = defs.Select(x => x.population >= 100000 ? x.population / 1000.0 : Math.Max(1, x.population)).ToArray();
                 var starts = defs.Select((x, i) => new { x, i }).Where(x => x.x.startingCity).Select(x => x.i).ToArray();
