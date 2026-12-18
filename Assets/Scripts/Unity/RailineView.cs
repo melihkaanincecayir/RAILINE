@@ -87,6 +87,7 @@ namespace Railine
         void Awake()
         {
             profile = RailineProfileStore.LoadOrMigrate();
+            Game.ImportCountryRuntimeStates(profile.countryRuntimeStates);
             menuLang = profile.language;
             Localization.Initialize(menuLang);
             dark = profile.darkMode == 1;
@@ -103,6 +104,8 @@ namespace Railine
             profile.unlockedCountries = ownedCountries.ToArray();
             RailineProfileStore.Save(profile);
             g = CreateCountryGameWithWorldSnapshot(saved, initialCountry);
+            if (!g.RestoreCountryRuntimeState(initialCountry))
+                g.CaptureCountryRuntimeState();
             ApplyTutorialCompletionPreference();
             g.money = profile.companyBalance;
             g.paused = true;
@@ -496,6 +499,8 @@ namespace Railine
         void CaptureCurrentProfile(Game targetGame, out SaveData current)
         {
             if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
+            targetGame.CaptureCountryRuntimeState();
+            profile.countryRuntimeStates = Game.ExportCountryRuntimeStates().ToList();
             current = targetGame.ToSave();
             RailineProfileStore.SetCountry(profile, targetGame.CountryId, current);
             // World snapshot is stored alongside untouched country progress. It is not
