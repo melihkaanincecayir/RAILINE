@@ -741,6 +741,86 @@ namespace Railine
         }
 
         // ---- Harita çizimi ----
+        sealed class CachedWorldRing
+        {
+            public P2[] points;
+            public int[] triangles;
+            public double minX, minY, maxX, maxY;
+        }
+        readonly Dictionary<WorldMapRing, CachedWorldRing> worldRingCache = new Dictionary<WorldMapRing, CachedWorldRing>();
+
+        static double SegmentDistanceSquared(P2 p, P2 a, P2 b)
+        {
+            double dx = b.X - a.X, dy = b.Y - a.Y;
+            if (dx == 0 && dy == 0) { dx = p.X - a.X; dy = p.Y - a.Y; return dx * dx + dy * dy; }
+            double t = ((p.X - a.X) * dx + (p.Y - a.Y) * dy) / (dx * dx + dy * dy);
+            t = Math.Max(0, Math.Min(1, t));
+            double x = a.X + t * dx, y = a.Y + t * dy;
+            dx = p.X - x; dy = p.Y - y;
+            return dx * dx + dy * dy;
+        }
+
+        static P2[] SimplifyWorldRing(P2[] source)
+        {
+            if (source == null || source.Length <= 3) return source;
+            const int maxPoints = 5000;
+            double tolerance = .12;
+            while (true)
+            {
+                int n = source.Length;
+                bool[] keep = new bool[n];
+                keep[0] = true; keep[n - 1] = true;
+                var stack = new Stack<int>();
+                stack.Push(0); stack.Push(n - 1);
+                double toleranceSq = tolerance * tolerance;
+                while (stack.Count > 0)
+                {
+                    int last = stack.Pop(), first = stack.Pop(), index = -1;
+                    double maxDistance = toleranceSq;
+                    for (int i = first + 1; i < last; i++)
+                    {
+                        double distance = SegmentDistanceSquared(source[i], source[first], source[last]);
+                        if (distance > maxDistance) { maxDistance = distance; index = i; }
+                    }
+                    if (index >= 0)
+                    {
+                        keep[index] = true;
+                        stack.Push(first); stack.Push(index);
+                        stack.Push(index); stack.Push(last);
+                    }
+                }
+                int count = 0;
+                for (int i = 0; i < n; i++) if (keep[i]) count++;
+                if (count <= maxPoints || tolerance >= 4.0)
+                {
+                    var result = new P2[count];
+                    int at = 0;
+                    for (int i = 0; i < n; i++) if (keep[i]) result[at++] = source[i];
+                    return result.Length >= 3 ? result : source;
+                }
+                tolerance *= 1.7;
+            }
+        }
+
+        CachedWorldRing GetCachedWorldRing(WorldMapRing ring)
+        {
+            CachedWorldRing cached;
+            if (worldRingCache.TryGetValue(ring, out cached)) return cached;
+            P2[] points = SimplifyWorldRing(ring.points);
+            cached = new CachedWorldRing { points = points };
+            cached.minX = cached.maxX = points[0].X;
+            cached.minY = cached.maxY = points[0].Y;
+            for (int i = 1; i < points.Length; i++)
+            {
+                cached.minX = Math.Min(cached.minX, points[i].X);
+                cached.maxX = Math.Max(cached.maxX, points[i].X);
+                cached.minY = Math.Min(cached.minY, points[i].Y);
+                cached.maxY = Math.Max(cached.maxY, points[i].Y);
+            }
+            worldRingCache[ring] = cached;
+            return cached;
+        }
+
         readonly Dictionary<WorldMapRing, int[]> neighborTriCache = new Dictionary<WorldMapRing, int[]>();
         readonly Dictionary<P2[], int[]> activeCountryTriCache = new Dictionary<P2[], int[]>();
 
@@ -756,23 +836,15 @@ namespace Railine
                 foreach (var countryRing in g.WorldMap)
                 {
                     if (countryRing == null || countryRing.points == null || countryRing.points.Length < 3) continue;
-                    float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
-                    foreach (var point in countryRing.points)
-                    {
-                        float px = sx(point.X), py = sy(point.Y);
-                        minX = Mathf.Min(minX, px); minY = Mathf.Min(minY, py);
-                        maxX = Mathf.Max(maxX, px); maxY = Mathf.Max(maxY, py);
-                    }
-                    if (!mapR.Overlaps(Rect.MinMaxRect(minX, minY, maxX, maxY))) continue;
-                    int[] countryTri;
-                    if (!neighborTriCache.TryGetValue(countryRing, out countryTri))
-                    {
-                        countryTri = Triangulate(countryRing.points);
-                        neighborTriCache[countryRing] = countryTri;
-                    }
+                    var cachedRing = GetCachedWorldRing(countryRing);
+                    float minX = sx(cachedRing.minX), minY = sy(cachedRing.minY);
+                    float maxX = sx(cachedRing.maxX), maxY = sy(cachedRing.maxY);
+                    if (!mapR.Overlaps(Rect.MinMaxRect(Mathf.Min(minX, maxX), Mathf.Min(minY, maxY),
+                        Mathf.Max(minX, maxX), Mathf.Max(minY, maxY)))) continue;
+                    if (cachedRing.triangles == null) cachedRing.triangles = Triangulate(cachedRing.points);
                     Color neighborLand = dark ? C("#122a3a") : C("#d6e0e8");
-                    FillWorldPoly(countryRing.points, countryTri, neighborLand);
-                    Polyline(ScreenPoly(countryRing.points), 1.35f, dark ? C("#496477") : C("#8999a8"), true);
+                    FillWorldPoly(cachedRing.points, cachedRing.triangles, neighborLand);
+                    Polyline(ScreenPoly(cachedRing.points), 1.35f, dark ? C("#496477") : C("#8999a8"), true);
                 }
             }
             // Ana kara ve adalar ayrı ayrı doldurulur; kıyı çizgileri gerçek sınır verisini takip eder.
