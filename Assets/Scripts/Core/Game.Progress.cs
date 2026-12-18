@@ -238,7 +238,7 @@ namespace Railine
 
             for (int i = 0; i < D.Count; i++)
             {
-                if (lv != null && i < lv.Count && lv[i] > 0) continue;
+                if (lv != null && i < lv.Length && lv[i] > 0) continue;
                 if (starts.Contains(i)) continue;
 
                 double distance = double.MaxValue;
