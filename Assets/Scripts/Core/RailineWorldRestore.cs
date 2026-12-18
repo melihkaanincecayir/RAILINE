@@ -19,7 +19,7 @@ namespace Railine
             if (plan.SavedCityToRuntime == null || plan.SavedCityToRuntime.Length != save.cities.Count ||
                 lv == null || lv.Length != count || plat == null || plat.Length != count ||
                 w == null || w.Length != count || wq == null || wq.Length != count ||
-                stk == null || stk.Length != count)
+                stk == null || stk.Length != count ||\n                wq.Any(row => row == null) || stk.Any(row => row == null))
                 throw new InvalidOperationException("Çalışan dünya dizileri geri yükleme için hazır değil.");
 
             var nextLv = (int[])lv.Clone();
