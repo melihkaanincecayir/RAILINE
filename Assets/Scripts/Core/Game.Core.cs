@@ -134,9 +134,13 @@ namespace Railine
         public static string FmtDur(double m)
         {
             m = Math.Max(0, JsRound(m)); int mi = (int)m;
-            if (mi < 60) return mi + " dk";
-            int h = mi / 60; if (h < 24) return h + " sa" + (mi % 60 != 0 ? " " + mi % 60 + " dk" : "");
-            return (h / 24) + " gün" + (h % 24 != 0 ? " " + h % 24 + " sa" : "");
+            bool en = Localization.CurrentLanguage == "en";
+            if (mi < 60) return mi + (en ? " min" : " dk");
+            int h = mi / 60;
+            if (h < 24) return h + (en ? " hr" : " sa") + (mi % 60 != 0 ? " " + mi % 60 + (en ? " min" : " dk") : "");
+            int days = h / 24;
+            return days + (en ? (days == 1 ? " day" : " days") : " gün") +
+                (h % 24 != 0 ? " " + h % 24 + (en ? " hr" : " sa") : "");
         }
         public static double Hy(City a, City b) { return Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y)); }
         public static string Ek(int a, int b) { return Math.Min(a, b) + "_" + Math.Max(a, b); }
