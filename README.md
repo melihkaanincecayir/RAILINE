@@ -43,7 +43,8 @@ The runtime creates the RAILINE game object automatically after a scene loads. Y
 - **Passenger services:** passenger trains, intermediate stops, departure schedules, station upgrades and passenger-demand visualization.
 - **Tourist services:** configurable tourist routes, locomotives and carriage layouts.
 - **Freight and logistics:** freight production, contracts and freight train management.
-- **Progression and operations:** random events, paid interventions, goals, achievements, tutorial and performance reports.
+- **Progression and operations:** random events, paid interventions, goals, achievements, a step-by-step tutorial and performance reports.
+- **Multi-currency display:** switch the displayed currency between TRY (TL), EUR and USD from the in-game HUD. The current display conversion uses the project's configured fixed rate (1 EUR/USD = 50 TL); this is a display setting, not a live exchange-rate feed.
 - **Company overview:** aggregate fleet, stations, completed rails and performance across unlocked country saves.
 
 ### Main sidebar sections
@@ -62,7 +63,7 @@ The sidebar currently exposes these sections:
 10. Goals
 11. Countries (world-map country selection and unlocks)
 
-The exact display language and ordering are controlled by the in-game interface.
+The exact display language and ordering are controlled by the in-game interface. The HUD also provides a **Controls** reference for keyboard shortcuts and mouse actions, and a **Tutorial** entry to replay the guided introduction.
 
 ## Controls
 
@@ -80,7 +81,14 @@ The exact display language and ordering are controlled by the in-game interface.
 | `Space` | Pause / resume |
 | `1` / `2` / `3` / `4` | Set simulation speed to 1× / 2× / 4× / 8× |
 | `M` | Toggle background music |
-| `Esc` | Cancel rail drawing; otherwise open the game menu |
+| `Esc` | Cancel active rail drawing; otherwise open the game menu. With the main menu open, press `Esc` again to resume the game. In Settings or Controls, it returns to the main menu. |
+
+## Tutorial and controls
+
+- The tutorial is presented as a sequence of guided steps and can be replayed from the in-game HUD.
+- Tutorial text is scrollable when a step contains more content than the available card area.
+- The in-game Controls panel documents map navigation, rail drawing, city unlocking and upgrades, train management, freight/tourism, currency selection and sidebar navigation.
+- `Esc` is context-sensitive: it cancels active rail drawing first; otherwise it opens the in-game menu. Pressing it again from the main menu resumes the current game. From Settings or Controls, it returns to the main menu.
 
 ## Project structure
 
