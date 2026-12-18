@@ -185,11 +185,12 @@ namespace Railine
             return json;
         }
 
-        static void WriteProfileJson(string json)
+        static void WriteProfileJson(string path, string temp, string backup, string json)
         {
+            // PathFor/Application.persistentDataPath ana iş parçacığında çağrılır;
+            // arka plan görevi yalnızca önceden hazırlanmış dosya yollarını kullanır.
             lock (SaveFileLock)
             {
-                string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
                 File.WriteAllText(temp, json);
                 if (File.Exists(path))
                 {
@@ -209,7 +210,8 @@ namespace Railine
         public static void Save(RailineProfile profile)
         {
             string json = PrepareSaveJson(profile);
-            WriteProfileJson(json);
+            string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
+            WriteProfileJson(path, temp, backup, json);
             MirrorPreferences(profile);
         }
 
@@ -217,8 +219,9 @@ namespace Railine
         public static Task SaveAsync(RailineProfile profile)
         {
             string json = PrepareSaveJson(profile);
+            string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
             MirrorPreferences(profile);
-            return Task.Run(() => WriteProfileJson(json));
+            return Task.Run(() => WriteProfileJson(path, temp, backup, json));
         }
 
         public static void MirrorPreferences(RailineProfile profile)
