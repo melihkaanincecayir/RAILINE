@@ -3109,6 +3109,126 @@
     {
       "key": "legacy.İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin.",
       "value": "İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin."
+    },
+    {
+      "key": "legacy.Yük",
+      "value": "Yük"
+    },
+    {
+      "key": "legacy.yük",
+      "value": "yük"
+    },
+    {
+      "key": "legacy.yüksek",
+      "value": "yüksek"
+    },
+    {
+      "key": "legacy. Keşif Ekspresi",
+      "value": " Keşif Ekspresi"
+    },
+    {
+      "key": "legacy. şehirleri arasında turistik sefer.",
+      "value": " şehirleri arasında turistik sefer."
+    },
+    {
+      "key": "legacy. · yaklaşık ",
+      "value": " · yaklaşık "
+    },
+    {
+      "key": "legacy. · %25 sınır geçiş bedeli dahil",
+      "value": " · %25 sınır geçiş bedeli dahil"
+    },
+    {
+      "key": "legacy. · ray kıyıdan/sınırdan dolaşıyor",
+      "value": " · ray kıyıdan/sınırdan dolaşıyor"
+    },
+    {
+      "key": "legacy.Bir şehri ",
+      "value": "Bir şehri "
+    },
+    {
+      "key": "legacy.bir şehri yükselt",
+      "value": "bir şehri yükselt"
+    },
+    {
+      "key": "legacy. oyun günü hayatta kal",
+      "value": " oyun günü hayatta kal"
+    },
+    {
+      "key": "legacy. Başkenti",
+      "value": " Başkenti"
+    },
+    {
+      "key": "legacy.Başkent",
+      "value": "Başkent"
+    },
+    {
+      "key": "legacy. Demir Omurgası",
+      "value": " Demir Omurgası"
+    },
+    {
+      "key": "legacy. Turizm Rotası",
+      "value": " Turizm Rotası"
+    },
+    {
+      "key": "legacy.bir yük siparişini teslim et",
+      "value": "bir yük siparişini teslim et"
+    },
+    {
+      "key": "legacy.Bölgesel halk festivali",
+      "value": "Bölgesel halk festivali"
+    },
+    {
+      "key": "legacy. içinde henüz açılmış istasyon yok.",
+      "value": " içinde henüz açılmış istasyon yok."
+    },
+    {
+      "key": "legacy.Değişiklikleri kaydet",
+      "value": "Değişiklikleri kaydet"
+    },
+    {
+      "key": "legacy.Hattı kur · ",
+      "value": "Hattı kur · "
+    },
+    {
+      "key": "legacy.Hazır şablon (isteğe bağlı)",
+      "value": "Hazır şablon (isteğe bağlı)"
+    },
+    {
+      "key": "legacy.— Özel hat —",
+      "value": "— Özel hat —"
+    },
+    {
+      "key": "legacy.Vagon düzeni",
+      "value": "Vagon düzeni"
+    },
+    {
+      "key": "legacy. hatta bu iki şehir arasında yol yok (hat tamamlanmış olmalı).",
+      "value": " hatta bu iki şehir arasında yol yok (hat tamamlanmış olmalı)."
+    },
+    {
+      "key": "legacy.Çıkış şehri",
+      "value": "Çıkış şehri"
+    },
+    {
+      "key": "legacy.KAYIT SİLİNECEK · TEKRAR BAS",
+      "value": "KAYIT SİLİNECEK · TEKRAR BAS"
+    },
+    {
+      "key": "legacy.elektrifikasyon başladı",
+      "value": "elektrifikasyon başladı"
+    },
+    {
+      "key": "legacy.Uluslararası hat: ",
+      "value": "Uluslararası hat: "
+    },
+    {
+      "key": "legacy. km deniz geçişi · yüksek proje bedeli ve uzun inşaat süresi",
+      "value": " km deniz geçişi · yüksek proje bedeli ve uzun inşaat süresi"
+    },
+    {
+      "key": "legacy.İngiltere",
+      "value": "İngiltere"
     }
   ]
 }
