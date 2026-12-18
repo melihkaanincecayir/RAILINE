@@ -176,6 +176,10 @@ namespace Railine
             AC.Clear();
             acBuilt = false;
             BuildAch();
+            if (EV != null)
+                foreach (var ev in EV)
+                    if (ev != null) ev.msg = Localization.TranslateLegacy(ev.msg);
+            ToastText = Localization.TranslateLegacy(ToastText);
         }
 
         public void CheckAch()
