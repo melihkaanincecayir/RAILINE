@@ -35,6 +35,7 @@ namespace Railine
 
     public class Train
     {
+        public string trainId, ownerCountryId;
         public int ty; public string name;
         public List<int> P = new List<int>(); public List<bool> st = new List<bool>(); public List<double> K = new List<double>();
         public int idx, dir = 1; public double p; public TState state = TState.Wait; public double dwell = .3;
@@ -77,6 +78,7 @@ namespace Railine
     [Serializable]
     public class STrain
     {
+        public string trainId, ownerCountryId;
         public int ty; public string name; public int[] P; public bool[] st; public int[] sched; public string kind;
         public double price; public int cfg, exK, exY;
     }
