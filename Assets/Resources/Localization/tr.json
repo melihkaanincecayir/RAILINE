@@ -955,10 +955,6 @@
       "value": "Ekonomi"
     },
     {
-      "key": "legacy.Yük",
-      "value": "Yük"
-    },
-    {
       "key": "legacy.Zaman",
       "value": "Zaman"
     },
@@ -2047,16 +2043,8 @@
       "value": "yolcu/sn"
     },
     {
-      "key": "legacy.peron",
-      "value": "peron"
-    },
-    {
       "key": "legacy.peronlar",
       "value": "peronlar"
-    },
-    {
-      "key": "legacy.durak",
-      "value": "durak"
     },
     {
       "key": "legacy.duraklar",
@@ -2993,22 +2981,6 @@
     {
       "key": "legacy.yolcu bekliyor",
       "value": "yolcu bekliyor"
-    },
-    {
-      "key": "legacy.yolcu",
-      "value": "yolcu"
-    },
-    {
-      "key": "legacy.gün",
-      "value": "gün"
-    },
-    {
-      "key": "legacy.saat",
-      "value": "saat"
-    },
-    {
-      "key": "legacy.dakika",
-      "value": "dakika"
     },
     {
       "key": "legacy.Gösterim para birimi: ",
