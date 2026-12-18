@@ -733,7 +733,7 @@ namespace Railine
                 if (!edge.done || demand <= 0) continue;
 
                 Color heat = DemandHeatColor(demand);
-                var points = new List<Vector2>(EPoly(i).p);
+                var points = EPoly(i).p;
                 // Geniş, yarı saydam dış çizgi ve net iç çizgi uzaktan da ayırt edilir.
                 Polyline(points, edge.kl > 0 ? 8f : 6.5f, A(heat, .28f));
                 Polyline(points, edge.kl > 0 ? 4.8f : 3.4f, A(heat, .96f));
@@ -741,6 +741,7 @@ namespace Railine
         }
 
         // ---- Harita çizimi ----
+        readonly HashSet<int> highlightEdgeCache = new HashSet<int>();
         readonly Dictionary<WorldMapRing, int[]> neighborTriCache = new Dictionary<WorldMapRing, int[]>();
         readonly Dictionary<P2[], int[]> activeCountryTriCache = new Dictionary<P2[], int[]>();
 
@@ -804,7 +805,7 @@ namespace Railine
             {
                 var e = E[i];
                 if (!e.done) { DrawBuild(e, i, gm); continue; }
-                var P = EPoly(i); var pl = new List<Vector2>(P.p);
+                var P = EPoly(i); var pl = P.p;
                 if (e.kl > 0 || (e.col != null && e.col != "#8b97a4")) Polyline(pl, 6f, dark ? C("#05101a") : C("#3b4b5c"));
                 float w = e.kl > 0 ? 3f : 1.8f;
                 bool internationalRail = !string.IsNullOrEmpty(D[e.a].countryId) && !string.IsNullOrEmpty(D[e.b].countryId) && D[e.a].countryId != D[e.b].countryId;
@@ -827,13 +828,13 @@ namespace Railine
                     Dashed(PathTo(P, f), 2f, 6f, 1.6f, C("#facc15"));
                 }
             }
-            var hs = new HashSet<int>(); if (g.selE >= 0) hs.Add(g.selE);
+            var hs = highlightEdgeCache; hs.Clear(); if (g.selE >= 0) hs.Add(g.selE);
             if (g.selT >= 0 && g.selT < g.trains.Count)
             {
                 var tp = g.trains[g.selT].P;
                 for (int q = 1; q < tp.Count; q++) { int kk = g.EAt(tp[q - 1], tp[q], g.ReqT(g.trains[g.selT])); if (kk >= 0) hs.Add(kk); }
             }
-            foreach (int i in hs) if (i < E.Count && E[i].done) Polyline(new List<Vector2>(EPoly(i).p), 5f, C("#ff2d2d"));
+            foreach (int i in hs) if (i < E.Count && E[i].done) Polyline(EPoly(i).p, 5f, C("#ff2d2d"));
 
             if (demandHeatmap) DrawDemandHeatmap();
 
@@ -1007,7 +1008,7 @@ namespace Railine
             const float zw = 1f;
             var P = EPoly(i);
             float f = (float)Math.Max(0, Math.Min(1, (gm - e.bs) / (e.be - e.bs)));
-            var pl = new List<Vector2>(P.p);
+            var pl = P.p;
             Dashed(pl, 4f * zw, 5f * zw, 1.5f * zw, A(C("#ff8a1f"), .55f));
             var part = PathTo(P, f); Color kc = KCol(e);
             Polyline(part, 3f * zw, kc);
@@ -1061,8 +1062,12 @@ namespace Railine
 
             SetLabelStyleColor(lblS, halo);
             GUI.color = A(Color.white, alpha);
-            foreach (var o in new[] { new Vector2(-z, -z), new Vector2(z, -z), new Vector2(-z, z), new Vector2(z, z), new Vector2(0, 1.7f * z), new Vector2(0, -1.7f * z) })
-                GUI.Label(new Rect(r.x + o.x, r.y + o.y, r.width, r.height), s, lblS);
+            GUI.Label(new Rect(r.x - z, r.y - z, r.width, r.height), s, lblS);
+            GUI.Label(new Rect(r.x + z, r.y - z, r.width, r.height), s, lblS);
+            GUI.Label(new Rect(r.x - z, r.y + z, r.width, r.height), s, lblS);
+            GUI.Label(new Rect(r.x + z, r.y + z, r.width, r.height), s, lblS);
+            GUI.Label(new Rect(r.x, r.y + 1.7f * z, r.width, r.height), s, lblS);
+            GUI.Label(new Rect(r.x, r.y - 1.7f * z, r.width, r.height), s, lblS);
 
             SetLabelStyleColor(lblS, main);
             GUI.color = A(Color.white, alpha);
