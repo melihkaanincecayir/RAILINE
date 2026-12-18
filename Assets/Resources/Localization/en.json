@@ -3237,6 +3237,14 @@
     {
       "key": "tutorial.replay",
       "value": "TUTORIAL"
+    },
+    {
+      "key": "language.name.tr",
+      "value": "Turkish"
+    },
+    {
+      "key": "language.name.en",
+      "value": "English"
     }
   ]
 }
