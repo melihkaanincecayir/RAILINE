@@ -1479,12 +1479,27 @@ namespace Railine
         Vector2 CachedCountryBadgeAnchor(string countryId)
         {
             Vector2 anchor;
-            if (!worldBadgeAnchors.TryGetValue(countryId, out anchor))
+            if (worldBadgeAnchors.TryGetValue(countryId, out anchor)) return anchor;
+
+            // Rozet önbellekte yoksa ülkenin kıyı halkasını bulup merkezini hesapla.
+            // CountryBadgeAnchor yalnızca P2[] kabul eder; ülke kimliği doğrudan geometri değildir.
+            if (g != null && g.WorldMap != null)
             {
-                anchor = CountryBadgeAnchor(countryId);
-                worldBadgeAnchors[countryId] = anchor;
+                WorldMapRing best = null;
+                for (int i = 0; i < g.WorldMap.Count; i++)
+                {
+                    var ring = g.WorldMap[i];
+                    if (ring == null || ring.countryId != countryId || ring.points == null || ring.points.Length < 3) continue;
+                    if (best == null || ring.points.Length > best.points.Length) best = ring;
+                }
+                if (best != null)
+                {
+                    anchor = CountryBadgeAnchor(best.points);
+                    worldBadgeAnchors[countryId] = anchor;
+                    return anchor;
+                }
             }
-            return anchor;
+            return Vector2.zero;
         }
         Vector2 CountryBadgeScreenPosition(string countryId)
         {
