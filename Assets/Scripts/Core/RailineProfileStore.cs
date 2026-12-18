@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace Railine
@@ -171,30 +172,53 @@ namespace Railine
             PutCountry(profile, id, data);
         }
 
-        public static void Save(RailineProfile profile)
+        static readonly object SaveFileLock = new object();
+
+        static string PrepareSaveJson(RailineProfile profile)
         {
             if (profile == null) throw new ArgumentNullException("profile");
             Normalize(profile);
-            string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
             string json = JsonUtility.ToJson(profile);
-            File.WriteAllText(temp, json);
-            RailineProfile check = JsonUtility.FromJson<RailineProfile>(File.ReadAllText(temp));
+            RailineProfile check = JsonUtility.FromJson<RailineProfile>(json);
             if (check == null || check.schemaVersion != 1 || check.countries == null)
                 throw new IOException("Yeni RAILINE profili doğrulanamadı.");
+            return json;
+        }
 
-            if (File.Exists(path))
+        static void WriteProfileJson(string json)
+        {
+            lock (SaveFileLock)
             {
-                if (File.Exists(backup)) File.Delete(backup);
-                File.Copy(path, backup, true);
-                File.Delete(path);
+                string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
+                File.WriteAllText(temp, json);
+                if (File.Exists(path))
+                {
+                    if (File.Exists(backup)) File.Delete(backup);
+                    File.Copy(path, backup, true);
+                    File.Delete(path);
+                }
+                try { File.Move(temp, path); }
+                catch
+                {
+                    if (!File.Exists(path) && File.Exists(backup)) File.Copy(backup, path, true);
+                    throw;
+                }
             }
-            try { File.Move(temp, path); }
-            catch
-            {
-                if (!File.Exists(path) && File.Exists(backup)) File.Copy(backup, path, true);
-                throw;
-            }
+        }
+
+        public static void Save(RailineProfile profile)
+        {
+            string json = PrepareSaveJson(profile);
+            WriteProfileJson(json);
             MirrorPreferences(profile);
+        }
+
+        // JSON Unity ana iş parçacığında hazırlanır; disk yazımı arka planda yapılır.
+        public static Task SaveAsync(RailineProfile profile)
+        {
+            string json = PrepareSaveJson(profile);
+            MirrorPreferences(profile);
+            return Task.Run(() => WriteProfileJson(json));
         }
 
         public static void MirrorPreferences(RailineProfile profile)
