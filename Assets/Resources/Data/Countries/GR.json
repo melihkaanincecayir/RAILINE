@@ -115,22 +115,6 @@
       "startingCity": false
     },
     {
-      "name": "Mitilini",
-      "longitude": 26.554648,
-      "latitude": 39.110415,
-      "population": 29328,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Hios",
-      "longitude": 26.13581,
-      "latitude": 38.368109,
-      "population": 26891,
-      "hub": false,
-      "startingCity": false
-    },
-    {
       "name": "Chalkida",
       "longitude": 23.612398,
       "latitude": 38.463995,
@@ -167,30 +151,6 @@
       "longitude": 24.883587,
       "latitude": 41.14179,
       "population": 50570,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Ermoupoli",
-      "longitude": 24.9333,
-      "latitude": 37.450413,
-      "population": 12260,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Kos",
-      "longitude": 27.288815,
-      "latitude": 36.893729,
-      "population": 19244,
-      "hub": false,
-      "startingCity": false
-    },
-    {
-      "name": "Rodos",
-      "longitude": 28.222504,
-      "latitude": 36.441224,
-      "population": 56969,
       "hub": false,
       "startingCity": false
     },
