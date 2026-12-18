@@ -1070,57 +1070,152 @@ namespace Railine
             GUI.color = Color.white;
         }
 
-        void DrawMapLabels(float t)
+        // Şehir/ülke etiketlerinin çakışma yerleşimi pahalıdır. Kamera ve şehir
+        // durumu değişmedikçe sonucu tekrar kullan; her IMGUI repaint'inde sıralama
+        // ve çakışma testi yapmak yerine yalnızca hazır etiketleri çiz.
+        readonly List<Lbl> cachedMapLabels = new List<Lbl>();
+        double cachedLabelK = double.NaN, cachedLabelOx = double.NaN, cachedLabelOy = double.NaN;
+        float cachedLabelWidth = -1f, cachedLabelHeight = -1f, nextLabelCacheRefresh;
+        int cachedOpenCityCount = -1;
+        string cachedLabelCountry = null;
+
+        void RebuildMapLabelCache()
         {
+            cachedMapLabels.Clear();
             var D = g.D;
-            foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
-            EnsureLblStyle();
-            // Haritada görünen komşu ülkenin adı, o ülkenin en büyük kara parçasına yerleştirilir.
-            if (g.WorldMap != null && g.WorldMap.Count > 0)
-            {
-                foreach (var group in g.WorldMap.GroupBy(x => x.countryId))
-                {
-                    var largest = group.OrderByDescending(x => x.points != null ? x.points.Length : 0).FirstOrDefault();
-                    if (largest == null || largest.points == null || largest.points.Length < 3) continue;
-                    float cx = sx(largest.points.Average(p => p.X)), cy = sy(largest.points.Average(p => p.Y));
-                    if (mapR.Contains(new Vector2(cx, cy))) DrawLabel(largest.countryName, cx, cy, 3, .9f);
-                }
-            }
-            // Dünya şehirleri, satın alınmış ülke şehir düğümleri üzerinden çizilir.
-            var pl = new List<float[]>();
+            var occupied = new List<Rect>(D.Count * 2);
             float z = MapScale;
+
+            // Önce şehir simgelerinin kapladığı alanları ayır.
             for (int i = 0; i < D.Count; i++)
             {
                 if (!string.IsNullOrEmpty(D[i].countryId) && D[i].countryId != g.CountryId) continue;
-                float r = (D[i].h ? 8 : 4.5f) * z, x = sx(D[i].X), y = sy(D[i].Y);
-                pl.Add(new[] { x - r - 2 * z, y - r - 2 * z, x + r + 2 * z, y + r + 2 * z });
+                float r = (D[i].h ? 8f : 4.5f) * z;
+                float x = sx(D[i].X), y = sy(D[i].Y);
+                occupied.Add(Rect.MinMaxRect(x - r - 2f * z, y - r - 2f * z,
+                    x + r + 2f * z, y + r + 2f * z));
             }
-            var order = Enumerable.Range(0, D.Count).OrderByDescending(i => D[i].h ? 1 : 0).ThenByDescending(i => g.lv[i] > 0 ? 1 : 0).ThenByDescending(i => g.POP[i]).ToList();
+
+            // Komşu ülke adları için her ülkenin en büyük kara halkasını tek geçişte bul.
+            if (g.WorldMap != null && g.WorldMap.Count > 0)
+            {
+                var largestByCountry = new Dictionary<string, WorldMapRing>();
+                foreach (var ring in g.WorldMap)
+                {
+                    if (ring == null || ring.points == null || ring.points.Length < 3) continue;
+                    WorldMapRing previous;
+                    if (!largestByCountry.TryGetValue(ring.countryId, out previous) ||
+                        previous.points == null || ring.points.Length > previous.points.Length)
+                        largestByCountry[ring.countryId] = ring;
+                }
+                foreach (var pair in largestByCountry)
+                {
+                    var points = pair.Value.points;
+                    double sumX = 0, sumY = 0;
+                    for (int p = 0; p < points.Length; p++) { sumX += points[p].X; sumY += points[p].Y; }
+                    float cx = sx(sumX / points.Length), cy = sy(sumY / points.Length);
+                    if (mapR.Contains(new Vector2(cx, cy)))
+                        cachedMapLabels.Add(new Lbl { s = pair.Value.countryName, x = cx, y = cy, b = 3, alpha = .9f });
+                }
+            }
+
+            // LINQ ile her repaint'te yeniden sıralamak yerine yalnızca cache yenilenirken sırala.
+            var order = new List<int>(D.Count);
+            for (int i = 0; i < D.Count; i++)
+                if (string.IsNullOrEmpty(D[i].countryId) || D[i].countryId == g.CountryId)
+                    order.Add(i);
+            order.Sort((a, b) =>
+            {
+                int compare = (D[b].h ? 1 : 0).CompareTo(D[a].h ? 1 : 0);
+                if (compare != 0) return compare;
+                compare = (g.lv[b] > 0 ? 1 : 0).CompareTo(g.lv[a] > 0 ? 1 : 0);
+                return compare != 0 ? compare : g.POP[b].CompareTo(g.POP[a]);
+            });
+
+            EnsureLblStyle();
             foreach (int i in order)
             {
                 var d = D[i];
-                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId) continue;
-                float r = (d.h ? 8 : 4.5f) * z, x = sx(d.X), y = sy(d.Y), hg = (d.h ? 17 : 13) * z;
-                lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((d.h ? 16 : 12) * z), 8, 104); lblS.fontStyle = FontStyle.Bold;
+                float r = (d.h ? 8f : 4.5f) * z;
+                float x = sx(d.X), y = sy(d.Y), hg = (d.h ? 17f : 13f) * z;
+                lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((d.h ? 16f : 12f) * z), 8, 104);
+                lblS.fontStyle = FontStyle.Bold;
                 float tw = lblS.CalcSize(new GUIContent(d.n)).x;
-                var cd = new[] { new Vector2(x, y - r - 5 * z), new Vector2(x, y + r + hg + 3 * z), new Vector2(x + r + 4 * z + tw / 2, y + hg / 3), new Vector2(x - r - 4 * z - tw / 2, y + hg / 3), new Vector2(x, y - r - 5 * z - hg), new Vector2(x, y + r + hg * 2 + 4 * z) };
-                bool placed = false; int b = g.lv[i] > 0 ? (d.h ? 1 : 0) : (d.h ? 4 : 3);
-                foreach (var c in cd)
+                int b = g.lv[i] > 0 ? (d.h ? 1 : 0) : (d.h ? 4 : 3);
+                bool placed = false;
+
+                // Altı aday konumu dizi oluşturmadan sırayla dene.
+                for (int candidate = 0; candidate < 6; candidate++)
                 {
-                    var R = new[] { c.x - tw / 2 - z, c.y - hg, c.x + tw / 2 + z, c.y + z };
-                    if (R[0] < mapR.x || R[2] > mapR.xMax || R[1] < mapR.y || R[3] > mapR.yMax) continue;
-                    bool hit = false; foreach (var q in pl) if (R[0] < q[2] && R[2] > q[0] && R[1] < q[3] && R[3] > q[1]) { hit = true; break; }
+                    float cx, cy;
+                    switch (candidate)
+                    {
+                        case 0: cx = x; cy = y - r - 5f * z; break;
+                        case 1: cx = x; cy = y + r + hg + 3f * z; break;
+                        case 2: cx = x + r + 4f * z + tw * .5f; cy = y + hg / 3f; break;
+                        case 3: cx = x - r - 4f * z - tw * .5f; cy = y + hg / 3f; break;
+                        case 4: cx = x; cy = y - r - 5f * z - hg; break;
+                        default: cx = x; cy = y + r + hg * 2f + 4f * z; break;
+                    }
+
+                    Rect labelRect = Rect.MinMaxRect(cx - tw * .5f - z, cy - hg, cx + tw * .5f + z, cy + z);
+                    if (labelRect.xMin < mapR.x || labelRect.xMax > mapR.xMax ||
+                        labelRect.yMin < mapR.y || labelRect.yMax > mapR.yMax) continue;
+
+                    bool hit = false;
+                    for (int q = 0; q < occupied.Count; q++)
+                        if (labelRect.Overlaps(occupied[q])) { hit = true; break; }
                     if (hit) continue;
-                    pl.Add(R); DrawLabel(d.n, c.x, c.y, b); placed = true; break;
+
+                    occupied.Add(labelRect);
+                    cachedMapLabels.Add(new Lbl { s = d.n, x = cx, y = cy, b = b, alpha = 1f });
+                    placed = true;
+                    break;
                 }
-                if (!placed && d.h) DrawLabel(d.n, cd[0].x, cd[0].y, b);
+
+                if (!placed && d.h)
+                    cachedMapLabels.Add(new Lbl { s = d.n, x = x, y = y - r - 5f * z, b = b, alpha = 1f });
             }
+
+            cachedLabelK = k; cachedLabelOx = ox; cachedLabelOy = oy;
+            cachedLabelWidth = mapR.width; cachedLabelHeight = mapR.height;
+            cachedOpenCityCount = 0;
+            for (int i = 0; i < g.lv.Count; i++) if (g.lv[i] > 0) cachedOpenCityCount++;
+            cachedLabelCountry = g.CountryId;
+            nextLabelCacheRefresh = Time.unscaledTime + .18f;
+        }
+
+        void DrawMapLabels(float t)
+        {
+            // Geçici etiketler (inşa, tren adı, yüzen bildirim) her kare güncel kalır.
+            foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
+
+            int openCities = 0;
+            for (int i = 0; i < g.lv.Count; i++) if (g.lv[i] > 0) openCities++;
+            bool cameraChanged = Math.Abs(cachedLabelK - k) > .000001 ||
+                                 Math.Abs(cachedLabelOx - ox) > .01 ||
+                                 Math.Abs(cachedLabelOy - oy) > .01 ||
+                                 cachedLabelWidth != mapR.width || cachedLabelHeight != mapR.height;
+            bool stateChanged = cachedOpenCityCount != openCities || cachedLabelCountry != g.CountryId;
+            bool cacheMissing = cachedMapLabels.Count == 0;
+            if (cacheMissing || stateChanged ||
+                ((cameraChanged || Time.unscaledTime >= nextLabelCacheRefresh) &&
+                 Time.unscaledTime >= nextLabelCacheRefresh))
+                RebuildMapLabelCache();
+
+            foreach (var label in cachedMapLabels)
+                DrawLabel(label.s, label.x, label.y, label.b, label.alpha);
+
             if (k > k0 * 2.5)
                 foreach (var tr in g.trains)
                     DrawLabel(tr.name, (float)tr.sx, (float)tr.sy - 17f, 7);
-            foreach (var f in g.fl) { float a = (float)((g.Now - f.t) / 1.4); if (a >= 0 && a <= 1) DrawLabel(f.s, sx(f.X), sy(f.Y) - (14 + a * 30) * z, 2, 1 - a); }
+            foreach (var f in g.fl)
+            {
+                float a = (float)((g.Now - f.t) / 1.4);
+                if (a >= 0 && a <= 1)
+                    DrawLabel(f.s, sx(f.X), sy(f.Y) - (14 + a * 30) * MapScale, 2, 1 - a);
+            }
         }
-
 
         static bool CountryPointInRing(P2[] points, double x, double y)
         {
