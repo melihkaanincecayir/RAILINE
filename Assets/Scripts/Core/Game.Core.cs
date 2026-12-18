@@ -689,7 +689,7 @@ namespace Railine
             var on = F.on ?? new HashSet<int>();
             var st = P.Select((c, i) => i == 0 || i == P.Count - 1 || on.Contains(c)).ToList();
             var sc = F.ty >= 3 ? F.sched.Where(x => x >= 360).ToList() : F.sched;
-            trains.Add(MkT(F.ty, nm, P, st, sc, 'p', 0, x));
+            var purchased = MkT(F.ty, nm, P, st, sc, 'p', 0, x); purchased.price = x != null ? p : 0; trains.Add(purchased);
             F.name = ""; ST.trainsBought++; Toast(Localization.Format("game.train_departed", nm)); Adv(2); Struct();
         }
 
