@@ -216,8 +216,11 @@ namespace Railine
             sHud = sHudSmall; sHudBig = sHudVal;
 
             sTutBox = CardS(dark ? new Color(.035f, .075f, .12f, .97f) : new Color(.98f, .99f, 1f, .97f), acc, 16, 14, 1.5f);
-            sTutTitle = LabelS(18, dark ? C("#a9bcff") : C("#284fc0"), FontStyle.Bold);
-            sTutText = LabelS(16, dark ? C("#edf3fa") : C("#1c3046"), FontStyle.Normal);
+            sTutTitle = LabelS(20, dark ? C("#a9bcff") : C("#284fc0"), FontStyle.Bold);
+            sTutText = LabelS(18, dark ? C("#edf3fa") : C("#1c3046"), FontStyle.Normal);
+            sTutText.wordWrap = true;
+            sTutText.richText = false;
+            sTutText.padding = new RectOffset(2, 8, 3, 5);
             sToast = CardS(ink, Color.clear, 18, 12, 0f); sToast.normal.textColor = bg; sToast.fontSize = 14; sToast.alignment = TextAnchor.MiddleCenter; sToast.wordWrap = false;
             sPillAcc = CardS(acc, Color.clear, 14, 12, 0f); sPillAcc.normal.textColor = Color.white; sPillAcc.fontSize = 13; sPillAcc.fontStyle = FontStyle.Bold; sPillAcc.alignment = TextAnchor.MiddleCenter; sPillAcc.wordWrap = false; sPillAcc.padding = new RectOffset(14, 14, 5, 5);
             sPillDark = CardS(C("#0b1b2b"), Color.clear, 14, 12, 0f); sPillDark.normal.textColor = Color.white; sPillDark.fontSize = 13; sPillDark.fontStyle = FontStyle.Bold; sPillDark.alignment = TextAnchor.MiddleCenter; sPillDark.wordWrap = false; sPillDark.padding = new RectOffset(14, 14, 5, 5);
