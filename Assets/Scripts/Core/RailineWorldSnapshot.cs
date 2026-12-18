@@ -149,6 +149,7 @@ namespace Railine
                         boardingStopPosition = passenger.bs,
                         boardingDistance = passenger.k,
                         destinationCityPosition = passenger.j,
+                        destinationCityId = cityIds[passenger.j],
                         originalRoutePosition = passenger.i
                     });
                 }
@@ -157,6 +158,7 @@ namespace Railine
                     {
                         cargoType = train.req.ci,
                         destinationCityPosition = train.req.to,
+                        destinationCityId = train.req.to >= 0 && train.req.to < count ? cityIds[train.req.to] : null,
                         tier = train.req.tier,
                         tons = train.req.tons,
                         expiresAt = train.req.exp
@@ -223,10 +225,12 @@ namespace Railine
                     if (passenger == null || passenger.boardingStopPosition < 0 ||
                         passenger.boardingStopPosition >= train.routeCityIds.Count ||
                         passenger.destinationCityPosition < 0 || passenger.destinationCityPosition >= cityIds.Count ||
+                        string.IsNullOrWhiteSpace(passenger.destinationCityId) || !cityIds.Contains(passenger.destinationCityId) ||
                         passenger.originalRoutePosition < 0 || passenger.originalRoutePosition >= train.routeCityIds.Count)
                         throw new InvalidOperationException("Dünya kaydında yolcu referansı geçersiz: " + train.trainId);
                 if (train.freightOrder != null &&
                     (train.freightOrder.destinationCityPosition < 0 || train.freightOrder.destinationCityPosition >= cityIds.Count ||
+                     string.IsNullOrWhiteSpace(train.freightOrder.destinationCityId) || !cityIds.Contains(train.freightOrder.destinationCityId) ||
                      train.freightOrder.cargoType < 0 || train.freightOrder.cargoType > 2 ||
                      train.freightOrder.tons < 0 || double.IsNaN(train.freightOrder.tons) ||
                      double.IsInfinity(train.freightOrder.tons)))
