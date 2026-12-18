@@ -121,17 +121,13 @@ namespace Railine
                 .Where(i => string.IsNullOrEmpty(D[i].countryId) ? CountryId == "TR" : D[i].countryId == CountryId)
                 .ToList();
             string capitalName = null;
-            var countryCatalogAsset = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Data/Countries");
-            if (countryCatalogAsset != null)
+            try
             {
-                try
-                {
-                    var countryCatalog = UnityEngine.JsonUtility.FromJson<CountryCatalogFile>(countryCatalogAsset.text);
-                    var countryDefinition = CountryCatalog.Find(countryCatalog, CountryId);
-                    if (countryDefinition != null) capitalName = countryDefinition.capital;
-                }
-                catch { }
+                var countryCatalog = GetCountryCatalogData();
+                var countryDefinition = CountryCatalog.Find(countryCatalog, CountryId);
+                if (countryDefinition != null) capitalName = countryDefinition.capital;
             }
+            catch { }
             int capitalIndex = -1;
             if (!string.IsNullOrEmpty(capitalName))
                 capitalIndex = nationalCities.Where(i => D[i].n == capitalName).DefaultIfEmpty(-1).First();
