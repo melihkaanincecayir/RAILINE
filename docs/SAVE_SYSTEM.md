@@ -106,3 +106,10 @@ This is still a schema/contract change, not live simulation integration. In part
 Every runtime train now receives a persistent `trainId` (GUID) and an `ownerCountryId` when it is created. Both fields are written into the legacy `STrain` save record and restored when that record is loaded. This gives the upcoming world-session adapter a stable train key and an explicit country ownership value instead of relying on list position or the currently selected country.
 
 Older saves do not contain these fields. When loaded, they receive a new train ID and default ownership from the country context that loads the save; the next save persists those values. This is a compatibility bridge, not yet a cross-country world migration. Existing `STrain` records still do not preserve live movement, passenger, freight-order, or breakdown state, so they must not be treated as a complete world-train snapshot.
+
+
+## Runtime world snapshot capture
+
+`RailineWorldSnapshot.Capture(Game)` now creates a version-2 `RailineWorldSessionSave` from the current runtime state without changing the live `Game`. It captures canonical city IDs, station levels/platforms/hubs, waiting passengers and destinations, freight stock, rail construction/electrification/revenue/geometry, and train route and operational fields including passenger manifests, freight order, movement state, breakdown timer and owner country. The capture is validated for duplicate identities, invalid endpoints, missing route cities and invalid passenger/freight references; an invalid snapshot throws and must not be committed.
+
+This is a one-way capture/validation stage only. It is not yet wired to profile persistence or restoration, and the existing country-switch flow still creates a new `Game`. Also, runtime passenger and freight arrays are index-based; a restore adapter must remap those references through the snapshot city-ID table before the world session can safely resume.
