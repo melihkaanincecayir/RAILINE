@@ -798,7 +798,7 @@ namespace Railine
             }
             else
             {
-                var available = catalog.countries.Where(c => c != null && c.playable).OrderBy(c => LocalizedCountryName(c), CountryNameComparer()).ToArray();
+                var available = catalog.countries.Where(c => c != null && c.playable && c.selectableAtStart).OrderBy(c => LocalizedCountryName(c), CountryNameComparer()).ToArray();
                 float rowH = 74f, gap = 7f;
                 Rect view = new Rect(0, 0, listRect.width - 18f, available.Length * (rowH + gap));
                 countryScroll = GUI.BeginScrollView(listRect, countryScroll, view);
