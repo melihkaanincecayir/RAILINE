@@ -537,7 +537,7 @@ namespace Railine
 
             if (dm)
             {
-                string rm = sel < 0 ? "Ray çiz modu açık · ilk şehri seç" : g.D[sel].n + " → ikinci şehri seç";
+                string rm = Localization.TranslateLegacy(sel < 0 ? "Ray çiz modu açık · ilk şehri seç" : g.D[sel].n + " → ikinci şehri seç");
                 GUI.Box(PillRect(rm, sPillAcc, mapR.x + 10, mapR.y + 10), rm, sPillAcc);
             }
             if (g.paused && !inMenu) { string ps = "DURAKLATILDI"; var pr = PillRect(ps, sPillDark, 0, mapR.y + 12); pr.x = mapR.center.x - pr.width / 2; GUI.Box(pr, ps, sPillDark); }
@@ -553,22 +553,22 @@ namespace Railine
             {
                 Rect legend = new Rect(mapR.x + 12f, mapR.yMax - 46f, 326f, 34f);
                 GUI.Box(legend, GUIContent.none, sCard18);
-                GUI.Label(new Rect(legend.x + 9f, legend.y + 5f, 100f, 23f), "YOLCU TALEBİ", sSmall);
+                GUI.Label(new Rect(legend.x + 9f, legend.y + 5f, 100f, 23f), Localization.TranslateLegacy("YOLCU TALEBİ"), sSmall);
 
                 GUI.color = C("#3b82f6");
                 GUI.DrawTexture(new Rect(legend.x + 113f, legend.y + 11f, 10f, 10f), Texture2D.whiteTexture);
                 GUI.color = Color.white;
-                GUI.Label(new Rect(legend.x + 128f, legend.y + 5f, 48f, 23f), "Düşük", sSmall);
+                GUI.Label(new Rect(legend.x + 128f, legend.y + 5f, 48f, 23f), Localization.TranslateLegacy("Düşük"), sSmall);
 
                 GUI.color = C("#facc15");
                 GUI.DrawTexture(new Rect(legend.x + 180f, legend.y + 11f, 10f, 10f), Texture2D.whiteTexture);
                 GUI.color = Color.white;
-                GUI.Label(new Rect(legend.x + 195f, legend.y + 5f, 42f, 23f), "Orta", sSmall);
+                GUI.Label(new Rect(legend.x + 195f, legend.y + 5f, 42f, 23f), Localization.TranslateLegacy("Orta"), sSmall);
 
                 GUI.color = C("#ef4444");
                 GUI.DrawTexture(new Rect(legend.x + 241f, legend.y + 11f, 10f, 10f), Texture2D.whiteTexture);
                 GUI.color = Color.white;
-                GUI.Label(new Rect(legend.x + 256f, legend.y + 5f, 62f, 23f), "Yüksek", sSmall);
+                GUI.Label(new Rect(legend.x + 256f, legend.y + 5f, 62f, 23f), Localization.TranslateLegacy("Yüksek"), sSmall);
             }
 
             // Detaylı başlangıç rehberi haritanın üzerinde yüzer.
