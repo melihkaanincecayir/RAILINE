@@ -29,7 +29,7 @@ namespace Railine
         int MaxTracks() { double m = 0; foreach (var e in E) m = Math.Max(m, eidT[e.a][e.b].Count); return (int)m; }
 
         const double AchievementRewardScale = .25; // Başarım ödülleri: erken oyunda ekonomiyi şişirmesin.
-        void A(string id, string cat, string n, string d, Func<double[]> fn, double r) { AC.Add(new Ach { id = id, cat = Localization.TranslateLegacy(cat), n = Localization.TranslateLegacy(n), d = Localization.TranslateLegacy(d), fn = fn, r = Math.Max(10, Math.Round(r * AchievementRewardScale)) }); }
+        void A(string id, string cat, string n, string d, Func<double[]> fn, double r) { AC.Add(new Ach { id = id, cat = cat, n = Localization.TranslateLegacy(n), d = Localization.TranslateLegacy(d), fn = fn, r = Math.Max(10, Math.Round(r * AchievementRewardScale)) }); }
         public static string N0(double n) { return Grp(Math.Floor(n)); }
 
         public void BuildAch()
@@ -169,6 +169,13 @@ namespace Railine
                 {"elec",new QDef{av=()=>E.Any(e=>e.done&&e.kl==0&&!e.el&&!e.HasEE),t=L=>Nice(100+20*L),r=t=>Nice(t*2.5),n=t=>t+" km hattı elektrifiye et"}},
                 {"orders",new QDef{av=()=>trains.Any(t=>t.kind=='f'),t=L=>1,r=t=>800,n=t=>"bir yük siparişini teslim et"}}
             };
+        }
+
+        public void RefreshLocalizedProgress()
+        {
+            AC.Clear();
+            acBuilt = false;
+            BuildAch();
         }
 
         public void CheckAch()
