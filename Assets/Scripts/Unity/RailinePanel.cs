@@ -21,6 +21,7 @@ namespace Railine
         Vector2 dropdownScroll;
         Rect tutorialOverlayRect;
         Vector2 tutorialScroll;
+        int tutorialAutoTabStep = -1;
         bool stylesDark; bool stylesInit; Font uiFont;
         bool touristExistingExpanded = true;
         Color PageBg { get { return dark ? C("#08121d") : C("#eef2f6"); } }
@@ -441,6 +442,15 @@ namespace Railine
                 tutorialOverlayRect = new Rect(0, 0, 0, 0);
                 return;
             }
+
+            // İlk tren dersi başladığında ilgili paneli bir kez otomatik aç.
+            if (g.tu == 5 && tutorialAutoTabStep != g.tu)
+            {
+                tab = 0; // Yolcu Trenleri
+                openDropdown = "";
+                tutorialAutoTabStep = g.tu;
+            }
+            else if (g.tu != 5) tutorialAutoTabStep = -1;
 
             var steps = g.TS();
             if (steps == null || steps.Length == 0 || g.tu >= steps.Length)
