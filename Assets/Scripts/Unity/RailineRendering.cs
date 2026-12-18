@@ -1142,12 +1142,137 @@ namespace Railine
             GUI.color = Color.white;
         }
 
+        struct CachedCityLabel
+        {
+            public string text;
+            public Rect rect;
+            public int style;
+        }
+        readonly List<CachedCityLabel> cachedCityLabels = new List<CachedCityLabel>();
+        double cityLabelK = double.NaN, cityLabelOx = double.NaN, cityLabelOy = double.NaN;
+        Rect cityLabelMapRect;
+        int cityLabelStateHash;
+        int cityLabelCityCount = -1;
+
+        int CityLabelStateHash()
+        {
+            unchecked
+            {
+                int hash = 17;
+                for (int i = 0; i < g.lv.Count; i++) hash = hash * 31 + g.lv[i];
+                return hash;
+            }
+        }
+
+        void RebuildCityLabelLayout()
+        {
+            cachedCityLabels.Clear();
+            var D = g.D;
+            float z = MapScale;
+            var occupied = new List<Rect>(D.Count * 2);
+            for (int i = 0; i < D.Count; i++)
+            {
+                var city = D[i];
+                if (!string.IsNullOrEmpty(city.countryId) && city.countryId != g.CountryId) continue;
+                float radius = (city.h ? 8f : 4.5f) * z;
+                float x = sx(city.X), y = sy(city.Y);
+                occupied.Add(new Rect(x - radius - 2 * z, y - radius - 2 * z,
+                    2 * radius + 4 * z, 2 * radius + 4 * z));
+            }
+
+            int[] order = Enumerable.Range(0, D.Count)
+                .OrderByDescending(i => D[i].h ? 1 : 0)
+                .ThenByDescending(i => g.lv[i] > 0 ? 1 : 0)
+                .ThenByDescending(i => g.POP[i]).ToArray();
+
+            for (int oi = 0; oi < order.Length; oi++)
+            {
+                int i = order[oi];
+                var city = D[i];
+                if (!string.IsNullOrEmpty(city.countryId) && city.countryId != g.CountryId) continue;
+                float radius = (city.h ? 8f : 4.5f) * z;
+                float x = sx(city.X), y = sy(city.Y), height = (city.h ? 17f : 13f) * z;
+                int style = g.lv[i] > 0 ? (city.h ? 1 : 0) : (city.h ? 4 : 3);
+                lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((city.h ? 16f : 12f) * z), 8, 104);
+                lblS.fontStyle = FontStyle.Bold;
+                float textWidth = lblS.CalcSize(new GUIContent(city.n)).x;
+                Vector2[] candidates =
+                {
+                    new Vector2(x, y - radius - 5 * z),
+                    new Vector2(x, y + radius + height + 3 * z),
+                    new Vector2(x + radius + 4 * z + textWidth / 2, y + height / 3),
+                    new Vector2(x - radius - 4 * z - textWidth / 2, y + height / 3),
+                    new Vector2(x, y - radius - 5 * z - height),
+                    new Vector2(x, y + radius + height * 2 + 4 * z)
+                };
+
+                bool placed = false;
+                for (int ci = 0; ci < candidates.Length; ci++)
+                {
+                    Vector2 c = candidates[ci];
+                    Rect labelRect = new Rect(c.x - textWidth / 2 - z, c.y - height,
+                        textWidth + 2 * z, height + z);
+                    if (labelRect.xMin < mapR.x || labelRect.xMax > mapR.xMax ||
+                        labelRect.yMin < mapR.y || labelRect.yMax > mapR.yMax) continue;
+                    bool hit = false;
+                    for (int q = 0; q < occupied.Count; q++)
+                        if (labelRect.Overlaps(occupied[q])) { hit = true; break; }
+                    if (hit) continue;
+                    occupied.Add(labelRect);
+                    cachedCityLabels.Add(new CachedCityLabel
+                    {
+                        text = city.n,
+                        rect = new Rect(c.x - textWidth / 2, c.y - lblS.fontSize - z,
+                            textWidth, lblS.fontSize + 6 * z),
+                        style = style
+                    });
+                    placed = true;
+                    break;
+                }
+                if (!placed && city.h)
+                {
+                    Vector2 c = candidates[0];
+                    cachedCityLabels.Add(new CachedCityLabel
+                    {
+                        text = city.n,
+                        rect = new Rect(c.x - textWidth / 2, c.y - lblS.fontSize - z,
+                            textWidth, lblS.fontSize + 6 * z),
+                        style = style
+                    });
+                }
+            }
+
+            cityLabelK = k; cityLabelOx = ox; cityLabelOy = oy;
+            cityLabelMapRect = mapR;
+            cityLabelStateHash = CityLabelStateHash();
+            cityLabelCityCount = D.Count;
+        }
+
+        void DrawCachedCityLabel(CachedCityLabel label)
+        {
+            int b = label.style;
+            int baseFs = (b == 4 || b == 1) ? 16 : 12;
+            int fs = Mathf.Clamp(Mathf.RoundToInt(baseFs * MapScale), 8, 104);
+            lblS.fontSize = fs;
+            lblS.fontStyle = b == 3 ? FontStyle.Normal : FontStyle.Bold;
+            Color main = b == 3 ? (dark ? C("#d4e0ec") : C("#465b70"))
+                       : b == 4 ? (dark ? C("#ffd28b") : C("#965400"))
+                       : b == 1 ? (dark ? C("#ffd078") : C("#a64f00"))
+                       : (dark ? C("#f0f5fb") : C("#1d334a"));
+            Color halo = dark ? C("#030a12") : Color.white;
+            Rect r = label.rect;
+            GUI.color = Color.white;
+            SetLabelStyleColor(lblS, halo);
+            GUI.Label(new Rect(r.x + 1f, r.y + 1f, r.width, r.height), label.text, lblS);
+            SetLabelStyleColor(lblS, main);
+            GUI.Label(r, label.text, lblS);
+            GUI.color = Color.white;
+        }
+
         void DrawMapLabels(float t)
         {
-            var D = g.D;
             foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
             EnsureLblStyle();
-            // Komşu ülke etiket merkezleri oyun örneği başına bir kez hesaplanır.
             EnsureWorldMapCache();
             foreach (var pair in worldLabelAnchors)
             {
@@ -1155,41 +1280,26 @@ namespace Railine
                 if (mapR.Contains(new Vector2(cx, cy)))
                     DrawLabel(worldLabelNames[pair.Key], cx, cy, 3, .9f);
             }
-            // Dünya şehirleri, satın alınmış ülke şehir düğümleri üzerinden çizilir.
-            var pl = new List<float[]>();
-            float z = MapScale;
-            for (int i = 0; i < D.Count; i++)
-            {
-                if (!string.IsNullOrEmpty(D[i].countryId) && D[i].countryId != g.CountryId) continue;
-                float r = (D[i].h ? 8 : 4.5f) * z, x = sx(D[i].X), y = sy(D[i].Y);
-                pl.Add(new[] { x - r - 2 * z, y - r - 2 * z, x + r + 2 * z, y + r + 2 * z });
-            }
-            var order = Enumerable.Range(0, D.Count).OrderByDescending(i => D[i].h ? 1 : 0).ThenByDescending(i => g.lv[i] > 0 ? 1 : 0).ThenByDescending(i => g.POP[i]).ToList();
-            foreach (int i in order)
-            {
-                var d = D[i];
-                if (!string.IsNullOrEmpty(d.countryId) && d.countryId != g.CountryId) continue;
-                float r = (d.h ? 8 : 4.5f) * z, x = sx(d.X), y = sy(d.Y), hg = (d.h ? 17 : 13) * z;
-                lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((d.h ? 16 : 12) * z), 8, 104); lblS.fontStyle = FontStyle.Bold;
-                float tw = lblS.CalcSize(new GUIContent(d.n)).x;
-                var cd = new[] { new Vector2(x, y - r - 5 * z), new Vector2(x, y + r + hg + 3 * z), new Vector2(x + r + 4 * z + tw / 2, y + hg / 3), new Vector2(x - r - 4 * z - tw / 2, y + hg / 3), new Vector2(x, y - r - 5 * z - hg), new Vector2(x, y + r + hg * 2 + 4 * z) };
-                bool placed = false; int b = g.lv[i] > 0 ? (d.h ? 1 : 0) : (d.h ? 4 : 3);
-                foreach (var c in cd)
-                {
-                    var R = new[] { c.x - tw / 2 - z, c.y - hg, c.x + tw / 2 + z, c.y + z };
-                    if (R[0] < mapR.x || R[2] > mapR.xMax || R[1] < mapR.y || R[3] > mapR.yMax) continue;
-                    bool hit = false; foreach (var q in pl) if (R[0] < q[2] && R[2] > q[0] && R[1] < q[3] && R[3] > q[1]) { hit = true; break; }
-                    if (hit) continue;
-                    pl.Add(R); DrawLabel(d.n, c.x, c.y, b); placed = true; break;
-                }
-                if (!placed && d.h) DrawLabel(d.n, cd[0].x, cd[0].y, b);
-            }
+
+            int stateHash = CityLabelStateHash();
+            if (cityLabelK != k || cityLabelOx != ox || cityLabelOy != oy ||
+                !cityLabelMapRect.Equals(mapR) || cityLabelStateHash != stateHash ||
+                cityLabelCityCount != g.D.Count)
+                RebuildCityLabelLayout();
+
+            for (int i = 0; i < cachedCityLabels.Count; i++)
+                DrawCachedCityLabel(cachedCityLabels[i]);
+
             if (k > k0 * 2.5)
                 foreach (var tr in g.trains)
                     DrawLabel(tr.name, (float)tr.sx, (float)tr.sy - 17f, 7);
-            foreach (var f in g.fl) { float a = (float)((g.Now - f.t) / 1.4); if (a >= 0 && a <= 1) DrawLabel(f.s, sx(f.X), sy(f.Y) - (14 + a * 30) * z, 2, 1 - a); }
+            foreach (var f in g.fl)
+            {
+                float a = (float)((g.Now - f.t) / 1.4);
+                if (a >= 0 && a <= 1)
+                    DrawLabel(f.s, sx(f.X), sy(f.Y) - (14 + a * 30) * MapScale, 2, 1 - a);
+            }
         }
-
 
         // Dünya haritası etiket ve ülke rozeti verileri oyun örneği başına önbelleğe alınır.
         Game worldCacheGame;
