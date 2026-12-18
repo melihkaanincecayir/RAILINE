@@ -310,9 +310,7 @@ namespace Railine
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
             if (countryId == "TR") return new Game(save);
             TextAsset catalogAsset = Resources.Load<TextAsset>("Data/Countries");
-            TextAsset cityAsset = Resources.Load<TextAsset>("Data/Countries/" + countryId);
-            TextAsset borderAsset = Resources.Load<TextAsset>("Data/CountryBorders");
-            if (catalogAsset == null || cityAsset == null || borderAsset == null)
+            if (catalogAsset == null || Game.GetCountryCitiesData(countryId) == null || Game.GetCountryBordersData() == null)
             {
                 Debug.LogError("RAILINE ülke verisi bulunamadı: " + countryId);
                 return new Game(null);
@@ -321,8 +319,8 @@ namespace Railine
             {
                 var catalog = CountryCatalog.Load(catalogAsset);
                 var definition = CountryCatalog.Find(catalog, countryId);
-                var cities = JsonUtility.FromJson<CountryCityFile>(cityAsset.text);
-                var borderCatalog = JsonUtility.FromJson<CountryBordersFile>(borderAsset.text);
+                var cities = Game.GetCountryCitiesData(countryId);
+                var borderCatalog = Game.GetCountryBordersData();
                 var borders = borderCatalog != null && borderCatalog.countries != null
                     ? borderCatalog.countries.FirstOrDefault(x => x.countryId == countryId) : null;
                 if (definition == null || cities == null || cities.cities == null || cities.cities.Length == 0)
@@ -355,7 +353,11 @@ namespace Railine
         void OpenCountry(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
-            if (g != null && !SaveNow()) return;
+            if (g != null && !SaveNow())
+            {
+                g.Toast(Localization.Get("status.save_failed"));
+                return;
+            }
             profile.selectedCountry = countryId;
             saved = RailineProfileStore.GetCountry(profile, countryId);
             RailineProfileStore.Save(profile);
@@ -386,7 +388,7 @@ namespace Railine
             {
                 g.money += countryUnlockPrice;
                 g.NeedSave = true;
-                g.Toast("Kayıt yapılamadı; ülke kilidi açılmadı. Disk alanını ve kayıt izinlerini kontrol et.");
+                g.Toast(Localization.Get("status.save_failed"));
                 return;
             }
             var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
