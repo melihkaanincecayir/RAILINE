@@ -952,7 +952,9 @@ namespace Railine
             {
                 float t = Time.realtimeSinceStartup;
                 GUI.color = PageBg; GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
-                GlBegin(); DrawMapShapes(t); GlEnd();
+                GlBegin();
+                try { DrawMapShapes(t); }
+                finally { if (glOn) GlEnd(); }
                 DrawMapLabels(t);
                 DrawInternationalRailLabels();
             }
