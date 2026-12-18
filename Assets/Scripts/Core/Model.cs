@@ -65,7 +65,7 @@ namespace Railine
     }
 
     // Formlar (arayüzdeki seçimler)
-    public class PForm { public int a, b, ty, edit = -1, cfg = 0, exK, exY; public string name = ""; public HashSet<int> on; public List<int> sched = new List<int>(); }
+    public class PForm { public int a, b, ty, edit = -1; public string name = ""; public HashSet<int> on; public List<int> sched = new List<int>(); }
     public class TForm { public int a, b, tpl = -1, ty = 1, cfg = 2, exK, exY, edit = -1; public string name = ""; public HashSet<int> on; public List<int> sched = new List<int>(); }
     public class FForm { public int req = -1, orig = -1, tr = -1, home, ty; public string name = ""; }
     public class RForm { public int a, b; }
