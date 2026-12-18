@@ -22,6 +22,7 @@ namespace Railine
         public string[] unlockedCountries = new string[0];
         public double companyBalance;
         public List<RailineCountrySave> countries = new List<RailineCountrySave>();
+        public List<RailineCountryRuntimeState> countryRuntimeStates = new List<RailineCountryRuntimeState>();
         public RailineWorldSave worldSave;
     }
 
