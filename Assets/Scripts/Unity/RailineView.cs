@@ -60,6 +60,9 @@ namespace Railine
         readonly Dictionary<Train, float> visualTrainAngles = new Dictionary<Train, float>();
         readonly Dictionary<Train, TState> audioTrainStates = new Dictionary<Train, TState>();
         int lastAudioTrainCount = -1, lastAudioOpenCities = -1, lastAudioCompletedRails = -1;
+        float audioSyncTimer;
+        readonly HashSet<Train> aliveAudioTrains = new HashSet<Train>();
+        readonly List<Train> staleAudioTrains = new List<Train>();
         Texture2D handCursorTexture, railCursorTexture;
         int activeCursorMode = -1; // -1: henüz ayarlanmadı, 0: varsayılan, 1: el, 2: ray artısı
         // HTML prototipindeki canvas çizim ölçüsü: harita ile birlikte büyür.
@@ -496,7 +499,8 @@ namespace Railine
             if (demandHeatmap && Time.unscaledTime >= demandHeatmapRefreshAt)
                 RefreshDemandHeatmap();
 
-            SyncGameAudioEvents();
+            audioSyncTimer += dt;
+            if (audioSyncTimer >= .1f) { audioSyncTimer = 0f; SyncGameAudioEvents(); }
             acc += dt; sv += dt;
             if (acc > .25f) { acc = 0; g.Housekeeping(); }
             if (!inMenu && (g.NeedSave || sv > 4f)) { SaveNow(); g.NeedSave = false; sv = 0; }
@@ -531,7 +535,8 @@ namespace Railine
         {
             if (g == null || music == null) return;
 
-            int openCities = g.lv.Count(x => x > 0);
+            int openCities = 0;
+            for (int i = 0; i < g.lv.Count; i++) if (g.lv[i] > 0) openCities++;
             if (lastAudioOpenCities >= 0 && openCities > lastAudioOpenCities)
                 music.PlayUnlockChime();
             lastAudioOpenCities = openCities;
@@ -541,14 +546,19 @@ namespace Railine
                 music.PlayPurchaseChime();
             lastAudioTrainCount = trainCount;
 
-            int completedRails = g.E.Count(x => x.done);
+            int completedRails = 0;
+            for (int i = 0; i < g.E.Count; i++) if (g.E[i].done) completedRails++;
             if (lastAudioCompletedRails >= 0 && completedRails > lastAudioCompletedRails)
                 music.PlayRailComplete();
             lastAudioCompletedRails = completedRails;
 
-            var alive = new HashSet<Train>(g.trains);
+            // Yeniden kullanılabilir kümeler/listeler: her karede HashSet ve LINQ
+            // ara listeleri üretmek yerine yalnızca ses kontrolü aralığında tara.
+            aliveAudioTrains.Clear();
+            staleAudioTrains.Clear();
             foreach (var train in g.trains)
             {
+                aliveAudioTrains.Add(train);
                 TState previous;
                 if (audioTrainStates.TryGetValue(train, out previous))
                 {
@@ -559,10 +569,11 @@ namespace Railine
                 }
                 audioTrainStates[train] = train.state;
             }
-            foreach (var dead in audioTrainStates.Keys.Where(x => !alive.Contains(x)).ToList())
-                audioTrainStates.Remove(dead);
+            foreach (var pair in audioTrainStates)
+                if (!aliveAudioTrains.Contains(pair.Key)) staleAudioTrains.Add(pair.Key);
+            for (int i = 0; i < staleAudioTrains.Count; i++)
+                audioTrainStates.Remove(staleAudioTrains[i]);
         }
-
         void UpdateMapPointerInput()
         {
             if (inMenu || !Application.isFocused) { hasMp = false; pressing = false; return; }
