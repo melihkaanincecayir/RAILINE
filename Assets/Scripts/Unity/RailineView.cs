@@ -385,14 +385,10 @@ namespace Railine
             // Yeni kariyer, önceki kariyerin tüm ülke ilerlemesini sıfırlar.
             // Dil, tema ve para birimi gibi kullanıcı tercihleri korunur.
             if (profile == null) profile = new RailineProfile();
-            profile.selectedCountry = countryId;
-            profile.companyBalance = 0;
-            profile.unlockedCountries = new[] { countryId };
+            RailineProfileStore.ResetCareer(profile, countryId);
             profile.language = menuLang;
             profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
             profile.currency = Game.CurrencyCode;
-            if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
-            profile.countries.Clear();
             saved = null;
             g = CreateCountryGame(null, countryId);
             profile.companyBalance = g.money;
