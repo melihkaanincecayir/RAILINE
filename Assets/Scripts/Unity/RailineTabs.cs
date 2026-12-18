@@ -234,7 +234,8 @@ namespace Railine
                 if (g.lv[i] > 0)
                 {
                     GUILayout.Label(Localization.TranslateLegacy(d.n + (d.h ? " ★ Hub" : "")), sBold);
-                    GUILayout.Label(Localization.TranslateLegacy(Pop(i) + " nüfus · Sev. " + g.lv[i] + " · kapasite " + g.Cap(i) + " · " + g.Spawn(i).ToString("0.0") + " yolcu/sn · " + g.plat[i] + " peron"), sSmall);
+                    string platformText = Localization.CurrentLanguage == "en" ? " platforms" : " peron";
+                    GUILayout.Label(Localization.TranslateLegacy(Pop(i) + " nüfus · Sev. " + g.lv[i] + " · kapasite " + g.Cap(i) + " · " + g.Spawn(i).ToString("0.0") + " yolcu/sn") + " · " + g.plat[i] + platformText, sSmall);
                     if (g.lv[i] < 8) GUILayout.Label(Localization.TranslateLegacy("Seviye " + g.lv[i] + " → " + (g.lv[i] + 1) + ": kapasite " + g.Cap(i) + " → " + g.CapAt(i, g.lv[i] + 1) + " · " + g.Spawn(i).ToString("0.0") + " → " + g.SpawnAt(i, g.lv[i] + 1).ToString("0.0") + " yolcu/sn"), sSmall);
                     GUILayout.BeginHorizontal();
                     if (Btn(Localization.TranslateLegacy(d.h ? "★ Hub" : "☆ Hub"), d.h ? sGhostOn : sGhost)) Do(() => g.HubT(ii));
