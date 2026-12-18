@@ -33,11 +33,11 @@ The shared balance file takes precedence over the selected country's old balance
 
 Legacy files are intentionally not deleted. Schema v1 and v2 profiles are upgraded to schema v3 without flattening or changing any country's indexed game data. The new `worldSave` field remains empty during this compatibility migration; no guessed city-index conversion is performed. During normalization, country IDs are uppercased, duplicate country entries are reduced to one entry (the last valid entry wins), and every country with a saved career is retained in the unlocked-country list. The selected country is also retained as unlocked.
 
-The v1-to-v2 upgrade writes through the existing temporary-file and backup mechanism. The previous profile is retained as `.bak`; if the main file is missing or invalid, startup restores the backup before upgrading it. Legacy country save files are never deleted.
+The v1/v2-to-v3 upgrade writes through the existing temporary-file and backup mechanism. The previous profile is retained as `.bak`; if the main file is missing or invalid, startup restores the backup before upgrading it. Legacy country save files are never deleted.
 
 ## Runtime behavior
 
-- Switching countries currently saves the active country and then loads the destination country's save. The v2 migration does not yet change runtime country switching.
+- Switching countries currently saves the active country and then loads the destination country's save. The v3 compatibility migration does not yet change runtime country switching.
 - Company balance is shared across all countries.
 - Country-specific simulation/progression remains isolated in each country's `SaveData`.
 - Unlocks, selected country, language, theme, and game progress are persisted in the unified profile.
