@@ -103,6 +103,7 @@ namespace Railine
             profile.unlockedCountries = ownedCountries.ToArray();
             RailineProfileStore.Save(profile);
             g = CreateCountryGame(saved, initialCountry);
+            ApplyTutorialCompletionPreference();
             g.money = profile.companyBalance;
             g.paused = true;
             music = GetComponent<LofiMusic>();
@@ -298,6 +299,26 @@ namespace Railine
             if (railCursorTexture != null) Destroy(railCursorTexture);
         }
 
+        const string TutorialCompletedPref = "railine-tutorial-completed-v1";
+
+        void MarkTutorialCompleted()
+        {
+            PlayerPrefs.SetInt(TutorialCompletedPref, 1);
+            PlayerPrefs.Save();
+        }
+
+        void ApplyTutorialCompletionPreference()
+        {
+            if (g == null) return;
+            var steps = g.TS();
+            if (steps == null || steps.Length == 0) return;
+            if (PlayerPrefs.GetInt(TutorialCompletedPref, 0) == 1)
+            {
+                if (g.tu < steps.Length) { g.tu = steps.Length; g.NeedSave = true; }
+            }
+            else if (g.tu >= steps.Length) MarkTutorialCompleted();
+        }
+
         void EnsureMusic()
         {
             // RailineView.Awake, Boot içindeki LofiMusic eklenmeden önce çalışır.
@@ -367,6 +388,7 @@ namespace Railine
         void OpenCountry(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
+            if (g != null && g.tu >= g.TS().Length) MarkTutorialCompleted();
             if (g != null && !SaveNow())
             {
                 g.Toast(Localization.Get("status.save_failed"));
@@ -376,6 +398,7 @@ namespace Railine
             saved = RailineProfileStore.GetCountry(profile, countryId);
             RailineProfileStore.Save(profile);
             g = CreateCountryGame(saved, countryId);
+            ApplyTutorialCompletionPreference();
             g.money = profile.companyBalance;
             g.paused = false;
             inMenu = false;
@@ -428,6 +451,7 @@ namespace Railine
             profile.currency = Game.CurrencyCode;
             saved = null;
             g = CreateCountryGame(null, countryId);
+            ApplyTutorialCompletionPreference();
             profile.companyBalance = g.money;
             RailineProfileStore.Save(profile);
             outTri = null; seaTri = null; g.paused = false; inMenu = false; lastW = 0; tab = 1; scroll = Vector2.zero;
