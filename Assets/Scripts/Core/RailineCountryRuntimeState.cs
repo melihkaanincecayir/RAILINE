@@ -37,6 +37,24 @@ namespace Railine
 
     public partial class Game
     {
+        public static RailineCountryRuntimeState[] ExportCountryRuntimeStates()
+        {
+            return countryRuntimeStates.Values
+                .Where(x => x != null)
+                .OrderBy(x => x.countryId, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+        }
+
+        public static void ImportCountryRuntimeStates(IEnumerable<RailineCountryRuntimeState> states)
+        {
+            if (states == null) return;
+            foreach (var state in states)
+            {
+                if (state == null || string.IsNullOrEmpty(state.countryId)) continue;
+                countryRuntimeStates[state.countryId] = state;
+            }
+        }
+
         // Aktif ülkenin yönetim verilerini kararlı kimliklerle belleğe al.
         // Dünya simülasyonuna ait para, şehirler, raylar ve trenler özellikle dışarıda bırakılır.
         public RailineCountryRuntimeState CaptureCountryRuntimeState()
