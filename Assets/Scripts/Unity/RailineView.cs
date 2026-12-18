@@ -50,6 +50,7 @@ namespace Railine
         double k = 1, k0 = 1, ox, oy; float cw, ch; Rect mapR; int lastW, lastH;
         Vector2 mp; bool hasMp, pressing; Vector2 pressPos, lastPointer; float mv;
         float simAccumulator;
+        bool saveInProgress;
         bool demandHeatmap;
         float demandHeatmapRefreshAt = -1f;
         double[] edgePassengerDemand;
@@ -425,6 +426,39 @@ namespace Railine
             catch (Exception ex) { Debug.LogWarning("RAILINE birleşik profil kaydı yazılamadı: " + ex.Message); }
         }
 
+        async void SaveNowAsync()
+        {
+            if (g == null || saveInProgress) return;
+            saveInProgress = true;
+            try
+            {
+                if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
+                SaveData current = g.ToSave();
+                RailineProfileStore.SetCountry(profile, g.CountryId, current);
+                profile.selectedCountry = g.CountryId;
+                profile.companyBalance = g.money;
+                profile.language = menuLang;
+                profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+                profile.currency = Game.CurrencyCode;
+                profile.unlockedCountries = PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
+                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (!profile.unlockedCountries.Contains(g.CountryId))
+                    profile.unlockedCountries = profile.unlockedCountries.Concat(new[] { g.CountryId }).ToArray();
+
+                await RailineProfileStore.SaveAsync(profile);
+                saved = current;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("RAILINE arka plan profili kaydedilemedi: " + ex.Message);
+                if (g != null) g.NeedSave = true;
+            }
+            finally
+            {
+                saveInProgress = false;
+            }
+        }
+
         void CycleCurrency()
         {
             Game.CurrencyCode = Game.CurrencyCode == "TL" ? "EUR" :
@@ -500,7 +534,7 @@ namespace Railine
             SyncGameAudioEvents();
             acc += dt; sv += dt;
             if (acc > .25f) { acc = 0; g.Housekeeping(); }
-            if (!inMenu && (g.NeedSave || sv > 15f)) { SaveNow(); g.NeedSave = false; sv = 0; }
+            if (!inMenu && !saveInProgress && (g.NeedSave || sv > 15f)) { SaveNowAsync(); g.NeedSave = false; sv = 0; }
         }
 
         void SetGameSpeed(int speed)
