@@ -511,6 +511,8 @@ namespace Railine
                 }).ToArray(),
                 tr = trains.Select(t => new STrain
                 {
+                    trainId = t.trainId,
+                    ownerCountryId = t.ownerCountryId,
                     ty = t.ty,
                     name = t.name,
                     kind = t.kind.ToString(),
