@@ -326,6 +326,7 @@ namespace Railine
         public void AddEv(string t, string msg, double mins, string k = null, int[] c = null, Train targetTrain = null)
         {
             if (RND.Contains(t) || t == "kar") ST.events++;
+            msg = Localization.TranslateLegacy(msg);
             EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain }); Toast(msg);
         }
         bool Has(string t) { return EV.Any(e => e.t == t); }
