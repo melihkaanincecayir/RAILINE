@@ -218,6 +218,38 @@ namespace Railine
         public Random rng = new Random();
         int rid, lastDay = -1, ckc; double costAcc;
 
+        // D, bir dünya oturumu boyunca tek kez kurulur ve ülke değişimlerinde
+        // yeniden sıralanmaz. Tüm kalıcı referanslar bu sabit indeks tablosundan çözülür.
+        readonly Dictionary<string, int> worldCityIndexById =
+            new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        void BuildWorldCityIndex()
+        {
+            worldCityIndexById.Clear();
+            for (int i = 0; i < D.Count; i++)
+            {
+                string cityId = WorldCityId.FromRuntimeCity(D[i]);
+                if (worldCityIndexById.ContainsKey(cityId))
+                    throw new InvalidOperationException("Dünya şehir kimliği yineleniyor: " + cityId);
+                worldCityIndexById.Add(cityId, i);
+            }
+        }
+
+        public bool TryGetWorldCityIndex(string cityId, out int index)
+        {
+            index = -1;
+            return !string.IsNullOrWhiteSpace(cityId) &&
+                   worldCityIndexById.TryGetValue(cityId, out index);
+        }
+
+        public int GetWorldCityIndex(string cityId)
+        {
+            int index;
+            if (!TryGetWorldCityIndex(cityId, out index))
+                throw new KeyNotFoundException("Dünya şehri bulunamadı: " + cityId);
+            return index;
+        }
+
         public int Ix(string n) { return D.FindIndex(d => d.n == n); }
         public static double JsRound(double x) { return Math.Floor(x + 0.5); }
         public static double Nice(double x) { double m = Math.Pow(10, Math.Max(0, Math.Floor(Math.Log10(x)) - 1)); return JsRound(x / m) * m; }
@@ -379,6 +411,10 @@ namespace Railine
 
             var activeRings = WorldMap.Where(p => p.countryId == CountryId).Select(p => p.points).ToArray();
             if (activeRings.Length > 0) CountryOutline = activeRings;
+
+            // Şehir dizisi bu noktadan sonra dünya oturumu boyunca sabittir.
+            // Ülke değişimi D listesini veya tren/ray/yolcu indekslerini değiştiremez.
+            BuildWorldCityIndex();
             int N = D.Count;
             cost = new double[N];
             for (int i = 0; i < N; i++) cost[i] = S0.Contains(i) ? 0 : Nice((D[i].h ? 400 : 120) * (1 + Hy(D[i], AK) / 400));
