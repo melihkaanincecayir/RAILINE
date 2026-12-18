@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using UnityEngine;
 namespace Railine
 {
@@ -14,6 +15,8 @@ namespace Railine
         static readonly Dictionary<string,string> english = new Dictionary<string,string>(StringComparer.Ordinal);
         static readonly List<LocalizationLanguage> languages = new List<LocalizationLanguage>();
         static readonly List<KeyValuePair<string, string>> legacyReplacements = new List<KeyValuePair<string, string>>();
+        static readonly Dictionary<char, List<KeyValuePair<string, string>>> legacyByFirstChar =
+            new Dictionary<char, List<KeyValuePair<string, string>>>();
         static string current = "en"; static bool initialized, englishLoaded, registryLoaded;
         public static string CurrentLanguage { get { return current; } }
         public static IList<LocalizationLanguage> AvailableLanguages { get { LoadRegistry(); return languages.AsReadOnly(); } }
@@ -33,22 +36,59 @@ namespace Railine
         static void BuildLegacyReplacements()
         {
             legacyReplacements.Clear();
+            legacyByFirstChar.Clear();
             foreach (var pair in active)
                 if (pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
                     legacyReplacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
             foreach (var pair in english)
                 if (!active.ContainsKey(pair.Key) && pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
                     legacyReplacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
+
             legacyReplacements.Sort((a, b) => b.Key.Length.CompareTo(a.Key.Length));
+            foreach (var pair in legacyReplacements)
+            {
+                List<KeyValuePair<string, string>> group;
+                if (!legacyByFirstChar.TryGetValue(pair.Key[0], out group))
+                {
+                    group = new List<KeyValuePair<string, string>>();
+                    legacyByFirstChar[pair.Key[0]] = group;
+                }
+                group.Add(pair);
+            }
         }
 
         public static string TranslateLegacy(string text)
         {
             if (string.IsNullOrEmpty(text)) return text;
             if (!initialized) Initialize(current);
-            foreach (var pair in legacyReplacements)
-                text = text.Replace(pair.Key, pair.Value);
-            return text;
+
+            StringBuilder output = null;
+            int copiedUntil = 0, i = 0;
+            while (i < text.Length)
+            {
+                List<KeyValuePair<string, string>> candidates;
+                bool matched = false;
+                if (legacyByFirstChar.TryGetValue(text[i], out candidates))
+                {
+                    foreach (var pair in candidates)
+                    {
+                        string key = pair.Key;
+                        if (i + key.Length > text.Length ||
+                            string.CompareOrdinal(text, i, key, 0, key.Length) != 0) continue;
+                        if (output == null) output = new StringBuilder(text.Length + 16);
+                        output.Append(text, copiedUntil, i - copiedUntil);
+                        output.Append(pair.Value);
+                        i += key.Length;
+                        copiedUntil = i;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) i++;
+            }
+            if (output == null) return text;
+            output.Append(text, copiedUntil, text.Length - copiedUntil);
+            return output.ToString();
         }
 
         static void LoadRegistry()
