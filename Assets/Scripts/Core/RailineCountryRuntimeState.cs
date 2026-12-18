@@ -97,12 +97,6 @@ namespace Railine
         List<Ev> GetWorldActiveEvents(double worldMinute)
         {
             var activeState = CaptureCountryEventStateOnly();
-            var cityById = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < D.Count; i++)
-            {
-                string id = WorldCityId.FromRuntimeCity(D[i]);
-                if (!cityById.ContainsKey(id)) cityById.Add(id, i);
-            }
             var trainById = trains.Where(t => t != null && !string.IsNullOrEmpty(t.trainId))
                 .GroupBy(t => t.trainId, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
@@ -118,7 +112,7 @@ namespace Railine
                     foreach (string cityId in saved.cityIds ?? Array.Empty<string>())
                     {
                         int city;
-                        if (string.IsNullOrEmpty(cityId) || !cityById.TryGetValue(cityId, out city))
+                        if (string.IsNullOrEmpty(cityId) || !TryGetWorldCityIndex(cityId, out city))
                             continue;
                         cities.Add(city);
                     }
@@ -133,7 +127,7 @@ namespace Railine
                         t = saved.type,
                         msg = saved.message,
                         countryId = owner,
-                        k = RestoreEventEdgeKey(saved.edgeCityAId, saved.edgeCityBId, cityById),
+                        k = RestoreEventEdgeKey(saved.edgeCityAId, saved.edgeCityBId),
                         targetTrain = target,
                         until = saved.until,
                         actionCost = saved.actionCost,
@@ -228,12 +222,6 @@ namespace Railine
                 !countryRuntimeStates.TryGetValue(countryId, out state) ||
                 state == null) return false;
 
-            var cityById = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < D.Count; i++)
-            {
-                string id = WorldCityId.FromRuntimeCity(D[i]);
-                if (!cityById.ContainsKey(id)) cityById.Add(id, i);
-            }
 
             var trainById = trains.Where(t => t != null && !string.IsNullOrEmpty(t.trainId))
                 .GroupBy(t => t.trainId, StringComparer.OrdinalIgnoreCase)
@@ -246,7 +234,7 @@ namespace Railine
                 foreach (string cityId in saved.cityIds ?? Array.Empty<string>())
                 {
                     int city;
-                    if (!cityById.TryGetValue(cityId, out city)) return false;
+                    if (!TryGetWorldCityIndex(cityId, out city)) return false;
                     cities.Add(city);
                 }
 
@@ -257,7 +245,7 @@ namespace Railine
                 restoredEvents.Add(new Ev
                 {
                     t = saved.type, msg = saved.message, countryId = saved.countryId,
-                    k = RestoreEventEdgeKey(saved.edgeCityAId, saved.edgeCityBId, cityById),
+                    k = RestoreEventEdgeKey(saved.edgeCityAId, saved.edgeCityBId),
                     targetTrain = target, until = saved.until, actionCost = saved.actionCost,
                     c = cities.Count == 0 ? null : cities.ToArray()
                 });
@@ -268,7 +256,7 @@ namespace Railine
             {
                 int destination;
                 if (string.IsNullOrEmpty(saved.destinationCityId) ||
-                    !cityById.TryGetValue(saved.destinationCityId, out destination)) return false;
+                    !TryGetWorldCityIndex(saved.destinationCityId, out destination)) return false;
                 if (saved.cargoType < 0 || saved.cargoType >= CG.Length) return false;
                 restoredRequests.Add(new Req
                 {
@@ -307,11 +295,11 @@ namespace Railine
             return WorldCityId.FromRuntimeCity(D[index]);
         }
 
-        string RestoreEventEdgeKey(string cityAId, string cityBId, Dictionary<string, int> cityById)
+        string RestoreEventEdgeKey(string cityAId, string cityBId)
         {
             if (string.IsNullOrEmpty(cityAId) || string.IsNullOrEmpty(cityBId)) return null;
             int a, b;
-            if (!cityById.TryGetValue(cityAId, out a) || !cityById.TryGetValue(cityBId, out b))
+            if (!TryGetWorldCityIndex(cityAId, out a) || !TryGetWorldCityIndex(cityBId, out b))
                 return null;
             return Ek(a, b);
         }
