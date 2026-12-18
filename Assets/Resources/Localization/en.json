@@ -1807,18 +1807,6 @@
       "value": "Euro"
     },
     {
-      "key": "legacy.dk",
-      "value": "min"
-    },
-    {
-      "key": "legacy.sa",
-      "value": "hr"
-    },
-    {
-      "key": "legacy.gün",
-      "value": "days"
-    },
-    {
       "key": "legacy.YOLCU",
       "value": "PASSENGER"
     },
