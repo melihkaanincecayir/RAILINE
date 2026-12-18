@@ -358,7 +358,7 @@ namespace Railine
         }
         void SchedEditor(List<int> sched, Action<int> add, Action<int> remove, string hint)
         {
-            GUILayout.Label("Sefer saatleri " + (sched.Count > 0 ? "" : hint), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Sefer saatleri " + (sched.Count > 0 ? "" : hint)), sSmall);
             GUILayout.BeginHorizontal();
             foreach (int x in sched.ToList()) { int xx = x; if (Btn(Game.FmtT(x) + " ✕", sGhost)) Do(() => remove(xx)); }
             GUILayout.EndHorizontal();
