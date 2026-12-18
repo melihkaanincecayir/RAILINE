@@ -27,6 +27,22 @@ namespace Railine
             if(active.TryGetValue(key,out value))return value; if(english.TryGetValue(key,out value))return value; return key;
         }
         public static string Format(string key,params object[] args){return string.Format(System.Globalization.CultureInfo.CurrentCulture,Get(key),args);}
+        public static string TranslateLegacy(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            if (!initialized) Initialize(current);
+            var replacements = new List<KeyValuePair<string, string>>();
+            foreach (var pair in active)
+                if (pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
+                    replacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
+            foreach (var pair in english)
+                if (!active.ContainsKey(pair.Key) && pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
+                    replacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
+            foreach (var pair in replacements.OrderByDescending(x => x.Key.Length))
+                text = text.Replace(pair.Key, pair.Value);
+            return text;
+        }
+
         static void LoadRegistry()
         {
             if(registryLoaded)return;registryLoaded=true;TextAsset asset=Resources.Load<TextAsset>("Localization/languages");
