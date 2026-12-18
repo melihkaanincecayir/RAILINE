@@ -334,6 +334,32 @@ namespace Railine
                 1.8f, C("#fff5c4"), 10);
         }
 
+        // Elektrikli çoklu ünite: sürücü kabinli ön araç ve üç ayrı yolcu vagonu.
+        void DrawElectricCar(Vector2 origin, float angle, float offset, Color paint, bool cab)
+        {
+            Vector2 c = TrainPoint(origin, angle, offset, 0);
+            Color shell = C("#edf4fa"), body = C("#dce7ef"), glass = C("#173c56"), blue = C("#3b82f6");
+            const float l = 20f, h = 9f;
+            RotQuad(TrainPoint(c, angle, 0, 4.8f), angle, l + 1f, 1.8f, C("#26384b"));
+            DrawTrainWheel(c, angle, -6f, 5.1f, 2.8f); DrawTrainWheel(c, angle, 6f, 5.1f, 2.8f);
+            RotQuad(c, angle, l, h, shell); RotQuad(c, angle, l - 1.8f, h - 1.6f, body);
+            RotQuad(TrainPoint(c, angle, 0, 2.5f), angle, l - 2f, 1.5f, blue);
+            for (int i = -2; i <= 2; i++) RotQuad(TrainPoint(c, angle, i * 3.1f, -.7f), angle, 2.3f, 3.2f, glass);
+            if (cab) { Disc(TrainPoint(c, angle, 9.3f, 0), 2.3f, shell, 12); RotQuad(TrainPoint(c, angle, 7.1f, -.4f), angle, 3.2f, 5.8f, glass); Disc(TrainPoint(c, angle, 10.5f, 0), 1.5f, C("#fff3bf"), 10); }
+            Seg(TrainPoint(c, angle, -2.5f, -5.2f), TrainPoint(c, angle, 0, -8.1f), 1.1f, C("#aab8c8"));
+            Seg(TrainPoint(c, angle, 0, -8.1f), TrainPoint(c, angle, 2.5f, -5.2f), 1.1f, C("#aab8c8"));
+        }
+        void DrawElectricConsist(Vector2 center, float angle, Color paint)
+        {
+            const float spacing = 22f;
+            for (int i = -1; i <= 2; i++)
+            {
+                Vector2 car = TrainPoint(center, angle, i * spacing, 0);
+                DrawElectricCar(car, angle, 0, paint, i == 2);
+                if (i < 2) DrawTrainLink(center, angle, i * spacing + 10f, (i + 1) * spacing - 10f);
+            }
+        }
+
         // Dizel yolcu treninin arkasındaki üç ayrı yolcu vagonu.
         void DrawDieselConsist(Vector2 center, float angle, Color paint, bool tourist)
         {
@@ -451,6 +477,7 @@ namespace Railine
 
             if (typeIndex == 1 && kind != 'f')
                 DrawDieselConsist(center, angle, paint, kind == 't');
+            if (typeIndex == 2 && kind == 'p') { DrawElectricConsist(center, angle, paint); return; }
 
             float h = 9f;
             float half = length * .5f;
