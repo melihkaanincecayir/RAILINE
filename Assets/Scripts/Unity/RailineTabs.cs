@@ -787,7 +787,7 @@ namespace Railine
             else
             {
                 var available = catalog.countries.Where(c => c != null && c.playable).OrderBy(c => c.name, StringComparer.CurrentCulture).ToArray();
-                float rowH = 66f, gap = 7f;
+                float rowH = 74f, gap = 7f;
                 Rect view = new Rect(0, 0, listRect.width - 18f, available.Length * (rowH + gap));
                 countryScroll = GUI.BeginScrollView(listRect, countryScroll, view);
                 for (int i = 0; i < available.Length; i++)
@@ -797,11 +797,13 @@ namespace Railine
                     Rect r = new Rect(8f, 8f + i * (rowH + gap), view.width - 16f, rowH);
                     GUI.Box(r, GUIContent.none, CardS(picked ? C("#183b68") : new Color(1f, 1f, 1f, .035f),
                         picked ? C("#5c91ff") : new Color(1f, 1f, 1f, .10f), 10, 0, picked ? 1.4f : .7f));
-                    GUI.Label(new Rect(r.x + 14f, r.y + 7f, r.width - 110f, 25f), Localization.TranslateLegacy(country.name), sBold);
-                    GUI.Label(new Rect(r.x + 14f, r.y + 29f, r.width - 110f, 17f),
-                        (L("menu.capital") + ": ") + country.capital, sSmall);
+                    GUI.Label(new Rect(r.x + 14f, r.y + 7f, r.width - 110f, 26f),
+                        Localization.TranslateLegacy(country.name), LabelS(14, C("#f0f5fc"), FontStyle.Bold, TextAnchor.MiddleLeft, false));
+                    GUI.Label(new Rect(r.x + 14f, r.y + 35f, r.width - 110f, 26f),
+                        (L("menu.capital") + ": ") + country.capital,
+                        LabelS(12, C("#b8c8d9"), FontStyle.Normal, TextAnchor.MiddleLeft, false));
                     string stateLabel = picked ? "✓ " + L("menu.selected") : country.id;
-                    GUI.Label(new Rect(r.xMax - 104f, r.y + 18f, 92f, 28f), stateLabel,
+                    GUI.Label(new Rect(r.xMax - 104f, r.y + 20f, 92f, 30f), stateLabel,
                         LabelS(11, picked ? C("#8db5ff") : C("#b8c8d9"), FontStyle.Bold, TextAnchor.MiddleRight, false));
                     if (GUI.Button(r, GUIContent.none, GUIStyle.none)) selectedCountryId = country.id;
                 }
