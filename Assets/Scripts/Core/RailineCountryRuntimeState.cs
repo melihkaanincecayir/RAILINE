@@ -101,7 +101,7 @@ namespace Railine
         // işlem/kayıtlarından beri önbellekte tutulur.
         List<Ev> GetWorldActiveEvents(double worldMinute)
         {
-            var activeState = CaptureCountryEventStateOnly();
+            CaptureCountryEventStateOnly();
             var trainById = trains.Where(t => t != null && !string.IsNullOrEmpty(t.trainId))
                 .GroupBy(t => t.trainId, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
