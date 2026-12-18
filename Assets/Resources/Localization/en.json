@@ -1252,7 +1252,7 @@
     },
     {
       "key": "legacy.Yeni bir olay oluştuğunda burada müdahale seçenekleriyle görünecek.",
-      "value": "When a new incident occurs, it will appear here with response options."
+      "value": "New incidents will appear here with response options."
     },
     {
       "key": "legacy.Henüz yük talebi yok. Şehirleri ağa bağladıkça yeni talepler oluşur.",
@@ -2033,6 +2033,314 @@
     {
       "key": "legacy. elektrikli bir turistik tren kur",
       "value": " create an electric tourist train"
+    },
+    {
+      "key": "legacy.Seviye ",
+      "value": "Level "
+    },
+    {
+      "key": "legacy.kapasite ",
+      "value": "capacity "
+    },
+    {
+      "key": "legacy.yolcu/sn",
+      "value": "passengers/sec"
+    },
+    {
+      "key": "legacy.peron",
+      "value": "platform"
+    },
+    {
+      "key": "legacy.peronlar",
+      "value": "platforms"
+    },
+    {
+      "key": "legacy.durak",
+      "value": "stop"
+    },
+    {
+      "key": "legacy.duraklar",
+      "value": "stops"
+    },
+    {
+      "key": "legacy.gelir ",
+      "value": "income "
+    },
+    {
+      "key": "legacy.gider ",
+      "value": "expenses "
+    },
+    {
+      "key": "legacy.kâr ",
+      "value": "profit "
+    },
+    {
+      "key": "legacy.kâr",
+      "value": "profit"
+    },
+    {
+      "key": "legacy.doluluk",
+      "value": "occupancy"
+    },
+    {
+      "key": "legacy.DOLU",
+      "value": "FULL"
+    },
+    {
+      "key": "legacy.bekliyor",
+      "value": "waiting"
+    },
+    {
+      "key": "legacy.rayı yok!",
+      "value": "no track!"
+    },
+    {
+      "key": "legacy.inşaatta",
+      "value": "under construction"
+    },
+    {
+      "key": "legacy.Elektrifikasyon",
+      "value": "Electrification"
+    },
+    {
+      "key": "legacy.Renk:",
+      "value": "Color:"
+    },
+    {
+      "key": "legacy.Düzenleniyor:",
+      "value": "Editing:"
+    },
+    {
+      "key": "legacy.GÜZERGÂH DURAKLARI",
+      "value": "ROUTE STOPS"
+    },
+    {
+      "key": "legacy.Ara durak eklemek veya çıkarmak için şehir satırına tıkla.",
+      "value": "Click a city row to add or remove an intermediate stop."
+    },
+    {
+      "key": "legacy.YENİ TURİSTİK HAT OLUŞTUR",
+      "value": "CREATE TOURIST ROUTE"
+    },
+    {
+      "key": "legacy.TURİSTİK HATTI DÜZENLE",
+      "value": "EDIT TOURIST ROUTE"
+    },
+    {
+      "key": "legacy.Önce lokomotifi ve vagon düzenini seç; sonra kalkış/varış şehirlerini, ara durakları ve sefer saatlerini ayarla. Turistik trenler normal veya elektrikli hatta çalışır; hızlı tren ve Maglev hattını kullanamaz. Yaz aylarında turist talebi artar. Toplam turist: ",
+      "value": "Choose a locomotive and carriage layout, then set the origin, destination, intermediate stops, and departure times. Tourist trains use standard or electrified tracks, not high-speed or maglev tracks. Tourist demand rises in summer. Total tourists: "
+    },
+    {
+      "key": "legacy.Şablondaki açılmamış şehirler: ",
+      "value": "Cities in this template that are still locked: "
+    },
+    {
+      "key": "legacy.Toplam kapasite: ",
+      "value": "Total capacity: "
+    },
+    {
+      "key": "legacy.koltuklu",
+      "value": "seated"
+    },
+    {
+      "key": "legacy.yataklı",
+      "value": "sleeper"
+    },
+    {
+      "key": "legacy.Seferde",
+      "value": "In service"
+    },
+    {
+      "key": "legacy.bekleyen turist",
+      "value": "waiting tourists"
+    },
+    {
+      "key": "legacy.Yük trenleri 00:00–06:00 arasında kalkar. Boşta bir tren, üretici şehir ve sözleşme seçerek gönder. Taşınan yük: ",
+      "value": "Freight trains depart between 00:00 and 06:00. Select an idle train, a producer city, and a contract to dispatch. Freight transported: "
+    },
+    {
+      "key": "legacy.Standart: 3 gün · Acil: 1 gün ve zamanında +%90 · Uzun mesafe: 5 gün ve zamanında +%75. Geciken özel sözleşmelerin ödülü azalır.",
+      "value": "Standard: 3 days · Urgent: 1 day with +90% on-time bonus · Long-distance: 5 days with +75% on-time bonus. Late special contracts have reduced rewards."
+    },
+    {
+      "key": "legacy.Şu an yük talebi yok. Üretici şehirleri ağa bağladıkça yeni talepler oluşur.",
+      "value": "There are no freight requests right now. New requests appear as you connect producer cities to the network."
+    },
+    {
+      "key": "legacy.YÜK TRENİ SEÇİMİ",
+      "value": "SELECT FREIGHT TRAIN"
+    },
+    {
+      "key": "legacy.Gönderim için boşta olan trenlerden birini seç. Seçimin mavi kart ve ✓ işaretiyle gösterilir.",
+      "value": "Choose an idle train for dispatch. Your selection is highlighted with a blue card and a check mark."
+    },
+    {
+      "key": "legacy.Aşağıdaki satın alma bölümünden ilk yük trenini alabilirsin.",
+      "value": "You can purchase your first freight train in the section below."
+    },
+    {
+      "key": "legacy.Filodaki yük treni: ",
+      "value": "Freight trains in fleet: "
+    },
+    {
+      "key": "legacy.Boşta: ",
+      "value": "Idle: "
+    },
+    {
+      "key": "legacy.SEÇİLİ TREN",
+      "value": "SELECTED TRAIN"
+    },
+    {
+      "key": "legacy.Kapasite ",
+      "value": "Capacity "
+    },
+    {
+      "key": "legacy.Yük ",
+      "value": "Cargo "
+    },
+    {
+      "key": "legacy.Gönderimden önce yukarıdaki kartlardan bir yük treni seç.",
+      "value": "Select a freight train from the cards above before dispatching."
+    },
+    {
+      "key": "legacy.Şu anda boşta yük treni yok. Seferdeki trenlerden biri boşaldığında seçebilirsin.",
+      "value": "There are no idle freight trains. Select one when a train in service becomes available."
+    },
+    {
+      "key": "legacy.Gönderim yapabilmek için önce yük treni satın almalısın.",
+      "value": "You must purchase a freight train before dispatching."
+    },
+    {
+      "key": "legacy.Yük treni satın al",
+      "value": "Purchase freight train"
+    },
+    {
+      "key": "legacy.Yalnızca elektrifikasyonlu hatlarda çalışır.",
+      "value": "Only operates on electrified tracks."
+    },
+    {
+      "key": "legacy.Normal veya elektrikli hatlarda çalışır.",
+      "value": "Operates on standard or electrified tracks."
+    },
+    {
+      "key": "legacy.Ağını etkileyen olayları buradan takip et. Olumsuz olaylarda bakım veya operasyon ekibi göndererek kesintiyi hemen kaldırabilirsin.",
+      "value": "Monitor incidents affecting your network here. For negative incidents, send a maintenance or operations team to resolve the disruption immediately."
+    },
+    {
+      "key": "legacy.Ödeme yapıldığında bu olayın etkisi hemen kaldırılır.",
+      "value": "Paying the cost immediately removes this incident's effect."
+    },
+    {
+      "key": "legacy.Olumlu olay · ağındaki yolcu talebini veya gelirini destekliyor.",
+      "value": "Positive incident · supports passenger demand or income on your network."
+    },
+    {
+      "key": "legacy.Bu olay için müdahale seçeneği bulunmuyor.",
+      "value": "No response option is available for this incident."
+    },
+    {
+      "key": "legacy.Bekleyen yolcular ve gitmek istedikleri şehirler. Doğrudan hat yoksa hub’larda aktarma yaparlar.",
+      "value": "Waiting passengers and their destinations. If there is no direct line, they transfer at hubs."
+    },
+    {
+      "key": "legacy.Henüz bekleyen yolcu yok.",
+      "value": "There are no waiting passengers yet."
+    },
+    {
+      "key": "legacy.Net kâr toplamı: ",
+      "value": "Total net profit: "
+    },
+    {
+      "key": "legacy./dk · veriler bu oturuma ait. Kırmızı: zarar eden ya da ortalamanın çok altındaki hat; düzenle veya sil.",
+      "value": "/min · data is for this session. Red indicates an unprofitable or below-average line; edit or remove it."
+    },
+    {
+      "key": "legacy.Tren yok.",
+      "value": "No trains."
+    },
+    {
+      "key": "legacy.Başarımlar: ",
+      "value": "Achievements: "
+    },
+    {
+      "key": "legacy.görev tamamlama: ",
+      "value": "quests completed: "
+    },
+    {
+      "key": "legacy.Başarım ve görevler tamamlanınca ödül otomatik verilir.",
+      "value": "Rewards are granted automatically when achievements and quests are completed."
+    },
+    {
+      "key": "legacy.Kalan süre: ",
+      "value": "Time remaining: "
+    },
+    {
+      "key": "legacy.Gönderimden önce ",
+      "value": "Before dispatch: "
+    },
+    {
+      "key": "legacy.Bu tren tipi için ",
+      "value": "For this train type, "
+    },
+    {
+      "key": "legacy.Bu iki şehir arasında açık bir hat yok.",
+      "value": "There is no open track between these two cities."
+    },
+    {
+      "key": "legacy.Hat türü ve renk seçenekleri için haritanın üstündeki “Ray çiz” modunu aç. Mod kapalıyken hat normal türde döşenir.",
+      "value": "Enable Draw Rail above the map to choose a track type and color. When the mode is off, standard track is built."
+    },
+    {
+      "key": "legacy.Normal hatta buharlı ve dizel çalışır. Elektrikli tren için hat elektrifiye edilmeli. Hızlı tren ve maglev kendi özel hatlarını ister.",
+      "value": "Steam and diesel trains use standard tracks. Electric trains require electrification. High-speed and maglev trains need their dedicated tracks."
+    },
+    {
+      "key": "legacy.Şehirleri ağa bağladıkça yeni talepler oluşur.",
+      "value": "New requests appear as you connect cities to the network."
+    },
+    {
+      "key": "legacy.Seçimin mavi kart ve ✓ işaretiyle gösterilir.",
+      "value": "Your selection is highlighted with a blue card and a check mark."
+    },
+    {
+      "key": "legacy.Bu ülke",
+      "value": "This country"
+    },
+    {
+      "key": "legacy.Maks",
+      "value": "Max"
+    },
+    {
+      "key": "legacy.Kilitli · bağlanabilir",
+      "value": "Locked · can be connected"
+    },
+    {
+      "key": "legacy.Yükselt: ",
+      "value": "Upgrade: "
+    },
+    {
+      "key": "legacy.Elektrikli ⚡",
+      "value": "Electric ⚡"
+    },
+    {
+      "key": "legacy.Seferde · ",
+      "value": "In service · "
+    },
+    {
+      "key": "legacy.İlk şehir",
+      "value": "First city"
+    },
+    {
+      "key": "legacy.ikinci şehri seç",
+      "value": "select the second city"
+    },
+    {
+      "key": "legacy.Ray modu kapalı",
+      "value": "Rail mode off"
+    },
+    {
+      "key": "legacy.Ray modu: sırayla iki şehre dokun",
+      "value": "Rail mode: select two cities in order"
     }
   ]
 }
