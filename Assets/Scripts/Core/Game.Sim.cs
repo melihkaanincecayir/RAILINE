@@ -43,6 +43,8 @@ namespace Railine
             for (int i = 1; i < P.Count; i++) K.Add(K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
             var t = new Train
             {
+                trainId = Guid.NewGuid().ToString("N"),
+                ownerCountryId = CountryId,
                 ty = ty,
                 name = name,
                 P = P,
@@ -67,8 +69,10 @@ namespace Railine
             var P = s.P.ToList(); var st = s.st.ToList(); var sc = s.sched == null ? new List<int>() : s.sched.ToList();
             char k = string.IsNullOrEmpty(s.kind) ? 'p' : s.kind[0];
             TX x = k == 't' ? new TX { cfg = s.cfg, exK = s.exK, exY = s.exY } : null;
-            if (k == 't') { var t = MkT(s.ty, s.name, P, st, sc, 't', s.price, x); trains.Add(t); }
-            else trains.Add(MkT(s.ty, s.name, P, st, sc, k, 0, x));
+            var train = MkT(s.ty, s.name, P, st, sc, k, s.price, x);
+            if (!string.IsNullOrEmpty(s.trainId)) train.trainId = s.trainId;
+            if (!string.IsNullOrEmpty(s.ownerCountryId)) train.ownerCountryId = s.ownerCountryId;
+            trains.Add(train);
         }
 
         void Floater_(int c, string s) { fl.Add(new Floater { X = D[c].X, Y = D[c].Y, s = s, t = Now }); }
