@@ -511,11 +511,15 @@ namespace Railine
 
         bool TrainAffectedByCountryEvent(Train train, List<Ev> events, string eventType)
         {
+            if (train == null || train.P == null || train.idx < 0 || train.idx >= train.P.Count) return false;
+            int current = train.P[train.idx];
+            int nextPosition = train.idx + train.dir;
+            int next = nextPosition >= 0 && nextPosition < train.P.Count ? train.P[nextPosition] : current;
             foreach (var ev in events)
             {
                 if (ev.t != eventType) continue;
                 if (string.IsNullOrEmpty(ev.countryId)) return true;
-                if (train.P.Any(city => CityBelongsToCountry(city, ev.countryId))) return true;
+                if (CityBelongsToCountry(current, ev.countryId) || CityBelongsToCountry(next, ev.countryId)) return true;
             }
             return false;
         }
@@ -557,7 +561,7 @@ namespace Railine
             Array.Clear(stepWaitingAtPlatform, 0, stepWaitingAtPlatform.Length);
             stepBlockedEdges.Clear();
 
-            var activeEvents = EV.Where(e => e != null && e.until > m).ToList();
+            var activeEvents = GetWorldActiveEvents(m);
             for (int eventIndex = 0; eventIndex < activeEvents.Count; eventIndex++)
             {
                 var activeEvent = activeEvents[eventIndex];
