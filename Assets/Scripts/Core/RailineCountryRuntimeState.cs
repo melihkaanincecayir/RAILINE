@@ -213,6 +213,26 @@ namespace Railine
             return state;
         }
 
+        // İlk kez açılan ülkeye temiz bir yönetim profili verir; dünya ekonomisine
+        // veya ortak simülasyon verilerine dokunmaz.
+        public void InitializeCountryRuntimeState(string countryId)
+        {
+            if (string.IsNullOrWhiteSpace(countryId)) throw new ArgumentException("Ülke kimliği boş olamaz.", nameof(countryId));
+            ST = new Stats();
+            AU = new HashSet<string>(StringComparer.Ordinal);
+            QS = new List<Quest>();
+            EV = new List<Ev>();
+            REQ = new List<Req>();
+            delivered = 0;
+            ftons = 0;
+            tourists = 0;
+            tu = 0;
+            rid = 0;
+            lastCountryDailyDay = -1;
+            hist = new List<double[]>();
+            CaptureCountryRuntimeState();
+        }
+
         // Bir ülkenin yönetim verilerini mevcut dünya oturumuna uygula.
         // Şehir ve tren referansları her seferinde kararlı kimliklerden çözülür.
         public bool RestoreCountryRuntimeState(string countryId)
