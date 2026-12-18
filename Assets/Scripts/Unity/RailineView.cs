@@ -51,6 +51,8 @@ namespace Railine
         Vector2 mp; bool hasMp, pressing; Vector2 pressPos, lastPointer; float mv;
         float simAccumulator;
         bool saveInProgress;
+        float saveRetryAt;
+        float saveRetryDelay = 1f;
         bool demandHeatmap;
         float demandHeatmapRefreshAt = -1f;
         double[] edgePassengerDemand;
@@ -353,7 +355,7 @@ namespace Railine
         void OpenCountry(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
-            if (g != null) SaveNow();
+            if (g != null && !SaveNow()) return;
             profile.selectedCountry = countryId;
             saved = RailineProfileStore.GetCountry(profile, countryId);
             RailineProfileStore.Save(profile);
@@ -380,7 +382,13 @@ namespace Railine
             }
             g.money -= countryUnlockPrice;
             g.NeedSave = true;
-            SaveNow();
+            if (!SaveNow())
+            {
+                g.money += countryUnlockPrice;
+                g.NeedSave = true;
+                g.Toast("Kayıt yapılamadı; ülke kilidi açılmadı. Disk alanını ve kayıt izinlerini kontrol et.");
+                return;
+            }
             var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
             ids.Add(countryId);
@@ -428,10 +436,10 @@ namespace Railine
                 profile.unlockedCountries = profile.unlockedCountries.Concat(new[] { targetGame.CountryId }).ToArray();
         }
 
-        void SaveNow()
+        bool SaveNow()
         {
             Game targetGame = g;
-            if (targetGame == null) return;
+            if (targetGame == null) return true;
             try
             {
                 SaveData current;
@@ -439,11 +447,17 @@ namespace Railine
                 RailineProfileStore.Save(profile);
                 saved = current;
                 targetGame.NeedSave = false;
+                saveRetryDelay = 1f;
+                saveRetryAt = 0f;
+                return true;
             }
             catch (Exception ex)
             {
                 targetGame.NeedSave = true;
+                saveRetryDelay = 1f;
+                saveRetryAt = Time.unscaledTime + saveRetryDelay;
                 Debug.LogWarning("RAILINE birleşik profil kaydı yazılamadı: " + ex.Message);
+                return false;
             }
         }
 
@@ -462,12 +476,19 @@ namespace Railine
                 CaptureCurrentProfile(targetGame, out current);
                 bool written = await RailineProfileStore.SaveAsync(profile);
                 // Daha yeni bir senkron kayıt arka plan snapshot'ını geçersiz kılmış olabilir.
-                if (written && g == targetGame) saved = current;
+                if (written)
+                {
+                    if (g == targetGame) saved = current;
+                    saveRetryDelay = 1f;
+                    saveRetryAt = 0f;
+                }
             }
             catch (Exception ex)
             {
                 if (g == targetGame) targetGame.NeedSave = true;
-                Debug.LogWarning("RAILINE arka plan profili kaydedilemedi: " + ex.Message);
+                saveRetryAt = Time.unscaledTime + saveRetryDelay;
+                saveRetryDelay = Mathf.Min(saveRetryDelay * 2f, 30f);
+                Debug.LogWarning("RAILINE arka plan profili kaydedilemedi; yeniden deneme ertelendi: " + ex.Message);
             }
             finally
             {
@@ -550,7 +571,7 @@ namespace Railine
             SyncGameAudioEvents();
             acc += dt; sv += dt;
             if (acc > .25f) { acc = 0; g.Housekeeping(); }
-            if (!inMenu && !saveInProgress && (g.NeedSave || sv > 15f)) { sv = 0; SaveNowAsync(); }
+            if (!inMenu && !saveInProgress && Time.unscaledTime >= saveRetryAt && (g.NeedSave || sv > 15f)) { sv = 0; SaveNowAsync(); }
         }
 
         void SetGameSpeed(int speed)
