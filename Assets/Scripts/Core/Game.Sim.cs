@@ -171,8 +171,9 @@ namespace Railine
         {
             int c = t.P[t.idx];
             if (t.req == null || t.idx < t.P.Count - 1) { if (t.req == null) t.state = TState.Idle; return; }
-            double km = t.K[t.idx] - t.K[t.oi]; var cg = CG[t.req.ci];
-            double cargoRate = t.req.cargoRate > 0 ? t.req.cargoRate : cg.rate;
+            double km = t.K[t.idx] - t.K[t.oi];
+            CargoDef cg = t.req.ci >= 0 && t.req.ci < CG.Length ? CG[t.req.ci] : null;
+            double cargoRate = t.req.cargoRate > 0 ? t.req.cargoRate : (cg == null ? 1 : cg.rate);
             double e = JsRound(t.load * km * cargoRate * FM); bool on = Gm() <= t.req.exp;
             // Acil ve uzun mesafe sözleşmeleri, zamanında teslim edildiğinde daha yüksek ödül verir.
             double rewardFactor = t.req.tier == 1 ? (on ? 1.90 : .75)
@@ -210,7 +211,7 @@ namespace Railine
             string rewardNote = t.req.tier == 1 ? (on ? " (acil sözleşme bonusu +%90)" : " (gecikme indirimi)")
                                : t.req.tier == 2 ? (on ? " (uzun mesafe bonusu +%75)" : " (gecikme indirimi)")
                                : (on ? " (süresinde +%40)" : "");
-            Toast((string.IsNullOrEmpty(t.req.cargoName) ? cg.n : t.req.cargoName) + " teslim: " + t.load + " t → " + D[c].n + " · " + Fmt(e) + rewardNote);
+            Toast((string.IsNullOrEmpty(t.req.cargoName) ? (cg == null ? "Yük" : cg.n) : t.req.cargoName) + " teslim: " + t.load + " t → " + D[c].n + " · " + Fmt(e) + rewardNote);
             t.req = null; t.P = new List<int> { c }; t.K = new List<double> { 0 }; t.st = new List<bool> { true };
             t.idx = 0; t.dir = 1; t.p = 0; t.state = TState.Idle; t.hold = false; t.load = 0;
         }
