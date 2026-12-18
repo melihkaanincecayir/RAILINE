@@ -67,11 +67,12 @@ namespace Railine
                 var route = new int[train.routeCityIds.Count];
                 for (int i = 0; i < route.Length; i++)
                     route[i] = runtimeById[train.routeCityIds[i]];
-                var passengerDestinations = new int[train.passengers.Count];
+                var passengers = train.passengers ?? new List<RailineWorldPassengerSave>();
+                var passengerDestinations = new int[passengers.Count];
                 for (int i = 0; i < passengerDestinations.Length; i++)
                 {
                     int savedIndex;
-                    if (!savedCityIndex.TryGetValue(train.passengers[i].destinationCityId, out savedIndex))
+                    if (!savedCityIndex.TryGetValue(passengers[i].destinationCityId, out savedIndex))
                         throw new InvalidOperationException("Yolcu hedefi dünya kaydında bulunamadı: " + train.trainId);
                     passengerDestinations[i] = plan.SavedCityToRuntime[savedIndex];
                 }
