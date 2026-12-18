@@ -99,3 +99,10 @@ The current `Game` runtime still uses integer city indices and its `SaveData` tr
 
 This is still a schema/contract change, not live simulation integration. In particular, do not assume that serializing `SaveData.tr` alone preserves a moving train: it currently stores route and configuration data but not the full in-flight operational state.
 
+
+
+## Stable train identity (runtime groundwork)
+
+Every runtime train now receives a persistent `trainId` (GUID) and an `ownerCountryId` when it is created. Both fields are written into the legacy `STrain` save record and restored when that record is loaded. This gives the upcoming world-session adapter a stable train key and an explicit country ownership value instead of relying on list position or the currently selected country.
+
+Older saves do not contain these fields. When loaded, they receive a new train ID and default ownership from the country context that loads the save; the next save persists those values. This is a compatibility bridge, not yet a cross-country world migration. Existing `STrain` records still do not preserve live movement, passenger, freight-order, or breakdown state, so they must not be treated as a complete world-train snapshot.
