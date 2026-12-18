@@ -61,3 +61,28 @@ The next runtime integration step must build a canonical city list from all play
 ## Validation status
 
 The source-level migration path has been reviewed. Unity compilation and a real persistent-data migration have not been run in this environment. Test with a copy of an existing `railine_profile_v1.json`, its backup, and all `railine_save_*.json` files before relying on the new schema in a release.
+
+## Shared world-session architecture (implementation groundwork)
+
+The canonical world-session contract is introduced in `Assets/Scripts/Core/RailineWorldSessionSave.cs`:
+
+- `RailineWorldSessionSave` owns world time plus the shared city, rail, and train collections.
+- Cities use stable IDs in the form `COUNTRY_ID|NORMALIZED_CITY_NAME`; runtime list indices are not persistent identities.
+- Rails refer to endpoint city IDs rather than array positions.
+- Train records carry a stable train ID, owning country ID, route city IDs, route position, and route progress.
+- `RailineCountryProgressSave` documents the separate country-progression boundary. Existing `RailineCountrySave.data` remains intact for backward compatibility until a lossless runtime adapter is ready.
+
+This commit is a data-contract foundation only. It does **not** yet change the live simulation, country switching, train ticking, or save migration. The existing `RailineWorldSave.data` compatibility envelope is intentionally retained; it must not be populated with a partial or guessed train snapshot.
+
+## Required runtime integration sequence
+
+1. Build one canonical city catalog for every playable country and map all legacy country/world indices to stable city IDs.
+2. Reconcile duplicated city, station, platform, hub, rail, and train snapshots without mutating the original country saves.
+3. Move world time, rail construction, and all train simulation into one persistent world session.
+4. Keep country statistics, achievements, quests, events, and country-specific progression in separate country partitions.
+5. Make country selection change only the active presentation/context; it must not instantiate a second simulation or stop trains.
+6. Credit the shared company wallet globally. Attribute country-specific activity to the country in which it occurs, while retaining each train's owner country for fleet/ownership reporting.
+7. Add explicit legacy migration, backup/rollback, and tests before marking a world snapshot as migrated.
+
+Until these steps are complete, the previous country saves remain the authoritative recoverable data. Do not delete or overwrite them as part of an intermediate migration.
+
