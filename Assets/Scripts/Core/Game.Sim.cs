@@ -9,7 +9,7 @@ namespace Railine
     {
         // Step() saniyede 60 kez çağrılır. Bu tamponlar olay ve peron durumlarını
         // her adımda yeniden LINQ ile taramak yerine tekrar kullanır.
-        bool[] stepOpeningCities, stepFestivalCities, stepPowerOutCities;
+        bool[] stepOpeningCities, stepFestivalCities, stepPowerOutCities, stepBayCities;
         int[] stepWaitingAtPlatform;
         readonly HashSet<string> stepBlockedEdges = new HashSet<string>();
 
@@ -20,6 +20,7 @@ namespace Railine
             stepOpeningCities = new bool[count];
             stepFestivalCities = new bool[count];
             stepPowerOutCities = new bool[count];
+            stepBayCities = new bool[count];
             stepWaitingAtPlatform = new int[count];
         }
 
@@ -334,7 +335,7 @@ namespace Railine
         {
             if (RND.Contains(t) || t == "kar") ST.events++;
             msg = Localization.TranslateLegacy(msg);
-            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain, actionCost = actionCost });
+            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, countryId = CountryId, targetTrain = targetTrain, actionCost = actionCost });
             if (!processingBackgroundCountryDaily) Toast(msg);
         }
         bool Has(string t) { return EV.Any(e => e.t == t); }
@@ -499,6 +500,37 @@ namespace Railine
             GenReq(); GenQuests();
         }
 
+        bool CityBelongsToCountry(int cityIndex, string countryId)
+        {
+            if (cityIndex < 0 || cityIndex >= D.Count) return false;
+            if (string.IsNullOrEmpty(countryId)) return true;
+            string cityCountry = D[cityIndex].countryId;
+            if (string.IsNullOrEmpty(cityCountry)) cityCountry = "TR";
+            return string.Equals(cityCountry, countryId, StringComparison.OrdinalIgnoreCase);
+        }
+
+        bool TrainAffectedByCountryEvent(Train train, List<Ev> events, string eventType)
+        {
+            foreach (var ev in events)
+            {
+                if (ev.t != eventType) continue;
+                if (string.IsNullOrEmpty(ev.countryId)) return true;
+                if (train.P.Any(city => CityBelongsToCountry(city, ev.countryId))) return true;
+            }
+            return false;
+        }
+
+        bool EdgeAffectedByCountryEvent(int cityA, int cityB, List<Ev> events, string eventType)
+        {
+            foreach (var ev in events)
+            {
+                if (ev.t != eventType) continue;
+                if (string.IsNullOrEmpty(ev.countryId)) return true;
+                if (CityBelongsToCountry(cityA, ev.countryId) || CityBelongsToCountry(cityB, ev.countryId)) return true;
+            }
+            return false;
+        }
+
         // ---- Ana adım ----
         public void Step(double dt)
         {
@@ -521,44 +553,32 @@ namespace Railine
             Array.Clear(stepOpeningCities, 0, stepOpeningCities.Length);
             Array.Clear(stepFestivalCities, 0, stepFestivalCities.Length);
             Array.Clear(stepPowerOutCities, 0, stepPowerOutCities.Length);
+            Array.Clear(stepBayCities, 0, stepBayCities.Length);
             Array.Clear(stepWaitingAtPlatform, 0, stepWaitingAtPlatform.Length);
             stepBlockedEdges.Clear();
 
-            bool strike = false, snow = false, bay = false, hot = false;
-            for (int eventIndex = 0; eventIndex < EV.Count; eventIndex++)
+            var activeEvents = EV.Where(e => e != null && e.until > m).ToList();
+            for (int eventIndex = 0; eventIndex < activeEvents.Count; eventIndex++)
             {
-                var activeEvent = EV[eventIndex];
-                switch (activeEvent.t)
-                {
-                    case "grev": strike = true; break;
-                    case "kar": snow = true; break;
-                    case "bayram": bay = true; break;
-                    case "sicak": hot = true; break;
-                }
+                var activeEvent = activeEvents[eventIndex];
+                var eventCities = Enumerable.Range(0, D.Count)
+                    .Where(i => CityBelongsToCountry(i, activeEvent.countryId)).ToList();
 
                 if (activeEvent.k != null) stepBlockedEdges.Add(activeEvent.k);
+                if (activeEvent.t == "bayram")
+                    foreach (int city in eventCities) stepBayCities[city] = true;
+
                 if (activeEvent.c == null) continue;
-
                 if (activeEvent.t == "acilis")
-                    for (int q = 0; q < activeEvent.c.Length; q++)
-                    {
-                        int city = activeEvent.c[q];
+                    foreach (int city in activeEvent.c)
                         if (city >= 0 && city < stepOpeningCities.Length) stepOpeningCities[city] = true;
-                    }
                 else if (activeEvent.t == "festival")
-                    for (int q = 0; q < activeEvent.c.Length; q++)
-                    {
-                        int city = activeEvent.c[q];
+                    foreach (int city in activeEvent.c)
                         if (city >= 0 && city < stepFestivalCities.Length) stepFestivalCities[city] = true;
-                    }
                 else if (activeEvent.t == "elektrik")
-                    for (int q = 0; q < activeEvent.c.Length; q++)
-                    {
-                        int city = activeEvent.c[q];
+                    foreach (int city in activeEvent.c)
                         if (city >= 0 && city < stepPowerOutCities.Length) stepPowerOutCities[city] = true;
-                    }
             }
-
             // Mevcut peron doluluğunu bir kez hesapla. Kuyruk açılıp kapanırken
             // aynı sayaç güncellenir; her tren için tekrar tüm tren listesini taramayız.
             for (int trainIndex = 0; trainIndex < trains.Count; trainIndex++)
@@ -576,7 +596,7 @@ namespace Railine
                 if (WTs[i] <= 0 || room <= 0) continue;
                 double mu = 1;
                 if (TOUR.Contains(i) && mo >= 5 && mo <= 8) mu = 2.2; else if (EAST.Contains(i) && (mo >= 11 || mo <= 1)) mu = .55;
-                if (bay) mu *= 2;
+                if (stepBayCities[i]) mu *= 2;
                 if (stepOpeningCities[i]) mu *= 1.6;
                 if (stepFestivalCities[i]) mu *= 2.5;
                 double a = Math.Min(room, Spawn(i) * dt * mu), f = a / WTs[i];
@@ -592,7 +612,8 @@ namespace Railine
                 tr.age += dt;
                 if (tr.kind == 't')
                 {
-                    double r = .4 * (mo >= 5 && mo <= 8 ? 1.6 : 1) * (bay ? 1.5 : 1);
+                    bool trainInBayCountry = tr.P.Any(city => stepBayCities[city]);
+                    double r = .4 * (mo >= 5 && mo <= 8 ? 1.6 : 1) * (trainInBayCountry ? 1.5 : 1);
                     tr.ts[0] = Math.Min(150, tr.ts[0] + r * dt); tr.ts[1] = Math.Min(150, tr.ts[1] + r * dt);
                 }
                 if (tr.state == TState.Idle || (tr.broken > 0 && m < tr.broken)) continue;
@@ -650,13 +671,15 @@ namespace Railine
                     }
                     continue;
                 }
-                if (strike) continue;
+                if (TrainAffectedByCountryEvent(tr, activeEvents, "grev")) continue;
                 int nIdx = tr.idx + tr.dir; if (nIdx < 0 || nIdx >= tr.P.Count) continue;
                 int nx = tr.P[nIdx];
                 if (stepBlockedEdges.Contains(Ek(c, nx))) continue;
                 int eIdx = EAt(c, nx, ReqT(tr)); if (eIdx < 0) continue;
                 var ed = E[eIdx];
-                double sl = (snow && (EAST.Contains(c) || EAST.Contains(nx)) ? .45 : 1) * (hot ? .75 : 1);
+                bool snowOnSegment = EdgeAffectedByCountryEvent(c, nx, activeEvents, "kar");
+                bool heatOnSegment = EdgeAffectedByCountryEvent(c, nx, activeEvents, "sicak");
+                double sl = (snowOnSegment && (EAST.Contains(c) || EAST.Contains(nx)) ? .45 : 1) * (heatOnSegment ? .75 : 1);
                 var ty = TY(tr);
                 double dk = ty.sp * SC * sl * dt, cc = dk * ty.ox;
                 tr.cost += cc; money -= cc; costAcc += cc; tr.p += dk / ed.km;
