@@ -1349,6 +1349,278 @@
     {
       "key": "legacy.Kilidi aç",
       "value": "Kilidi aç"
+    },
+    {
+      "key": "legacy.3 hub şehrini aç",
+      "value": "3 hub şehrini aç"
+    },
+    {
+      "key": "legacy.6 hub şehrini aç",
+      "value": "6 hub şehrini aç"
+    },
+    {
+      "key": "legacy.Tüm hub şehirlerini aç",
+      "value": "Tüm hub şehirlerini aç"
+    },
+    {
+      "key": "legacy.Tüm hub şehirlerini tek bir ağda birleştir",
+      "value": "Tüm hub şehirlerini tek bir ağda birleştir"
+    },
+    {
+      "key": "legacy.Hub’lar arasında 3 hızlı tren hattı tamamla",
+      "value": "Hub’lar arasında 3 hızlı tren hattı tamamla"
+    },
+    {
+      "key": "legacy.Hub’lar arasında 2 maglev hattı tamamla",
+      "value": "Hub’lar arasında 2 maglev hattı tamamla"
+    },
+    {
+      "key": "legacy.Bir şehri hub yap",
+      "value": "Bir şehri hub yap"
+    },
+    {
+      "key": "legacy.5 kez bir şehri hub yap",
+      "value": "5 kez bir şehri hub yap"
+    },
+    {
+      "key": "legacy.İlk hattı elektrifiye et",
+      "value": "İlk hattı elektrifiye et"
+    },
+    {
+      "key": "legacy.Toplam 1000 km hattı elektrifiye et",
+      "value": "Toplam 1000 km hattı elektrifiye et"
+    },
+    {
+      "key": "legacy.İlk hızlı tren hattını tamamla",
+      "value": "İlk hızlı tren hattını tamamla"
+    },
+    {
+      "key": "legacy.Toplam 1000 km hızlı tren hattı döşe",
+      "value": "Toplam 1000 km hızlı tren hattı döşe"
+    },
+    {
+      "key": "legacy.İlk maglev hattını tamamla",
+      "value": "İlk maglev hattını tamamla"
+    },
+    {
+      "key": "legacy.Toplam 500 km maglev hattı döşe",
+      "value": "Toplam 500 km maglev hattı döşe"
+    },
+    {
+      "key": "legacy.Aynı iki şehir arasında 2 farklı hat türü kur",
+      "value": "Aynı iki şehir arasında 2 farklı hat türü kur"
+    },
+    {
+      "key": "legacy.Aynı iki şehir arasında normal, hızlı ve maglev hat kur",
+      "value": "Aynı iki şehir arasında normal, hızlı ve maglev hat kur"
+    },
+    {
+      "key": "legacy.Bir dizel tren işlet",
+      "value": "Bir dizel tren işlet"
+    },
+    {
+      "key": "legacy.Bir elektrikli tren işlet",
+      "value": "Bir elektrikli tren işlet"
+    },
+    {
+      "key": "legacy.Bir hızlı tren işlet",
+      "value": "Bir hızlı tren işlet"
+    },
+    {
+      "key": "legacy.Bir maglev tren işlet",
+      "value": "Bir maglev tren işlet"
+    },
+    {
+      "key": "legacy.Bir trene 3 farklı sefer saati ekle",
+      "value": "Bir trene 3 farklı sefer saati ekle"
+    },
+    {
+      "key": "legacy.Tek bir trenle 10.000 ₺ net kâr yap",
+      "value": "Tek bir trenle 10.000 ₺ net kâr yap"
+    },
+    {
+      "key": "legacy.10 seferde ortalama %90 doluluğa ulaş",
+      "value": "10 seferde ortalama %90 doluluğa ulaş"
+    },
+    {
+      "key": "legacy.Toplam 20 tren satın al",
+      "value": "Toplam 20 tren satın al"
+    },
+    {
+      "key": "legacy.Toplam ",
+      "value": "Toplam "
+    },
+    {
+      "key": "legacy. gelir elde et",
+      "value": " gelir elde et"
+    },
+    {
+      "key": "legacy.Bayram sırasında 500 yolcu taşı",
+      "value": "Bayram sırasında 500 yolcu taşı"
+    },
+    {
+      "key": "legacy.Bir istasyonda 4 peron",
+      "value": "Bir istasyonda 4 peron"
+    },
+    {
+      "key": "legacy.Bir istasyonda 6 peron",
+      "value": "Bir istasyonda 6 peron"
+    },
+    {
+      "key": "legacy.Kömür, tahıl ve konteyner teslim et",
+      "value": "Kömür, tahıl ve konteyner teslim et"
+    },
+    {
+      "key": "legacy.Bir yük treni satın al",
+      "value": "Bir yük treni satın al"
+    },
+    {
+      "key": "legacy.Bir ağır yük treni satın al",
+      "value": "Bir ağır yük treni satın al"
+    },
+    {
+      "key": "legacy.Bir turistik tren kur",
+      "value": "Bir turistik tren kur"
+    },
+    {
+      "key": "legacy.Ankara ve Kars duraklı bir turistik tren işlet",
+      "value": "Ankara ve Kars duraklı bir turistik tren işlet"
+    },
+    {
+      "key": "legacy.Elektrikli lokomotifli bir turistik tren kur",
+      "value": "Elektrikli lokomotifli bir turistik tren kur"
+    },
+    {
+      "key": "legacy.Aynı anda 3 turistik tren işlet",
+      "value": "Aynı anda 3 turistik tren işlet"
+    },
+    {
+      "key": "legacy.hub şehrini aç",
+      "value": "hub şehrini aç"
+    },
+    {
+      "key": "legacy.hub şehrini",
+      "value": "hub şehrini"
+    },
+    {
+      "key": "legacy. km ray döşe",
+      "value": " km ray döşe"
+    },
+    {
+      "key": "legacy. km hızlı tren hattı döşe",
+      "value": " km hızlı tren hattı döşe"
+    },
+    {
+      "key": "legacy. km maglev hattı döşe",
+      "value": " km maglev hattı döşe"
+    },
+    {
+      "key": "legacy. bakiyeye ulaş",
+      "value": " bakiyeye ulaş"
+    },
+    {
+      "key": "legacy. seviyeye yükselt",
+      "value": " seviyeye yükselt"
+    },
+    {
+      "key": "legacy. hub hattı açılış kutlaması yap",
+      "value": " hub hattı açılış kutlaması yap"
+    },
+    {
+      "key": "legacy. günlük görev tamamla",
+      "value": " günlük görev tamamla"
+    },
+    {
+      "key": "legacy. şehrini aç",
+      "value": " şehrini aç"
+    },
+    {
+      "key": "legacy. şehirde istasyon aç",
+      "value": " şehirde istasyon aç"
+    },
+    {
+      "key": "legacy. içinde 10 şehirde istasyon aç",
+      "value": " içinde 10 şehirde istasyon aç"
+    },
+    {
+      "key": "legacy. içinde 500 km ray tamamla",
+      "value": " içinde 500 km ray tamamla"
+    },
+    {
+      "key": "legacy. şehirleri arasında turistik tren işlet",
+      "value": " şehirleri arasında turistik tren işlet"
+    },
+    {
+      "key": "legacy. · +",
+      "value": " · +"
+    },
+    {
+      "key": "legacy.Şehir aç",
+      "value": "Şehir aç"
+    },
+    {
+      "key": "legacy.İstasyon kur",
+      "value": "İstasyon kur"
+    },
+    {
+      "key": "legacy.İstasyon yükselt",
+      "value": "İstasyon yükselt"
+    },
+    {
+      "key": "legacy.Tren satın al",
+      "value": "Tren satın al"
+    },
+    {
+      "key": "legacy.Yeni hat",
+      "value": "Yeni hat"
+    },
+    {
+      "key": "legacy.Hat inşaatı",
+      "value": "Hat inşaatı"
+    },
+    {
+      "key": "legacy.Hat tamamlandı",
+      "value": "Hat tamamlandı"
+    },
+    {
+      "key": "legacy.Hat silindi",
+      "value": "Hat silindi"
+    },
+    {
+      "key": "legacy.Yolcu talebi haritası",
+      "value": "Yolcu talebi haritası"
+    },
+    {
+      "key": "legacy.Sefer saatleri",
+      "value": "Sefer saatleri"
+    },
+    {
+      "key": "legacy.Yük sözleşmeleri",
+      "value": "Yük sözleşmeleri"
+    },
+    {
+      "key": "legacy.Turistik trenler",
+      "value": "Turistik trenler"
+    },
+    {
+      "key": "legacy.Uluslararası hatlar",
+      "value": "Uluslararası hatlar"
+    },
+    {
+      "key": "legacy.Ülke seçimi",
+      "value": "Ülke seçimi"
+    },
+    {
+      "key": "legacy.Ülke açma bedeli",
+      "value": "Ülke açma bedeli"
+    },
+    {
+      "key": "legacy.Şirket özeti",
+      "value": "Şirket özeti"
+    },
+    {
+      "key": "legacy.Şirket durumu",
+      "value": "Şirket durumu"
     }
   ]
 }
