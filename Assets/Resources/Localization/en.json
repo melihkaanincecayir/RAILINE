@@ -1092,7 +1092,7 @@
     },
     {
       "key": "legacy. genelinde trenler yavaşladı (1 gün)",
-      "value": ": trains slowed across the country (1 day)"
+      "value": " : trains slowed across the country (1 day)"
     },
     {
       "key": "legacy. şehrinde ",
@@ -1120,7 +1120,7 @@
     },
     {
       "key": "legacy.Oktoberfest dönemi: şehirler arası yolcu talebi 2 kat!",
-      "value": "Oktoberfest: intercity passenger demand doubled!"
+      "value": "Oktoberfest period: intercity passenger demand doubled!"
     },
     {
       "key": "legacy.Sakura sezonu: turistik yolcu talebi 2 kat!",
@@ -1128,7 +1128,7 @@
     },
     {
       "key": "legacy.Diwali dönemi: yolcu yoğunluğu 2 kat!",
-      "value": "Diwali season: passenger traffic doubled!"
+      "value": "Diwali period: passenger traffic doubled!"
     },
     {
       "key": "legacy. demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı",
@@ -1828,7 +1828,7 @@
     },
     {
       "key": "legacy.Turistik tren için ",
-      "value": "Required for the tourist train: "
+      "value": "Required for tourist train: "
     },
     {
       "key": "legacy. gerekli",
@@ -1872,7 +1872,7 @@
     },
     {
       "key": "legacy.Bu yük treni için uygun hat yok",
-      "value": "No suitable route for this freight train"
+      "value": "No suitable track for this freight train"
     },
     {
       "key": "legacy.Elektrifikasyon tamamlandı: ",
@@ -2341,6 +2341,54 @@
     {
       "key": "legacy.Ray modu: sırayla iki şehre dokun",
       "value": "Rail mode: select two cities in order"
+    },
+    {
+      "key": "legacy. (acil sözleşme bonusu +%90)",
+      "value": " (urgent contract bonus +90%)"
+    },
+    {
+      "key": "legacy. (gecikme indirimi)",
+      "value": " (late delivery penalty)"
+    },
+    {
+      "key": "legacy. (süresinde +%40)",
+      "value": " (on time +40%)"
+    },
+    {
+      "key": "legacy. (elektrikli yük treni yalnızca elektrifikasyonlu hatta gider)",
+      "value": " (electric freight trains require electrified tracks)"
+    },
+    {
+      "key": "legacy. yükü yola çıkıyor: ",
+      "value": " freight is departing: "
+    },
+    {
+      "key": "legacy. (00:00’da kalkar)",
+      "value": " (departs at 00:00)"
+    },
+    {
+      "key": "legacy.istasyonunda bölgesel elektrik kesintisi (12 saat)",
+      "value": "station: regional power outage (12 hours)"
+    },
+    {
+      "key": "legacy.yaz sezonu başladı: turistik hatlarda yolcu artışı!",
+      "value": "summer season has started: tourist route demand increased!"
+    },
+    {
+      "key": "legacy.kış sezonuna giriyor: hava koşullarını takip et.",
+      "value": "is entering winter: monitor weather conditions."
+    },
+    {
+      "key": "legacy.seferlere başladı!",
+      "value": "has started service!"
+    },
+    {
+      "key": "legacy.güncellendi",
+      "value": "updated"
+    },
+    {
+      "key": "legacy.demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı",
+      "value": "railways: winter storm and ice slowed trains"
     }
   ]
 }
