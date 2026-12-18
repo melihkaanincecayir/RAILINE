@@ -839,7 +839,8 @@ namespace Railine
             }
             // şehirler
             lbls.Clear();
-            var TSx = g.TS(); var st2 = g.tu < TSx.Length ? TSx[g.tu] : null;
+            var TSx = g.TS();
+            var st2 = g.tu >= 0 && g.tu < TSx.Length ? TSx[g.tu] : null;
             for (int i = 0; i < D.Count; i++)
             {
                 var d = D[i];
@@ -885,7 +886,15 @@ namespace Railine
                 Seg(new Vector2(mp.x, mp.y - 7), new Vector2(mp.x, mp.y + 7), 1.2f, cross);
             }
             // eğitim vurgusu
-            if (st2 != null && st2[3] != null) { var d = D[g.Ix(st2[3])]; Ring(new Vector2(sx(d.X), sy(d.Y)), (18 + Mathf.Sin(t * 5) * 4) * z, 3f * z, C("#ff3b6b")); }
+            if (st2 != null && st2.Length > 3 && !string.IsNullOrEmpty(st2[3]))
+            {
+                int targetCityIndex = g.Ix(st2[3]);
+                if (targetCityIndex >= 0 && targetCityIndex < D.Count)
+                {
+                    var targetCity = D[targetCityIndex];
+                    Ring(new Vector2(sx(targetCity.X), sy(targetCity.Y)), (18 + Mathf.Sin(t * 5) * 4) * z, 3f * z, C("#ff3b6b"));
+                }
+            }
         }
 
         static Vector2 RotateLocal(Vector2 p, float angle)
