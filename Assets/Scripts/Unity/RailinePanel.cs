@@ -433,12 +433,14 @@ namespace Railine
             if (g.tu < 0) g.tu = 0;
 
             string[] step = steps[g.tu];
-            float cardW = Mathf.Min(700f, mapR.width * .70f);
-            cardW = Mathf.Min(mapR.width - 20f, Mathf.Max(280f, cardW));
-            float cardH = Mathf.Min(280f, Mathf.Max(196f, mapR.height * .38f));
-            cardH = Mathf.Min(cardH, mapR.height - 20f);
-            cardW = Mathf.Max(220f, cardW);
-            cardH = Mathf.Max(150f, cardH);
+            // Eğitim kartı build çözünürlüğünde de rahat okunacak genişlik/yükseklik alır.
+            // Küçük pencerelerde harita alanına uyum sağlar, büyük ekranda gereksiz küçülmez.
+            float cardW = Mathf.Min(820f, mapR.width * .80f);
+            cardW = Mathf.Min(mapR.width - 24f, Mathf.Max(300f, cardW));
+            float cardH = Mathf.Min(420f, Mathf.Max(300f, mapR.height * .52f));
+            cardH = Mathf.Min(cardH, mapR.height - 24f);
+            cardW = Mathf.Max(240f, cardW);
+            cardH = Mathf.Max(190f, cardH);
 
             // Haritanın sol altına sabitlenir; üstteki şehir / ray araçlarını kapatmaz.
             tutorialOverlayRect = new Rect(mapR.x + 12f,
@@ -452,7 +454,7 @@ namespace Railine
             float barW = Mathf.Min(76f, Mathf.Max(28f, w - 160f));
             bool compactHeader = w < 390f;
             float titleWidth = compactHeader ? Mathf.Max(90f, w - 42f) : w - 174f;
-            GUI.Label(new Rect(x, headerY, titleWidth, 24f),
+            GUI.Label(new Rect(x, headerY, titleWidth, 27f),
                 (g.tu + 1) + " / " + steps.Length + "   " + step[0], sTutTitle);
 
             // Sağ üstte ilerleme çubuğu; dar kartta yalnızca kapatma düğmesi.
