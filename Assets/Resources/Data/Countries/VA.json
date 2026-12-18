@@ -9,6 +9,14 @@
       "population": 800,
       "hub": true,
       "startingCity": true
+    },
+    {
+      "name": "Vatikan İstasyonu",
+      "longitude": 12.4508,
+      "latitude": 41.9005,
+      "population": 1000,
+      "hub": false,
+      "startingCity": false
     }
   ]
 }
