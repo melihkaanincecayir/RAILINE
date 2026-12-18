@@ -3233,6 +3233,10 @@
     {
       "key": "legacy.Yeni turistik hattı oluştur · ",
       "value": "Create tourist route · "
+    },
+    {
+      "key": "tutorial.replay",
+      "value": "TUTORIAL"
     }
   ]
 }
