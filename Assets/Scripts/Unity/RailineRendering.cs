@@ -1364,8 +1364,8 @@ namespace Railine
                 float panX = (float)(ox - cityLabelOx), panY = (float)(oy - cityLabelOy);
                 // Eşiği son yerleşim merkezine göre ölç: küçük karelik kaymalar birikerek
                 // yarım ekranlık payı doldurduğunda etiketler yeniden yerleştirilir.
-                if (Mathf.Abs(ox - cityLabelBuildOx) > mapR.width * .25f ||
-                    Mathf.Abs(oy - cityLabelBuildOy) > mapR.height * .25f)
+                if (Math.Abs(ox - cityLabelBuildOx) > mapR.width * .25f ||
+                    Math.Abs(oy - cityLabelBuildOy) > mapR.height * .25f)
                 {
                     RebuildCityLabelLayout();
                 }
