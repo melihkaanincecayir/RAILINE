@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using System.Globalization;
 using UnityEngine;
 
 namespace Railine
@@ -191,7 +192,7 @@ namespace Railine
             var owned = catalog.countries
                 .Where(c => c != null && c.playable && IsCountryUnlocked(c.id))
                 .OrderBy(c => c.id == g.CountryId ? 0 : 1)
-                .ThenBy(c => c.name, StringComparer.CurrentCulture)
+                .ThenBy(c => LocalizedCountryName(c), CountryNameComparer())
                 .ToList();
 
             GUILayout.Label(Localization.TranslateLegacy("Açtığın ülkeler · " + owned.Count), sBold);
@@ -751,6 +752,17 @@ namespace Railine
         CountryCatalogFile countryCatalog;
         Vector2 countryScroll;
 
+        StringComparer CountryNameComparer()
+        {
+            string language = Localization.CurrentLanguage == "tr" ? "tr-TR" : "en";
+            return StringComparer.Create(CultureInfo.GetCultureInfo(language), true);
+        }
+
+        string LocalizedCountryName(CountryDefinition country)
+        {
+            return country == null ? "" : Localization.TranslateLegacy(country.name ?? "");
+        }
+
         CountryCatalogFile GetCountryCatalog()
         {
             if (countryCatalog != null) return countryCatalog;
@@ -786,7 +798,7 @@ namespace Railine
             }
             else
             {
-                var available = catalog.countries.Where(c => c != null && c.playable).OrderBy(c => c.name, StringComparer.CurrentCulture).ToArray();
+                var available = catalog.countries.Where(c => c != null && c.playable).OrderBy(c => LocalizedCountryName(c), CountryNameComparer()).ToArray();
                 float rowH = 74f, gap = 7f;
                 Rect view = new Rect(0, 0, listRect.width - 18f, available.Length * (rowH + gap));
                 countryScroll = GUI.BeginScrollView(listRect, countryScroll, view);
