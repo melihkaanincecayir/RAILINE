@@ -250,6 +250,135 @@ namespace Railine
             return index;
         }
 
+        // Aktif ülkenin yönetim bağlamını değiştirir; dünya şehirleri, raylar,
+        // trenler, yolcu kuyrukları, saat ve ortak bakiye aynı Game örneğinde kalır.
+        public bool SwitchCountryContext(string countryId)
+        {
+            if (string.IsNullOrWhiteSpace(countryId)) return false;
+            countryId = countryId.Trim().ToUpperInvariant();
+            if (string.Equals(CountryId, countryId, StringComparison.OrdinalIgnoreCase)) return true;
+
+            var catalog = GetCountryCatalogData();
+            var definition = CountryCatalog.Find(catalog, countryId);
+            if (definition == null || !definition.playable) return false;
+
+            CountryCityFile cityFile = GetCountryCitiesData(countryId, definition.cityDataPath);
+            if (cityFile == null || cityFile.cities == null || cityFile.cities.Length == 0) return false;
+            if (!string.Equals(cityFile.countryId, countryId, StringComparison.OrdinalIgnoreCase)) return false;
+
+            var borderCatalog = GetCountryBordersData();
+            var border = borderCatalog != null && borderCatalog.countries != null
+                ? borderCatalog.countries.FirstOrDefault(x => x != null &&
+                    string.Equals(x.countryId, countryId, StringComparison.OrdinalIgnoreCase))
+                : null;
+            if (border == null || border.polygons == null || border.polygons.Length == 0) return false;
+
+            var starts = cityFile.cities.Where(x => x != null && x.startingCity)
+                .Select(x => WorldCityId.Create(countryId, x.name))
+                .Where(worldCityIndexById.ContainsKey)
+                .Select(x => worldCityIndexById[x]).ToArray();
+            if (starts.Length == 0)
+            {
+                int capital = -1;
+                if (!string.IsNullOrWhiteSpace(definition.capital))
+                    TryGetWorldCityIndex(WorldCityId.Create(countryId, definition.capital), out capital);
+                if (capital < 0)
+                {
+                    var countryIndices = Enumerable.Range(0, D.Count)
+                        .Where(i => string.Equals(D[i].countryId, countryId, StringComparison.OrdinalIgnoreCase)).ToArray();
+                    if (countryIndices.Length == 0) return false;
+                    capital = countryIndices.OrderByDescending(i => POP[i]).First();
+                }
+                starts = new[] { capital };
+            }
+
+            Func<double, double, P2> project = (lon, lat) =>
+                new P2((lon - Data.Lon0) * Data.Kx, (Data.Lat0 - lat) * Data.Ky);
+            var outline = border.polygons
+                .Where(p => p != null && p.points != null && p.points.Length >= 8)
+                .Select(p => Enumerable.Range(0, p.points.Length / 2)
+                    .Select(i => project(p.points[i * 2], p.points[i * 2 + 1])).ToArray())
+                .ToArray();
+            if (outline.Length == 0) return false;
+
+            CargoDef[] cargo;
+            TouristDef[] touristRoutes;
+            HashSet<int> ports = new HashSet<int>();
+            HashSet<int> tour = new HashSet<int>();
+            HashSet<int> east = new HashSet<int>();
+            if (countryId == "TR")
+            {
+                cargo = Data.Cargo;
+                touristRoutes = Data.Tourist;
+                ports = new HashSet<int>(Data.Ports.Select(Ix).Where(i => i >= 0));
+                tour = new HashSet<int>(Data.SeasonTour.Select(Ix).Where(i => i >= 0));
+                east = new HashSet<int>(Data.SeasonEast.Select(Ix).Where(i => i >= 0));
+            }
+            else
+            {
+                var defs = cityFile.cities;
+                cargo = new[]
+                {
+                    new CargoDef { n = "Hammadde", col = "#b7793e", rate = .004,
+                        from = defs.Take(Math.Max(1, defs.Length / 2)).Select(x => x.name).ToArray(),
+                        to = defs.Skip(Math.Max(1, defs.Length / 2)).Select(x => x.name).DefaultIfEmpty(defs[defs.Length - 1].name).ToArray() },
+                    new CargoDef { n = "Tarım Ürünleri", col = "#d4a017", rate = .005,
+                        from = defs.OrderByDescending(x => x.population).Take(Math.Max(1, defs.Length / 3)).Select(x => x.name).ToArray(),
+                        to = defs.Select(x => x.name).ToArray() },
+                    new CargoDef { n = "Sanayi Yükü", col = "#2563eb", rate = .008,
+                        from = defs.Select(x => x.name).ToArray(),
+                        to = defs.OrderByDescending(x => x.population).Take(Math.Max(1, defs.Length / 2)).Select(x => x.name).ToArray() }
+                };
+                touristRoutes = defs.Length >= 2
+                    ? new[] { new TouristDef { n = definition.name + " Keşif Ekspresi",
+                        desc = definition.name + " şehirleri arasında turistik sefer.",
+                        stops = defs.Take(Math.Min(5, defs.Length)).Select(x => x.name).ToArray() } }
+                    : new TouristDef[0];
+            }
+
+            CountryId = countryId;
+            CountryName = definition.name;
+            S0 = starts;
+            AK = D[S0[0]];
+            CG = cargo;
+            PORT = ports;
+            TOUR = tour;
+            EAST = east;
+            TouristRoutes = touristRoutes;
+            CGfi = CG.Select(x => x.from.Select(name =>
+                TryGetWorldCityIndex(WorldCityId.Create(countryId, name), out var index) ? index : -1)
+                .Where(index => index >= 0).ToArray()).ToArray();
+            CGti = CG.Select(x => x.to.Select(name =>
+                TryGetWorldCityIndex(WorldCityId.Create(countryId, name), out var index) ? index : -1)
+                .Where(index => index >= 0).ToArray()).ToArray();
+
+            CountryOutline = outline;
+            WorldMap.Clear();
+            foreach (var ring in cachedWorldMapRings)
+                if (!string.Equals(ring.countryId, countryId, StringComparison.OrdinalIgnoreCase))
+                    WorldMap.Add(ring);
+            WorldMapCities.Clear();
+            foreach (var city in cachedWorldMapCities)
+                if (!string.Equals(city.countryId, countryId, StringComparison.OrdinalIgnoreCase))
+                    WorldMapCities.Add(city);
+
+            if (geo != null)
+            {
+                geo.Outlines = CountryOutline;
+                geo.Out = CountryOutline.OrderByDescending(x => x.Length).First();
+                geo.Sea = new P2[0][];
+                geo.Strait = new P2[0][];
+            }
+
+            // Form varsayılanları yeni ülkenin başlangıç şehirlerine taşınır.
+            F.a = S0[0]; F.b = S0[S0.Length - 1]; F.edit = -1; F.on = null;
+            TF.a = S0[0]; TF.b = S0[S0.Length - 1]; TF.edit = -1; TF.on = null;
+            FF.home = S0[0]; FF.req = -1; FF.tr = -1;
+            RB.a = S0[S0.Length - 1]; RB.b = S0[0];
+            selE = -1; selT = -1;
+            return true;
+        }
+
         public int Ix(string n) { return D.FindIndex(d => d.n == n); }
         public static double JsRound(double x) { return Math.Floor(x + 0.5); }
         public static double Nice(double x) { double m = Math.Pow(10, Math.Max(0, Math.Floor(Math.Log10(x)) - 1)); return JsRound(x / m) * m; }
