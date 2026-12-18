@@ -86,3 +86,16 @@ This commit is a data-contract foundation only. It does **not** yet change the l
 
 Until these steps are complete, the previous country saves remain the authoritative recoverable data. Do not delete or overwrite them as part of an intermediate migration.
 
+### World snapshot contract v2
+
+The world-session DTO now describes the operational state needed for a lossless train migration:
+
+- City state: station level, platform count, hub status, passenger waiting/destination demand, and freight stock.
+- Rail state: stable endpoint IDs, rail type, color, electrification, sea-crossing flag, construction/electrification timing, completion, length, revenue, and geometry.
+- Train state: stable train ID, owner country, stable route city IDs, stop flags, schedule, route position/direction/progress, operating state, dwell/departure timing, revenue/cost, wear/age, passenger manifests, tourist stock, and freight order details.
+- The shared company balance is represented at world-session level; it is not duplicated as a per-country wallet.
+
+The current `Game` runtime still uses integer city indices and its `SaveData` train records are intentionally smaller than this operational DTO. The adapter must therefore validate every route, edge endpoint, passenger destination, and freight destination against the canonical world index before committing a world snapshot. Missing or ambiguous mappings must abort migration and leave all legacy saves untouched.
+
+This is still a schema/contract change, not live simulation integration. In particular, do not assume that serializing `SaveData.tr` alone preserves a moving train: it currently stores route and configuration data but not the full in-flight operational state.
+
