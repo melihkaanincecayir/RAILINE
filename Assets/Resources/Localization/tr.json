@@ -2389,6 +2389,58 @@
     {
       "key": "legacy.demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı",
       "value": "demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı"
+    },
+    {
+      "key": "legacy.(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)",
+      "value": "(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)"
+    },
+    {
+      "key": "legacy. · hızlı tren ve maglev 00:00–06:00 arası çalışmaz",
+      "value": " · hızlı tren ve maglev 00:00–06:00 arası çalışmaz"
+    },
+    {
+      "key": "legacy.(boş: 06:00–24:00 arası turist birikince kalkar)",
+      "value": "(boş: 06:00–24:00 arası turist birikince kalkar)"
+    },
+    {
+      "key": "legacy.Boş",
+      "value": "Boş"
+    },
+    {
+      "key": "legacy.Dolu",
+      "value": "Dolu"
+    },
+    {
+      "key": "legacy.Varış",
+      "value": "Varış"
+    },
+    {
+      "key": "legacy.Kalkış",
+      "value": "Kalkış"
+    },
+    {
+      "key": "legacy.Elektrifikasyon ⚡ ",
+      "value": "Elektrifikasyon ⚡ "
+    },
+    {
+      "key": "legacy.Hat yok",
+      "value": "Hat yok"
+    },
+    {
+      "key": "legacy.Ray yok",
+      "value": "Ray yok"
+    },
+    {
+      "key": "legacy.Yolcu talebi",
+      "value": "Yolcu talebi"
+    },
+    {
+      "key": "legacy.Kilitli",
+      "value": "Kilitli"
+    },
+    {
+      "key": "legacy.bağlanabilir",
+      "value": "bağlanabilir"
     }
   ]
 }
