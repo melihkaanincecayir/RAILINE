@@ -348,7 +348,7 @@
     },
     {
       "key": "controls.escape",
-      "value": "Cancels rail drawing mode; otherwise opens the top-right menu."
+      "value": "Cancels active rail drawing. In-game it opens the menu; press again in the main menu to resume. In Settings or Controls, it returns to the main menu."
     },
     {
       "key": "controls.pause",
