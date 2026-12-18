@@ -309,15 +309,14 @@ namespace Railine
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
             if (countryId == "TR") return new Game(save);
-            TextAsset catalogAsset = Resources.Load<TextAsset>("Data/Countries");
-            if (catalogAsset == null || Game.GetCountryCitiesData(countryId) == null || Game.GetCountryBordersData() == null)
+            if (Game.GetCountryCatalogData() == null || Game.GetCountryCitiesData(countryId) == null || Game.GetCountryBordersData() == null)
             {
                 Debug.LogError("RAILINE ülke verisi bulunamadı: " + countryId);
                 return new Game(null);
             }
             try
             {
-                var catalog = CountryCatalog.Load(catalogAsset);
+                var catalog = Game.GetCountryCatalogData();
                 var definition = CountryCatalog.Find(catalog, countryId);
                 var cities = Game.GetCountryCitiesData(countryId);
                 var borderCatalog = Game.GetCountryBordersData();
