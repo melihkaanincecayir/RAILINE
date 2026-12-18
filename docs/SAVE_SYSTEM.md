@@ -123,3 +123,8 @@ The validated version-2 world snapshot is now captured by `RailineView.CaptureCu
 ## Snapshot validation hardening
 
 World snapshot validation now checks city queue and freight-stock dimensions and non-negative finite values, rail endpoint/type/geometry integrity, and whether every consecutive city pair in a train route has a saved rail connection. It also validates train movement direction/progress and tourist stock dimensions, plus freight cargo type and quantity. These checks run both when capturing the runtime snapshot and when assigning it to the profile. This is still validation only: it does not reconstruct runtime objects or change country-switch behavior.
+
+
+## Stable destination references
+
+Passenger manifests and freight orders now store both their legacy runtime destination index and a canonical `destinationCityId` (`COUNTRY|CITY`). The stable ID is captured from the same ordered city table used by the snapshot and is validated against the world city set. Restore code should resolve the stable ID through a freshly built ID-to-runtime-index dictionary and must not trust the saved numeric position after country ordering changes. The numeric fields remain for v2 compatibility and diagnostics; they are not the authoritative cross-session identity.
