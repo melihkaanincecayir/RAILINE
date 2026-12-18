@@ -1075,16 +1075,13 @@ namespace Railine
             var D = g.D;
             foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
             EnsureLblStyle();
-            // Haritada görünen komşu ülkenin adı, o ülkenin en büyük kara parçasına yerleştirilir.
-            if (g.WorldMap != null && g.WorldMap.Count > 0)
+            // Komşu ülke etiket merkezleri oyun örneği başına bir kez hesaplanır.
+            EnsureWorldMapCache();
+            foreach (var pair in worldLabelAnchors)
             {
-                foreach (var group in g.WorldMap.GroupBy(x => x.countryId))
-                {
-                    var largest = group.OrderByDescending(x => x.points != null ? x.points.Length : 0).FirstOrDefault();
-                    if (largest == null || largest.points == null || largest.points.Length < 3) continue;
-                    float cx = sx(largest.points.Average(p => p.X)), cy = sy(largest.points.Average(p => p.Y));
-                    if (mapR.Contains(new Vector2(cx, cy))) DrawLabel(largest.countryName, cx, cy, 3, .9f);
-                }
+                float cx = sx(pair.Value.x), cy = sy(pair.Value.y);
+                if (mapR.Contains(new Vector2(cx, cy)))
+                    DrawLabel(worldLabelNames[pair.Key], cx, cy, 3, .9f);
             }
             // Dünya şehirleri, satın alınmış ülke şehir düğümleri üzerinden çizilir.
             var pl = new List<float[]>();
@@ -1121,6 +1118,65 @@ namespace Railine
             foreach (var f in g.fl) { float a = (float)((g.Now - f.t) / 1.4); if (a >= 0 && a <= 1) DrawLabel(f.s, sx(f.X), sy(f.Y) - (14 + a * 30) * z, 2, 1 - a); }
         }
 
+
+        // Dünya haritası etiket ve ülke rozeti verileri oyun örneği başına önbelleğe alınır.
+        Game worldCacheGame;
+        CountryCatalogFile worldCatalogCache;
+        bool worldCatalogLoaded;
+        readonly List<string> worldBadgeIds = new List<string>();
+        readonly Dictionary<string, string> worldBadgeNames = new Dictionary<string, string>();
+        readonly Dictionary<string, Vector2> worldBadgeAnchors = new Dictionary<string, Vector2>();
+        readonly Dictionary<string, Vector2> worldLabelAnchors = new Dictionary<string, Vector2>();
+        readonly Dictionary<string, string> worldLabelNames = new Dictionary<string, string>();
+        GUISkin worldBadgeSkin;
+        GUIStyle worldBadgeButtonStyle, worldBadgeLabelStyle;
+
+        void EnsureWorldMapCache()
+        {
+            if (worldCacheGame == g) return;
+            worldCacheGame = g;
+            worldBadgeIds.Clear(); worldBadgeNames.Clear(); worldBadgeAnchors.Clear();
+            worldLabelAnchors.Clear(); worldLabelNames.Clear();
+            if (g == null || g.WorldMap == null || g.WorldMap.Count == 0) return;
+
+            var largest = new Dictionary<string, WorldMapRing>();
+            foreach (var ring in g.WorldMap)
+            {
+                if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 3) continue;
+                WorldMapRing old;
+                if (!largest.TryGetValue(ring.countryId, out old) || old.points == null || ring.points.Length > old.points.Length)
+                    largest[ring.countryId] = ring;
+            }
+
+            var catalog = GetCountryCatalogForMap();
+            foreach (var pair in largest)
+            {
+                var ring = pair.Value;
+                double sumX = 0, sumY = 0;
+                for (int i = 0; i < ring.points.Length; i++) { sumX += ring.points[i].X; sumY += ring.points[i].Y; }
+                worldLabelAnchors[pair.Key] = new Vector2((float)(sumX / ring.points.Length), (float)(sumY / ring.points.Length));
+                worldLabelNames[pair.Key] = ring.countryName;
+
+                var definition = catalog != null ? CountryCatalog.Find(catalog, pair.Key) : null;
+                if (definition == null || !definition.playable || pair.Key == g.CountryId) continue;
+                worldBadgeIds.Add(pair.Key);
+                worldBadgeNames[pair.Key] = definition.name;
+            }
+        }
+
+        void EnsureWorldBadgeStyles()
+        {
+            if (worldBadgeSkin == GUI.skin && worldBadgeButtonStyle != null && worldBadgeLabelStyle != null) return;
+            worldBadgeSkin = GUI.skin;
+            worldBadgeButtonStyle = new GUIStyle(GUI.skin.button);
+            worldBadgeButtonStyle.fontStyle = FontStyle.Bold;
+            worldBadgeButtonStyle.alignment = TextAnchor.MiddleCenter;
+            worldBadgeButtonStyle.padding = new RectOffset(0, 0, 0, 0);
+            worldBadgeLabelStyle = new GUIStyle(GUI.skin.label);
+            worldBadgeLabelStyle.fontStyle = FontStyle.Bold;
+            worldBadgeLabelStyle.alignment = TextAnchor.MiddleCenter;
+            worldBadgeLabelStyle.wordWrap = false;
+        }
 
         static bool CountryPointInRing(P2[] points, double x, double y)
         {
@@ -1169,16 +1225,16 @@ namespace Railine
 
         Vector2 CountryBadgeAnchor(string countryId)
         {
-            var rings = g.WorldMap.Where(x => x != null && x.countryId == countryId && x.points != null && x.points.Length >= 3).ToList();
-            if (rings.Count == 0) return Vector2.zero;
-            P2[] best = null; double bestArea = -1;
-            foreach (var ring in rings)
+            P2[] best = null;
+            double bestArea = -1;
+            foreach (var ring in g.WorldMap)
             {
+                if (ring == null || ring.countryId != countryId || ring.points == null || ring.points.Length < 3) continue;
                 double area2 = 0; var pts = ring.points;
                 for (int i = 0; i < pts.Length; i++)
                 {
-                    var a = pts[i]; var b = pts[(i + 1) % pts.Length];
-                    area2 += a.X * b.Y - b.X * a.Y;
+                    var p = pts[i]; var q = pts[(i + 1) % pts.Length];
+                    area2 += p.X * q.Y - q.X * p.Y;
                 }
                 double area = Math.Abs(area2);
                 if (area > bestArea) { bestArea = area; best = pts; }
@@ -1187,9 +1243,9 @@ namespace Railine
             double crossSum = 0, cx = 0, cy = 0;
             for (int i = 0; i < best.Length; i++)
             {
-                var a = best[i]; var b = best[(i + 1) % best.Length];
-                double cross = a.X * b.Y - b.X * a.Y;
-                crossSum += cross; cx += (a.X + b.X) * cross; cy += (a.Y + b.Y) * cross;
+                var p = best[i]; var q = best[(i + 1) % best.Length];
+                double cross = p.X * q.Y - q.X * p.Y;
+                crossSum += cross; cx += (p.X + q.X) * cross; cy += (p.Y + q.Y) * cross;
             }
             if (Math.Abs(crossSum) > 1e-8)
             {
@@ -1201,11 +1257,21 @@ namespace Railine
             return new Vector2((float)interior.X, (float)interior.Y);
         }
 
+        Vector2 CachedCountryBadgeAnchor(string countryId)
+        {
+            Vector2 anchor;
+            if (!worldBadgeAnchors.TryGetValue(countryId, out anchor))
+            {
+                anchor = CountryBadgeAnchor(countryId);
+                worldBadgeAnchors[countryId] = anchor;
+            }
+            return anchor;
+        }
         Vector2 CountryBadgeScreenPosition(string countryId)
         {
             // Ülke merkezi ekranın dışındaysa işareti harita kenarına yapıştırma.
             // Kenara sıkıştırmak, farklı ülkelerin kilitlerini sol/sağ kenarda üst üste yığar.
-            Vector2 world = CountryBadgeAnchor(countryId);
+            Vector2 world = CachedCountryBadgeAnchor(countryId);
             return new Vector2(sx(world.x), sy(world.y));
         }
 
@@ -1220,23 +1286,28 @@ namespace Railine
         bool IsCountryBadgePointer(Vector2 point)
         {
             if (g == null || g.WorldMap == null) return false;
-            var catalog = GetCountryCatalogForMap();
-            if (catalog == null) return false;
-            var seen = new HashSet<string>();
-            foreach (var ring in g.WorldMap)
+            EnsureWorldMapCache();
+            float scale = Mathf.Clamp(MapScale, .65f, 1.2f);
+            for (int i = 0; i < worldBadgeIds.Count; i++)
             {
-                if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 3 || !seen.Add(ring.countryId)) continue;
-                var def = CountryCatalog.Find(catalog, ring.countryId);
-                if (def == null || !def.playable) continue;
-                float scale = Mathf.Clamp(MapScale, .65f, 1.2f);
-                Vector2 badgePosition = CountryBadgeScreenPosition(ring.countryId);
-                if (!IsCountryBadgeVisible(badgePosition, scale)) continue;
-                float x = badgePosition.x, y = badgePosition.y;
-                if (new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale).Contains(point)) return true;
+                Vector2 pos = CountryBadgeScreenPosition(worldBadgeIds[i]);
+                if (!IsCountryBadgeVisible(pos, scale)) continue;
+                if (new Rect(pos.x - 17f * scale, pos.y - 17f * scale, 34f * scale, 34f * scale).Contains(point))
+                    return true;
             }
             return false;
         }
 
+        CountryCatalogFile GetCountryCatalogForMap()
+        {
+            if (worldCatalogLoaded) return worldCatalogCache;
+            worldCatalogLoaded = true;
+            var asset = Resources.Load<TextAsset>("Data/Countries");
+            if (asset == null) return null;
+            try { worldCatalogCache = CountryCatalog.Load(asset); }
+            catch { worldCatalogCache = null; }
+            return worldCatalogCache;
+        }
         CountryCatalogFile GetCountryCatalogForMap()
         {
             var asset = Resources.Load<TextAsset>("Data/Countries");
@@ -1262,50 +1333,40 @@ namespace Railine
         void DrawWorldCountryLocks()
         {
             if (g == null || g.WorldMap == null || g.WorldMap.Count == 0) return;
-            var asset = Resources.Load<TextAsset>("Data/Countries");
-            if (asset == null) return;
-            CountryCatalogFile catalog;
-            try { catalog = CountryCatalog.Load(asset); } catch { return; }
-            var seen = new HashSet<string>();
-            foreach (var ring in g.WorldMap)
+            EnsureWorldMapCache();
+            if (worldBadgeIds.Count == 0) return;
+            EnsureWorldBadgeStyles();
+
+            float scale = Mathf.Clamp(MapScale, .65f, 1.2f);
+            bool showCaption = MapScale > k0 * .85f;
+            worldBadgeButtonStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(17f * scale), 10, 18);
+            worldBadgeLabelStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * scale), 8, 12);
+
+            for (int i = 0; i < worldBadgeIds.Count; i++)
             {
-                if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 4 || !seen.Add(ring.countryId)) continue;
-                if (ring.countryId == g.CountryId) continue;
-                var def = CountryCatalog.Find(catalog, ring.countryId);
-                if (def == null || !def.playable) continue;
-                float scale = Mathf.Clamp(MapScale, .65f, 1.2f);
-                Vector2 badgePosition = CountryBadgeScreenPosition(def.id);
-                if (!IsCountryBadgeVisible(badgePosition, scale)) continue;
-                float x = badgePosition.x, y = badgePosition.y;
-                Rect badge = new Rect(x - 17f * scale, y - 17f * scale, 34f * scale, 34f * scale);
-                GUIStyle lockStyle = new GUIStyle(GUI.skin.button);
-                lockStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(17f * scale), 10, 18);
-                lockStyle.fontStyle = FontStyle.Bold;
-                lockStyle.normal.textColor = Color.white;
-                lockStyle.alignment = TextAnchor.MiddleCenter;
-                lockStyle.padding = new RectOffset(0,0,0,0);
-                bool unlocked = IsCountryUnlocked(def.id);
-                lockStyle.normal.textColor = unlocked ? C("#8ee0b0") : Color.white;
-                lockStyle.hover.textColor = Color.white;
-                if (GUI.Button(badge, unlocked ? new GUIContent("✓") : GUIContent.none, lockStyle))
+                string countryId = worldBadgeIds[i];
+                Vector2 pos = CountryBadgeScreenPosition(countryId);
+                if (!IsCountryBadgeVisible(pos, scale)) continue;
+                Rect badge = new Rect(pos.x - 17f * scale, pos.y - 17f * scale, 34f * scale, 34f * scale);
+                bool unlocked = IsCountryUnlocked(countryId);
+                worldBadgeButtonStyle.normal.textColor = unlocked ? C("#8ee0b0") : Color.white;
+                worldBadgeButtonStyle.hover.textColor = Color.white;
+                if (GUI.Button(badge, unlocked ? new GUIContent("✓") : GUIContent.none, worldBadgeButtonStyle))
                 {
-                    if (unlocked) OpenCountry(def.id);
-                    else UnlockCountryFromMap(def.id);
+                    if (unlocked) OpenCountry(countryId);
+                    else UnlockCountryFromMap(countryId);
                 }
                 if (!unlocked) DrawCountryPadlock(badge);
-                if (MapScale > k0 * .85f)
+
+                if (showCaption)
                 {
-                    var nameStyle = new GUIStyle(GUI.skin.label);
-                    nameStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(10f * scale), 8, 12);
-                    nameStyle.fontStyle = FontStyle.Bold;
-                    nameStyle.alignment = TextAnchor.MiddleCenter;
-                    nameStyle.normal.textColor = unlocked ? C("#9ee6ba") : new Color(.78f,.85f,.92f,.95f);
-                    string caption = unlocked ? def.name : Game.Fmt(CountryUnlockPricing.GetPrice(def.id));
-                    GUI.Label(new Rect(x - 76f, y + 18f * scale, 152f, 20f), caption, nameStyle);
+                    worldBadgeLabelStyle.normal.textColor = unlocked
+                        ? C("#9ee6ba") : new Color(.78f, .85f, .92f, .95f);
+                    string caption = unlocked ? worldBadgeNames[countryId] : Game.Fmt(CountryUnlockPricing.GetPrice(countryId));
+                    GUI.Label(new Rect(pos.x - 76f, pos.y + 18f * scale, 152f, 20f), caption, worldBadgeLabelStyle);
                 }
             }
         }
-
         static Texture2D countryLockIcon;
 
         // Font/emoji bağımlılığı olmayan, alfa kanallı kilit ikonu.
