@@ -980,6 +980,8 @@ namespace Railine
 
         void DrawLabel(string s, float x, float y, int b, float alpha = 1)
         {
+            if (string.IsNullOrEmpty(s)) return;
+            s = Localization.TranslateLegacy(s);
             EnsureLblStyle();
             // İnşa yüzdesi ve tren adları ekran ölçüsünde kalır; şehir adları harita ile büyür.
             float z = (b == 6 || b == 7) ? 1f : MapScale;
