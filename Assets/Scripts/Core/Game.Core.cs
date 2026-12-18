@@ -443,7 +443,7 @@ namespace Railine
         public string Rn(int i) { return D[E[i].a].n + " – " + D[E[i].b].n; }
         public bool OpenE(int r) { return lv[E[r].a] > 0 && lv[E[r].b] > 0 && E[r].done; }
 
-        public void Toast(string t) { ToastText = t; ToastUntil = Now + 2.2; }
+        public void Toast(string t) { ToastText = Localization.TranslateLegacy(t); ToastUntil = Now + 2.2; }
         public bool Ask(string k, string m)
         {
             if (cfm == k) { cfm = null; return true; }
