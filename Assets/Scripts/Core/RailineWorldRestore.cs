@@ -101,5 +101,149 @@ namespace Railine
             CalcND();
             NeedSave = true;
         }
+
+        /// <summary>
+        /// Rebuilds all trains without calling MkT/Arrive, avoiding boarding, income,
+        /// passenger generation and other gameplay side effects during restoration.
+        /// Infrastructure must already have been restored from the same snapshot.
+        /// </summary>
+        public void RestoreWorldTrains(RailineWorldSessionSave save)
+        {
+            RailineWorldRestorePlan plan = RailineWorldRestorePlan.Build(this, save);
+            if (plan.Trains.Count != save.trains.Count)
+                throw new InvalidOperationException("Tren geri yükleme planı eksik.");
+
+            var stagedTrains = new List<Train>(save.trains.Count);
+            for (int trainIndex = 0; trainIndex < save.trains.Count; trainIndex++)
+            {
+                RailineWorldTrainSave source = save.trains[trainIndex];
+                RailineWorldTrainRestorePlan mapping = plan.Trains[trainIndex];
+                char kind = string.IsNullOrEmpty(source.kind) ? '\0' : source.kind[0];
+                if (kind != 'p' && kind != 'f' && kind != 't')
+                    throw new InvalidOperationException("Bilinmeyen tren türü: " + source.trainId);
+                if (source.trainType < 0 ||
+                    (kind == 'p' && source.trainType >= TT.Length) ||
+                    (kind == 'f' && source.trainType >= FR.Length) ||
+                    (kind == 't' && source.trainType >= TLOCO.Length))
+                    throw new InvalidOperationException("Tren modeli geçersiz: " + source.trainId);
+                if (source.state < (int)TState.Wait || source.state > (int)TState.Run ||
+                    double.IsNaN(source.routeProgress) || double.IsInfinity(source.routeProgress) ||
+                    double.IsNaN(source.dwell) || double.IsInfinity(source.dwell) ||
+                    double.IsNaN(source.revenue) || double.IsInfinity(source.revenue) ||
+                    double.IsNaN(source.operatingCost) || double.IsInfinity(source.operatingCost) ||
+                    double.IsNaN(source.age) || double.IsInfinity(source.age) ||
+                    double.IsNaN(source.load) || double.IsInfinity(source.load) ||
+                    source.load < 0)
+                    throw new InvalidOperationException("Tren çalışma verisi geçersiz: " + source.trainId);
+
+                var route = mapping.RouteRuntimeIndices.ToList();
+                var cumulative = new List<double>(route.Count) { 0 };
+                for (int leg = 1; leg < route.Count; leg++)
+                {
+                    int edgeIndex = EAt(route[leg - 1], route[leg], RouteRequirement(kind, source.trainType));
+                    if (edgeIndex < 0)
+                        throw new InvalidOperationException("Tren rotasının uygun tamamlanmış rayı bulunamadı: " + source.trainId);
+                    cumulative.Add(cumulative[leg - 1] + E[edgeIndex].km);
+                }
+
+                TX touristConfig = kind == 't'
+                    ? new TX { cfg = source.touristConfig, exK = source.touristExtraSeats, exY = source.touristExtraBeds }
+                    : null;
+                if (kind == 't' && (touristConfig.cfg < 0 || touristConfig.cfg >= TCFG.Length ||
+                    touristConfig.exK < 0 || touristConfig.exK > 1 ||
+                    touristConfig.exY < 0 || touristConfig.exY > 1))
+                    throw new InvalidOperationException("Turistik tren konfigürasyonu geçersiz: " + source.trainId);
+
+                var restored = new Train
+                {
+                    trainId = source.trainId,
+                    ownerCountryId = source.ownerCountryId,
+                    name = source.name ?? "",
+                    kind = kind,
+                    ty = source.trainType,
+                    P = route,
+                    st = new List<bool>(source.stopFlags),
+                    K = cumulative,
+                    idx = source.routePosition,
+                    dir = source.direction,
+                    p = source.routeProgress,
+                    state = (TState)source.state,
+                    dwell = source.dwell,
+                    rev = source.revenue,
+                    cost = source.operatingCost,
+                    age = source.age,
+                    dep = source.departures,
+                    lsum = source.loadSum,
+                    price = source.price,
+                    load = source.load,
+                    next = source.nextDeparture,
+                    hold = source.hold,
+                    broken = source.brokenUntil,
+                    oi = source.freightOriginPosition,
+                    sched = source.schedule == null ? new List<int>() : new List<int>(source.schedule),
+                    ts = (double[])source.touristStock.Clone(),
+                    x = touristConfig,
+                    g = new List<Pax>()
+                };
+
+                if (kind == 'p') restored.spec = TT[restored.ty];
+                else if (kind == 'f') restored.spec = FR[restored.ty];
+                else
+                {
+                    restored.spec = TSpec(restored.ty, touristConfig);
+                    restored.need = Math.Ceiling(.6 * restored.spec.cap);
+                }
+
+                var passengers = source.passengers ?? new List<RailineWorldPassengerSave>();
+                if (mapping.PassengerDestinationRuntimeIndices.Length != passengers.Count)
+                    throw new InvalidOperationException("Yolcu eşleme sayısı uyuşmuyor: " + source.trainId);
+                for (int passengerIndex = 0; passengerIndex < passengers.Count; passengerIndex++)
+                {
+                    RailineWorldPassengerSave passenger = passengers[passengerIndex];
+                    restored.g.Add(new Pax
+                    {
+                        m = passenger.amount,
+                        bs = passenger.boardingStopPosition,
+                        k = passenger.boardingDistance,
+                        j = mapping.PassengerDestinationRuntimeIndices[passengerIndex],
+                        i = passenger.originalRoutePosition
+                    });
+                }
+
+                if (source.freightOrder != null)
+                {
+                    if (kind != 'f' || mapping.FreightDestinationRuntimeIndex < 0)
+                        throw new InvalidOperationException("Yük siparişi yük treniyle eşleşmiyor: " + source.trainId);
+                    restored.req = new Req
+                    {
+                        id = 0,
+                        ci = source.freightOrder.cargoType,
+                        to = mapping.FreightDestinationRuntimeIndex,
+                        tier = source.freightOrder.tier,
+                        tons = source.freightOrder.tons,
+                        exp = source.freightOrder.expiresAt
+                    };
+                }
+                else if (kind == 'f' && restored.load > 0)
+                    throw new InvalidOperationException("Siparişsiz yük treninde yük bulunuyor: " + source.trainId);
+
+                if (kind == 'f' && (restored.oi < 0 || restored.oi >= restored.P.Count))
+                    throw new InvalidOperationException("Yük çıkış konumu geçersiz: " + source.trainId);
+
+                stagedTrains.Add(restored);
+            }
+
+            // Replace the train collection only after every train has been reconstructed.
+            trains = stagedTrains;
+            selT = -1;
+            NeedSave = true;
+        }
+
+        static int RouteRequirement(char kind, int trainType)
+        {
+            if (kind == 'f') return new[] { 0, 1, 0 }[trainType];
+            if (kind == 't') return trainType == 2 ? 1 : 0;
+            return RQT[trainType];
+        }
     }
 }
