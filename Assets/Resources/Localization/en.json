@@ -955,10 +955,6 @@
       "value": "Economy"
     },
     {
-      "key": "legacy.Yük",
-      "value": "Freight"
-    },
-    {
       "key": "legacy.Zaman",
       "value": "Time"
     },
@@ -2047,16 +2043,8 @@
       "value": "passengers/sec"
     },
     {
-      "key": "legacy.peron",
-      "value": "platform"
-    },
-    {
       "key": "legacy.peronlar",
       "value": "platforms"
-    },
-    {
-      "key": "legacy.durak",
-      "value": "stops"
     },
     {
       "key": "legacy.duraklar",
@@ -2993,22 +2981,6 @@
     {
       "key": "legacy.yolcu bekliyor",
       "value": "passengers waiting"
-    },
-    {
-      "key": "legacy.yolcu",
-      "value": "passengers"
-    },
-    {
-      "key": "legacy.gün",
-      "value": "days"
-    },
-    {
-      "key": "legacy.saat",
-      "value": "hours"
-    },
-    {
-      "key": "legacy.dakika",
-      "value": "minutes"
     },
     {
       "key": "legacy.Gösterim para birimi: ",
