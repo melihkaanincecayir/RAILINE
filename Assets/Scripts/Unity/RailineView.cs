@@ -412,55 +412,62 @@ namespace Railine
             ResetGameAudioCounters();
         }
 
+        void CaptureCurrentProfile(Game targetGame, out SaveData current)
+        {
+            if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
+            current = targetGame.ToSave();
+            RailineProfileStore.SetCountry(profile, targetGame.CountryId, current);
+            profile.selectedCountry = targetGame.CountryId;
+            profile.companyBalance = targetGame.money;
+            profile.language = menuLang;
+            profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
+            profile.currency = Game.CurrencyCode;
+            profile.unlockedCountries = PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            if (!profile.unlockedCountries.Contains(targetGame.CountryId))
+                profile.unlockedCountries = profile.unlockedCountries.Concat(new[] { targetGame.CountryId }).ToArray();
+        }
+
         void SaveNow()
         {
-            if (g == null) return;
+            Game targetGame = g;
+            if (targetGame == null) return;
             try
             {
-                if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
-                SaveData current = g.ToSave();
-                RailineProfileStore.SetCountry(profile, g.CountryId, current);
-                profile.selectedCountry = g.CountryId;
-                profile.companyBalance = g.money;
-                profile.language = menuLang;
-                profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
-                profile.currency = Game.CurrencyCode;
-                profile.unlockedCountries = PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
-                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                if (!profile.unlockedCountries.Contains(g.CountryId))
-                    profile.unlockedCountries = profile.unlockedCountries.Concat(new[] { g.CountryId }).ToArray();
+                SaveData current;
+                CaptureCurrentProfile(targetGame, out current);
                 RailineProfileStore.Save(profile);
                 saved = current;
+                targetGame.NeedSave = false;
             }
-            catch (Exception ex) { Debug.LogWarning("RAILINE birleşik profil kaydı yazılamadı: " + ex.Message); }
+            catch (Exception ex)
+            {
+                targetGame.NeedSave = true;
+                Debug.LogWarning("RAILINE birleşik profil kaydı yazılamadı: " + ex.Message);
+            }
         }
 
         async void SaveNowAsync()
         {
-            if (g == null || saveInProgress) return;
+            Game targetGame = g;
+            if (targetGame == null || saveInProgress) return;
+
             saveInProgress = true;
+            // Bu kayıt için o ana kadarki değişiklikler snapshot'a alındı.
+            // Beklerken oluşan yeni NeedSave işareti Update tarafından korunur.
+            targetGame.NeedSave = false;
             try
             {
-                if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
-                SaveData current = g.ToSave();
-                RailineProfileStore.SetCountry(profile, g.CountryId, current);
-                profile.selectedCountry = g.CountryId;
-                profile.companyBalance = g.money;
-                profile.language = menuLang;
-                profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
-                profile.currency = Game.CurrencyCode;
-                profile.unlockedCountries = PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
-                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                if (!profile.unlockedCountries.Contains(g.CountryId))
-                    profile.unlockedCountries = profile.unlockedCountries.Concat(new[] { g.CountryId }).ToArray();
-
-                await RailineProfileStore.SaveAsync(profile);
-                saved = current;
+                SaveData current;
+                CaptureCurrentProfile(targetGame, out current);
+                bool written = await RailineProfileStore.SaveAsync(profile);
+                // Daha yeni bir senkron kayıt arka plan snapshot'ını geçersiz kılmış olabilir.
+                if (written && g == targetGame) saved = current;
             }
             catch (Exception ex)
             {
+                if (g == targetGame) targetGame.NeedSave = true;
                 Debug.LogWarning("RAILINE arka plan profili kaydedilemedi: " + ex.Message);
-                if (g != null) g.NeedSave = true;
             }
             finally
             {
@@ -543,7 +550,7 @@ namespace Railine
             SyncGameAudioEvents();
             acc += dt; sv += dt;
             if (acc > .25f) { acc = 0; g.Housekeeping(); }
-            if (!inMenu && !saveInProgress && (g.NeedSave || sv > 15f)) { SaveNowAsync(); g.NeedSave = false; sv = 0; }
+            if (!inMenu && !saveInProgress && (g.NeedSave || sv > 15f)) { sv = 0; SaveNowAsync(); }
         }
 
         void SetGameSpeed(int speed)
