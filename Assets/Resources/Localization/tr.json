@@ -3249,6 +3249,62 @@
     {
       "key": "status.save_failed",
       "value": "Kayıt yapılamadı. İşleminiz iptal edildi; disk alanını ve kayıt izinlerini kontrol edip tekrar deneyin."
+    },
+    {
+      "key": "controls.locked_city_click",
+      "value": "Kilitli şehre sol tık"
+    },
+    {
+      "key": "controls.locked_city",
+      "value": "Açılış ücretini görürsün. 3 saniye içinde tekrar tıklayıp yeterli bakiyen varsa şehri açarsın."
+    },
+    {
+      "key": "controls.country_map_click",
+      "value": "Komşu ülke haritasına tıkla"
+    },
+    {
+      "key": "controls.country_map",
+      "value": "Komşu ülke silüetine tıklayarak haritayı o ülkeye taşı."
+    },
+    {
+      "key": "controls.station_upgrade",
+      "value": "Şehir geliştirmeleri"
+    },
+    {
+      "key": "controls.upgrade",
+      "value": "Şehirler panelinden Hub, Peron ve Yükselt seçeneklerini kullan; kapasiteyi ve üretimi artır."
+    },
+    {
+      "key": "controls.train_management",
+      "value": "Tren yönetimi"
+    },
+    {
+      "key": "controls.train",
+      "value": "Trenler bölümünden tren satın al, türünü ve seferini yönet; uygun ray ve istasyon kapasitesini kontrol et."
+    },
+    {
+      "key": "controls.freight_tourism",
+      "value": "Yük ve turizm"
+    },
+    {
+      "key": "controls.freight",
+      "value": "Yük ve Turizm bölümlerinden taşıma türü, vagon/yük ve sefer seçeneklerini düzenle."
+    },
+    {
+      "key": "controls.currency",
+      "value": "Para birimi seçimi"
+    },
+    {
+      "key": "controls.currency_help",
+      "value": "Üst menüden TL, EUR veya USD seç. Gösterilen fiyatlar seçili para birimine çevrilir."
+    },
+    {
+      "key": "controls.tabs",
+      "value": "Yan panel sekmeleri"
+    },
+    {
+      "key": "controls.tabs_help",
+      "value": "İstasyonlar, Raylar, Trenler, Yük, Turizm, Raporlar, Başarımlar ve diğer bölümleri tıklayarak aç."
     }
   ]
 }
