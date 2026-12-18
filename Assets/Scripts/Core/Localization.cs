@@ -13,6 +13,7 @@ namespace Railine
         static readonly Dictionary<string,string> active = new Dictionary<string,string>(StringComparer.Ordinal);
         static readonly Dictionary<string,string> english = new Dictionary<string,string>(StringComparer.Ordinal);
         static readonly List<LocalizationLanguage> languages = new List<LocalizationLanguage>();
+        static readonly List<KeyValuePair<string, string>> legacyReplacements = new List<KeyValuePair<string, string>>();
         static string current = "en"; static bool initialized, englishLoaded, registryLoaded;
         public static string CurrentLanguage { get { return current; } }
         public static IList<LocalizationLanguage> AvailableLanguages { get { LoadRegistry(); return languages.AsReadOnly(); } }
@@ -21,6 +22,7 @@ namespace Railine
             LoadRegistry(); if(!englishLoaded){LoadPack("en",english);englishLoaded=true;}
             current=string.IsNullOrEmpty(code)?"en":code.Trim().ToLowerInvariant(); active.Clear();
             if(!LoadPack(current,active)){current="en";LoadPack("en",active);} initialized=true;
+            BuildLegacyReplacements();
         }
         public static string Get(string key)
         {
@@ -28,18 +30,23 @@ namespace Railine
             if(active.TryGetValue(key,out value))return value; if(english.TryGetValue(key,out value))return value; return key;
         }
         public static string Format(string key,params object[] args){return string.Format(System.Globalization.CultureInfo.CurrentCulture,Get(key),args);}
+        static void BuildLegacyReplacements()
+        {
+            legacyReplacements.Clear();
+            foreach (var pair in active)
+                if (pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
+                    legacyReplacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
+            foreach (var pair in english)
+                if (!active.ContainsKey(pair.Key) && pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
+                    legacyReplacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
+            legacyReplacements.Sort((a, b) => b.Key.Length.CompareTo(a.Key.Length));
+        }
+
         public static string TranslateLegacy(string text)
         {
             if (string.IsNullOrEmpty(text)) return text;
             if (!initialized) Initialize(current);
-            var replacements = new List<KeyValuePair<string, string>>();
-            foreach (var pair in active)
-                if (pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
-                    replacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
-            foreach (var pair in english)
-                if (!active.ContainsKey(pair.Key) && pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
-                    replacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
-            foreach (var pair in replacements.OrderByDescending(x => x.Key.Length))
+            foreach (var pair in legacyReplacements)
                 text = text.Replace(pair.Key, pair.Value);
             return text;
         }
