@@ -211,6 +211,29 @@ namespace Railine
             }
         }
 
+        // Ülkeye göre başlangıç şehirleri değişebilir; eğitim metninde güvenli isim çözümleme.
+        string TutorialCityName(int index)
+        {
+            if (D == null || D.Count == 0) return Localization.CurrentLanguage == "en" ? "the city" : "şehir";
+            index = Math.Max(0, Math.Min(D.Count - 1, index));
+            return D[index] != null && !string.IsNullOrEmpty(D[index].n) ? D[index].n : (Localization.CurrentLanguage == "en" ? "the city" : "şehir");
+        }
+
+        int TutorialStartCityIndex(bool last)
+        {
+            if (D == null || D.Count == 0) return 0;
+            if (S0 == null || S0.Length == 0) return 0;
+            int position = last ? S0.Length - 1 : 0;
+            return Math.Max(0, Math.Min(D.Count - 1, S0[position]));
+        }
+
+        string TutorialNextCityName()
+        {
+            if (D == null || D.Count == 0) return Localization.CurrentLanguage == "en" ? "another city" : "başka bir şehir";
+            int start = TutorialStartCityIndex(true);
+            return TutorialCityName(Math.Min(D.Count - 1, start + 1));
+        }
+
         // ---- Eğitim ----
         public string[][] TS()
         {
@@ -222,7 +245,7 @@ namespace Railine
                         "Manage one railway company as it expands into new countries. Earn money from passenger, freight, and tourist services, then grow your stations, fleet, and rail network.\n\nREADING THE MAP\n• Small circles are cities; large squares are major interchange hubs. Open cities can be used, while locked cities must be purchased.\n• Drag with the left mouse button to pan. Use the wheel or + / − to zoom; Fit frames the selected country.\n\nTHE TOP BAR\n• Your balance is shared across the entire company and every country.\n• Net income per second shows the difference between income and expenses. Time and speed controls manage the simulation.\n\nScroll this card and use Previous/Next to review the guide.",
                         "Start", null },
                     new[] { "Build your first railway line",
-                        "Connect your first two cities. Follow the cities marked with pink rings during the tutorial.\n\n1. Press Draw Rail at the top of the map to enable track drawing.\n2. Choose the Standard track type and a rail color.\n3. Select " + D[S0[0]].n + ", then " + D[S0[S0.Length - 1]].n + ". Construction starts after the second selection.\n4. Check the displayed cost and estimated construction time. The line completes as game time advances.\n\nCancel with the Cancel button or Esc. Press R to toggle rail drawing mode.",
+                        "Connect your first two cities. Follow the cities marked with pink rings during the tutorial.\n\n1. Press Draw Rail at the top of the map to enable track drawing.\n2. Choose the Standard track type and a rail color.\n3. Select " + TutorialCityName(TutorialStartCityIndex(false)) + ", then " + TutorialCityName(TutorialStartCityIndex(true)) + ". Construction starts after the second selection.\n4. Check the displayed cost and estimated construction time. The line completes as game time advances.\n\nCancel with the Cancel button or Esc. Press R to toggle rail drawing mode.",
                         null, Data.TutHub },
                     new[] { "Track types and construction",
                         "Infrastructure must match the train type.\n\n• Standard track: steam and diesel trains can use it. Electric trains require electrification on a completed standard line.\n• High-speed track: dedicated infrastructure for high-speed trains.\n• Maglev track: separate, more expensive infrastructure for maglev trains.\n\nThe progress line on the map shows construction progress. Use the Tracks section to review, remove, or electrify your lines. Check the track type before starting construction.",
@@ -234,7 +257,7 @@ namespace Railine
                         "Passengers accumulate in open cities and want to travel to specific destinations. Trains carry them when a suitable route is available.\n\n• Use the Demand section to review waiting passengers and destinations. Passengers can transfer at suitable hubs when there is no direct route.\n• Make sure train stops and track connections are correct. Incompatible or unfinished tracks cannot be used.\n• Trains, track construction, electrification, and station upgrades cost money; transport services generate income.\n• Review your performance in the Report section and adjust routes with low demand or poor profitability.\n\nYour company has one shared balance. Switching countries does not reset it; all income and expenses affect the same company budget.",
                         "Continue", null },
                     new[] { "Unlock and upgrade cities",
-                        "As your network grows, unlock more cities. Select a locked city on the map to see its purchase price. Select it again within three seconds to unlock it if you have enough money. During the tutorial, try this with " + D[Math.Min(D.Count - 1, S0[S0.Length - 1] + 1)].n + ".\n\nManage open cities in the Cities section:\n• Hub: turn a city into a major interchange or disable its hub status.\n• Platforms: increase the number of trains that can be served at once.\n• Upgrade: improve a city's level, passenger capacity, and generation.\n\nAll upgrades cost money. Check the displayed price and your company balance before purchasing.",
+                        "As your network grows, unlock more cities. Select a locked city on the map to see its purchase price. Select it again within three seconds to unlock it if you have enough money. During the tutorial, try this with " + TutorialNextCityName() + ".\n\nManage open cities in the Cities section:\n• Hub: turn a city into a major interchange or disable its hub status.\n• Platforms: increase the number of trains that can be served at once.\n• Upgrade: improve a city's level, passenger capacity, and generation.\n\nAll upgrades cost money. Check the displayed price and your company balance before purchasing.",
                         null, Data.TutUnlock },
                     new[] { "Time, freight, and tourist services",
                         "Game time moves faster than real time. Pause stops the simulation; 1× / 2× / 4× / 8× changes its speed. Unless scheduled otherwise, passenger trains depart every two hours between 06:00 and 22:00. High-speed and maglev trains do not start between 00:00 and 06:00; freight trains operate during that period.\n\nFREIGHT\n• Select a contract in Freight & Logistics. Standard contracts allow 3 days, urgent contracts 1 day, and long-distance contracts 5 days.\n• Choose an origin city and an idle freight train, then press Dispatch. The producer city needs stock and a valid route to the destination.\n\nTOURIST SERVICES\n• In Tourist Routes, choose a locomotive, carriage layout, origin and destination, intermediate stops, and departure times.\n• Select an existing route to edit or remove it.\n\nSeasons, holidays, and random incidents can affect passenger demand and operating conditions.",
@@ -275,7 +298,7 @@ namespace Railine
                     "Şimdi ilk iki şehri birbirine bağlayacaksın. Eğitim sırasında pembe halkayla işaretlenen şehirleri takip et.\n\n" +
                     "1. Haritanın üstündeki “Ray çiz: Kapalı” düğmesine bas. Düğme “Açık” olur.\n" +
                     "2. “Normal” hat türünü ve istediğin ray rengini seç.\n" +
-                    "3. Önce " + D[S0[0]].n + " şehrine, ardından " + D[S0[S0.Length - 1]].n + " şehrine tıkla. İkinci seçimden sonra inşaat başlar.\n" +
+                    "3. Önce " + TutorialCityName(TutorialStartCityIndex(false)) + " şehrine, ardından " + TutorialCityName(TutorialStartCityIndex(true)) + " şehrine tıkla. İkinci seçimden sonra inşaat başlar.\n" +
                     "4. Çizginin yanında gösterilen maliyet ve tahmini süreyi kontrol et. İnşaat, oyun zamanı ilerledikçe tamamlanır.\n\n" +
                     "Ray çizimini “İptal” düğmesi veya Esc ile iptal edebilirsin. R tuşu ray çizme modunu açıp kapatır.",
                     null, Data.TutHub
@@ -316,7 +339,7 @@ namespace Railine
                 new[]
                 {
                     "Şehirleri aç ve geliştir",
-                    "Ağın büyüdükçe yeni şehirleri açman gerekir. Haritadaki kilitli bir şehre ilk kez tıkladığında açılış bedeli görünür. Aynı şehre üç saniye içinde tekrar tıklarsan ve yeterli paran varsa şehir açılır. Eğitimde pembe halkayla işaretlenen " + D[Math.Min(D.Count - 1, S0[S0.Length - 1] + 1)].n + " şehrinde deneyebilirsin.\n\n" +
+                    "Ağın büyüdükçe yeni şehirleri açman gerekir. Haritadaki kilitli bir şehre ilk kez tıkladığında açılış bedeli görünür. Aynı şehre üç saniye içinde tekrar tıklarsan ve yeterli paran varsa şehir açılır. Eğitimde pembe halkayla işaretlenen " + TutorialNextCityName() + " şehrinde deneyebilirsin.\n\n" +
                     "“Şehirler” bölümünde açık şehirlerin geliştirmelerini yönetebilirsin:\n" +
                     "• Hub: Şehri ana aktarma merkezi yapar veya Hub özelliğini kapatır.\n" +
                     "• Peron: İstasyonda aynı anda hizmet verebilecek tren sayısını artırır.\n" +
