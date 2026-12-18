@@ -417,6 +417,8 @@ namespace Railine
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
             if (g != null && g.tu >= g.TS().Length) MarkTutorialCompleted();
+            // Ülke yönetim verilerini, yeni Game örneği kurulmadan önce kararlı kimliklerle önbelleğe al.
+            if (g != null) g.CaptureCountryRuntimeState();
             if (g != null && !SaveNow())
             {
                 g.Toast(Localization.Get("status.save_failed"));
@@ -426,6 +428,9 @@ namespace Railine
             saved = RailineProfileStore.GetCountry(profile, countryId);
             RailineProfileStore.Save(profile);
             g = CreateCountryGameWithWorldSnapshot(saved, countryId);
+            // Daha önce ziyaret edilmiş ülkenin istatistik, görev, olay ve sözleşmelerini geri yükle.
+            if (!g.RestoreCountryRuntimeState(countryId))
+                g.CaptureCountryRuntimeState();
             ApplyTutorialCompletionPreference();
             g.money = profile.companyBalance;
             g.paused = false;
