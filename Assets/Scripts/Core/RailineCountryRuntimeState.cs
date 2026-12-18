@@ -31,8 +31,8 @@ namespace Railine
     public sealed class RailineCountryRequestState
     {
         public int id, cargoType, tier;
-        public string destinationCityId;
-        public double tons, expiresAt;
+        public string destinationCityId, ownerCountryId, cargoName;
+        public double tons, expiresAt, cargoRate;
     }
 
     public partial class Game
@@ -252,6 +252,9 @@ namespace Railine
                 id = req.id,
                 cargoType = req.ci,
                 tier = req.tier,
+                ownerCountryId = req.ownerCountryId,
+                cargoName = req.cargoName,
+                cargoRate = req.cargoRate,
                 destinationCityId = req.to >= 0 && req.to < D.Count
                     ? WorldCityId.FromRuntimeCity(D[req.to]) : null,
                 tons = req.tons,
@@ -330,7 +333,10 @@ namespace Railine
                 restoredRequests.Add(new Req
                 {
                     id = saved.id, ci = saved.cargoType, to = destination,
-                    tier = saved.tier, tons = saved.tons, exp = saved.expiresAt
+                    tier = saved.tier, tons = saved.tons, exp = saved.expiresAt,
+                    ownerCountryId = saved.ownerCountryId,
+                    cargoName = saved.cargoName,
+                    cargoRate = saved.cargoRate
                 });
             }
 
