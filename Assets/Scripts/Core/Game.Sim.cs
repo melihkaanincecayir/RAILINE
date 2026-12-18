@@ -127,7 +127,12 @@ namespace Railine
                     int ei = EAt(t.P[q], t.P[q + 1], ReqT(t));
                     if (ei >= 0) E[ei].rev += g.m * E[ei].km * FARE;
                 }
-                if (g.j == c) { delivered += g.m; if (bay) ST.bay += g.m; }
+                if (g.j == c)
+                {
+                    string passengerCountry = string.IsNullOrEmpty(D[c].countryId) ? CountryId : D[c].countryId;
+                    AddCountryTransportTotals(passengerCountry, g.m, 0, 0);
+                    if (bay && string.Equals(passengerCountry, CountryId, StringComparison.OrdinalIgnoreCase)) ST.bay += g.m;
+                }
                 else { wq[c][g.j] += g.m; w[c] += g.m; }
             }
             t.g = keep;
@@ -153,7 +158,8 @@ namespace Railine
                     money += e;
                     string revenueCountry = string.IsNullOrEmpty(D[c].countryId) ? CountryId : D[c].countryId;
                     AddCountryRevenue(revenueCountry, e);
-                    t.rev += e; tourists += t.load; hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e)); t.load = 0;
+                    AddCountryTransportTotals(revenueCountry, 0, 0, t.load);
+                    t.rev += e; hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e)); t.load = 0;
                 }
                 t.dir = i == 0 ? 1 : -1;
             }
@@ -175,7 +181,8 @@ namespace Railine
             money += e;
             string deliveryCountry = string.IsNullOrEmpty(D[c].countryId) ? CountryId : D[c].countryId;
             AddCountryRevenue(deliveryCountry, e);
-            t.rev += e; ftons += t.load;
+            AddCountryTransportTotals(deliveryCountry, 0, t.load, 0);
+            t.rev += e;
             if (string.Equals(deliveryCountry, CountryId, StringComparison.OrdinalIgnoreCase))
             {
                 ST.orders++;
