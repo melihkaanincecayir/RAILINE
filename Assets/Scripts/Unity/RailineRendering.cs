@@ -848,7 +848,8 @@ namespace Railine
         {
             float z = MapScale;
             var D = g.D; var E = g.E; var geo = g.geo; SetPal();
-            if (outTri == null) { outTri = Triangulate(geo.Out); seaTri = geo.Sea.Select(Triangulate).ToArray(); }
+            var cachedOuter = GetCachedActiveOutline(geo.Out);
+            if (outTri == null) { outTri = Triangulate(cachedOuter.points); seaTri = geo.Sea.Select(Triangulate).ToArray(); }
             FillRect(mapR.x, mapR.y, mapR.width, mapR.height, pal.sea);
             // Komşu ülkeler seçili ülkenin projeksiyonunda çizilir; sürükleyince görünürler.
             if (g.WorldMap != null && g.WorldMap.Count > 0)
@@ -881,8 +882,8 @@ namespace Railine
             }
             else
             {
-                FillWorldPoly(geo.Out, outTri, pal.land);
-                Polyline(ScreenPoly(geo.Out), 2f, pal.edge, true);
+                FillWorldPoly(cachedOuter.points, outTri, pal.land);
+                Polyline(ScreenPoly(cachedOuter.points), 2f, pal.edge, true);
             }
             for (int s = 0; s < geo.Sea.Length; s++) { FillWorldPoly(geo.Sea[s], seaTri[s], pal.sea); Polyline(ScreenPoly(geo.Sea[s]), 1.2f, pal.edge, true); }
             foreach (var st in geo.Strait) Polyline(ScreenPoly(st), (float)Math.Max(2.5, 6 * k), pal.sea);
