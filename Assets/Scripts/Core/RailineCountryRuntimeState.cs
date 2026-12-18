@@ -22,7 +22,7 @@ namespace Railine
     [Serializable]
     public sealed class RailineCountryEventState
     {
-        public string type, message, edgeCityAId, edgeCityBId, targetTrainId;
+        public string type, message, edgeCityAId, edgeCityBId, targetTrainId, countryId;
         public double until, actionCost;
         public string[] cityIds = Array.Empty<string>();
     }
@@ -114,6 +114,7 @@ namespace Railine
             {
                 type = ev.t,
                 message = ev.msg,
+                countryId = ev.countryId,
                 edgeCityAId = EventEdgeCityId(ev.k, 0),
                 edgeCityBId = EventEdgeCityId(ev.k, 1),
                 targetTrainId = ev.targetTrain == null ? null : ev.targetTrain.trainId,
@@ -177,7 +178,7 @@ namespace Railine
 
                 restoredEvents.Add(new Ev
                 {
-                    t = saved.type, msg = saved.message,
+                    t = saved.type, msg = saved.message, countryId = saved.countryId,
                     k = RestoreEventEdgeKey(saved.edgeCityAId, saved.edgeCityBId, cityById),
                     targetTrain = target, until = saved.until, actionCost = saved.actionCost,
                     c = cities.Count == 0 ? null : cities.ToArray()
