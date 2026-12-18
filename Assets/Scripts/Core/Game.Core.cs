@@ -273,8 +273,20 @@ namespace Railine
         // JS'te owned() tüm trenleri sayıyordu (kind ayırt etmeden): birebir davranış için:
         public int OwnedJs(int ty) { return trains.Count(t => t.ty == ty); }
         public double PriceJs(int ty) { return Nice(TT[ty].cost * Math.Pow(1.15, OwnedJs(ty))); }
+        public static TInfo PassengerElectricSpec(TX x)
+        {
+            var c = TCFG[Math.Max(0, Math.Min(TCFG.Length - 1, x != null ? x.cfg : 0))];
+            int seats = c.S + (x != null && x.exK != 0 ? 30 : 0);
+            int sleepers = c.Z + (x != null && x.exY != 0 ? 20 : 0);
+            return new TInfo { n = "Elektrikli", S = seats, Z = sleepers, cap = Math.Max(20, seats + sleepers), sp = TT[2].sp,
+                cost = TT[2].cost, ox = TT[2].ox, col = TT[2].col, fm = (seats * 3.0 + sleepers * 5.0) / Math.Max(1, seats + sleepers) };
+        }
+        public double PassengerElectricPrice(TX x)
+        {
+            return Nice(PriceJs(2) + TCFG[x.cfg].c + (x.exK != 0 ? 800 : 0) + (x.exY != 0 ? 1500 : 0));
+        }
 
-        public TInfo TY(Train t) { return t.kind == 'f' ? FR[t.ty] : t.kind == 't' ? t.spec : TT[t.ty]; }
+        public TInfo TY(Train t) { return t.kind == 'f' ? FR[t.ty] : (t.kind == 't' || t.x != null) ? t.spec : TT[t.ty]; }
 
         // ---- Başlatma ----
         public Game(SaveData sv) : this(sv, null, null, null) { }
@@ -653,14 +665,14 @@ namespace Railine
         }
         public void DelT(int ti)
         {
-            var t = trains[ti]; double rf = Nice(TT[t.ty].cost / 2);
+            var t = trains[ti]; double rf = Nice(t.x != null ? t.price / 2 : TT[t.ty].cost / 2);
             if (!Ask("t" + ti, "Silmek için tekrar bas · iade " + Fmt(rf))) return;
             trains.RemoveAt(ti); money += rf; selT = -1; F.edit = -1; F.on = null;
             Toast(Localization.Format("game.train_sold", t.name, Fmt(rf))); Struct();
         }
         public void EditT(int ti)
         {
-            var t = trains[ti]; F.edit = ti; F.a = t.P[0]; F.b = t.P[t.P.Count - 1]; F.name = t.name; F.ty = t.ty; F.sched = new List<int>(t.sched);
+            var t = trains[ti]; F.edit = ti; F.a = t.P[0]; F.b = t.P[t.P.Count - 1]; F.name = t.name; F.ty = t.ty; F.sched = new List<int>(t.sched); F.cfg = t.x != null ? t.x.cfg : 0; F.exK = t.x != null ? t.x.exK : 0; F.exY = t.x != null ? t.x.exY : 0;
             F.on = new HashSet<int>(); for (int q = 0; q < t.P.Count; q++) if (t.st[q]) F.on.Add(t.P[q]);
             selT = ti; selE = -1;
         }
@@ -668,7 +680,7 @@ namespace Railine
 
         public void Buy()
         {
-            var P = PathF(F.a, F.b, RQT[F.ty]); double p = PriceJs(F.ty);
+            var P = PathF(F.a, F.b, RQT[F.ty]); var x = F.ty == 2 ? new TX { cfg = F.cfg, exK = F.exK, exY = F.exY } : null; double p = F.ty == 2 ? PassengerElectricPrice(x) : PriceJs(F.ty);
             if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
             if (money < p) return;
             money -= p;
@@ -676,7 +688,7 @@ namespace Railine
             var on = F.on ?? new HashSet<int>();
             var st = P.Select((c, i) => i == 0 || i == P.Count - 1 || on.Contains(c)).ToList();
             var sc = F.ty >= 3 ? F.sched.Where(x => x >= 360).ToList() : F.sched;
-            trains.Add(MkT(F.ty, nm, P, st, sc, 'p', 0, null));
+            trains.Add(MkT(F.ty, nm, P, st, sc, 'p', 0, x));
             F.name = ""; ST.trainsBought++; Toast(Localization.Format("game.train_departed", nm)); Adv(2); Struct();
         }
 
@@ -685,9 +697,9 @@ namespace Railine
             if (F.edit < 0 || F.edit >= trains.Count) return;
             var t = trains[F.edit]; var P = PathF(F.a, F.b, RQT[F.ty]);
             if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
-            int nt = F.ty; double dif = nt != t.ty ? PriceJs(nt) - Nice(TT[t.ty].cost / 2) : 0;
+            int nt = F.ty; var nx = nt == 2 ? new TX { cfg = F.cfg, exK = F.exK, exY = F.exY } : null; double newPrice = nt == 2 ? PassengerElectricPrice(nx) : PriceJs(nt); double oldRefund = t.x != null ? Nice(t.price / 2) : Nice(TT[t.ty].cost / 2); double dif = nt != t.ty || (nt == 2 && t.x != null && (t.x.cfg != nx.cfg || t.x.exK != nx.exK || t.x.exY != nx.exY)) ? newPrice - oldRefund : 0;
             if (money < dif) { Toast(Localization.Format("game.change_cost", Fmt(dif))); return; }
-            money -= dif; t.ty = nt;
+            money -= dif; t.ty = nt; t.x = nx; t.spec = nx != null ? PassengerElectricSpec(nx) : null; t.need = t.spec != null ? Math.Ceiling(.6 * t.spec.cap) : 0; t.price = nx != null ? newPrice : 0;
             string nm = (F.name ?? "").Trim(); if (nm != "") t.name = nm;
             t.P = P; var on = F.on ?? new HashSet<int>();
             t.st = P.Select((c, i) => i == 0 || i == P.Count - 1 || on.Contains(c)).ToList();
