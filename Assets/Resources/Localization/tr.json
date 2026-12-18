@@ -2493,6 +2493,650 @@
     {
       "key": "legacy.Hava koşulları",
       "value": "Hava koşulları"
+    },
+    {
+      "key": "legacy.Türkiye",
+      "value": "Türkiye"
+    },
+    {
+      "key": "legacy.Polonya",
+      "value": "Polonya"
+    },
+    {
+      "key": "legacy.Almanya",
+      "value": "Almanya"
+    },
+    {
+      "key": "legacy.Fransa",
+      "value": "Fransa"
+    },
+    {
+      "key": "legacy.İtalya",
+      "value": "İtalya"
+    },
+    {
+      "key": "legacy.İspanya",
+      "value": "İspanya"
+    },
+    {
+      "key": "legacy.Portekiz",
+      "value": "Portekiz"
+    },
+    {
+      "key": "legacy.Hollanda",
+      "value": "Hollanda"
+    },
+    {
+      "key": "legacy.Belçika",
+      "value": "Belçika"
+    },
+    {
+      "key": "legacy.Lüksemburg",
+      "value": "Lüksemburg"
+    },
+    {
+      "key": "legacy.Avusturya",
+      "value": "Avusturya"
+    },
+    {
+      "key": "legacy.İsviçre",
+      "value": "İsviçre"
+    },
+    {
+      "key": "legacy.Çekya",
+      "value": "Çekya"
+    },
+    {
+      "key": "legacy.Slovakya",
+      "value": "Slovakya"
+    },
+    {
+      "key": "legacy.Macaristan",
+      "value": "Macaristan"
+    },
+    {
+      "key": "legacy.Romanya",
+      "value": "Romanya"
+    },
+    {
+      "key": "legacy.Bulgaristan",
+      "value": "Bulgaristan"
+    },
+    {
+      "key": "legacy.Yunanistan",
+      "value": "Yunanistan"
+    },
+    {
+      "key": "legacy.Sırbistan",
+      "value": "Sırbistan"
+    },
+    {
+      "key": "legacy.Hırvatistan",
+      "value": "Hırvatistan"
+    },
+    {
+      "key": "legacy.Slovenya",
+      "value": "Slovenya"
+    },
+    {
+      "key": "legacy.Bosna-Hersek",
+      "value": "Bosna-Hersek"
+    },
+    {
+      "key": "legacy.Karadağ",
+      "value": "Karadağ"
+    },
+    {
+      "key": "legacy.Kuzey Makedonya",
+      "value": "Kuzey Makedonya"
+    },
+    {
+      "key": "legacy.Arnavutluk",
+      "value": "Arnavutluk"
+    },
+    {
+      "key": "legacy.Danimarka",
+      "value": "Danimarka"
+    },
+    {
+      "key": "legacy.İsveç",
+      "value": "İsveç"
+    },
+    {
+      "key": "legacy.Norveç",
+      "value": "Norveç"
+    },
+    {
+      "key": "legacy.Finlandiya",
+      "value": "Finlandiya"
+    },
+    {
+      "key": "legacy.Estonya",
+      "value": "Estonya"
+    },
+    {
+      "key": "legacy.Letonya",
+      "value": "Letonya"
+    },
+    {
+      "key": "legacy.Litvanya",
+      "value": "Litvanya"
+    },
+    {
+      "key": "legacy.İrlanda",
+      "value": "İrlanda"
+    },
+    {
+      "key": "legacy.Birleşik Krallık",
+      "value": "Birleşik Krallık"
+    },
+    {
+      "key": "legacy.İzlanda",
+      "value": "İzlanda"
+    },
+    {
+      "key": "legacy.Ukrayna",
+      "value": "Ukrayna"
+    },
+    {
+      "key": "legacy.Moldova",
+      "value": "Moldova"
+    },
+    {
+      "key": "legacy.Belarus",
+      "value": "Belarus"
+    },
+    {
+      "key": "legacy.Rusya",
+      "value": "Rusya"
+    },
+    {
+      "key": "legacy.Kıbrıs",
+      "value": "Kıbrıs"
+    },
+    {
+      "key": "legacy.Gürcistan",
+      "value": "Gürcistan"
+    },
+    {
+      "key": "legacy.Ermenistan",
+      "value": "Ermenistan"
+    },
+    {
+      "key": "legacy.Azerbaycan",
+      "value": "Azerbaycan"
+    },
+    {
+      "key": "legacy.Andorra",
+      "value": "Andorra"
+    },
+    {
+      "key": "legacy.Monako",
+      "value": "Monako"
+    },
+    {
+      "key": "legacy.Lihtenştayn",
+      "value": "Lihtenştayn"
+    },
+    {
+      "key": "legacy.San Marino",
+      "value": "San Marino"
+    },
+    {
+      "key": "legacy.Vatikan",
+      "value": "Vatikan"
+    },
+    {
+      "key": "legacy.Marmara",
+      "value": "Marmara"
+    },
+    {
+      "key": "legacy.Ege",
+      "value": "Ege"
+    },
+    {
+      "key": "legacy.Akdeniz",
+      "value": "Akdeniz"
+    },
+    {
+      "key": "legacy.İç Anadolu",
+      "value": "İç Anadolu"
+    },
+    {
+      "key": "legacy.Karadeniz",
+      "value": "Karadeniz"
+    },
+    {
+      "key": "legacy.Doğu Anadolu",
+      "value": "Doğu Anadolu"
+    },
+    {
+      "key": "legacy.Güneydoğu Anadolu",
+      "value": "Güneydoğu Anadolu"
+    },
+    {
+      "key": "legacy.Ağır Yük Treni",
+      "value": "Ağır Yük Treni"
+    },
+    {
+      "key": "legacy.Hızlı Tren",
+      "value": "Hızlı Tren"
+    },
+    {
+      "key": "legacy.Doğu Ekspresi",
+      "value": "Doğu Ekspresi"
+    },
+    {
+      "key": "legacy.Boğaziçi Ekspresi",
+      "value": "Boğaziçi Ekspresi"
+    },
+    {
+      "key": "legacy.Vangölü Ekspresi",
+      "value": "Vangölü Ekspresi"
+    },
+    {
+      "key": "legacy.Güney Kurtalan Ekspresi",
+      "value": "Güney Kurtalan Ekspresi"
+    },
+    {
+      "key": "legacy.Ege Ekspresi",
+      "value": "Ege Ekspresi"
+    },
+    {
+      "key": "legacy.Pamukkale Ekspresi",
+      "value": "Pamukkale Ekspresi"
+    },
+    {
+      "key": "legacy.Ankara’dan Kars’a Anadolu’yu boydan boya geçen efsanevi hat.",
+      "value": "Ankara’dan Kars’a Anadolu’yu boydan boya geçen efsanevi hat."
+    },
+    {
+      "key": "legacy.İstanbul ile başkent arasında klasik yolculuk.",
+      "value": "İstanbul ile başkent arasında klasik yolculuk."
+    },
+    {
+      "key": "legacy.Doğu’nun göllerine uzanan manzaralı hat.",
+      "value": "Doğu’nun göllerine uzanan manzaralı hat."
+    },
+    {
+      "key": "legacy.Güneydoğu’nun tarihî şehirlerine yolculuk.",
+      "value": "Güneydoğu’nun tarihî şehirlerine yolculuk."
+    },
+    {
+      "key": "legacy.İç Anadolu’dan Ege kıyısına.",
+      "value": "İç Anadolu’dan Ege kıyısına."
+    },
+    {
+      "key": "legacy.Ege’nin termal ve antik şehirleri arasında kısa tur.",
+      "value": "Ege’nin termal ve antik şehirleri arasında kısa tur."
+    },
+    {
+      "key": "legacy.nüfus",
+      "value": "nüfus"
+    },
+    {
+      "key": "legacy. nüfus",
+      "value": " nüfus"
+    },
+    {
+      "key": "legacy. milyon",
+      "value": " milyon"
+    },
+    {
+      "key": "legacy. bin",
+      "value": " bin"
+    },
+    {
+      "key": "legacy.Sev. ",
+      "value": "Sev. "
+    },
+    {
+      "key": "legacy.kapasite",
+      "value": "kapasite"
+    },
+    {
+      "key": "legacy.Hub’lar arasında",
+      "value": "Hub’lar arasında"
+    },
+    {
+      "key": "legacy.★ Hub",
+      "value": "★ Hub"
+    },
+    {
+      "key": "legacy.Peron: ",
+      "value": "Peron: "
+    },
+    {
+      "key": "legacy.KALKIŞ",
+      "value": "KALKIŞ"
+    },
+    {
+      "key": "legacy.VARIŞ",
+      "value": "VARIŞ"
+    },
+    {
+      "key": "legacy.ACİL",
+      "value": "ACİL"
+    },
+    {
+      "key": "legacy.UZUN MESAFE",
+      "value": "UZUN MESAFE"
+    },
+    {
+      "key": "legacy.STANDART",
+      "value": "STANDART"
+    },
+    {
+      "key": "legacy.1 gün içinde teslim  ·  zamanında +%90",
+      "value": "1 gün içinde teslim  ·  zamanında +%90"
+    },
+    {
+      "key": "legacy.5 gün içinde teslim  ·  zamanında +%75",
+      "value": "5 gün içinde teslim  ·  zamanında +%75"
+    },
+    {
+      "key": "legacy.3 gün içinde teslim  ·  zamanında +%40",
+      "value": "3 gün içinde teslim  ·  zamanında +%40"
+    },
+    {
+      "key": "legacy.✓ SEÇİLDİ",
+      "value": "✓ SEÇİLDİ"
+    },
+    {
+      "key": "legacy.SEÇİLDİ",
+      "value": "SEÇİLDİ"
+    },
+    {
+      "key": "legacy.BOŞTA",
+      "value": "BOŞTA"
+    },
+    {
+      "key": "legacy.PERONDA",
+      "value": "PERONDA"
+    },
+    {
+      "key": "legacy.KALKIŞ BEKLİYOR",
+      "value": "KALKIŞ BEKLİYOR"
+    },
+    {
+      "key": "legacy.Tamir edilene kadar gönderilemez.",
+      "value": "Tamir edilene kadar gönderilemez."
+    },
+    {
+      "key": "legacy.Peron kuyruğunda; seferini tamamlaması gerekiyor.",
+      "value": "Peron kuyruğunda; seferini tamamlaması gerekiyor."
+    },
+    {
+      "key": "legacy.Planlanan kalkış saatini bekliyor.",
+      "value": "Planlanan kalkış saatini bekliyor."
+    },
+    {
+      "key": "legacy.Bu tren şu anda yük taşıyor.",
+      "value": "Bu tren şu anda yük taşıyor."
+    },
+    {
+      "key": "legacy.Konum bilinmiyor",
+      "value": "Konum bilinmiyor"
+    },
+    {
+      "key": "legacy.Gönder  ·  ",
+      "value": "Gönder  ·  "
+    },
+    {
+      "key": "legacy.zamanında ",
+      "value": "zamanında "
+    },
+    {
+      "key": "legacy.Teknik ekip gönder",
+      "value": "Teknik ekip gönder"
+    },
+    {
+      "key": "legacy.Hat temizleme ekibi gönder",
+      "value": "Hat temizleme ekibi gönder"
+    },
+    {
+      "key": "legacy.Sinyal bakım ekibi gönder",
+      "value": "Sinyal bakım ekibi gönder"
+    },
+    {
+      "key": "legacy.Jeneratör / enerji ekibi gönder",
+      "value": "Jeneratör / enerji ekibi gönder"
+    },
+    {
+      "key": "legacy.Uzlaşma sağla",
+      "value": "Uzlaşma sağla"
+    },
+    {
+      "key": "legacy.Kar temizleme ekibi gönder",
+      "value": "Kar temizleme ekibi gönder"
+    },
+    {
+      "key": "legacy.Acil müdahale ekibi gönder",
+      "value": "Acil müdahale ekibi gönder"
+    },
+    {
+      "key": "legacy.✓  BU TREN SEÇİLDİ",
+      "value": "✓  BU TREN SEÇİLDİ"
+    },
+    {
+      "key": "legacy.＋  BU TRENİ SEÇ",
+      "value": "＋  BU TRENİ SEÇ"
+    },
+    {
+      "key": "legacy.BU TREN SEÇİLDİ",
+      "value": "BU TREN SEÇİLDİ"
+    },
+    {
+      "key": "legacy.BU TRENİ SEÇ",
+      "value": "BU TRENİ SEÇ"
+    },
+    {
+      "key": "legacy.Yük trenini kaldır · ",
+      "value": "Yük trenini kaldır · "
+    },
+    {
+      "key": "legacy.Üs şehri",
+      "value": "Üs şehri"
+    },
+    {
+      "key": "legacy.Tür",
+      "value": "Tür"
+    },
+    {
+      "key": "legacy.Yük trenlerim",
+      "value": "Yük trenlerim"
+    },
+    {
+      "key": "legacy.Ortak bakiye: ",
+      "value": "Ortak bakiye: "
+    },
+    {
+      "key": "legacy.Açık ülke: ",
+      "value": "Açık ülke: "
+    },
+    {
+      "key": "legacy.Açık istasyon: ",
+      "value": "Açık istasyon: "
+    },
+    {
+      "key": "legacy.Tamamlanan hat: ",
+      "value": "Tamamlanan hat: "
+    },
+    {
+      "key": "legacy.Toplam tren filosu: ",
+      "value": "Toplam tren filosu: "
+    },
+    {
+      "key": "legacy.Şirket genelinde kazanılan: ",
+      "value": "Şirket genelinde kazanılan: "
+    },
+    {
+      "key": "legacy.Tamamlanan başarımlar: ",
+      "value": "Tamamlanan başarımlar: "
+    },
+    {
+      "key": "legacy. istasyon · ",
+      "value": " istasyon · "
+    },
+    {
+      "key": "legacy. hat · ",
+      "value": " hat · "
+    },
+    {
+      "key": "legacy. tren",
+      "value": " tren"
+    },
+    {
+      "key": "legacy.Yolcu bekliyor",
+      "value": "Yolcu bekliyor"
+    },
+    {
+      "key": "legacy.yolcu bekliyor",
+      "value": "yolcu bekliyor"
+    },
+    {
+      "key": "legacy.yolcu",
+      "value": "yolcu"
+    },
+    {
+      "key": "legacy.gün",
+      "value": "gün"
+    },
+    {
+      "key": "legacy.saat",
+      "value": "saat"
+    },
+    {
+      "key": "legacy.dakika",
+      "value": "dakika"
+    },
+    {
+      "key": "legacy.Gösterim para birimi: ",
+      "value": "Gösterim para birimi: "
+    },
+    {
+      "key": "legacy.kapalı · açmak için tekrar dokun: ",
+      "value": "kapalı · açmak için tekrar dokun: "
+    },
+    {
+      "key": "legacy. kilitli ülke. Önce haritadaki kilidi açmalısın.",
+      "value": " kilitli ülke. Önce haritadaki kilidi açmalısın."
+    },
+    {
+      "key": "legacy. haritası",
+      "value": " haritası"
+    },
+    {
+      "key": "legacy.Deniz köprüsü",
+      "value": "Deniz köprüsü"
+    },
+    {
+      "key": "legacy.Deniz tüneli",
+      "value": "Deniz tüneli"
+    },
+    {
+      "key": "legacy.Uluslararası hat",
+      "value": "Uluslararası hat"
+    },
+    {
+      "key": "legacy.KÖPRÜ / TÜNEL",
+      "value": "KÖPRÜ / TÜNEL"
+    },
+    {
+      "key": "legacy.Zaten ",
+      "value": "Zaten "
+    },
+    {
+      "key": "legacy. üzerinden ",
+      "value": " üzerinden "
+    },
+    {
+      "key": "legacy. ile bağlı. Yine de doğrudan hat çekmek için tekrar bas",
+      "value": " ile bağlı. Yine de doğrudan hat çekmek için tekrar bas"
+    },
+    {
+      "key": "legacy.Ray için ",
+      "value": "Ray için "
+    },
+    {
+      "key": "legacy.Köprü/tünel projesi için ",
+      "value": "Köprü/tünel projesi için "
+    },
+    {
+      "key": "legacy.inşaatı başladı",
+      "value": "inşaatı başladı"
+    },
+    {
+      "key": "legacy.Bu rayı kullanan ",
+      "value": "Bu rayı kullanan "
+    },
+    {
+      "key": "legacy. tren de silinecek. Onaylamak için tekrar bas",
+      "value": " tren de silinecek. Onaylamak için tekrar bas"
+    },
+    {
+      "key": "legacy.Bu tren için uygun hat yok: ",
+      "value": "Bu tren için uygun hat yok: "
+    },
+    {
+      "key": "legacy.Hızlı tren ve maglev 00:00–06:00 arası çalışmaz; saat 06:00 veya sonrası olmalı",
+      "value": "Hızlı tren ve maglev 00:00–06:00 arası çalışmaz; saat 06:00 veya sonrası olmalı"
+    },
+    {
+      "key": "legacy.Normal veya elektrikli",
+      "value": "Normal veya elektrikli"
+    },
+    {
+      "key": "legacy.yalnızca elektrifikasyonlu hat",
+      "value": "yalnızca elektrifikasyonlu hat"
+    },
+    {
+      "key": "legacy.elektrifikasyonlu",
+      "value": "elektrifikasyonlu"
+    },
+    {
+      "key": "legacy.Raylar sekmesi",
+      "value": "Raylar sekmesi"
+    },
+    {
+      "key": "legacy.Aynı şehir seçildi",
+      "value": "Aynı şehir seçildi"
+    },
+    {
+      "key": "legacy.Bu iki şehir arasında zaten ",
+      "value": "Bu iki şehir arasında zaten "
+    },
+    {
+      "key": "legacy. var",
+      "value": " var"
+    },
+    {
+      "key": "legacy.Yine de doğrudan bağla · ",
+      "value": "Yine de doğrudan bağla · "
+    },
+    {
+      "key": "legacy.Bağla · ",
+      "value": "Bağla · "
+    },
+    {
+      "key": "legacy. grev",
+      "value": " grev"
+    },
+    {
+      "key": "legacy.Para birimi",
+      "value": "Para birimi"
+    },
+    {
+      "key": "legacy.Şirket genel durumu",
+      "value": "Şirket genel durumu"
+    },
+    {
+      "key": "legacy.Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı.",
+      "value": "Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı."
+    },
+    {
+      "key": "legacy.İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin.",
+      "value": "İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin."
     }
   ]
 }
