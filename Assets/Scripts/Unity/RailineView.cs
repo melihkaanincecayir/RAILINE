@@ -419,28 +419,45 @@ namespace Railine
         void OpenCountry(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
-            if (g != null && g.tu >= g.TS().Length) MarkTutorialCompleted();
-            // Ülke yönetim verilerini, yeni Game örneği kurulmadan önce kararlı kimliklerle önbelleğe al.
-            if (g != null) g.CaptureCountryRuntimeState();
-            if (g != null && !SaveNow())
+            if (g == null) return;
+            if (string.Equals(g.CountryId, countryId, StringComparison.OrdinalIgnoreCase))
+            {
+                inMenu = false;
+                g.paused = false;
+                return;
+            }
+
+            if (g.tu >= g.TS().Length) MarkTutorialCompleted();
+            // Önce mevcut ülkenin yönetim verilerini ve ortak dünyayı güvenli biçimde kaydet.
+            g.CaptureCountryRuntimeState();
+            if (!SaveNow())
             {
                 g.Toast(Localization.Get("status.save_failed"));
                 return;
             }
+
+            // Aynı Game örneğinin yalnızca aktif ülke bağlamını değiştir.
+            // Dünya şehir indeksleri, raylar, trenler, yolcular, saat ve bakiye korunur.
+            if (!g.SwitchCountryContext(countryId))
+            {
+                g.Toast("Ülke değiştirilemedi: ülke verileri geçersiz veya eksik.");
+                return;
+            }
+
+            // Daha önce ziyaret edilmiş ülkenin yönetim verilerini geri yükle.
+            // İlk ziyarette eski ülkenin istatistiklerini taşımak yerine temiz başlat.
+            if (!g.RestoreCountryRuntimeState(countryId))
+                g.InitializeCountryRuntimeState(countryId);
+
             profile.selectedCountry = countryId;
             saved = RailineProfileStore.GetCountry(profile, countryId);
             RailineProfileStore.Save(profile);
-            g = CreateCountryGameWithWorldSnapshot(saved, countryId);
-            // Daha önce ziyaret edilmiş ülkenin istatistik, görev, olay ve sözleşmelerini geri yükle.
-            if (!g.RestoreCountryRuntimeState(countryId))
-                g.CaptureCountryRuntimeState();
             ApplyTutorialCompletionPreference();
-            g.money = profile.companyBalance;
             g.paused = false;
             inMenu = false;
             outTri = null; seaTri = null; lastW = 0; tab = 1; scroll = Vector2.zero;
             EnsureMusic();
-            if (music != null) music.Muted = false;
+            if (music != null) music.Muted = g.muted != 0;
             ResetGameAudioCounters();
             g.Toast(Localization.Format("status.new_country", g.CountryName));
         }
