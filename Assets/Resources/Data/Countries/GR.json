@@ -27,14 +27,6 @@
       "startingCity": false
     },
     {
-      "name": "Atina",
-      "longitude": 23.69999,
-      "latitude": 37.950021,
-      "population": 466065,
-      "hub": true,
-      "startingCity": true
-    },
-    {
       "name": "Volos",
       "longitude": 22.95001,
       "latitude": 39.36996,
