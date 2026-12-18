@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -173,6 +174,8 @@ namespace Railine
         }
 
         static readonly object SaveFileLock = new object();
+        static long saveSequence;
+        static long lastWrittenSequence;
 
         static string PrepareSaveJson(RailineProfile profile)
         {
@@ -185,12 +188,14 @@ namespace Railine
             return json;
         }
 
-        static void WriteProfileJson(string path, string temp, string backup, string json)
+        static bool WriteProfileJson(long sequence, string path, string temp, string backup, string json)
         {
             // PathFor/Application.persistentDataPath ana iş parçacığında çağrılır;
             // arka plan görevi yalnızca önceden hazırlanmış dosya yollarını kullanır.
             lock (SaveFileLock)
             {
+                // Eski bir arka plan görevi, daha yeni senkron kaydın üzerine yazamaz.
+                if (sequence < lastWrittenSequence) return false;
                 File.WriteAllText(temp, json);
                 if (File.Exists(path))
                 {
@@ -204,6 +209,8 @@ namespace Railine
                     if (!File.Exists(path) && File.Exists(backup)) File.Copy(backup, path, true);
                     throw;
                 }
+                lastWrittenSequence = sequence;
+                return true;
             }
         }
 
@@ -211,17 +218,19 @@ namespace Railine
         {
             string json = PrepareSaveJson(profile);
             string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
-            WriteProfileJson(path, temp, backup, json);
+            long sequence = Interlocked.Increment(ref saveSequence);
+            WriteProfileJson(sequence, path, temp, backup, json);
             MirrorPreferences(profile);
         }
 
-        // JSON Unity ana iş parçacığında hazırlanır; disk yazımı arka planda yapılır.
-        public static Task SaveAsync(RailineProfile profile)
+        // JSON ve Unity dosya yolu ana iş parçacığında hazırlanır; yalnızca disk yazımı arka plandadır.
+        public static Task<bool> SaveAsync(RailineProfile profile)
         {
             string json = PrepareSaveJson(profile);
             string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
+            long sequence = Interlocked.Increment(ref saveSequence);
             MirrorPreferences(profile);
-            return Task.Run(() => WriteProfileJson(path, temp, backup, json));
+            return Task.Run(() => WriteProfileJson(sequence, path, temp, backup, json));
         }
 
         public static void MirrorPreferences(RailineProfile profile)
