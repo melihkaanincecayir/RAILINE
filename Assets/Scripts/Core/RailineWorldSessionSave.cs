@@ -18,6 +18,22 @@ namespace Railine
             return country + "|" + city;
         }
 
+        /// <summary>
+        /// Builds the canonical ID from a live City, removing the display-only
+        /// country suffix used for non-active countries in Game.D.
+        /// </summary>
+        public static string FromRuntimeCity(City city)
+        {
+            if (city == null || string.IsNullOrWhiteSpace(city.countryId))
+                throw new ArgumentException("A runtime city must have a country ID.", "city");
+
+            string name = (city.n ?? string.Empty).Trim();
+            string suffix = " (" + city.countryId.Trim() + ")";
+            if (name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                name = name.Substring(0, name.Length - suffix.Length).Trim();
+            return Create(city.countryId, name);
+        }
+
         static string Normalize(string value)
         {
             return (value ?? string.Empty).Trim().ToUpperInvariant();
