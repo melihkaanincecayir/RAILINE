@@ -116,7 +116,8 @@ namespace Railine
         public double amount;
         public int boardingStopPosition;
         public double boardingDistance;
-        public int destinationCityPosition;
+        public int destinationCityPosition; // legacy index; kept for v2 compatibility
+        public string destinationCityId;
         public int originalRoutePosition;
     }
 
@@ -124,7 +125,8 @@ namespace Railine
     public sealed class RailineWorldFreightOrderSave
     {
         public int cargoType;
-        public int destinationCityPosition;
+        public int destinationCityPosition; // legacy index; kept for v2 compatibility
+        public string destinationCityId;
         public int tier;
         public double tons;
         public double expiresAt;
