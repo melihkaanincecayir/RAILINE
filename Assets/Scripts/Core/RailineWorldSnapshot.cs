@@ -174,8 +174,10 @@ namespace Railine
         {
             if (save == null) throw new ArgumentNullException("save");
             if (save.formatVersion != 2) throw new InvalidOperationException("Desteklenmeyen dünya kayıt sürümü.");
+            if (save.cities == null || save.rails == null || save.trains == null)
+                throw new InvalidOperationException("Dünya kaydının şehir, ray veya tren listesi eksik.");
             var cityIds = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var city in save.cities ?? new List<RailineWorldCitySave>())
+            foreach (var city in save.cities)
                 if (city == null || string.IsNullOrWhiteSpace(city.cityId) || !cityIds.Add(city.cityId))
                     throw new InvalidOperationException("Dünya kaydında boş veya yinelenen şehir kimliği var.");
             var cityCount = cityIds.Count;
@@ -191,18 +193,18 @@ namespace Railine
                     throw new InvalidOperationException("Dünya kaydında şehir yolcu/yük verisi geçersiz: " + city.cityId);
             }
             var railIds = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var rail in save.rails ?? new List<RailineWorldRailSave>())
+            foreach (var rail in save.rails)
                 if (rail == null || string.IsNullOrWhiteSpace(rail.railId) || !railIds.Add(rail.railId) ||
                     !cityIds.Contains(rail.fromCityId) || !cityIds.Contains(rail.toCityId) ||
                     rail.fromCityId == rail.toCityId || rail.geometry == null || rail.geometry.Length % 2 != 0 ||
                     rail.geometry.Any(v => double.IsNaN(v) || double.IsInfinity(v)) ||
                     rail.lengthKm < 0 || rail.railType < 0 || rail.railType > 2)
                     throw new InvalidOperationException("Dünya kaydında geçersiz veya yinelenen ray kaydı var.");
-            var railPairs = new HashSet<string>((save.rails ?? new List<RailineWorldRailSave>()).Select(r =>
+            var railPairs = new HashSet<string>(save.rails.Select(r =>
                 string.CompareOrdinal(r.fromCityId, r.toCityId) <= 0
                     ? r.fromCityId + "~" + r.toCityId : r.toCityId + "~" + r.fromCityId), StringComparer.Ordinal);
             var trainIds = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var train in save.trains ?? new List<RailineWorldTrainSave>())
+            foreach (var train in save.trains)
             {
                 if (train == null || string.IsNullOrWhiteSpace(train.trainId) || !trainIds.Add(train.trainId))
                     throw new InvalidOperationException("Dünya kaydında boş veya yinelenen tren kimliği var.");
