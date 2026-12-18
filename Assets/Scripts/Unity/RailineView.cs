@@ -439,6 +439,7 @@ namespace Railine
         {
             menuLang = languageCode;
             Localization.Initialize(menuLang);
+            if (g != null) g.RefreshLocalizedProgress();
             PlayerPrefs.SetString("railine-menu-language-v1", menuLang);
             SaveProfileSettings();
         }
