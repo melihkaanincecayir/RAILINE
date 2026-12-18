@@ -323,11 +323,11 @@ namespace Railine
         }
 
         // ---- Olaylar ----
-        public void AddEv(string t, string msg, double mins, string k = null, int[] c = null, Train targetTrain = null)
+        public void AddEv(string t, string msg, double mins, string k = null, int[] c = null, Train targetTrain = null, double actionCost = 0)
         {
             if (RND.Contains(t) || t == "kar") ST.events++;
             msg = Localization.TranslateLegacy(msg);
-            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain }); Toast(msg);
+            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain, actionCost = actionCost }); Toast(msg);
         }
         bool Has(string t) { return EV.Any(e => e.t == t); }
 
@@ -335,6 +335,7 @@ namespace Railine
         public double EventActionCost(Ev ev)
         {
             if (ev == null || ev.until <= Gm() || !EV.Contains(ev)) return 0;
+            if (ev.actionCost > 0) return ev.actionCost;
             switch (ev.t)
             {
                 case "grev": return Nice(1300 + trains.Count * 180);
@@ -403,14 +404,69 @@ namespace Railine
             double totalWeight = W.Sum(x => x.v);
             double r = rng.NextDouble() * totalWeight; string t = "grev";
             foreach (var kv in W) { r -= kv.v; if (r <= 0) { t = kv.k; break; } }
+
             string countryLabel = string.IsNullOrEmpty(CountryName) ? CountryId : CountryName;
-            if (t == "grev") AddEv("grev", countryLabel + " demiryollarında personel grevi: seferler yarım gün durdu", 720);
-            else if (t == "sinyal" && dn.Count > 0) { var edge = Pick(dn); AddEv("sinyal", countryLabel + " sinyalizasyon arızası: " + D[edge.a].n + " – " + D[edge.b].n + " hattı 8 saat kapalı", 480, Ek(edge.a, edge.b)); }
-            else if (t == "heyelan" && dn.Count > 0) { var edge = Pick(dn); string terrain = new[] { "NO", "CH", "AT", "JP", "TR", "IN" }.Contains(CountryId) ? "Dağ geçidinde heyelan" : "Şiddetli yağış ve zemin kayması"; AddEv("heyelan", terrain + ": " + D[edge.a].n + " – " + D[edge.b].n + " hattı 1,5 gün kapalı", 2160, Ek(edge.a, edge.b)); }
-            else if (t == "ariza" && trains.Count > 0) { var tr = Pick(trains); tr.broken = Gm() + 480; AddEv("ariza", countryLabel + " seferinde " + tr.name + " teknik arıza nedeniyle 8 saat durdu", 480, null, null, tr); }
-            else if (t == "elektrik" && U.Count > 0) { int city = Pick(U); AddEv("elektrik", D[city].n + " istasyonunda bölgesel elektrik kesintisi (12 saat)", 720, null, new[] { city }); }
-            else if (t == "sicak") { string climate = new[] { "NO", "SE", "FI", "IS", "CA", "RU" }.Contains(CountryId) ? "Aşırı soğuk ve buzlanma" : "Sıcak hava dalgası"; AddEv("sicak", climate + ": " + countryLabel + " genelinde trenler yavaşladı (1 gün)", 1440); }
-            else if (t == "festival" && U.Count > 0) { int city = Pick(U); string festival = CountryId == "DE" ? "Bölgesel halk festivali" : CountryId == "JP" ? "Matsuri" : CountryId == "IN" ? "Renk festivali" : CountryId == "BR" ? "Karnaval" : "Kültür ve şehir festivali"; AddEv("festival", D[city].n + " şehrinde " + festival + ": yolcu talebi 2,5 kat arttı (2 gün)", 2880, null, new[] { city }); }
+            bool major = rng.NextDouble() < .28;
+            if (t == "grev")
+            {
+                double duration = major ? (5 + rng.Next(0, 6)) * 1440 : 720;
+                double cost = major ? Nice(6500 + trains.Count * 900) : 0;
+                string msg = major ? countryLabel + " genelinde ulusal demiryolu grevi: seferler ciddi ölçüde aksıyor (uzun süreli kriz)"
+                                   : countryLabel + " demiryollarında personel grevi: seferler yarım gün durdu";
+                AddEv("grev", msg, duration, null, null, null, cost);
+            }
+            else if (t == "sinyal" && dn.Count > 0)
+            {
+                var edge = Pick(dn);
+                double duration = major ? (3 + rng.Next(0, 5)) * 1440 : 480;
+                double cost = major ? Nice(5000 + edge.km * 22) : 0;
+                string msg = major ? "Merkezi sinyalizasyon sistemi çöktü: " + D[edge.a].n + " – " + D[edge.b].n + " koridoru uzun süre kapalı"
+                                   : countryLabel + " sinyalizasyon arızası: " + D[edge.a].n + " – " + D[edge.b].n + " hattı 8 saat kapalı";
+                AddEv("sinyal", msg, duration, Ek(edge.a, edge.b), null, null, cost);
+            }
+            else if (t == "heyelan" && dn.Count > 0)
+            {
+                var edge = Pick(dn);
+                double duration = major ? (7 + rng.Next(0, 8)) * 1440 : 2160;
+                double cost = major ? Nice(9000 + edge.km * 35) : 0;
+                string msg = major ? "Büyük heyelan ve zemin çökmesi: " + D[edge.a].n + " – " + D[edge.b].n + " demiryolu koridoru ağır hasarlı"
+                                   : "Şiddetli yağış ve zemin kayması: " + D[edge.a].n + " – " + D[edge.b].n + " hattı 1,5 gün kapalı";
+                AddEv("heyelan", msg, duration, Ek(edge.a, edge.b), null, null, cost);
+            }
+            else if (t == "ariza" && trains.Count > 0)
+            {
+                var tr = Pick(trains);
+                double duration = major ? (3 + rng.Next(0, 5)) * 1440 : 480;
+                double cost = major ? Nice(4500 + TY(tr).cost * .12) : 0;
+                tr.broken = Gm() + duration;
+                string msg = major ? tr.name + " treninde ağır motor / aktarma sistemi arızası: uzun süre hizmet dışı"
+                                   : countryLabel + " seferinde " + tr.name + " teknik arıza nedeniyle 8 saat durdu";
+                AddEv("ariza", msg, duration, null, null, tr, cost);
+            }
+            else if (t == "elektrik" && U.Count > 0)
+            {
+                int city = Pick(U);
+                double duration = major ? (4 + rng.Next(0, 6)) * 1440 : 720;
+                double cost = major ? Nice(6000 + trains.Count * 450) : 0;
+                string msg = major ? D[city].n + " bölgesinde trafo merkezi hasarı: istasyon ve çevresindeki demiryolu elektriksiz kaldı"
+                                   : D[city].n + " istasyonunda bölgesel elektrik kesintisi (12 saat)";
+                AddEv("elektrik", msg, duration, null, new[] { city }, null, cost);
+            }
+            else if (t == "sicak")
+            {
+                double duration = major ? (4 + rng.Next(0, 7)) * 1440 : 1440;
+                double cost = major ? Nice(7000 + trains.Count * 600) : 0;
+                string climate = new[] { "NO", "SE", "FI", "IS", "CA", "RU" }.Contains(CountryId) ? "Aşırı soğuk ve buzlanma" : "Aşırı sıcak ve ray genleşmesi";
+                string msg = major ? climate + ": " + countryLabel + " genelinde hız kısıtlaması ve uzun süreli operasyon krizi"
+                                   : "Sıcak hava dalgası: " + countryLabel + " genelinde trenler yavaşladı (1 gün)";
+                AddEv("sicak", msg, duration, null, null, null, cost);
+            }
+            else if (t == "festival" && U.Count > 0)
+            {
+                int city = Pick(U);
+                string festival = CountryId == "DE" ? "Bölgesel halk festivali" : CountryId == "JP" ? "Matsuri" : CountryId == "IN" ? "Renk festivali" : CountryId == "BR" ? "Karnaval" : "Kültür ve şehir festivali";
+                AddEv("festival", D[city].n + " şehrinde " + festival + ": yolcu talebi 2,5 kat arttı (2 gün)", 2880, null, new[] { city });
+            }
         }
 
         void Daily()
