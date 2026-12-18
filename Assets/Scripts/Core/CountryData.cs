@@ -44,38 +44,6 @@ namespace Railine
     [Serializable]
     public class RailwayHubCountry { public string countryId; public string[] cities; }
 
-    public static class CountryBorderFilter
-    {
-        // Keep the main landmass and substantial islands; discard tiny offshore fragments.
-        const double MinIslandAreaRatio = 0.08;
-
-        public static CountryBorderDefinition WithoutTinyIslands(CountryBorderDefinition source)
-        {
-            if (source == null || source.polygons == null || source.polygons.Length <= 1) return source;
-            var valid = source.polygons
-                .Where(p => p != null && p.points != null && p.points.Length >= 8)
-                .Select(p => new { Polygon = p, Area = Area(p.points) })
-                .OrderByDescending(x => x.Area)
-                .ToList();
-            if (valid.Count <= 1 || valid[0].Area <= 0) return source;
-            var kept = valid.Where((x, i) => i == 0 || x.Area >= valid[0].Area * MinIslandAreaRatio)
-                .Select(x => x.Polygon).ToArray();
-            return new CountryBorderDefinition { countryId = source.countryId, polygons = kept };
-        }
-
-        static double Area(double[] points)
-        {
-            double area = 0;
-            int count = points.Length / 2;
-            for (int i = 0; i < count; i++)
-            {
-                int j = (i + 1) % count;
-                area += points[i * 2] * points[j * 2 + 1] - points[j * 2] * points[i * 2 + 1];
-            }
-            return Math.Abs(area) * 0.5;
-        }
-    }
-
     public static class CountryRailHubs
     {
         static bool loaded;
