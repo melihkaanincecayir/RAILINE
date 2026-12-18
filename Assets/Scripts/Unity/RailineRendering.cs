@@ -761,10 +761,10 @@ namespace Railine
             return dx * dx + dy * dy;
         }
 
-        static P2[] SimplifyWorldRing(P2[] source)
+        static P2[] SimplifyWorldRing(P2[] source, int maxPoints)
         {
             if (source == null || source.Length <= 3) return source;
-            const int maxPoints = 350;
+            maxPoints = Math.Max(3, maxPoints);
             double tolerance = .12;
             while (true)
             {
@@ -833,7 +833,7 @@ namespace Railine
         {
             CachedWorldRing cached;
             if (worldRingCache.TryGetValue(ring, out cached)) return cached;
-            P2[] points = SimplifyWorldRing(ring.points);
+            P2[] points = SimplifyWorldRing(ring.points, 350);
             cached = new CachedWorldRing { points = points };
             cached.minX = cached.maxX = points[0].X;
             cached.minY = cached.maxY = points[0].Y;
@@ -852,7 +852,7 @@ namespace Railine
         {
             CachedWorldRing cached;
             if (activeOutlineCache.TryGetValue(source, out cached)) return cached;
-            P2[] points = SimplifyWorldRing(source);
+            P2[] points = SimplifyWorldRing(source, 5000);
             cached = new CachedWorldRing { points = points };
             cached.minX = cached.maxX = points[0].X;
             cached.minY = cached.maxY = points[0].Y;
@@ -872,6 +872,9 @@ namespace Railine
 
         void DrawMapShapes(float t)
         {
+            // Önce oyun örneğine ait etiket/rozet ve geometri önbelleklerini kur.
+            // Böylece çizim sırasında kullanılan önbellek aynı karede sıfırlanmaz.
+            EnsureWorldMapCache();
             float z = MapScale;
             var D = g.D; var E = g.E; var geo = g.geo; SetPal();
             var cachedOuter = GetCachedActiveOutline(geo.Out);
@@ -1196,6 +1199,9 @@ namespace Railine
         Rect cityLabelMapRect;
         int cityLabelStateHash;
         int cityLabelCityCount = -1;
+        string cityLabelLanguage;
+        string cityLabelCountry;
+        Game cityLabelGame;
 
         int CityLabelStateHash()
         {
@@ -1278,7 +1284,7 @@ namespace Railine
                     Vector2 c = candidates[0];
                     cachedCityLabels.Add(new CachedCityLabel
                     {
-                        text = city.n,
+                        text = displayName,
                         rect = new Rect(c.x - textWidth / 2, c.y - lblS.fontSize - z,
                             textWidth, lblS.fontSize + 6 * z),
                         style = style
@@ -1290,6 +1296,20 @@ namespace Railine
             cityLabelMapRect = mapR;
             cityLabelStateHash = CityLabelStateHash();
             cityLabelCityCount = D.Count;
+            cityLabelLanguage = Localization.CurrentLanguage;
+            cityLabelCountry = g.CountryId;
+            cityLabelGame = g;
+        }
+
+        void TranslateCityLabelLayout(float dx, float dy)
+        {
+            for (int i = 0; i < cachedCityLabels.Count; i++)
+            {
+                CachedCityLabel label = cachedCityLabels[i];
+                label.rect.x += dx;
+                label.rect.y += dy;
+                cachedCityLabels[i] = label;
+            }
         }
 
         void DrawCachedCityLabel(CachedCityLabel label)
@@ -1317,7 +1337,6 @@ namespace Railine
         {
             foreach (var l in lbls) DrawLabel(l.s, l.x, l.y, l.b, l.alpha);
             EnsureLblStyle();
-            EnsureWorldMapCache();
             foreach (var pair in worldLabelAnchors)
             {
                 float cx = sx(pair.Value.x), cy = sy(pair.Value.y);
@@ -1326,13 +1345,28 @@ namespace Railine
             }
 
             int stateHash = CityLabelStateHash();
-            if (cityLabelK != k || cityLabelOx != ox || cityLabelOy != oy ||
+            bool structuralChange = cityLabelK != k ||
                 !cityLabelMapRect.Equals(mapR) || cityLabelStateHash != stateHash ||
-                cityLabelCityCount != g.D.Count)
+                cityLabelCityCount != g.D.Count || cityLabelGame != g ||
+                cityLabelCountry != g.CountryId ||
+                cityLabelLanguage != Localization.CurrentLanguage;
+
+            if (structuralChange)
+            {
                 RebuildCityLabelLayout();
+            }
+            else if (cityLabelOx != ox || cityLabelOy != oy)
+            {
+                // Yalnızca kaydırmada etiket çakışmaları değişmez; hazır dikdörtgenleri
+                // kamera farkı kadar taşı, pahalı sıralama/CalcSize/çakışma testini tekrarlama.
+                TranslateCityLabelLayout((float)(ox - cityLabelOx), (float)(oy - cityLabelOy));
+                cityLabelOx = ox;
+                cityLabelOy = oy;
+            }
 
             for (int i = 0; i < cachedCityLabels.Count; i++)
-                DrawCachedCityLabel(cachedCityLabels[i]);
+                if (mapR.Overlaps(cachedCityLabels[i].rect))
+                    DrawCachedCityLabel(cachedCityLabels[i]);
 
             if (k > k0 * 2.5)
                 foreach (var tr in g.trains)
