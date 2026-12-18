@@ -217,6 +217,8 @@ namespace Railine
 
             sTutBox = CardS(dark ? new Color(.035f, .075f, .12f, .97f) : new Color(.98f, .99f, 1f, .97f), acc, 16, 14, 1.5f);
             sTutTitle = LabelS(20, dark ? C("#a9bcff") : C("#284fc0"), FontStyle.Bold);
+            sTutTitle.wordWrap = false;
+            sTutTitle.clipping = TextClipping.Overflow;
             sTutText = LabelS(18, dark ? C("#edf3fa") : C("#1c3046"), FontStyle.Normal);
             sTutText.wordWrap = true;
             sTutText.richText = false;
@@ -458,7 +460,8 @@ namespace Railine
             float barW = Mathf.Min(76f, Mathf.Max(28f, w - 160f));
             bool compactHeader = w < 390f;
             float titleWidth = compactHeader ? Mathf.Max(90f, w - 42f) : w - 174f;
-            GUI.Label(new Rect(x, headerY, titleWidth, 27f),
+            float titleH = Mathf.Max(34f, Mathf.Ceil(sTutTitle.lineHeight + sTutTitle.padding.vertical + 4f));
+            GUI.Label(new Rect(x, headerY, titleWidth, titleH),
                 (g.tu + 1) + " / " + steps.Length + "   " + step[0], sTutTitle);
 
             // Sağ üstte ilerleme çubuğu; dar kartta yalnızca kapatma düğmesi.
@@ -477,8 +480,8 @@ namespace Railine
                 Do(() => { g.tu = g.TS().Length; g.NeedSave = true; tutorialScroll = Vector2.zero; });
 
             float footerH = 35f;
-            // Metin, mor başlığın altından biraz daha boşluk bırakarak başlar.
-            float bodyY = headerY + 43f;
+            // Metin alanı, başlığın gerçek yüksekliğine göre başlar.
+            float bodyY = headerY + titleH + 9f;
             float bodyH = tutorialOverlayRect.height - (bodyY - tutorialOverlayRect.y) - footerH - 17f;
             Rect bodyRect = new Rect(x, bodyY, w, Mathf.Max(28f, bodyH));
             string body = step[1] ?? "";
