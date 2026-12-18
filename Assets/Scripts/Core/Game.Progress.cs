@@ -87,13 +87,13 @@ namespace Railine
             { int n = (int)q[0]; A("px" + n, "Ekonomi", (string)q[1], N0(n) + " yolcu taşı", () => V(delivered, n), (int)q[2]); }
             A("bay", "Ekonomi", "Bayram Seferi", "Bayram sırasında 500 yolcu taşı", () => V(ST.bay, 500), 3000);
             foreach (var q in new object[][] { new object[] { 3, "Büyüyen İstasyon", 800 }, new object[] { 5, "Büyük İstasyon", 4000 }, new object[] { 8, "Mega İstasyon", 20000 } })
-            { int n = (int)q[0]; A("lv" + n, "Ekonomi", (string)q[1], "Bir şehri " + n + ". seviyeye yükselt", () => V(Big(lv.Select(x => (double)x)), n), (int)q[2]); }
+            { int n = (int)q[0]; string description = Localization.CurrentLanguage == "en" ? "Upgrade a city to level " + n : "Bir şehri " + n + ". seviyeye yükselt"; A("lv" + n, "Ekonomi", (string)q[1], description, () => V(Big(lv.Select(x => (double)x)), n), (int)q[2]); }
             A("pl4", "Ekonomi", "Çok Peronlu", "Bir istasyonda 4 peron", () => V(Big(plat.Select(x => (double)x)), 4), 2500);
             A("pl6", "Ekonomi", "Dev Terminal", "Bir istasyonda 6 peron", () => V(Big(plat.Select(x => (double)x)), 6), 10000);
             foreach (var q in new object[][] { new object[] { 100, "İlk Yük", 500 }, new object[] { 1000, "Bin Ton", 5000 }, new object[] { 10000, "On Bin Ton", 40000 } })
             { int n = (int)q[0]; A("ft" + n, "Yük", (string)q[1], N0(n) + " ton yük taşı", () => V(ftons, n), (int)q[2]); }
             foreach (var q in new object[][] { new object[] { 1, "İlk Sipariş", 800 }, new object[] { 10, "Güvenilir Taşıyıcı", 6000 }, new object[] { 25, "Lojistik Devi", 30000 } })
-            { int n = (int)q[0]; A("fo" + n, "Yük", (string)q[1], n + " yük siparişi teslim et", () => V(ST.orders, n), (int)q[2]); }
+            { int n = (int)q[0]; string description = Localization.CurrentLanguage == "en" ? "Deliver " + n + " freight orders" : n + " yük siparişi teslim et"; A("fo" + n, "Yük", (string)q[1], description, () => V(ST.orders, n), (int)q[2]); }
             foreach (var q in new object[][] { new object[] { 5, "Zamanında Teslim", 3000 }, new object[] { 20, "Dakik Lojistik", 15000 } })
             { int n = (int)q[0]; A("fz" + n, "Yük", (string)q[1], n + " siparişi süresinde teslim et", () => V(ST.ontime, n), (int)q[2]); }
             foreach (var q in new object[][] { new object[] { 3, "Liman Bağlantısı", 2500 }, new object[] { 10, "Liman Kenti", 12000 } })
@@ -108,7 +108,7 @@ namespace Railine
             A("te", "Turistik", "Elektrikli Turistik", "Elektrikli lokomotifli bir turistik tren kur", () => V(trains.Any(t => t.kind == 't' && t.ty == 2) ? 1 : 0, 1), 5000);
             A("t3", "Turistik", "Üç Turistik Hat", "Aynı anda 3 turistik tren işlet", () => V(trains.Count(t => t.kind == 't'), 3), 6000);
             foreach (var q in new object[][] { new object[] { 7, "İlk Hafta", 500 }, new object[] { 30, "Bir Ay", 3000 }, new object[] { 100, "Yüz Gün", 15000 }, new object[] { 365, "Bir Yıl", 60000 } })
-            { int n = (int)q[0]; A("dy" + n, "Zaman", (string)q[1], n + " oyun günü hayatta kal", () => V(Math.Floor(Gm() / 1440), n), (int)q[2]); }
+            { int n = (int)q[0]; string description = Localization.CurrentLanguage == "en" ? "Survive for " + n + " in-game days" : n + " oyun günü hayatta kal"; A("dy" + n, "Zaman", (string)q[1], description, () => V(Math.Floor(Gm() / 1440), n), (int)q[2]); }
             foreach (var q in new object[][] { new object[] { 3, "Zorlu Günler", 1000 }, new object[] { 10, "Krizlerden Geçen", 5000 }, new object[] { 25, "Demir İrade", 20000 } })
             { int n = (int)q[0]; A("ev" + n, "Zaman", (string)q[1], n + " olağandışı olay atlat", () => V(ST.events, n), (int)q[2]); }
             foreach (var q in new object[][] { new object[] { 1, "Açılış Kurdelesi", 2000 }, new object[] { 5, "Kurdele Kesen", 10000 } })
@@ -137,16 +137,16 @@ namespace Railine
                 capitalIndex = nationalCities.Where(i => D[i].n == capitalName).DefaultIfEmpty(-1).First();
             string nationalPrefix = "nat_" + CountryId + "_";
             A(nationalPrefix + "capital", "Ülkeye Özel", CountryName + " Başkenti",
-                (capitalName ?? "Başkent") + " şehrinde istasyon aç",
+                Localization.CurrentLanguage == "en" ? "Build a station in " + (capitalName ?? "the capital") : (capitalName ?? "Başkent") + " şehrinde istasyon aç",
                 () => V(capitalIndex >= 0 && lv[capitalIndex] > 0 ? 1 : 0, 1), 3500);
             A(nationalPrefix + "cities", "Ülkeye Özel", CountryName + " Ağı",
-                CountryName + " içinde 10 şehirde istasyon aç",
+                Localization.CurrentLanguage == "en" ? "Build stations in 10 cities in " + CountryName : CountryName + " içinde 10 şehirde istasyon aç",
                 () => V(nationalCities.Count(i => lv[i] > 0), Math.Min(10, nationalCities.Count)), 6000);
             A(nationalPrefix + "rails", "Ülkeye Özel", CountryName + " Demir Omurgası",
-                CountryName + " içinde 500 km ray tamamla",
+                Localization.CurrentLanguage == "en" ? "Complete 500 km of track in " + CountryName : CountryName + " içinde 500 km ray tamamla",
                 () => V(E.Where(x => x.done && nationalCities.Contains(x.a) && nationalCities.Contains(x.b)).Sum(x => (double)x.km), 500), 9000);
             A(nationalPrefix + "tour", "Ülkeye Özel", CountryName + " Turizm Rotası",
-                CountryName + " şehirleri arasında turistik tren işlet",
+                Localization.CurrentLanguage == "en" ? "Operate a tourist train between cities in " + CountryName : CountryName + " şehirleri arasında turistik tren işlet",
                 () => V(trains.Any(t => t.kind == 't' && t.P.Count >= 2 && t.P.All(nationalCities.Contains)) ? 1 : 0, 1), 5000);
 
             QV = new Dictionary<string, Func<double>>
