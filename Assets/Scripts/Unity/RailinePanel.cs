@@ -518,6 +518,9 @@ namespace Railine
                 Do(() => { g.tu = Mathf.Max(0, g.tu - 1); g.NeedSave = true; tutorialScroll = Vector2.zero; });
             GUI.enabled = oldEnabled;
 
+            bool thirdStationReady = g.tu != 4 || g.lv.Count(v => v > 0) >= 3;
+            bool nextWasEnabled = GUI.enabled;
+            GUI.enabled = nextWasEnabled && thirdStationReady;
             if (GUI.Button(nextRect, g.tu == steps.Length - 1 ? L("tutorial.finish") : L("tutorial.next"), sBtn))
                 Do(() =>
                 {
@@ -525,6 +528,7 @@ namespace Railine
                     g.NeedSave = true;
                     tutorialScroll = Vector2.zero;
                 });
+            GUI.enabled = nextWasEnabled;
             if (GUI.Button(skipBottom, L("tutorial.skip"), sGhost))
                 Do(() => { g.tu = g.TS().Length; g.NeedSave = true; tutorialScroll = Vector2.zero; });
         }
