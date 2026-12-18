@@ -52,16 +52,16 @@
     },
     {
       "name": "Zadar",
-      "longitude": 15.262262,
-      "latitude": 44.120135,
+      "longitude": 15.287262,
+      "latitude": 44.145135,
       "population": 71258,
       "hub": false,
       "startingCity": false
     },
     {
       "name": "Pula",
-      "longitude": 13.848085,
-      "latitude": 44.86872,
+      "longitude": 13.873085,
+      "latitude": 44.89372,
       "population": 61599,
       "hub": false,
       "startingCity": false
