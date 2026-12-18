@@ -768,36 +768,62 @@ namespace Railine
             double tolerance = .12;
             while (true)
             {
-                int n = source.Length;
-                bool[] keep = new bool[n];
-                keep[0] = true; keep[n - 1] = true;
-                var stack = new Stack<int>();
-                stack.Push(0); stack.Push(n - 1);
                 double toleranceSq = tolerance * tolerance;
+                // Önce yakın kıyı örneklerini doğrusal zamanda seyrekleştir.
+                var reduced = new List<P2>(Math.Min(source.Length, maxPoints * 8));
+                reduced.Add(source[0]);
+                P2 last = source[0];
+                for (int i = 1; i < source.Length - 1; i++)
+                {
+                    double dx = source[i].X - last.X, dy = source[i].Y - last.Y;
+                    if (dx * dx + dy * dy >= toleranceSq)
+                    {
+                        reduced.Add(source[i]);
+                        last = source[i];
+                    }
+                }
+                if (source.Length > 1) reduced.Add(source[source.Length - 1]);
+                P2[] points = reduced.ToArray();
+                if (points.Length <= 3) return points;
+
+                bool[] keep = new bool[points.Length];
+                keep[0] = true; keep[points.Length - 1] = true;
+                var stack = new Stack<int>();
+                stack.Push(0); stack.Push(points.Length - 1);
                 while (stack.Count > 0)
                 {
-                    int last = stack.Pop(), first = stack.Pop(), index = -1;
+                    int lastIndex = stack.Pop(), firstIndex = stack.Pop(), index = -1;
                     double maxDistance = toleranceSq;
-                    for (int i = first + 1; i < last; i++)
+                    for (int i = firstIndex + 1; i < lastIndex; i++)
                     {
-                        double distance = SegmentDistanceSquared(source[i], source[first], source[last]);
+                        double distance = SegmentDistanceSquared(points[i], points[firstIndex], points[lastIndex]);
                         if (distance > maxDistance) { maxDistance = distance; index = i; }
                     }
                     if (index >= 0)
                     {
                         keep[index] = true;
-                        stack.Push(first); stack.Push(index);
-                        stack.Push(index); stack.Push(last);
+                        stack.Push(firstIndex); stack.Push(index);
+                        stack.Push(index); stack.Push(lastIndex);
                     }
                 }
+
                 int count = 0;
-                for (int i = 0; i < n; i++) if (keep[i]) count++;
-                if (count <= maxPoints || tolerance >= 4.0)
+                for (int i = 0; i < points.Length; i++) if (keep[i]) count++;
+                if (count <= maxPoints)
                 {
                     var result = new P2[count];
                     int at = 0;
-                    for (int i = 0; i < n; i++) if (keep[i]) result[at++] = source[i];
+                    for (int i = 0; i < points.Length; i++) if (keep[i]) result[at++] = points[i];
                     return result.Length >= 3 ? result : source;
+                }
+
+                if (tolerance >= 4.0)
+                {
+                    // Olağan dışı derecede gürültülü kıyı verisinde üçgenleme sınırını koru.
+                    var capped = new P2[maxPoints];
+                    for (int i = 0; i < maxPoints; i++)
+                        capped[i] = points[(int)((long)i * (points.Length - 1) / (maxPoints - 1))];
+                    return capped;
                 }
                 tolerance *= 1.7;
             }
