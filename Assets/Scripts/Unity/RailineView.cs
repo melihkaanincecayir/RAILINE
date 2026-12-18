@@ -500,7 +500,7 @@ namespace Railine
             SyncGameAudioEvents();
             acc += dt; sv += dt;
             if (acc > .25f) { acc = 0; g.Housekeeping(); }
-            if (!inMenu && (g.NeedSave || sv > 4f)) { SaveNow(); g.NeedSave = false; sv = 0; }
+            if (!inMenu && (g.NeedSave || sv > 15f)) { SaveNow(); g.NeedSave = false; sv = 0; }
         }
 
         void SetGameSpeed(int speed)
