@@ -1,113 +1,970 @@
 {
-  "code":"en",
-  "displayName":"English",
-  "entries":[
-    {"key":"menu.continue","value":"Continue"},
-    {"key":"menu.new_game","value":"New Game"},
-    {"key":"menu.settings","value":"Settings"},
-    {"key":"menu.exit","value":"Exit"},
-    {"key":"menu.controls","value":"Controls"},
-    {"key":"menu.language","value":"Language"},
-    {"key":"menu.back","value":"Back"},
-    {"key":"menu.dark_theme","value":"Dark theme"},
-    {"key":"menu.save_replaced","value":"SAVE WILL BE REPLACED · PRESS AGAIN"},
-    {"key":"menu.quit_hint","value":"You can close the game window to exit."},
-    {"key":"menu.choose_country","value":"Choose your starting country"},
-    {"key":"menu.country_subtitle","value":"Choose the country where you will build your railway company."},
-    {"key":"menu.country_data_error","value":"Country data could not be loaded. Check Countries.json."},
-    {"key":"menu.capital","value":"Capital"},
-    {"key":"menu.selected","value":"SELECTED"},
-    {"key":"menu.select_country","value":"SELECT COUNTRY"},
-    {"key":"hud.resume","value":"RESUME"},
-    {"key":"hud.pause","value":"PAUSE"},
-    {"key":"hud.speed","value":"SPEED"},
-    {"key":"hud.music_off","value":"MUSIC OFF"},
-    {"key":"hud.music_on","value":"MUSIC ON"},
-    {"key":"hud.currency","value":"CURRENCY"},
-    {"key":"hud.menu","value":"MENU"},
-    {"key":"hud.balance","value":"Balance"},
-    {"key":"hud.net_income","value":"Net income / sec"},
-    {"key":"hud.passengers","value":"Passengers carried"},
-    {"key":"hud.trains","value":"Trains"},
-    {"key":"hud.connected_cities","value":"Connected cities"},
-    {"key":"hud.time_date","value":"Time · date"},
-    {"key":"tutorial.previous","value":"← Previous"},
-    {"key":"tutorial.next","value":"Next →"},
-    {"key":"tutorial.finish","value":"Finish ✓"},
-    {"key":"tutorial.skip","value":"Skip tutorial"},
-    {"key":"map.fit","value":"⌂ Fit"},
-    {"key":"map.heatmap","value":"Demand"},
-    {"key":"map.draw_rail","value":"Draw rail"},
-    {"key":"map.on","value":"On"},
-    {"key":"map.off","value":"Off"},
-    {"key":"map.cancel","value":"✕ Cancel"},
-    {"key":"map.rail_type","value":"Track type"},
-    {"key":"rail.normal","value":"Normal"},
-    {"key":"rail.high_speed","value":"High speed"},
-    {"key":"rail.maglev","value":"Maglev"},
-    {"key":"common.select","value":"Select"},
-    {"key":"common.train_name","value":"Train name"},
-    {"key":"common.name","value":"NAME"},
-    {"key":"common.train_name_hint","value":"Give your train a custom name. Leave it blank to use an automatic name."},
-    {"key":"common.add_time","value":"Add time"},
-    {"key":"common.invalid_time","value":"Time must use the 08:00 format"},
-    {"key":"status.music_off","value":"Music turned off"},
-    {"key":"status.music_on","value":"Music turned on"},
-    {"key":"status.heatmap_on","value":"Passenger demand heatmap enabled"},
-    {"key":"status.heatmap_off","value":"Passenger demand heatmap disabled"},
-    {"key":"status.paused","value":"Game paused"},
-    {"key":"status.resumed","value":"Game resumed"},
-    {"key":"status.rail_mode_on","value":"Rail mode: select two cities in order"},
-    {"key":"status.rail_mode_off","value":"Rail mode off"},
-    {"key":"status.unlocked_country","value":"{0} is required to unlock this country."},
-    {"key":"status.speed","value":"Game speed: {0}×"},
-    {"key":"status.new_country","value":"Welcome to {0}!"},
-    {"key":"event.no_action","value":"There is no action available for this event"},
-    {"key":"event.need_money","value":"{0} is required to resolve this event"},
-    {"key":"event.resolved","value":"Intervention completed · {0} · event resolved"},
-    {"key":"event.rail_completed","value":"Rail completed: {0} – {1}"},
-    {"key":"tabs.company_overview","value":"COMPANY OVERVIEW"},
-    {"key":"tabs.shared_balance","value":"Shared balance"},
-    {"key":"tabs.open_countries","value":"Countries unlocked"},
-    {"key":"tabs.open_stations","value":"Stations opened"},
-    {"key":"tabs.completed_lines","value":"Lines completed"},
-    {"key":"tabs.total_fleet","value":"Total train fleet"},
-    {"key":"tabs.earned_company","value":"Earned across company"},
-    {"key":"tabs.completed_achievements","value":"Achievements completed"},
-    {"key":"tabs.achievements","value":"Achievements"},
-    {"key":"tabs.daily_quests","value":"Daily quests (each lasts 3 in-game days)"},
-    {"key":"tabs.no_quests","value":"No active quests. New quests will arrive tomorrow."},
-    {"key":"tabs.completed","value":"Completed"},
-    {"key":"controls.title","value":"Controls"},
-    {"key":"controls.subtitle","value":"Keyboard shortcuts and mouse actions"},
-    {"key":"controls.pan","value":"Pan the map up, down, left, and right."},
-    {"key":"controls.drag","value":"Grab the map and move it."},
-    {"key":"controls.zoom","value":"Zoom toward or away from the pointer."},
-    {"key":"controls.zoom_in","value":"Zoom in."},
-    {"key":"controls.zoom_out","value":"Zoom out."},
-    {"key":"controls.fit","value":"Fit the map on screen."},
-    {"key":"controls.rail","value":"Toggle rail drawing mode."},
-    {"key":"controls.heatmap","value":"Toggle the passenger demand heatmap."},
-    {"key":"controls.escape","value":"Cancels rail drawing mode; otherwise opens the top-right menu."},
-    {"key":"controls.pause","value":"Pause or resume the game."},
-    {"key":"controls.speed","value":"Set game speed to 1× / 2× / 4× / 8×."},
-    {"key":"controls.music","value":"Toggle background music. Sound effects remain on."},
-    {"key":"controls.city","value":"Select a city; in rail mode choose the first and second city."},
-    {"key":"controls.left_drag","value":"Left mouse + drag"},
-    {"key":"controls.mouse_wheel","value":"Mouse wheel"},
-    {"key":"controls.city_click","value":"Left-click a city"},
-    {"key":"game.need_money","value":"{0} is required."},
-    {"key":"game.city_connected","value":"{0} connected!"},
-    {"key":"game.platform_built","value":"{0}: {1} platforms"},
-    {"key":"game.hub_disabled","value":"{0} is no longer a hub"},
-    {"key":"game.max_hubs","value":"You can have at most {0} hubs"},
-    {"key":"game.hub_enabled","value":"{0} is now a hub!"},
-    {"key":"game.no_country_connection","value":"There is no direct connection between these countries. Use land neighbors or a suitable sea crossing."},
-    {"key":"game.track_exists","value":"A track of this type already exists between these cities"},
-    {"key":"game.track_removed","value":"Track removed · refund {0}"},
-    {"key":"game.train_sold","value":"{0} sold · refund {1}"},
-    {"key":"game.train_departed","value":"{0} has departed!"},
-    {"key":"game.change_cost","value":"{0} is required for this change"},
-    {"key":"game.train_updated","value":"{0} updated"}
+  "code": "en",
+  "displayName": "English",
+  "entries": [
+    {
+      "key": "menu.continue",
+      "value": "Continue"
+    },
+    {
+      "key": "menu.new_game",
+      "value": "New Game"
+    },
+    {
+      "key": "menu.settings",
+      "value": "Settings"
+    },
+    {
+      "key": "menu.exit",
+      "value": "Exit"
+    },
+    {
+      "key": "menu.controls",
+      "value": "Controls"
+    },
+    {
+      "key": "menu.language",
+      "value": "Language"
+    },
+    {
+      "key": "menu.back",
+      "value": "Back"
+    },
+    {
+      "key": "menu.dark_theme",
+      "value": "Dark theme"
+    },
+    {
+      "key": "menu.save_replaced",
+      "value": "SAVE WILL BE REPLACED · PRESS AGAIN"
+    },
+    {
+      "key": "menu.quit_hint",
+      "value": "You can close the game window to exit."
+    },
+    {
+      "key": "menu.choose_country",
+      "value": "Choose your starting country"
+    },
+    {
+      "key": "menu.country_subtitle",
+      "value": "Choose the country where you will build your railway company."
+    },
+    {
+      "key": "menu.country_data_error",
+      "value": "Country data could not be loaded. Check Countries.json."
+    },
+    {
+      "key": "menu.capital",
+      "value": "Capital"
+    },
+    {
+      "key": "menu.selected",
+      "value": "SELECTED"
+    },
+    {
+      "key": "menu.select_country",
+      "value": "SELECT COUNTRY"
+    },
+    {
+      "key": "hud.resume",
+      "value": "RESUME"
+    },
+    {
+      "key": "hud.pause",
+      "value": "PAUSE"
+    },
+    {
+      "key": "hud.speed",
+      "value": "SPEED"
+    },
+    {
+      "key": "hud.music_off",
+      "value": "MUSIC OFF"
+    },
+    {
+      "key": "hud.music_on",
+      "value": "MUSIC ON"
+    },
+    {
+      "key": "hud.currency",
+      "value": "CURRENCY"
+    },
+    {
+      "key": "hud.menu",
+      "value": "MENU"
+    },
+    {
+      "key": "hud.balance",
+      "value": "Balance"
+    },
+    {
+      "key": "hud.net_income",
+      "value": "Net income / sec"
+    },
+    {
+      "key": "hud.passengers",
+      "value": "Passengers carried"
+    },
+    {
+      "key": "hud.trains",
+      "value": "Trains"
+    },
+    {
+      "key": "hud.connected_cities",
+      "value": "Connected cities"
+    },
+    {
+      "key": "hud.time_date",
+      "value": "Time · date"
+    },
+    {
+      "key": "tutorial.previous",
+      "value": "← Previous"
+    },
+    {
+      "key": "tutorial.next",
+      "value": "Next →"
+    },
+    {
+      "key": "tutorial.finish",
+      "value": "Finish ✓"
+    },
+    {
+      "key": "tutorial.skip",
+      "value": "Skip tutorial"
+    },
+    {
+      "key": "map.fit",
+      "value": "⌂ Fit"
+    },
+    {
+      "key": "map.heatmap",
+      "value": "Demand"
+    },
+    {
+      "key": "map.draw_rail",
+      "value": "Draw rail"
+    },
+    {
+      "key": "map.on",
+      "value": "On"
+    },
+    {
+      "key": "map.off",
+      "value": "Off"
+    },
+    {
+      "key": "map.cancel",
+      "value": "✕ Cancel"
+    },
+    {
+      "key": "map.rail_type",
+      "value": "Track type"
+    },
+    {
+      "key": "rail.normal",
+      "value": "Normal"
+    },
+    {
+      "key": "rail.high_speed",
+      "value": "High speed"
+    },
+    {
+      "key": "rail.maglev",
+      "value": "Maglev"
+    },
+    {
+      "key": "common.select",
+      "value": "Select"
+    },
+    {
+      "key": "common.train_name",
+      "value": "Train name"
+    },
+    {
+      "key": "common.name",
+      "value": "NAME"
+    },
+    {
+      "key": "common.train_name_hint",
+      "value": "Give your train a custom name. Leave it blank to use an automatic name."
+    },
+    {
+      "key": "common.add_time",
+      "value": "Add time"
+    },
+    {
+      "key": "common.invalid_time",
+      "value": "Time must use the 08:00 format"
+    },
+    {
+      "key": "status.music_off",
+      "value": "Music turned off"
+    },
+    {
+      "key": "status.music_on",
+      "value": "Music turned on"
+    },
+    {
+      "key": "status.heatmap_on",
+      "value": "Passenger demand heatmap enabled"
+    },
+    {
+      "key": "status.heatmap_off",
+      "value": "Passenger demand heatmap disabled"
+    },
+    {
+      "key": "status.paused",
+      "value": "Game paused"
+    },
+    {
+      "key": "status.resumed",
+      "value": "Game resumed"
+    },
+    {
+      "key": "status.rail_mode_on",
+      "value": "Rail mode: select two cities in order"
+    },
+    {
+      "key": "status.rail_mode_off",
+      "value": "Rail mode off"
+    },
+    {
+      "key": "status.unlocked_country",
+      "value": "{0} is required to unlock this country."
+    },
+    {
+      "key": "status.speed",
+      "value": "Game speed: {0}×"
+    },
+    {
+      "key": "status.new_country",
+      "value": "Welcome to {0}!"
+    },
+    {
+      "key": "event.no_action",
+      "value": "There is no action available for this event"
+    },
+    {
+      "key": "event.need_money",
+      "value": "{0} is required to resolve this event"
+    },
+    {
+      "key": "event.resolved",
+      "value": "Intervention completed · {0} · event resolved"
+    },
+    {
+      "key": "event.rail_completed",
+      "value": "Rail completed: {0} – {1}"
+    },
+    {
+      "key": "tabs.company_overview",
+      "value": "COMPANY OVERVIEW"
+    },
+    {
+      "key": "tabs.shared_balance",
+      "value": "Shared balance"
+    },
+    {
+      "key": "tabs.open_countries",
+      "value": "Countries unlocked"
+    },
+    {
+      "key": "tabs.open_stations",
+      "value": "Stations opened"
+    },
+    {
+      "key": "tabs.completed_lines",
+      "value": "Lines completed"
+    },
+    {
+      "key": "tabs.total_fleet",
+      "value": "Total train fleet"
+    },
+    {
+      "key": "tabs.earned_company",
+      "value": "Earned across company"
+    },
+    {
+      "key": "tabs.completed_achievements",
+      "value": "Achievements completed"
+    },
+    {
+      "key": "tabs.achievements",
+      "value": "Achievements"
+    },
+    {
+      "key": "tabs.daily_quests",
+      "value": "Daily quests (each lasts 3 in-game days)"
+    },
+    {
+      "key": "tabs.no_quests",
+      "value": "No active quests. New quests will arrive tomorrow."
+    },
+    {
+      "key": "tabs.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "controls.title",
+      "value": "Controls"
+    },
+    {
+      "key": "controls.subtitle",
+      "value": "Keyboard shortcuts and mouse actions"
+    },
+    {
+      "key": "controls.pan",
+      "value": "Pan the map up, down, left, and right."
+    },
+    {
+      "key": "controls.drag",
+      "value": "Grab the map and move it."
+    },
+    {
+      "key": "controls.zoom",
+      "value": "Zoom toward or away from the pointer."
+    },
+    {
+      "key": "controls.zoom_in",
+      "value": "Zoom in."
+    },
+    {
+      "key": "controls.zoom_out",
+      "value": "Zoom out."
+    },
+    {
+      "key": "controls.fit",
+      "value": "Fit the map on screen."
+    },
+    {
+      "key": "controls.rail",
+      "value": "Toggle rail drawing mode."
+    },
+    {
+      "key": "controls.heatmap",
+      "value": "Toggle the passenger demand heatmap."
+    },
+    {
+      "key": "controls.escape",
+      "value": "Cancels rail drawing mode; otherwise opens the top-right menu."
+    },
+    {
+      "key": "controls.pause",
+      "value": "Pause or resume the game."
+    },
+    {
+      "key": "controls.speed",
+      "value": "Set game speed to 1× / 2× / 4× / 8×."
+    },
+    {
+      "key": "controls.music",
+      "value": "Toggle background music. Sound effects remain on."
+    },
+    {
+      "key": "controls.city",
+      "value": "Select a city; in rail mode choose the first and second city."
+    },
+    {
+      "key": "controls.left_drag",
+      "value": "Left mouse + drag"
+    },
+    {
+      "key": "controls.mouse_wheel",
+      "value": "Mouse wheel"
+    },
+    {
+      "key": "controls.city_click",
+      "value": "Left-click a city"
+    },
+    {
+      "key": "game.need_money",
+      "value": "{0} is required."
+    },
+    {
+      "key": "game.city_connected",
+      "value": "{0} connected!"
+    },
+    {
+      "key": "game.platform_built",
+      "value": "{0}: {1} platforms"
+    },
+    {
+      "key": "game.hub_disabled",
+      "value": "{0} is no longer a hub"
+    },
+    {
+      "key": "game.max_hubs",
+      "value": "You can have at most {0} hubs"
+    },
+    {
+      "key": "game.hub_enabled",
+      "value": "{0} is now a hub!"
+    },
+    {
+      "key": "game.no_country_connection",
+      "value": "There is no direct connection between these countries. Use land neighbors or a suitable sea crossing."
+    },
+    {
+      "key": "game.track_exists",
+      "value": "A track of this type already exists between these cities"
+    },
+    {
+      "key": "game.track_removed",
+      "value": "Track removed · refund {0}"
+    },
+    {
+      "key": "game.train_sold",
+      "value": "{0} sold · refund {1}"
+    },
+    {
+      "key": "game.train_departed",
+      "value": "{0} has departed!"
+    },
+    {
+      "key": "game.change_cost",
+      "value": "{0} is required for this change"
+    },
+    {
+      "key": "game.train_updated",
+      "value": "{0} updated"
+    },
+    {
+      "key": "legacy.TEK ŞİRKET · GENEL DURUM",
+      "value": "SINGLE COMPANY · OVERVIEW"
+    },
+    {
+      "key": "legacy.Ortak bakiye",
+      "value": "Shared balance"
+    },
+    {
+      "key": "legacy.Açık ülke",
+      "value": "Countries unlocked"
+    },
+    {
+      "key": "legacy.Açık istasyon",
+      "value": "Stations opened"
+    },
+    {
+      "key": "legacy.Tamamlanan hat",
+      "value": "Completed lines"
+    },
+    {
+      "key": "legacy.Toplam tren filosu",
+      "value": "Total train fleet"
+    },
+    {
+      "key": "legacy.Şirket genelinde kazanılan",
+      "value": "Earned across the company"
+    },
+    {
+      "key": "legacy.Tamamlanan başarımlar",
+      "value": "Achievements completed"
+    },
+    {
+      "key": "legacy.Ülke kataloğu yüklenemedi.",
+      "value": "Country catalogue could not be loaded."
+    },
+    {
+      "key": "legacy.Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur.",
+      "value": "Build international railway connections between countries you have unlocked."
+    },
+    {
+      "key": "legacy.Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir.",
+      "value": "You can only connect stations that are unlocked in both countries. Border adjacency and supported sea crossings are checked by the game."
+    },
+    {
+      "key": "legacy.Uluslararası hat kurmak için en az iki ülke açmalısın.",
+      "value": "Unlock at least two countries to build an international line."
+    },
+    {
+      "key": "legacy.Kalkış ülkesi",
+      "value": "Departure country"
+    },
+    {
+      "key": "legacy.Varış ülkesi",
+      "value": "Arrival country"
+    },
+    {
+      "key": "legacy.İstasyon seçimi",
+      "value": "Station selection"
+    },
+    {
+      "key": "legacy.Önce o ülkede en az bir şehirde istasyon kurmalısın.",
+      "value": "Build a station in at least one city in that country first."
+    },
+    {
+      "key": "legacy.Kalkış istasyonu",
+      "value": "Departure station"
+    },
+    {
+      "key": "legacy.Varış istasyonu",
+      "value": "Arrival station"
+    },
+    {
+      "key": "legacy.Hat türü",
+      "value": "Track type"
+    },
+    {
+      "key": "legacy.Uluslararası bağlantı",
+      "value": "International connection"
+    },
+    {
+      "key": "legacy.Tahmini maliyet: ",
+      "value": "Estimated cost: "
+    },
+    {
+      "key": "legacy. · %25 sınır geçiş bedeli dahil.",
+      "value": " · includes a 25% border crossing fee."
+    },
+    {
+      "key": "legacy.Farklı istasyonlar seç",
+      "value": "Choose different stations"
+    },
+    {
+      "key": "legacy.Bu türde bağlantı zaten var",
+      "value": "A connection of this type already exists"
+    },
+    {
+      "key": "legacy.Uluslararası hattı inşa et · ",
+      "value": "Build international line · "
+    },
+    {
+      "key": "legacy.İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı.",
+      "value": "Once construction is complete, you can run passenger trains over this connection. Countries must share a border or have a supported sea crossing."
+    },
+    {
+      "key": "legacy.Tüm ülkelerdeki trenler",
+      "value": "Trains across all countries"
+    },
+    {
+      "key": "legacy.Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir.",
+      "value": "Trains saved in every unlocked country are listed here, regardless of which country's map is open."
+    },
+    {
+      "key": "legacy.Güzergâh bilgisi yok",
+      "value": "No route information"
+    },
+    {
+      "key": "legacy.Açılmış ülkelerde henüz kayıtlı tren bulunmuyor.",
+      "value": "There are no trains saved in unlocked countries yet."
+    },
+    {
+      "key": "legacy.Açtığın ülkeler · ",
+      "value": "Countries unlocked · "
+    },
+    {
+      "key": "legacy.Bir ülke seçtiğinde o ülkenin kendi haritası, istasyonları, trenleri, rayları ve şirket kayıtları açılır.",
+      "value": "Selecting a country opens its own map, stations, trains, tracks, and company records."
+    },
+    {
+      "key": "legacy.AKTİF",
+      "value": "ACTIVE"
+    },
+    {
+      "key": "legacy.Bu ülkeye geç  →",
+      "value": "Switch to this country →"
+    },
+    {
+      "key": "legacy.Yeni ülkeler haritada ülke işaretine tıklayıp açıldığında bu listeye eklenir.",
+      "value": "New countries are added here when you unlock them by selecting their marker on the map."
+    },
+    {
+      "key": "legacy.İstasyonlar",
+      "value": "Stations"
+    },
+    {
+      "key": "legacy.Ray Ağı",
+      "value": "Rail Network"
+    },
+    {
+      "key": "legacy.Yolcu Trenleri",
+      "value": "Passenger Trains"
+    },
+    {
+      "key": "legacy.Turistik Hatlar",
+      "value": "Tourist Routes"
+    },
+    {
+      "key": "legacy.Uluslararası Trenler",
+      "value": "International Trains"
+    },
+    {
+      "key": "legacy.Yük & Lojistik",
+      "value": "Freight & Logistics"
+    },
+    {
+      "key": "legacy.Olay Merkezi",
+      "value": "Incident Center"
+    },
+    {
+      "key": "legacy.Yolcu Talebi",
+      "value": "Passenger Demand"
+    },
+    {
+      "key": "legacy.Performans",
+      "value": "Performance"
+    },
+    {
+      "key": "legacy.Hedefler",
+      "value": "Goals"
+    },
+    {
+      "key": "legacy.Ülkeler",
+      "value": "Countries"
+    },
+    {
+      "key": "legacy.Ray çiz modu açık · ilk şehri seç",
+      "value": "Rail drawing mode is on · select the first city"
+    },
+    {
+      "key": "legacy. → ikinci şehri seç",
+      "value": " → select the second city"
+    },
+    {
+      "key": "legacy.DURAKLATILDI",
+      "value": "PAUSED"
+    },
+    {
+      "key": "legacy.YOLCU TALEBİ",
+      "value": "PASSENGER DEMAND"
+    },
+    {
+      "key": "legacy.Düşük",
+      "value": "Low"
+    },
+    {
+      "key": "legacy.Orta",
+      "value": "Medium"
+    },
+    {
+      "key": "legacy.Yüksek",
+      "value": "High"
+    },
+    {
+      "key": "legacy.İlk Adım",
+      "value": "First Steps"
+    },
+    {
+      "key": "legacy.Genişleyen Ufuk",
+      "value": "Expanding Horizons"
+    },
+    {
+      "key": "legacy.Bölgesel Ağ",
+      "value": "Regional Network"
+    },
+    {
+      "key": "legacy.Ülke Ağı",
+      "value": "National Network"
+    },
+    {
+      "key": "legacy.Neredeyse Hepsi",
+      "value": "Almost There"
+    },
+    {
+      "key": "legacy.Tüm İller Açık",
+      "value": "All Cities Unlocked"
+    },
+    {
+      "key": "legacy.Hub Başlangıcı",
+      "value": "Hub Starter"
+    },
+    {
+      "key": "legacy.Hub Ağı",
+      "value": "Hub Network"
+    },
+    {
+      "key": "legacy.Tüm Hub’lar Açık",
+      "value": "All Hubs Unlocked"
+    },
+    {
+      "key": "legacy.Tüm Hub’ları Birleştir",
+      "value": "Connect Every Hub"
+    },
+    {
+      "key": "legacy.Hızlı Omurga",
+      "value": "High-Speed Backbone"
+    },
+    {
+      "key": "legacy.Maglev Omurgası",
+      "value": "Maglev Backbone"
+    },
+    {
+      "key": "legacy.Kendi Hub’ın",
+      "value": "Your Own Hub"
+    },
+    {
+      "key": "legacy.Hub Mimarı",
+      "value": "Hub Architect"
+    },
+    {
+      "key": "legacy.İlk Ray",
+      "value": "First Track"
+    },
+    {
+      "key": "legacy.Ray Döşeyici",
+      "value": "Track Layer"
+    },
+    {
+      "key": "legacy.Ray Ustası",
+      "value": "Track Master"
+    },
+    {
+      "key": "legacy.Hat Mühendisi",
+      "value": "Rail Engineer"
+    },
+    {
+      "key": "legacy.Demiryolu Devi",
+      "value": "Railway Tycoon"
+    },
+    {
+      "key": "legacy.Kilometre Avcısı",
+      "value": "Kilometre Hunter"
+    },
+    {
+      "key": "legacy.Uzun Yol",
+      "value": "Long Distance"
+    },
+    {
+      "key": "legacy.Ülkeyi Aşan Ray",
+      "value": "Cross-Country Track"
+    },
+    {
+      "key": "legacy.Kıtalar Boyu",
+      "value": "Across Continents"
+    },
+    {
+      "key": "legacy.Elektrikli Çağ",
+      "value": "Electric Era"
+    },
+    {
+      "key": "legacy.Elektrik Ağı",
+      "value": "Electric Network"
+    },
+    {
+      "key": "legacy.Hızlı Hat",
+      "value": "High-Speed Line"
+    },
+    {
+      "key": "legacy.Hızlı Tren Ağı",
+      "value": "High-Speed Network"
+    },
+    {
+      "key": "legacy.Geleceğin Rayı",
+      "value": "Rail of the Future"
+    },
+    {
+      "key": "legacy.Maglev Ağı",
+      "value": "Maglev Network"
+    },
+    {
+      "key": "legacy.İlk Tren",
+      "value": "First Train"
+    },
+    {
+      "key": "legacy.Küçük Filo",
+      "value": "Small Fleet"
+    },
+    {
+      "key": "legacy.Filo",
+      "value": "Fleet"
+    },
+    {
+      "key": "legacy.Büyük Filo",
+      "value": "Large Fleet"
+    },
+    {
+      "key": "legacy.Demiryolu İmparatorluğu",
+      "value": "Railway Empire"
+    },
+    {
+      "key": "legacy.İlk Birikim",
+      "value": "First Savings"
+    },
+    {
+      "key": "legacy.Yüz Bin",
+      "value": "One Hundred Thousand"
+    },
+    {
+      "key": "legacy.Milyoner",
+      "value": "Millionaire"
+    },
+    {
+      "key": "legacy.On Milyon",
+      "value": "Ten Million"
+    },
+    {
+      "key": "legacy.İlk Yolcular",
+      "value": "First Passengers"
+    },
+    {
+      "key": "legacy.Binlerce Yolcu",
+      "value": "Thousands of Passengers"
+    },
+    {
+      "key": "legacy.On Bin Yolcu",
+      "value": "Ten Thousand Passengers"
+    },
+    {
+      "key": "legacy.Yüz Bin Yolcu",
+      "value": "One Hundred Thousand Passengers"
+    },
+    {
+      "key": "legacy.İlk Yük",
+      "value": "First Freight"
+    },
+    {
+      "key": "legacy.Bin Ton",
+      "value": "One Thousand Tons"
+    },
+    {
+      "key": "legacy.On Bin Ton",
+      "value": "Ten Thousand Tons"
+    },
+    {
+      "key": "legacy.İlk Sipariş",
+      "value": "First Order"
+    },
+    {
+      "key": "legacy.Güvenilir Taşıyıcı",
+      "value": "Reliable Carrier"
+    },
+    {
+      "key": "legacy.Lojistik Devi",
+      "value": "Logistics Giant"
+    },
+    {
+      "key": "legacy.Zamanında Teslim",
+      "value": "On-Time Delivery"
+    },
+    {
+      "key": "legacy.Dakik Lojistik",
+      "value": "Punctual Logistics"
+    },
+    {
+      "key": "legacy.Liman Bağlantısı",
+      "value": "Port Connection"
+    },
+    {
+      "key": "legacy.Liman Kenti",
+      "value": "Port City"
+    },
+    {
+      "key": "legacy.Üç Çeşit Yük",
+      "value": "Three Cargo Types"
+    },
+    {
+      "key": "legacy.Yük Treni Sahibi",
+      "value": "Freight Train Owner"
+    },
+    {
+      "key": "legacy.Ağır Yük",
+      "value": "Heavy Freight"
+    },
+    {
+      "key": "legacy.İlk Turistik Tren",
+      "value": "First Tourist Train"
+    },
+    {
+      "key": "legacy.Turist Akını",
+      "value": "Tourist Rush"
+    },
+    {
+      "key": "legacy.Bin Turist",
+      "value": "One Thousand Tourists"
+    },
+    {
+      "key": "legacy.On Bin Turist",
+      "value": "Ten Thousand Tourists"
+    },
+    {
+      "key": "legacy.Doğu Ekspresi Seferde",
+      "value": "Eastern Express in Service"
+    },
+    {
+      "key": "legacy.Elektrikli Turistik",
+      "value": "Electric Tourist Train"
+    },
+    {
+      "key": "legacy.Üç Turistik Hat",
+      "value": "Three Tourist Routes"
+    },
+    {
+      "key": "legacy.İlk Hafta",
+      "value": "First Week"
+    },
+    {
+      "key": "legacy.Bir Ay",
+      "value": "One Month"
+    },
+    {
+      "key": "legacy.Yüz Gün",
+      "value": "One Hundred Days"
+    },
+    {
+      "key": "legacy.Bir Yıl",
+      "value": "One Year"
+    },
+    {
+      "key": "legacy.Zorlu Günler",
+      "value": "Tough Days"
+    },
+    {
+      "key": "legacy.Krizlerden Geçen",
+      "value": "Crisis Survivor"
+    },
+    {
+      "key": "legacy.Demir İrade",
+      "value": "Iron Will"
+    },
+    {
+      "key": "legacy.Açılış Kurdelesi",
+      "value": "Opening Ceremony"
+    },
+    {
+      "key": "legacy.Kurdele Kesen",
+      "value": "Ribbon Cutter"
+    },
+    {
+      "key": "legacy.Görev Avcısı",
+      "value": "Quest Hunter"
+    },
+    {
+      "key": "legacy.Görev Ustası",
+      "value": "Quest Master"
+    },
+    {
+      "key": "legacy.Görev Efsanesi",
+      "value": "Quest Legend"
+    },
+    {
+      "key": "legacy.Şehirler",
+      "value": "Cities"
+    },
+    {
+      "key": "legacy.Ağ",
+      "value": "Network"
+    },
+    {
+      "key": "legacy.Trenler",
+      "value": "Trains"
+    },
+    {
+      "key": "legacy.Ekonomi",
+      "value": "Economy"
+    },
+    {
+      "key": "legacy.Yük",
+      "value": "Freight"
+    },
+    {
+      "key": "legacy.Zaman",
+      "value": "Time"
+    },
+    {
+      "key": "legacy.Ülkeye Özel",
+      "value": "Country Special"
+    }
   ]
 }
