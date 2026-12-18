@@ -964,7 +964,391 @@
     },
     {
       "key": "legacy.Ülkeye Özel",
-      "value": "Country Special"
+      "value": "Country-specific"
+    },
+    {
+      "key": "legacy.Görev: ",
+      "value": "Quest: "
+    },
+    {
+      "key": "legacy. ili aç",
+      "value": " cities unlocked"
+    },
+    {
+      "key": "legacy. ray tamamla",
+      "value": " tracks complete"
+    },
+    {
+      "key": "legacy. ray döşe",
+      "value": " lay track"
+    },
+    {
+      "key": "legacy. tren işlet",
+      "value": " operate trains"
+    },
+    {
+      "key": "legacy. tren satın al",
+      "value": " buy a train"
+    },
+    {
+      "key": "legacy. yolcu taşı",
+      "value": " carry passengers"
+    },
+    {
+      "key": "legacy. ton yük taşı",
+      "value": " transport tons of freight"
+    },
+    {
+      "key": "legacy. turist taşı",
+      "value": " carry tourists"
+    },
+    {
+      "key": "legacy. siparişi süresinde teslim et",
+      "value": " orders on time"
+    },
+    {
+      "key": "legacy. yük siparişi teslim et",
+      "value": " freight orders"
+    },
+    {
+      "key": "legacy. km hattı elektrifiye et",
+      "value": " km of track"
+    },
+    {
+      "key": "legacy. gün oyun günü hayatta kal",
+      "value": " in-game days survived"
+    },
+    {
+      "key": "legacy. olağandışı olay atlat",
+      "value": " incidents survived"
+    },
+    {
+      "key": "legacy. yeni il aç",
+      "value": " new cities unlocked"
+    },
+    {
+      "key": "legacy. bir şehri yükselt",
+      "value": " upgrade a city"
+    },
+    {
+      "key": "legacy. bir istasyona peron ekle",
+      "value": " add a platform to a station"
+    },
+    {
+      "key": "legacy.Limana ",
+      "value": "Deliver freight to a port "
+    },
+    {
+      "key": "legacy. kez yük teslim et",
+      "value": " times"
+    },
+    {
+      "key": "legacy. demiryollarında personel grevi: seferler yarım gün durdu",
+      "value": " railway staff strike: services halted for half a day"
+    },
+    {
+      "key": "legacy. sinyalizasyon arızası: ",
+      "value": " signalling failure: "
+    },
+    {
+      "key": "legacy. hattı 8 saat kapalı",
+      "value": " line closed for 8 hours"
+    },
+    {
+      "key": "legacy.Dağ geçidinde heyelan",
+      "value": "Landslide in a mountain pass"
+    },
+    {
+      "key": "legacy.Şiddetli yağış ve zemin kayması",
+      "value": "Heavy rain and ground movement"
+    },
+    {
+      "key": "legacy.: ",
+      "value": " : "
+    },
+    {
+      "key": "legacy. hattı 1,5 gün kapalı",
+      "value": " line closed for 1.5 days"
+    },
+    {
+      "key": "legacy. seferinde ",
+      "value": " service: "
+    },
+    {
+      "key": "legacy. teknik arıza nedeniyle 8 saat durdu",
+      "value": " stopped for 8 hours due to a technical fault"
+    },
+    {
+      "key": "legacy. istasyonunda bölgesel elektrik kesintisi (12 saat)",
+      "value": " station: regional power outage (12 hours)"
+    },
+    {
+      "key": "legacy.Aşırı soğuk ve buzlanma",
+      "value": "Extreme cold and ice"
+    },
+    {
+      "key": "legacy.Sıcak hava dalgası",
+      "value": "Heatwave"
+    },
+    {
+      "key": "legacy. genelinde trenler yavaşladı (1 gün)",
+      "value": ": trains slowed across the country (1 day)"
+    },
+    {
+      "key": "legacy. şehrinde ",
+      "value": " city: "
+    },
+    {
+      "key": "legacy. yolcu talebi 2,5 kat arttı (2 gün)",
+      "value": " : passenger demand increased 2.5x (2 days)"
+    },
+    {
+      "key": "legacy.Yeni hat açılışı: ",
+      "value": "New line opening: "
+    },
+    {
+      "key": "legacy. kutlanıyor! +",
+      "value": " celebrated! +"
+    },
+    {
+      "key": "legacy.Ramazan Bayramı: yolcu yoğunluğu 2 kat!",
+      "value": "Eid al-Fitr: passenger traffic doubled!"
+    },
+    {
+      "key": "legacy.Kurban Bayramı: yolcu yoğunluğu 2 kat!",
+      "value": "Eid al-Adha: passenger traffic doubled!"
+    },
+    {
+      "key": "legacy.Oktoberfest dönemi: şehirler arası yolcu talebi 2 kat!",
+      "value": "Oktoberfest: intercity passenger demand doubled!"
+    },
+    {
+      "key": "legacy.Sakura sezonu: turistik yolcu talebi 2 kat!",
+      "value": "Sakura season: tourist passenger demand doubled!"
+    },
+    {
+      "key": "legacy.Diwali dönemi: yolcu yoğunluğu 2 kat!",
+      "value": "Diwali season: passenger traffic doubled!"
+    },
+    {
+      "key": "legacy. demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı",
+      "value": " railways: winter storm and ice slowed trains"
+    },
+    {
+      "key": "legacy. yaz sezonu başladı: turistik hatlarda yolcu artışı!",
+      "value": " summer season has started: tourist route demand is up!"
+    },
+    {
+      "key": "legacy. kış sezonuna giriyor: hava koşullarını takip et.",
+      "value": " is entering winter: keep an eye on weather conditions."
+    },
+    {
+      "key": "legacy.RAILINE'e hoş geldin",
+      "value": "Welcome to RAILINE"
+    },
+    {
+      "key": "legacy.HARİTAYI OKU",
+      "value": "READING THE MAP"
+    },
+    {
+      "key": "legacy.ÜST BİLGİLER",
+      "value": "TOP BAR"
+    },
+    {
+      "key": "legacy.İlk demiryolu hattını çiz",
+      "value": "Build your first railway line"
+    },
+    {
+      "key": "legacy.Hat türleri ve inşaat",
+      "value": "Track types and construction"
+    },
+    {
+      "key": "legacy.İlk yolcu trenini işlet",
+      "value": "Run your first passenger train"
+    },
+    {
+      "key": "legacy.Yolcu talebi ve şirket geliri",
+      "value": "Passenger demand and company income"
+    },
+    {
+      "key": "legacy.Şehirleri aç ve geliştir",
+      "value": "Unlock and upgrade cities"
+    },
+    {
+      "key": "legacy.Zaman, yük ve turistik seferler",
+      "value": "Time, freight and tourist services"
+    },
+    {
+      "key": "legacy.Ülkeler: yeni pazarlara açıl",
+      "value": "Countries: expand into new markets"
+    },
+    {
+      "key": "legacy.Uluslararası demiryolu bağlantıları",
+      "value": "International railway connections"
+    },
+    {
+      "key": "legacy.Tek şirket: küresel yönetim",
+      "value": "One company: global management"
+    },
+    {
+      "key": "legacy.Olaylar, başarımlar ve görevler",
+      "value": "Incidents, achievements and quests"
+    },
+    {
+      "key": "legacy.Başla",
+      "value": "Start"
+    },
+    {
+      "key": "legacy.Devam",
+      "value": "Continue"
+    },
+    {
+      "key": "legacy.Bitir",
+      "value": "Finish"
+    },
+    {
+      "key": "legacy.Hub",
+      "value": "Hub"
+    },
+    {
+      "key": "legacy.Turistik",
+      "value": "Tourism"
+    },
+    {
+      "key": "legacy.Başarımlar",
+      "value": "Achievements"
+    },
+    {
+      "key": "legacy.Günlük görevler (her biri 3 oyun günü sürer)",
+      "value": "Daily quests (each lasts 3 in-game days)"
+    },
+    {
+      "key": "legacy.Şu an görev yok, yarın yenileri gelecek.",
+      "value": "No active quests. New ones will arrive tomorrow."
+    },
+    {
+      "key": "legacy.Tamamlandı",
+      "value": "Completed"
+    },
+    {
+      "key": "legacy.Ödül",
+      "value": "Reward"
+    },
+    {
+      "key": "legacy.İlerleme",
+      "value": "Progress"
+    },
+    {
+      "key": "legacy.Yük trenleri",
+      "value": "Freight trains"
+    },
+    {
+      "key": "legacy.Henüz turistik hat oluşturmadın. Yeni turistik hat oluşturma formunu yukarıdan doldur.",
+      "value": "You have not created a tourist route yet. Use the form above to create one."
+    },
+    {
+      "key": "legacy.Şu anda aktif olay yok.",
+      "value": "There are no active incidents right now."
+    },
+    {
+      "key": "legacy.Yeni bir olay oluştuğunda burada müdahale seçenekleriyle görünecek.",
+      "value": "When a new incident occurs, it will appear here with response options."
+    },
+    {
+      "key": "legacy.Henüz yük talebi yok. Şehirleri ağa bağladıkça yeni talepler oluşur.",
+      "value": "There are no freight requests yet. New requests appear as you connect cities to the network."
+    },
+    {
+      "key": "legacy.Henüz yük trenin yok.",
+      "value": "You do not own a freight train yet."
+    },
+    {
+      "key": "legacy.Şu anda boşta yük treni yok.",
+      "value": "There are no idle freight trains right now."
+    },
+    {
+      "key": "legacy.Önce yük treni seç",
+      "value": "Select a freight train first"
+    },
+    {
+      "key": "legacy.Çıkış şehri seç",
+      "value": "Select an origin city"
+    },
+    {
+      "key": "legacy.Yeterli yük stoku yok",
+      "value": "Not enough cargo in stock"
+    },
+    {
+      "key": "legacy.Yük treni al",
+      "value": "Buy freight train"
+    },
+    {
+      "key": "legacy.Boşta",
+      "value": "Idle"
+    },
+    {
+      "key": "legacy.SEFERDE",
+      "value": "IN SERVICE"
+    },
+    {
+      "key": "legacy.ARIZALI",
+      "value": "OUT OF ORDER"
+    },
+    {
+      "key": "legacy.BEKLİYOR",
+      "value": "WAITING"
+    },
+    {
+      "key": "legacy.Sil",
+      "value": "Delete"
+    },
+    {
+      "key": "legacy.Kaldır",
+      "value": "Remove"
+    },
+    {
+      "key": "legacy.Düzenle",
+      "value": "Edit"
+    },
+    {
+      "key": "legacy.Kaydet",
+      "value": "Save"
+    },
+    {
+      "key": "legacy.Vazgeç",
+      "value": "Cancel"
+    },
+    {
+      "key": "legacy.Yeni turistik hat oluştur",
+      "value": "Create tourist route"
+    },
+    {
+      "key": "legacy.Yeni ray döşe",
+      "value": "Build new track"
+    },
+    {
+      "key": "legacy.Raylar",
+      "value": "Tracks"
+    },
+    {
+      "key": "legacy.Rapor",
+      "value": "Report"
+    },
+    {
+      "key": "legacy.Yükselt",
+      "value": "Upgrade"
+    },
+    {
+      "key": "legacy.Bağla",
+      "value": "Connect"
+    },
+    {
+      "key": "legacy.Bağlı",
+      "value": "Connected"
+    },
+    {
+      "key": "legacy.Kilidi aç",
+      "value": "Unlock"
     }
   ]
 }
