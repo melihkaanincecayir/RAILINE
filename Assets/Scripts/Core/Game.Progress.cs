@@ -244,10 +244,10 @@ namespace Railine
                         "Connect your first two cities. Follow the cities marked with pink rings during the tutorial.\n\n1. Press Draw Rail at the top of the map to enable track drawing.\n2. Choose the Standard track type and a rail color.\n3. Select " + TutorialCityName(TutorialStartCityIndex(false)) + ", then " + TutorialCityName(TutorialStartCityIndex(true)) + ". Construction starts after the second selection.\n4. Check the displayed cost and estimated construction time. The line completes as game time advances.\n\nCancel with the Cancel button or Esc. Press R to toggle rail drawing mode.",
                         null, TutorialCityName(TutorialStartCityIndex(false)) },
                     new[] { "Track types and construction",
-                        "Infrastructure must match the train type.\n\n• Standard track: steam and diesel trains can use it. Electric trains require electrification on a completed standard line.\n• High-speed track: dedicated infrastructure for high-speed trains.\n• Maglev track: separate, more expensive infrastructure for maglev trains.\n\nThe progress line on the map shows construction progress. Use the Tracks section to review, remove, or electrify your lines. Check the track type before starting construction.",
+                        "Infrastructure must match the train type.\n\n• Standard track: steam and diesel trains can use it. Electric trains require electrification on a completed standard line.\n• High-speed track: dedicated infrastructure for high-speed trains.\n• Maglev track: separate, more expensive infrastructure for maglev trains.\n\nThe progress line on the map shows construction progress. Use the Rail Network section to review, remove, or electrify your lines. Check the track type before starting construction.",
                         null, null },
                     new[] { "Run your first passenger train",
-                        "When the track is complete, open the Trains section in the side panel.\n\n1. Choose two open, connected cities in the From and To fields.\n2. Select a train type. Electric trains need electrification; high-speed and maglev trains need their matching tracks.\n3. Select any intermediate stops. The departure and destination cities are set automatically. Hubs are useful for transfers.\n4. Optionally enter a train name and departure times. A default timetable is used if you leave the schedule empty.\n5. If your balance and route are valid, press Build Train. The train will be purchased and begin service.\n\nIf a train does not run, check that every route segment is complete and compatible with its type.",
+                        "When the track is complete, open the Passenger Trains section in the side panel.\n\n1. Choose two open, connected cities in the From and To fields.\n2. Select a train type. Electric trains need electrification; high-speed and maglev trains need their matching tracks.\n3. Select any intermediate stops. The departure and destination cities are set automatically. Hubs are useful for transfers.\n4. Optionally enter a train name and departure times. A default timetable is used if you leave the schedule empty.\n5. If your balance and route are valid, press the train purchase button. The train will be purchased and begin service.\n\nIf a train does not run, check that every route segment is complete and compatible with its type.",
                         null, null },
                     new[] { "Passenger demand and company income",
                         "Passengers accumulate in open cities and want to travel to specific destinations. Trains carry them when a suitable route is available.\n\n• Use the Demand section to review waiting passengers and destinations. Passengers can transfer at suitable hubs when there is no direct route.\n• Make sure train stops and track connections are correct. Incompatible or unfinished tracks cannot be used.\n• Trains, track construction, electrification, and station upgrades cost money; transport services generate income.\n• Review your performance in the Report section and adjust routes with low demand or poor profitability.\n\nYour company has one shared balance. Switching countries does not reset it; all income and expenses affect the same company budget.",
@@ -256,16 +256,16 @@ namespace Railine
                         "As your network grows, unlock more cities. Select a locked city on the map to see its purchase price. Select it again within three seconds to unlock it if you have enough money. During the tutorial, try this with " + TutorialNextCityName() + ".\n\nManage open cities in the Cities section:\n• Hub: turn a city into a major interchange or disable its hub status.\n• Platforms: increase the number of trains that can be served at once.\n• Upgrade: improve a city's level, passenger capacity, and generation.\n\nAll upgrades cost money. Check the displayed price and your company balance before purchasing.",
                         null, TutorialNextCityName() },
                     new[] { "Time, freight, and tourist services",
-                        "Game time moves faster than real time. Pause stops the simulation; 1× / 2× / 4× / 8× changes its speed. Unless scheduled otherwise, passenger trains depart every two hours between 06:00 and 22:00. High-speed and maglev trains do not start between 00:00 and 06:00; freight trains operate during that period.\n\nFREIGHT\n• Select a contract in Freight & Logistics. Standard contracts allow 3 days, urgent contracts 1 day, and long-distance contracts 5 days.\n• Choose an origin city and an idle freight train, then press Dispatch. The producer city needs stock and a valid route to the destination.\n\nTOURIST SERVICES\n• In Tourist Routes, choose a locomotive, carriage layout, origin and destination, intermediate stops, and departure times.\n• Select an existing route to edit or remove it.\n\nSeasons, holidays, and random incidents can affect passenger demand and operating conditions.",
+                        "Game time moves faster than real time. Pause stops the simulation; 1× / 2× / 4× / 8× changes its speed. Unless scheduled otherwise, passenger trains depart every two hours between 06:00 and 22:00. High-speed and maglev trains do not start between 00:00 and 06:00; freight trains operate during that period.\n\nFREIGHT\n• Select a contract in Freight & Logistics. Standard contracts allow 3 days, urgent contracts 1 day, and long-distance contracts 5 days.\n• Choose an origin city and an idle freight train, then press Dispatch. The producer city needs stock and a valid route to the destination.\n\nTOURIST SERVICES\n• In the Tourist Routes section, choose a locomotive, carriage layout, origin and destination, intermediate stops, and departure times.\n• Select an existing route to edit or remove it.\n\nSeasons, holidays, and random incidents can affect passenger demand and operating conditions.",
                         null, null },
                     new[] { "Countries: expand into new markets",
                         "RAILINE is not limited to one country. Open the Countries section to review where your company operates. Locked countries are marked on the map; purchase a country's unlock to enter it.\n\n• Country unlock prices depend on population and are paid from your shared company balance. Grow your existing network if you need more funds.\n• Select an unlocked country in the Countries section to open its map. Your current country's progress is saved when you switch.\n• Each country has its own cities, stations, tracks, and trains. Switching countries loads that country's network without deleting the others.\n• You do not create a new company or balance when switching. You manage the same railway company everywhere.\n\nExpand your company's geographic reach by unlocking additional countries.",
                         null, null },
                     new[] { "International railway connections",
-                        "Once you operate in multiple countries, you can build international railway connections. Connect cities across neighboring land borders or supported sea crossings.\n\n• International lines appear in turquoise and carry an INT marker on the map.\n• Land-border crossings add a fee to the normal construction cost. Sea crossings cost more and have distance limits; review the displayed price before building.\n• Both countries must be unlocked and the selected cities must be available.\n• Check track type and train compatibility for international routes as well.\n\nUse the International section to review trains and connection options across your countries from one place.",
+                        "Once you operate in multiple countries, you can build international railway connections. Connect cities across neighboring land borders or supported sea crossings.\n\n• International lines appear in turquoise and carry an INT marker on the map.\n• Land-border crossings add a fee to the normal construction cost. Sea crossings cost more and have distance limits; review the displayed price before building.\n• Both countries must be unlocked and the selected cities must be available.\n• Check track type and train compatibility for international routes as well.\n\nUse the International Trains section to review trains and connection options across your countries from one place.",
                         null, null },
                     new[] { "One company: global management",
-                        "Every country belongs to the same company. Switching countries does not change ownership, company balance, or your overall goal. Each country's operational network is saved separately, while the company budget is shared.\n\nUse Report and Goals to monitor your progress. The company overview combines unlocked countries, stations, completed tracks, train fleet, earned income, and achievements across your country saves.\n\nContinue building cities, tracks, and train services in each country while tracking the growth of the whole company. Income earned in one country can fund investments in another.",
+                        "Every country belongs to the same company. Switching countries does not change ownership, company balance, or your overall goal. Each country's operational network is saved separately, while the company budget is shared.\n\nUse Performance and Goals to monitor your progress. The company overview combines unlocked countries, stations, completed tracks, train fleet, earned income, and achievements across your country saves.\n\nContinue building cities, tracks, and train services in each country while tracking the growth of the whole company. Income earned in one country can fund investments in another.",
                         "Continue", null },
                     new[] { "Incidents, achievements, and quests",
                         "As your railway grows, you will face new goals and unexpected situations.\n\n• Review incidents such as breakdowns, signalling failures, landslides, power outages, and severe weather in the Incident Center. Consider the available responses and their costs.\n• Incident types can vary by country and local conditions.\n• Track achievements, progress, and rewards in Goals. Achievements support both country progress and the company's overall growth.\n• Check Report regularly to compare country performance with the company's total results.\n\nYou know the core systems now. Build a sustainable network in your current country, unlock new markets, and grow into an international railway company!",
@@ -306,18 +306,18 @@ namespace Railine
                     "• Normal hat: Buharlı ve dizel trenler kullanabilir. Elektrikli tren için tamamlanmış normal hatta ayrıca elektrifikasyon satın alıp tamamlamalısın.\n" +
                     "• Hızlı tren hattı: Yalnızca hızlı trenler için özel altyapıdır.\n" +
                     "• Maglev hattı: Maglev trenleri için ayrı ve daha maliyetli altyapıdır.\n\n" +
-                    "İnşaat sırasında haritadaki ilerleme çizgisi yapım oranını gösterir. “Raylar” bölümünden hatlarını inceleyebilir, silebilir veya elektrifikasyon işlemlerini yönetebilirsin. Hat türü seçimini inşaata başlamadan önce kontrol et.",
+                    "İnşaat sırasında haritadaki ilerleme çizgisi yapım oranını gösterir. “Ray Ağı” bölümünden hatlarını inceleyebilir, silebilir veya elektrifikasyon işlemlerini yönetebilirsin. Hat türü seçimini inşaata başlamadan önce kontrol et.",
                     null, null
                 },
                 new[]
                 {
                     "İlk yolcu trenini işlet",
-                    "Rayın tamamen bittiğinde sağdaki bölümden “Trenler” sekmesini aç.\n\n" +
+                    "Rayın tamamen bittiğinde sağdaki panelden “Yolcu Trenleri” sekmesini aç.\n\n" +
                     "1. “Nereden” ve “Nereye” alanlarından açık ve birbirine bağlı iki şehir seç.\n" +
                     "2. Tren tipini seç. Elektrikli tren için elektrifikasyon; hızlı tren için hızlı hat; Maglev için Maglev hattı gerekir.\n" +
                     "3. Güzergâhtaki ara durakları işaretle. Kalkış ve varış şehirleri otomatik belirlenir. Hub şehirleri aktarma için kullanışlıdır.\n" +
                     "4. İstersen tren adı ve sefer saatleri belirle. Saat tanımlamazsan varsayılan tarife kullanılır.\n" +
-                    "5. Bakiye ve hat uygunluğu yeterliyse “Hattı kur” düğmesine bas. Tren satın alınır ve seferlerine başlar.\n\n" +
+                    "5. Bakiye ve hat uygunluğu yeterliyse tren satın alma düğmesine bas. Tren satın alınır ve seferlerine başlar.\n\n" +
                     "Tren çalışmıyorsa ilk olarak güzergâhtaki rayların tamamlandığını ve tren tipiyle uyumlu olduğunu kontrol et.",
                     null, null
                 },
@@ -325,10 +325,10 @@ namespace Railine
                 {
                     "Yolcu talebi ve şirket geliri",
                     "Açık şehirlerde yolcular zamanla birikir. Yolcuların gitmek istedikleri şehirler vardır; trenler uygun güzergâhlarda bu yolcuları taşır.\n\n" +
-                    "• “Talep” sekmesinde bekleyen yolcu sayılarını ve hedeflerini incele. Doğrudan bağlantı yoksa yolcular uygun Hub merkezlerinde aktarma yapabilir.\n" +
+                    "• “Yolcu Talebi” sekmesinde bekleyen yolcu sayılarını ve hedeflerini incele. Doğrudan bağlantı yoksa yolcular uygun Hub merkezlerinde aktarma yapabilir.\n" +
                     "• Trenlerin durakları ve hat bağlantıları doğru olmalı. Uyumsuz veya tamamlanmamış raylarda sefer yapılamaz.\n" +
                     "• Tren satın alma, hat inşaatı, elektrifikasyon ve istasyon geliştirmeleri gider oluşturur; taşımacılık gelir üretir.\n" +
-                    "• “Rapor” sekmesinden performansını incele. Az yolcu taşıyan veya zarar eden güzergâhları yeniden düzenle.\n\n" +
+                    "• “Performans” sekmesinden performansını incele. Az yolcu taşıyan veya zarar eden güzergâhları yeniden düzenle.\n\n" +
                     "Unutma: Şirketin tek bir kasası vardır. Ülkeler arasında geçiş yaptığında bakiye sıfırlanmaz; kazanç ve harcamaların ortak şirket bütçesine yansır.",
                     "Devam", null
                 },
@@ -336,7 +336,7 @@ namespace Railine
                 {
                     "Şehirleri aç ve geliştir",
                     "Ağın büyüdükçe yeni şehirleri açman gerekir. Haritadaki kilitli bir şehre ilk kez tıkladığında açılış bedeli görünür. Aynı şehre üç saniye içinde tekrar tıklarsan ve yeterli paran varsa şehir açılır. Eğitimde pembe halkayla işaretlenen " + TutorialNextCityName() + " şehrinde deneyebilirsin.\n\n" +
-                    "“Şehirler” bölümünde açık şehirlerin geliştirmelerini yönetebilirsin:\n" +
+                    "Bir şehir seçtiğinde açılan şehir panelinden geliştirmelerini yönetebilirsin:\n" +
                     "• Hub: Şehri ana aktarma merkezi yapar veya Hub özelliğini kapatır.\n" +
                     "• Peron: İstasyonda aynı anda hizmet verebilecek tren sayısını artırır.\n" +
                     "• Yükselt: Şehir seviyesini artırarak yolcu kapasitesini ve üretimini geliştirir.\n\n" +
@@ -348,18 +348,18 @@ namespace Railine
                     "Zaman, yük ve turistik seferler",
                     "Oyun zamanı gerçek zamandan hızlı akar. Duraklat düğmesi simülasyonu durdurur; 1× / 2× / 4× / 8× seçenekleri akış hızını değiştirir. Yolcu trenleri saat tanımlanmadıysa varsayılan olarak 06:00–22:00 arasında iki saatte bir kalkar. Hızlı tren ve Maglev 00:00–06:00 arasında sefere başlamaz; yük trenleri bu zaman aralığında çalışır.\n\n" +
                     "YÜK TAŞIMACILIĞI\n" +
-                    "• “Yük & Lojistik” bölümünde sözleşme seç. Standart sözleşmeler 3 gün, acil sözleşmeler 1 gün, uzun mesafe sözleşmeleri 5 gün içinde teslim edilmelidir.\n" +
+                    "• “Yük & Lojistik” sekmesinde sözleşme seç. Standart sözleşmeler 3 gün, acil sözleşmeler 1 gün, uzun mesafe sözleşmeleri 5 gün içinde teslim edilmelidir.\n" +
                     "• Çıkış şehrini seç, uygun ve boşta olan yük trenini belirle, ardından “Gönder” düğmesine bas. Üretici şehirde stok ve varış noktasına uygun bağlantı bulunmalıdır.\n\n" +
                     "TURİSTİK SEFERLER\n" +
-                    "• “Turistik” bölümünde lokomotif, vagon düzeni, kalkış-varış şehirleri, ara duraklar ve saatleri seçerek yeni bir turistik hat oluştur.\n" +
-                    "• “Mevcut hatlar” listesinden kurduğun hatları seçebilir, düzenleyebilir veya kaldırabilirsin.\n\n" +
+                    "• “Turistik Hatlar” sekmesinde lokomotif, vagon düzeni, kalkış-varış şehirleri, ara duraklar ve saatleri seçerek yeni bir turistik hat oluştur.\n" +
+                    "• “Turistik Hatlar” sekmesindeki mevcut hatlar listesinden kurduğun hatları seçebilir, düzenleyebilir veya kaldırabilirsin.\n\n" +
                     "Mevsimler, bayramlar ve rastgele olaylar yolcu yoğunluğunu ve işletme koşullarını etkileyebilir.",
                     null, null
                 },
                 new[]
                 {
                     "Ülkeler: yeni pazarlara açıl",
-                    "RAILINE artık tek ülkelik bir oyun değil. “Ülkeler” sekmesinden şirketinin faaliyet göstereceği ülkeleri görebilirsin. Kilitli ülkeler harita üzerinde işaretlenir; yeni ülke açmak için ülkenin kilidini satın alman gerekir.\n\n" +
+                    "RAILINE artık tek ülkelik bir oyun değil. “Ülkeler” bölümünden şirketinin faaliyet göstereceği ülkeleri görebilirsin. Kilitli ülkeler harita üzerinde işaretlenir; yeni ülke açmak için ülkenin kilidini satın alman gerekir.\n\n" +
                     "• Ülke açma bedeli nüfusa göre üç kademelidir: 10 milyonun altındaki ülkeler 50.000 ₺, 10–50 milyon nüfuslu ülkeler 150.000 ₺, 50 milyonun üzerindeki ülkeler 250.000 ₺. Satın alma ortak şirket bakiyenden yapılır. Yeterli paran yoksa önce mevcut ağında gelirini artır.\n" +
                     "• Kilidini açtığın ülkeyi “Ülkeler” sekmesinden seçerek o ülkenin haritasına geçebilirsin. Ülke değiştirirken mevcut ülkedeki ilerlemen kaydedilir.\n" +
                     "• Her ülkenin şehirleri, istasyonları, rayları ve trenleri kendi ülke kaydında tutulur. Bir ülkeye geçtiğinde o ülkenin ağı yüklenir; diğer ülkelerde kurduğun altyapı kaybolmaz.\n" +
@@ -375,14 +375,14 @@ namespace Railine
                     "• Kara sınırı geçişlerinde normal inşaat maliyetine ek ücret uygulanır. Deniz geçişleri daha pahalıdır ve mesafe sınırına tabidir; inşaata başlamadan önce gösterilen maliyeti incele.\n" +
                     "• Bağlantı kurabilmek için ilgili ülkelerin açık olması ve seçilen şehirlerin kullanılabilir durumda bulunması gerekir.\n" +
                     "• Hat türü ve tren uyumluluğunu uluslararası güzergâh için de kontrol et.\n\n" +
-                    "Uluslararası sekmesinden ülkelerdeki trenlerini ve bağlantı seçeneklerini takip edebilirsin. Bu ekran şirketinin farklı ülkelerdeki operasyonlarını tek yerden görmene yardımcı olur.",
+                    "“Uluslararası Trenler” sekmesinden ülkelerdeki trenlerini ve bağlantı seçeneklerini takip edebilirsin. Bu ekran şirketinin farklı ülkelerdeki operasyonlarını tek yerden görmene yardımcı olur.",
                     null, null
                 },
                 new[]
                 {
                     "Tek şirket: küresel yönetim",
                     "Tüm ülkeler aynı şirketin parçasıdır. Ülke değiştirmen şirketin kasasını, sahipliğini veya genel hedefini değiştirmez. Her ülkenin operasyonel ağı ayrı kaydedilir; şirket bütçesi ise ortaktır.\n\n" +
-                    "“Rapor” ve “Hedefler” bölümlerinde şirketinin durumunu takip et. Genel bakışta açık ülkeler, toplam istasyonlar, tamamlanmış raylar, tren filosu, kazanılan gelir ve tamamlanan başarımlar ülke kayıtları bir araya getirilerek gösterilir.\n\n" +
+                    "“Performans” ve “Hedefler” bölümlerinde şirketinin durumunu takip et. Genel bakışta açık ülkeler, toplam istasyonlar, tamamlanmış raylar, tren filosu, kazanılan gelir ve tamamlanan başarımlar ülke kayıtları bir araya getirilerek gösterilir.\n\n" +
                     "Ülkelerin kendi haritalarında şehir açma, hat inşa etme, tren çalıştırma ve geliştirme işlemlerini sürdürürken şirketinin genel büyümesini de takip edebilirsin. Bir ülkede elde ettiğin kazanç başka bir ülkedeki yeni yatırımını finanse edebilir.",
                     "Devam", null
                 },
