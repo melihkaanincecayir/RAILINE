@@ -475,15 +475,15 @@ namespace Railine
                 GUI.color = Color.white;
 
                 GUI.Label(new Rect(contractRect.x + 16f, contractRect.y + 7f,
-                    contractRect.width - 116f, 20f), contractName, sContractMeta);
+                    contractRect.width - 116f, 20f), Localization.TranslateLegacy(contractName), sContractMeta);
                 if (selectedContract)
                     GUI.Label(new Rect(contractRect.xMax - 98f, contractRect.y + 5f, 88f, 23f),
-                        "✓ SEÇİLDİ", sFreightBadgeSelected);
+                        Localization.TranslateLegacy("✓ SEÇİLDİ"), sFreightBadgeSelected);
 
                 GUI.Label(new Rect(contractRect.x + 16f, contractRect.y + 28f,
-                    contractRect.width - 28f, 22f), routeName, sContractTitle);
+                    contractRect.width - 28f, 22f), Localization.TranslateLegacy(routeName), sContractTitle);
                 GUI.Label(new Rect(contractRect.x + 16f, contractRect.y + 51f,
-                    contractRect.width - 28f, 18f), deadline + "  ·  " + remaining, sContractMeta);
+                    contractRect.width - 28f, 18f), Localization.TranslateLegacy(deadline + "  ·  " + remaining), sContractMeta);
             }
             GUILayout.Space(8);
             GUILayout.Label(Localization.TranslateLegacy("YÜK TRENİ SEÇİMİ"), sBold);
