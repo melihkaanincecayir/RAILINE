@@ -344,7 +344,7 @@ namespace Railine
                 var electricSpec = Game.PassengerElectricSpec(new TX { cfg = F.cfg, exK = F.exK, exY = F.exY });
                 GUILayout.Label(Localization.TranslateLegacy("Toplam kapasite: " + electricSpec.cap + " yolcu (" + electricSpec.S + " koltuklu · " + electricSpec.Z + " yataklı) · " + electricSpec.sp + " km/sa"), sSmall);
             }
-            double p = g.PriceJs(F.ty), dif = ed != null && F.ty != ed.ty ? p - Game.Nice(Game.TT[ed.ty].cost / 2) : 0;
+            double p = F.ty == 2 ? g.PassengerElectricPrice(new TX { cfg = F.cfg, exK = F.exK, exY = F.exY }) : g.PriceJs(F.ty), dif = ed != null ? (F.ty == ed.ty && F.ty == 2 && ed.x != null && (ed.x.cfg != F.cfg || ed.x.exK != F.exK || ed.x.exY != F.exY) ? p - Game.Nice(ed.price / 2) : F.ty != ed.ty ? p - Game.Nice(ed.x != null ? ed.price / 2 : Game.TT[ed.ty].cost / 2) : 0) : 0;
             if (ed != null)
             {
                 if (BuyBtn(Localization.TranslateLegacy(dif != 0 ? "Kaydet · " + (dif > 0 ? Game.Fmt(dif) : "iade " + Game.Fmt(-dif)) : "Değişiklikleri kaydet"), Math.Max(0, dif), P == null)) Do(() => g.SaveT());
