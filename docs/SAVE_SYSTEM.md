@@ -10,14 +10,14 @@ The game now stores its active profile in:
 
 The profile contains:
 
-- `schemaVersion`: format version (currently 1).
+- `schemaVersion`: format version (currently 2).
 - `selectedCountry`: last active country.
 - `unlockedCountries`: countries owned by the player.
 - `language` and `darkMode`: menu preferences.
 - `companyBalance`: one shared company balance.
 - `countries`: a serializable list of country IDs and their complete existing `SaveData`.
 
-A list is used for country entries because Unity's `JsonUtility` does not serialize arbitrary dictionaries. Each country's existing `SaveData` shape is retained, so train, route, station, quest, achievement, and progression fields are not flattened into a new schema.
+A list is used for country entries because Unity's `JsonUtility` does not serialize arbitrary dictionaries. Each country's existing `SaveData` shape is retained, so train, route, station, quest, achievement, and progression fields are not flattened into a new schema. This is intentionally a lossless transition format: city and edge indices remain scoped to their source country until the world-network migration can remap them using stable `countryId + cityName` identities.
 
 ## Migration
 
@@ -30,11 +30,13 @@ On first launch after this change, the profile store imports:
 
 The shared balance file takes precedence over the selected country's old balance value. If no shared balance file exists, the selected country's saved balance is used as a fallback.
 
-Legacy files are intentionally not deleted. The migration writes and reads back a temporary profile before replacing the main profile. The previous profile is retained as a backup, and startup attempts to restore that backup if the main file is missing or invalid.
+Legacy files are intentionally not deleted. Schema v1 profiles are upgraded to schema v2 without flattening or changing any country's indexed game data. During normalization, country IDs are uppercased, duplicate country entries are reduced to one entry (the last valid entry wins), and every country with a saved career is retained in the unlocked-country list. The selected country is also retained as unlocked.
+
+The v1-to-v2 upgrade writes through the existing temporary-file and backup mechanism. The previous profile is retained as `.bak`; if the main file is missing or invalid, startup restores the backup before upgrading it. Legacy country save files are never deleted.
 
 ## Runtime behavior
 
-- Switching countries saves the active country and then loads the destination country's save.
+- Switching countries currently saves the active country and then loads the destination country's save. The v2 migration does not yet change runtime country switching.
 - Company balance is shared across all countries.
 - Country-specific simulation/progression remains isolated in each country's `SaveData`.
 - Unlocks, selected country, language, theme, and game progress are persisted in the unified profile.
@@ -43,3 +45,14 @@ Legacy files are intentionally not deleted. The migration writes and reads back 
 ## Validation status
 
 The source was reviewed for balanced braces and stale split-save references after the refactor. A Unity Editor compile, play-mode test, and real migration test have not been run in this environment. Before release, test a copy of an existing player's persistent data folder and verify country switching, balance sharing, unlock purchase, restart recovery, and starting a new career.
+
+
+## World-network migration plan
+
+Phase 1 (schema v2) is a compatibility and preservation step only. It guarantees that all previously saved country partitions survive the transition and that their source country IDs are normalized. It does **not** merge local city indices, edges, or train stop indices yet.
+
+Phase 2 will construct one deterministic world-city index using the key `COUNTRY_ID|CITY_NAME`, then remap every saved edge endpoint and every train stop from its source country's local index into the world index. A migration must validate all references before committing the new world save. If any reference cannot be resolved, the original country partition remains available and the migration must not overwrite it.
+
+## Validation status
+
+The source-level migration path has been reviewed. Unity compilation and a real persistent-data migration have not been run in this environment. Test with a copy of an existing `railine_profile_v1.json`, its backup, and all `railine_save_*.json` files before relying on the new schema in a release.
