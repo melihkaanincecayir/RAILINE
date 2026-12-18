@@ -91,6 +91,84 @@ namespace Railine
             }
         }
 
+        // Ortak simülasyon için tüm ülkelerin olaylarını tek listede birleştirir.
+        // Aktif ülkenin olayları her Step'te güncellenir; diğer ülkeler son günlük
+        // işlem/kayıtlarından beri önbellekte tutulur.
+        List<Ev> GetWorldActiveEvents(double worldMinute)
+        {
+            var activeState = CaptureCountryEventStateOnly();
+            var cityById = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < D.Count; i++)
+            {
+                string id = WorldCityId.FromRuntimeCity(D[i]);
+                if (!cityById.ContainsKey(id)) cityById.Add(id, i);
+            }
+            var trainById = trains.Where(t => t != null && !string.IsNullOrEmpty(t.trainId))
+                .GroupBy(t => t.trainId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+            var result = new List<Ev>();
+            foreach (var state in countryRuntimeStates.Values)
+            {
+                if (state == null || state.events == null) continue;
+                foreach (var saved in state.events)
+                {
+                    if (saved == null || saved.until <= worldMinute) continue;
+                    var cities = new List<int>();
+                    foreach (string cityId in saved.cityIds ?? Array.Empty<string>())
+                    {
+                        int city;
+                        if (string.IsNullOrEmpty(cityId) || !cityById.TryGetValue(cityId, out city))
+                            continue;
+                        cities.Add(city);
+                    }
+
+                    Train target = null;
+                    if (!string.IsNullOrEmpty(saved.targetTrainId))
+                        trainById.TryGetValue(saved.targetTrainId, out target);
+
+                    string owner = string.IsNullOrEmpty(saved.countryId) ? state.countryId : saved.countryId;
+                    result.Add(new Ev
+                    {
+                        t = saved.type,
+                        msg = saved.message,
+                        countryId = owner,
+                        k = RestoreEventEdgeKey(saved.edgeCityAId, saved.edgeCityBId, cityById),
+                        targetTrain = target,
+                        until = saved.until,
+                        actionCost = saved.actionCost,
+                        c = cities.Count == 0 ? null : cities.ToArray()
+                    });
+                }
+            }
+            return result;
+        }
+
+        void CaptureCountryEventStateOnly()
+        {
+            RailineCountryRuntimeState state;
+            if (!countryRuntimeStates.TryGetValue(CountryId, out state) || state == null)
+            {
+                state = new RailineCountryRuntimeState { countryId = CountryId };
+                countryRuntimeStates[CountryId] = state;
+            }
+            state.events = EV.Where(ev => ev != null).Select(ev => new RailineCountryEventState
+            {
+                type = ev.t,
+                message = ev.msg,
+                countryId = string.IsNullOrEmpty(ev.countryId) ? CountryId : ev.countryId,
+                edgeCityAId = EventEdgeCityId(ev.k, 0),
+                edgeCityBId = EventEdgeCityId(ev.k, 1),
+                targetTrainId = ev.targetTrain == null ? null : ev.targetTrain.trainId,
+                until = ev.until,
+                actionCost = ev.actionCost,
+                cityIds = (ev.c ?? Array.Empty<int>())
+                    .Where(i => i >= 0 && i < D.Count)
+                    .Select(i => WorldCityId.FromRuntimeCity(D[i]))
+                    .ToArray()
+            }).ToArray();
+        }
+
         // Aktif ülkenin yönetim verilerini kararlı kimliklerle belleğe al.
         // Dünya simülasyonuna ait para, şehirler, raylar ve trenler özellikle dışarıda bırakılır.
         public RailineCountryRuntimeState CaptureCountryRuntimeState()
