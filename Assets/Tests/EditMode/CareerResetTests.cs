@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 
@@ -9,7 +10,7 @@ public class CareerResetTests
     public void ResetCareer_ClearsEveryCountrySave_AndKeepsUserPreferences()
     {
         Assembly gameAssembly = AppDomain.CurrentDomain.GetAssemblies()
-            .FirstOrDefaultSafe(a => a.GetName().Name == "Assembly-CSharp");
+            .FirstOrDefault(a => a.GetName().Name == "Assembly-CSharp");
         Assert.IsNotNull(gameAssembly, "Assembly-CSharp must be loaded by the Unity test runner.");
 
         Type profileType = gameAssembly.GetType("Railine.RailineProfile");
@@ -49,15 +50,3 @@ public class CareerResetTests
     }
 }
 
-internal static class AssemblySearchExtensions
-{
-    public static T FirstOrDefaultSafe<T>(this IEnumerable source, Func<T, bool> predicate) where T : class
-    {
-        foreach (object item in source)
-        {
-            T value = item as T;
-            if (value != null && predicate(value)) return value;
-        }
-        return null;
-    }
-}
