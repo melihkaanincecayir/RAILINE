@@ -1,0 +1,180 @@
+// Ülkeye ait ilerleme ve yönetim verileri. Dünya ağı, trenler ve bakiye burada tutulmaz.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Railine
+{
+    [Serializable]
+    public sealed class RailineCountryRuntimeState
+    {
+        public string countryId;
+        public Stats stats = new Stats();
+        public string[] achievements = Array.Empty<string>();
+        public Quest[] quests = Array.Empty<Quest>();
+        public RailineCountryEventState[] events = Array.Empty<RailineCountryEventState>();
+        public RailineCountryRequestState[] requests = Array.Empty<RailineCountryRequestState>();
+        public double delivered, freightTons, tourists;
+        public int tutorialProgress, nextRequestId;
+        public double[][] history = Array.Empty<double[]>();
+    }
+
+    [Serializable]
+    public sealed class RailineCountryEventState
+    {
+        public string type, message, edgeKey, targetTrainId;
+        public double until, actionCost;
+        public string[] cityIds = Array.Empty<string>();
+    }
+
+    [Serializable]
+    public sealed class RailineCountryRequestState
+    {
+        public int id, cargoType, tier;
+        public string destinationCityId;
+        public double tons, expiresAt;
+    }
+
+    public partial class Game
+    {
+        // Aktif ülkenin yönetim verilerini kararlı kimliklerle belleğe al.
+        // Dünya simülasyonuna ait para, şehirler, raylar ve trenler özellikle dışarıda bırakılır.
+        public RailineCountryRuntimeState CaptureCountryRuntimeState()
+        {
+            var state = new RailineCountryRuntimeState
+            {
+                countryId = CountryId,
+                stats = CloneStats(ST),
+                achievements = AU.OrderBy(x => x, StringComparer.Ordinal).ToArray(),
+                quests = QS.Select(CloneQuest).ToArray(),
+                delivered = delivered,
+                freightTons = ftons,
+                tourists = tourists,
+                tutorialProgress = tu,
+                nextRequestId = rid,
+                history = hist.Select(x => x == null ? Array.Empty<double>() : (double[])x.Clone()).ToArray()
+            };
+
+            state.events = EV.Select(ev => new RailineCountryEventState
+            {
+                type = ev.t,
+                message = ev.msg,
+                edgeKey = ev.k,
+                targetTrainId = ev.targetTrain == null ? null : ev.targetTrain.trainId,
+                until = ev.until,
+                actionCost = ev.actionCost,
+                cityIds = (ev.c ?? Array.Empty<int>())
+                    .Where(i => i >= 0 && i < D.Count)
+                    .Select(i => WorldCityId.FromRuntimeCity(D[i]))
+                    .ToArray()
+            }).ToArray();
+
+            state.requests = REQ.Select(req => new RailineCountryRequestState
+            {
+                id = req.id,
+                cargoType = req.ci,
+                tier = req.tier,
+                destinationCityId = req.to >= 0 && req.to < D.Count
+                    ? WorldCityId.FromRuntimeCity(D[req.to]) : null,
+                tons = req.tons,
+                expiresAt = req.exp
+            }).ToArray();
+
+            countryRuntimeStates[CountryId] = state;
+            return state;
+        }
+
+        // Bir ülkenin yönetim verilerini mevcut dünya oturumuna uygula.
+        // Şehir ve tren referansları her seferinde kararlı kimliklerden çözülür.
+        public bool RestoreCountryRuntimeState(string countryId)
+        {
+            RailineCountryRuntimeState state;
+            if (string.IsNullOrEmpty(countryId) ||
+                !countryRuntimeStates.TryGetValue(countryId, out state) ||
+                state == null) return false;
+
+            var cityById = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < D.Count; i++)
+            {
+                string id = WorldCityId.FromRuntimeCity(D[i]);
+                if (!cityById.ContainsKey(id)) cityById.Add(id, i);
+            }
+
+            var trainById = trains.Where(t => t != null && !string.IsNullOrEmpty(t.trainId))
+                .GroupBy(t => t.trainId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+            var restoredEvents = new List<Ev>();
+            foreach (var saved in state.events ?? Array.Empty<RailineCountryEventState>())
+            {
+                var cities = new List<int>();
+                foreach (string cityId in saved.cityIds ?? Array.Empty<string>())
+                {
+                    int city;
+                    if (!cityById.TryGetValue(cityId, out city)) return false;
+                    cities.Add(city);
+                }
+
+                Train target = null;
+                if (!string.IsNullOrEmpty(saved.targetTrainId))
+                    trainById.TryGetValue(saved.targetTrainId, out target);
+
+                restoredEvents.Add(new Ev
+                {
+                    t = saved.type, msg = saved.message, k = saved.edgeKey,
+                    targetTrain = target, until = saved.until, actionCost = saved.actionCost,
+                    c = cities.Count == 0 ? null : cities.ToArray()
+                });
+            }
+
+            var restoredRequests = new List<Req>();
+            foreach (var saved in state.requests ?? Array.Empty<RailineCountryRequestState>())
+            {
+                int destination;
+                if (string.IsNullOrEmpty(saved.destinationCityId) ||
+                    !cityById.TryGetValue(saved.destinationCityId, out destination)) return false;
+                if (saved.cargoType < 0 || saved.cargoType >= CG.Length) return false;
+                restoredRequests.Add(new Req
+                {
+                    id = saved.id, ci = saved.cargoType, to = destination,
+                    tier = saved.tier, tons = saved.tons, exp = saved.expiresAt
+                });
+            }
+
+            ST = CloneStats(state.stats);
+            AU = new HashSet<string>(state.achievements ?? Array.Empty<string>(), StringComparer.Ordinal);
+            QS = (state.quests ?? Array.Empty<Quest>()).Select(CloneQuest).ToList();
+            EV = restoredEvents;
+            REQ = restoredRequests;
+            delivered = state.delivered;
+            ftons = state.freightTons;
+            tourists = state.tourists;
+            tu = state.tutorialProgress;
+            rid = state.nextRequestId;
+            hist = (state.history ?? Array.Empty<double[]>())
+                .Select(x => x == null ? Array.Empty<double>() : (double[])x.Clone()).ToList();
+            CountryId = state.countryId;
+            NeedSave = true;
+            return true;
+        }
+
+        static Quest CloneQuest(Quest q)
+        {
+            return q == null ? null : new Quest { k = q.k, t = q.t, b = q.b, r = q.r, u = q.u, d = q.d };
+        }
+
+        static Stats CloneStats(Stats s)
+        {
+            if (s == null) return new Stats();
+            return new Stats
+            {
+                earn = s.earn, rails = s.rails, km = s.km, elec = s.elec,
+                yhtKm = s.yhtKm, magKm = s.magKm, trainsBought = s.trainsBought,
+                unl = s.unl, up = s.up, plats = s.plats, orders = s.orders,
+                ontime = s.ontime, port = s.port, events = s.events, hubs = s.hubs,
+                bay = s.bay, celeb = s.celeb, qdone = s.qdone, maxMoney = s.maxMoney,
+                cargo = s.cargo == null ? new double[3] : (double[])s.cargo.Clone()
+            };
+        }
+    }
+}
