@@ -102,13 +102,41 @@ namespace Railine
             ownedCountries.Add(initialCountry);
             profile.unlockedCountries = ownedCountries.ToArray();
             RailineProfileStore.Save(profile);
-            g = CreateCountryGame(saved, initialCountry);
+            g = CreateCountryGameWithWorldSnapshot(saved, initialCountry);
             ApplyTutorialCompletionPreference();
             g.money = profile.companyBalance;
             g.paused = true;
             music = GetComponent<LofiMusic>();
             ResetGameAudioCounters();
             Application.targetFrameRate = 60;
+        }
+
+
+        Game CreateCountryGameWithWorldSnapshot(SaveData countrySave, string countryId)
+        {
+            Game legacyGame = CreateCountryGame(countrySave, countryId);
+            RailineWorldSessionSave snapshot = profile != null && profile.worldSave != null
+                ? profile.worldSave.snapshot : null;
+            if (snapshot == null) return legacyGame;
+
+            try
+            {
+                // Validate and map everything before applying any part of the saved world.
+                RailineWorldRestorePlan.Build(legacyGame, snapshot);
+                legacyGame.RestoreWorldInfrastructure(snapshot);
+                legacyGame.RestoreWorldTrains(snapshot);
+                Debug.Log("RAILINE ortak dünya kaydı yüklendi: " +
+                    snapshot.cities.Count + " şehir, " + snapshot.rails.Count +
+                    " ray, " + snapshot.trains.Count + " tren.");
+                return legacyGame;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("RAILINE dünya kaydı güvenli biçimde yüklenemedi; ülkenin eski kaydı kullanılacak: " + ex.Message);
+                // Discard the partially restored instance and recreate from the untouched
+                // legacy country save. This prevents half-applied infrastructure/trains.
+                return CreateCountryGame(countrySave, countryId);
+            }
         }
 
         // Unity oyun imleci: normalde şehirlerin üzerinde el, ray modunda artı.
@@ -397,7 +425,7 @@ namespace Railine
             profile.selectedCountry = countryId;
             saved = RailineProfileStore.GetCountry(profile, countryId);
             RailineProfileStore.Save(profile);
-            g = CreateCountryGame(saved, countryId);
+            g = CreateCountryGameWithWorldSnapshot(saved, countryId);
             ApplyTutorialCompletionPreference();
             g.money = profile.companyBalance;
             g.paused = false;
