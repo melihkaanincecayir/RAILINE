@@ -196,7 +196,7 @@ namespace Railine
                     rail.geometry.Any(v => double.IsNaN(v) || double.IsInfinity(v)) ||
                     rail.lengthKm < 0 || rail.railType < 0 || rail.railType > 2)
                     throw new InvalidOperationException("Dünya kaydında geçersiz veya yinelenen ray kaydı var.");
-            var railPairs = new HashSet<string>(save.rails.Select(r =>
+            var railPairs = new HashSet<string>((save.rails ?? new List<RailineWorldRailSave>()).Select(r =>
                 string.CompareOrdinal(r.fromCityId, r.toCityId) <= 0
                     ? r.fromCityId + "~" + r.toCityId : r.toCityId + "~" + r.fromCityId), StringComparer.Ordinal);
             var trainIds = new HashSet<string>(StringComparer.Ordinal);
