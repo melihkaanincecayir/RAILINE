@@ -2441,6 +2441,58 @@
     {
       "key": "legacy.bağlanabilir",
       "value": "bağlanabilir"
+    },
+    {
+      "key": "legacy. Hızlı Koridoru",
+      "value": " Hızlı Koridoru"
+    },
+    {
+      "key": "legacy. Tek Trenle",
+      "value": " Tek Trenle"
+    },
+    {
+      "key": "legacy.Net kâr",
+      "value": "Net kâr"
+    },
+    {
+      "key": "legacy.Açık şehir",
+      "value": "Açık şehir"
+    },
+    {
+      "key": "legacy.Bakiye",
+      "value": "Bakiye"
+    },
+    {
+      "key": "legacy.Kalan süre",
+      "value": "Kalan süre"
+    },
+    {
+      "key": "legacy.İlk hattı",
+      "value": "İlk hattı"
+    },
+    {
+      "key": "legacy.Yük taşımacılığı",
+      "value": "Yük taşımacılığı"
+    },
+    {
+      "key": "legacy.Turistik seferler",
+      "value": "Turistik seferler"
+    },
+    {
+      "key": "legacy.Hub’lar",
+      "value": "Hub’lar"
+    },
+    {
+      "key": "legacy.hub’larda",
+      "value": "hub’larda"
+    },
+    {
+      "key": "legacy.Yolcu yoğunluğu",
+      "value": "Yolcu yoğunluğu"
+    },
+    {
+      "key": "legacy.Hava koşulları",
+      "value": "Hava koşulları"
     }
   ]
 }
