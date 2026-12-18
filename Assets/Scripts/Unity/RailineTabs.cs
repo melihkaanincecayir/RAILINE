@@ -796,7 +796,7 @@ namespace Railine
                     Rect r = new Rect(8f, 8f + i * (rowH + gap), view.width - 16f, rowH);
                     GUI.Box(r, GUIContent.none, CardS(picked ? C("#183b68") : new Color(1f, 1f, 1f, .035f),
                         picked ? C("#5c91ff") : new Color(1f, 1f, 1f, .10f), 10, 0, picked ? 1.4f : .7f));
-                    GUI.Label(new Rect(r.x + 14f, r.y + 7f, r.width - 110f, 25f), country.name, sBold);
+                    GUI.Label(new Rect(r.x + 14f, r.y + 7f, r.width - 110f, 25f), Localization.TranslateLegacy(country.name), sBold);
                     GUI.Label(new Rect(r.x + 14f, r.y + 29f, r.width - 110f, 17f),
                         (L("menu.capital") + ": ") + country.capital, sSmall);
                     string stateLabel = picked ? "✓ " + L("menu.selected") : country.id;
@@ -839,6 +839,7 @@ namespace Railine
         // Menü düğmesi: üzerine gelince 0.15 sn'de 2px yukarı kalkar ve parlar
         bool MBtn(Rect r, string txt, bool primary, bool enabled = true)
         {
+            txt = Localization.TranslateLegacy(txt);
             float a; hov.TryGetValue(txt, out a);
             bool over = enabled && r.Contains(Event.current.mousePosition);
             if (Event.current.type == EventType.Repaint) a = Mathf.MoveTowards(a, over ? 1f : 0f, Time.unscaledDeltaTime / .15f);
