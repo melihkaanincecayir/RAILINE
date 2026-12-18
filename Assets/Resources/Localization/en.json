@@ -3109,6 +3109,126 @@
     {
       "key": "legacy.İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin.",
       "value": "Once construction is complete, you can run passenger trains over this connection."
+    },
+    {
+      "key": "legacy.Yük",
+      "value": "Freight"
+    },
+    {
+      "key": "legacy.yük",
+      "value": "freight"
+    },
+    {
+      "key": "legacy.yüksek",
+      "value": "high"
+    },
+    {
+      "key": "legacy. Keşif Ekspresi",
+      "value": " Explorer Express"
+    },
+    {
+      "key": "legacy. şehirleri arasında turistik sefer.",
+      "value": " tourist service between its cities."
+    },
+    {
+      "key": "legacy. · yaklaşık ",
+      "value": " · approx. "
+    },
+    {
+      "key": "legacy. · %25 sınır geçiş bedeli dahil",
+      "value": " · includes a 25% border crossing fee"
+    },
+    {
+      "key": "legacy. · ray kıyıdan/sınırdan dolaşıyor",
+      "value": " · track follows the coast/border"
+    },
+    {
+      "key": "legacy.Bir şehri ",
+      "value": "A city to "
+    },
+    {
+      "key": "legacy.bir şehri yükselt",
+      "value": "upgrade a city"
+    },
+    {
+      "key": "legacy. oyun günü hayatta kal",
+      "value": " survive in-game days"
+    },
+    {
+      "key": "legacy. Başkenti",
+      "value": " Capital"
+    },
+    {
+      "key": "legacy.Başkent",
+      "value": "Capital"
+    },
+    {
+      "key": "legacy. Demir Omurgası",
+      "value": " Iron Backbone"
+    },
+    {
+      "key": "legacy. Turizm Rotası",
+      "value": " Tourism Route"
+    },
+    {
+      "key": "legacy.bir yük siparişini teslim et",
+      "value": "deliver a freight order"
+    },
+    {
+      "key": "legacy.Bölgesel halk festivali",
+      "value": "Regional folk festival"
+    },
+    {
+      "key": "legacy. içinde henüz açılmış istasyon yok.",
+      "value": " has no unlocked stations yet."
+    },
+    {
+      "key": "legacy.Değişiklikleri kaydet",
+      "value": "Save changes"
+    },
+    {
+      "key": "legacy.Hattı kur · ",
+      "value": "Build line · "
+    },
+    {
+      "key": "legacy.Hazır şablon (isteğe bağlı)",
+      "value": "Preset template (optional)"
+    },
+    {
+      "key": "legacy.— Özel hat —",
+      "value": "— Custom route —"
+    },
+    {
+      "key": "legacy.Vagon düzeni",
+      "value": "Carriage layout"
+    },
+    {
+      "key": "legacy. hatta bu iki şehir arasında yol yok (hat tamamlanmış olmalı).",
+      "value": " track has no route between these cities (the track must be complete)."
+    },
+    {
+      "key": "legacy.Çıkış şehri",
+      "value": "Origin city"
+    },
+    {
+      "key": "legacy.KAYIT SİLİNECEK · TEKRAR BAS",
+      "value": "SAVE WILL BE DELETED · PRESS AGAIN"
+    },
+    {
+      "key": "legacy.elektrifikasyon başladı",
+      "value": "electrification started"
+    },
+    {
+      "key": "legacy.Uluslararası hat: ",
+      "value": "International line: "
+    },
+    {
+      "key": "legacy. km deniz geçişi · yüksek proje bedeli ve uzun inşaat süresi",
+      "value": " km sea crossing · high project cost and long construction time"
+    },
+    {
+      "key": "legacy.İngiltere",
+      "value": "England"
     }
   ]
 }
