@@ -241,6 +241,7 @@ namespace Railine
         void RunPending() { if (pending.Count == 0) return; var l = pending.ToArray(); pending.Clear(); foreach (var a in l) a(); }
         bool Btn(string txt, GUIStyle st = null, bool enabled = true, params GUILayoutOption[] o)
         {
+            txt = Localization.TranslateLegacy(txt);
             bool prev = GUI.enabled; GUI.enabled = prev && enabled; bool r = GUILayout.Button(txt, st ?? sBtn, o); GUI.enabled = prev;
             if (r) PlayUiSfx();
             return r;
@@ -293,10 +294,11 @@ namespace Railine
         void CitySel(string label, int cur, List<int> list, Action<int> set) { ListSel(label, cur, list, i => g.D[i].n, set); }
         void ListSel(string label, int cur, List<int> list, Func<int, string> nm, Action<int> set)
         {
+            label = Localization.TranslateLegacy(label);
             GUILayout.Label(label, sSmall);
             string key = "list:" + label;
             int pos = list != null ? list.IndexOf(cur) : -1;
-            string value = list != null && pos >= 0 ? nm(cur) : L("common.select");
+            string value = list != null && pos >= 0 ? Localization.TranslateLegacy(nm(cur)) : L("common.select");
             if (Btn(value + "   ▾", openDropdown == key ? sDropOn : sDrop, list != null && list.Count > 0,
                 GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
                 GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
@@ -305,9 +307,10 @@ namespace Railine
         }
         void IntSel(string label, int cur, int min, int max, Func<int, string> nm, Action<int> set)
         {
+            label = Localization.TranslateLegacy(label);
             GUILayout.Label(label, sSmall);
             string key = "int:" + label;
-            if (Btn(nm(cur) + "   ▾", openDropdown == key ? sDropOn : sDrop, true,
+            if (Btn(Localization.TranslateLegacy(nm(cur)) + "   ▾", openDropdown == key ? sDropOn : sDrop, true,
                 GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
                 GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
                 ToggleDropdown(key);
