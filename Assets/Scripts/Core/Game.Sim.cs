@@ -565,12 +565,10 @@ namespace Railine
             for (int eventIndex = 0; eventIndex < activeEvents.Count; eventIndex++)
             {
                 var activeEvent = activeEvents[eventIndex];
-                var eventCities = Enumerable.Range(0, D.Count)
-                    .Where(i => CityBelongsToCountry(i, activeEvent.countryId)).ToList();
-
                 if (activeEvent.k != null) stepBlockedEdges.Add(activeEvent.k);
                 if (activeEvent.t == "bayram")
-                    foreach (int city in eventCities) stepBayCities[city] = true;
+                    for (int city = 0; city < D.Count; city++)
+                        if (CityBelongsToCountry(city, activeEvent.countryId)) stepBayCities[city] = true;
 
                 if (activeEvent.c == null) continue;
                 if (activeEvent.t == "acilis")
@@ -622,7 +620,7 @@ namespace Railine
                 tr.age += dt;
                 if (tr.kind == 't')
                 {
-                    bool trainInBayCountry = tr.P.Any(city => stepBayCities[city]);
+                    bool trainInBayCountry = tr.idx >= 0 && tr.idx < tr.P.Count && stepBayCities[tr.P[tr.idx]];
                     double r = .4 * (mo >= 5 && mo <= 8 ? 1.6 : 1) * (trainInBayCountry ? 1.5 : 1);
                     tr.ts[0] = Math.Min(150, tr.ts[0] + r * dt); tr.ts[1] = Math.Min(150, tr.ts[1] + r * dt);
                 }
