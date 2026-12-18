@@ -191,9 +191,7 @@ namespace Railine
         static void EnsureLoaded()
         {
             if (catalog != null) return;
-            var asset = Resources.Load<TextAsset>("Data/Countries");
-            if (asset == null) return;
-            try { catalog = CountryCatalog.Load(asset); }
+            try { catalog = Game.GetCountryCatalogData(); }
             catch (Exception ex)
             {
                 Debug.LogWarning("RAILINE ülke nüfus kataloğu yüklenemedi: " + ex.Message);
