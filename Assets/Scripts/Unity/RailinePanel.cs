@@ -440,7 +440,9 @@ namespace Railine
             // Küçük pencerelerde harita alanına uyum sağlar, büyük ekranda gereksiz küçülmez.
             float cardW = Mathf.Min(820f, mapR.width * .80f);
             cardW = Mathf.Min(mapR.width - 24f, Mathf.Max(300f, cardW));
-            float cardH = Mathf.Min(420f, Mathf.Max(300f, mapR.height * .52f));
+            // Metin alanını büyütmek için kartın üst kenarını yukarı taşı;
+            // alt kenar ve gezinme düğmeleri aynı yerde kalır.
+            float cardH = Mathf.Min(520f, Mathf.Max(360f, mapR.height * .66f));
             cardH = Mathf.Min(cardH, mapR.height - 24f);
             cardW = Mathf.Max(240f, cardW);
             cardH = Mathf.Max(190f, cardH);
