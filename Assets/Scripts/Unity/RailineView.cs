@@ -13,25 +13,40 @@ namespace Railine
     {
         static bool created;
 
+        // Domain Reload kapalıyken Play Mode'a her girişte bootstrap tekrar çalışabilsin.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetBootstrapState()
+        {
+            created = false;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            if (created) return; created = true;
-            if (Camera.allCamerasCount == 0)
-            {
-                var c = new GameObject("RailineCamera").AddComponent<Camera>();
-                c.clearFlags = CameraClearFlags.SolidColor;
-                c.backgroundColor = Color.black;
-            }
+            if (created) return;
+            created = true;
 
-            // Boş sahnede kamera otomatik AudioListener ile gelmez.
-            // Müzik bileşeninin gerçekten duyulabilmesi için tek listener ekle.
-            if (FindObjectOfType<AudioListener>() == null)
+            // Sahne kamerasını kullan; kamera yoksa runtime kamerası oluştur.
+            // Devre dışı bırakılmış bir kamera yüzünden Game penceresinin boş kalmasını önle.
+            var cameras = FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Camera mainCamera = cameras.FirstOrDefault(c => c != null);
+            if (mainCamera == null)
             {
-                var audioCamera = Camera.allCameras.FirstOrDefault();
-                if (audioCamera != null) audioCamera.gameObject.AddComponent<AudioListener>();
+                var cameraObject = new GameObject("RailineCamera");
+                mainCamera = cameraObject.AddComponent<Camera>();
             }
+            mainCamera.gameObject.SetActive(true);
+            mainCamera.enabled = true;
+            mainCamera.targetDisplay = 0;
+            mainCamera.clearFlags = CameraClearFlags.SolidColor;
+            mainCamera.backgroundColor = Color.black;
 
+            // Boş sahnede tek bir AudioListener kullan.
+            if (FindAnyObjectByType<AudioListener>() == null)
+                mainCamera.gameObject.AddComponent<AudioListener>();
+
+            // Domain Reload kapalıyken mevcut DontDestroy nesnesini çoğaltma.
+            if (FindAnyObjectByType<RailineView>() != null) return;
             var go = new GameObject("RAILINE");
             DontDestroyOnLoad(go);
             go.AddComponent<RailineView>();
