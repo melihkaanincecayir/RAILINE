@@ -872,8 +872,11 @@ namespace Railine
                 for (int languageIndex = 0; languageIndex < languageCount; languageIndex++)
                 {
                     LocalizationLanguage languageOption = Localization.AvailableLanguages[languageIndex];
+                    string languageName = L("language.name." + languageOption.code);
+                    if (string.IsNullOrEmpty(languageName) || languageName == "language.name." + languageOption.code)
+                        languageName = languageOption.displayName;
                     if (MBtn(new Rect(sx + languageIndex * (hw + 8f), sy, hw, 42f),
-                        languageOption.displayName, menuLang == languageOption.code))
+                        languageName, menuLang == languageOption.code))
                         Do(() => SetLanguage(languageOption.code));
                 }
                 sy += 56f;
