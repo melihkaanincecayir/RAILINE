@@ -29,6 +29,18 @@ namespace Railine
         readonly Dictionary<string, LandPathResult> lpc = new Dictionary<string, LandPathResult>();
         readonly Game g;
 
+        public void SetCountryOutlines(P2[][] outlines)
+        {
+            if (outlines == null || outlines.Length == 0)
+                throw new ArgumentException("Aktif ülke sınırları boş olamaz.", nameof(outlines));
+            Outlines = outlines;
+            Out = outlines.OrderByDescending(p => p == null ? 0 : p.Length).First();
+            Sea = new P2[0][];
+            Strait = new P2[0][];
+            lm = null;
+            lpc.Clear();
+        }
+
         public Geo(Game game)
         {
             g = game;
