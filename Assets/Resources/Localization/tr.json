@@ -1621,6 +1621,286 @@
     {
       "key": "legacy.Şirket durumu",
       "value": "Şirket durumu"
+    },
+    {
+      "key": "legacy.Buharlı",
+      "value": "Buharlı"
+    },
+    {
+      "key": "legacy.Dizel",
+      "value": "Dizel"
+    },
+    {
+      "key": "legacy.Elektrikli",
+      "value": "Elektrikli"
+    },
+    {
+      "key": "legacy.Yüksek hızlı",
+      "value": "Yüksek hızlı"
+    },
+    {
+      "key": "legacy.Yataklı",
+      "value": "Yataklı"
+    },
+    {
+      "key": "legacy.Yataklı + Koltuklu",
+      "value": "Yataklı + Koltuklu"
+    },
+    {
+      "key": "legacy.Koltuklu",
+      "value": "Koltuklu"
+    },
+    {
+      "key": "legacy.Otomatik",
+      "value": "Otomatik"
+    },
+    {
+      "key": "legacy.Gri",
+      "value": "Gri"
+    },
+    {
+      "key": "legacy.Beyaz",
+      "value": "Beyaz"
+    },
+    {
+      "key": "legacy.Sarı",
+      "value": "Sarı"
+    },
+    {
+      "key": "legacy.Turuncu",
+      "value": "Turuncu"
+    },
+    {
+      "key": "legacy.Yeşil",
+      "value": "Yeşil"
+    },
+    {
+      "key": "legacy.Mavi",
+      "value": "Mavi"
+    },
+    {
+      "key": "legacy.Normal hat",
+      "value": "Normal hat"
+    },
+    {
+      "key": "legacy.Elektrikli (elektrifikasyonlu) hat",
+      "value": "Elektrikli (elektrifikasyonlu) hat"
+    },
+    {
+      "key": "legacy.Hızlı tren hattı",
+      "value": "Hızlı tren hattı"
+    },
+    {
+      "key": "legacy.Maglev hattı",
+      "value": "Maglev hattı"
+    },
+    {
+      "key": "legacy.normal hat",
+      "value": "normal hat"
+    },
+    {
+      "key": "legacy.hızlı tren hattı",
+      "value": "hızlı tren hattı"
+    },
+    {
+      "key": "legacy.maglev hattı",
+      "value": "maglev hattı"
+    },
+    {
+      "key": "legacy.Anahat",
+      "value": "Anahat"
+    },
+    {
+      "key": "legacy.Maglev",
+      "value": "Maglev"
+    },
+    {
+      "key": "legacy.Ocak",
+      "value": "Ocak"
+    },
+    {
+      "key": "legacy.Şubat",
+      "value": "Şubat"
+    },
+    {
+      "key": "legacy.Mart",
+      "value": "Mart"
+    },
+    {
+      "key": "legacy.Nisan",
+      "value": "Nisan"
+    },
+    {
+      "key": "legacy.Mayıs",
+      "value": "Mayıs"
+    },
+    {
+      "key": "legacy.Haziran",
+      "value": "Haziran"
+    },
+    {
+      "key": "legacy.Temmuz",
+      "value": "Temmuz"
+    },
+    {
+      "key": "legacy.Ağustos",
+      "value": "Ağustos"
+    },
+    {
+      "key": "legacy.Eylül",
+      "value": "Eylül"
+    },
+    {
+      "key": "legacy.Ekim",
+      "value": "Ekim"
+    },
+    {
+      "key": "legacy.Kasım",
+      "value": "Kasım"
+    },
+    {
+      "key": "legacy.Aralık",
+      "value": "Aralık"
+    },
+    {
+      "key": "legacy.Hammadde",
+      "value": "Hammadde"
+    },
+    {
+      "key": "legacy.Tarım Ürünleri",
+      "value": "Tarım Ürünleri"
+    },
+    {
+      "key": "legacy.Sanayi Yükü",
+      "value": "Sanayi Yükü"
+    },
+    {
+      "key": "legacy.Kömür",
+      "value": "Kömür"
+    },
+    {
+      "key": "legacy.Tahıl",
+      "value": "Tahıl"
+    },
+    {
+      "key": "legacy.Konteyner",
+      "value": "Konteyner"
+    },
+    {
+      "key": "legacy.Dizel Yük Lokomotifi",
+      "value": "Dizel Yük Lokomotifi"
+    },
+    {
+      "key": "legacy.Elektrikli Yük Treni",
+      "value": "Elektrikli Yük Treni"
+    },
+    {
+      "key": "legacy.Türk lirası",
+      "value": "Türk lirası"
+    },
+    {
+      "key": "legacy.ABD doları",
+      "value": "ABD doları"
+    },
+    {
+      "key": "legacy.Euro",
+      "value": "Euro"
+    },
+    {
+      "key": "legacy.dk",
+      "value": "dk"
+    },
+    {
+      "key": "legacy.sa",
+      "value": "sa"
+    },
+    {
+      "key": "legacy.gün",
+      "value": "gün"
+    },
+    {
+      "key": "legacy.YOLCU",
+      "value": "YOLCU"
+    },
+    {
+      "key": "legacy.YÜK",
+      "value": "YÜK"
+    },
+    {
+      "key": "legacy.TURİSTİK",
+      "value": "TURİSTİK"
+    },
+    {
+      "key": "legacy.Elektrikli turistik tren yalnızca elektrifikasyonlu hatta gider",
+      "value": "Elektrikli turistik tren yalnızca elektrifikasyonlu hatta gider"
+    },
+    {
+      "key": "legacy.Bu iki şehir arasında uygun hat yok (hat tamamlanmış olmalı)",
+      "value": "Bu iki şehir arasında uygun hat yok (hat tamamlanmış olmalı)"
+    },
+    {
+      "key": "legacy.Turistik tren için ",
+      "value": "Turistik tren için "
+    },
+    {
+      "key": "legacy. gerekli",
+      "value": " gerekli"
+    },
+    {
+      "key": "legacy. seferlere başladı!",
+      "value": " seferlere başladı!"
+    },
+    {
+      "key": "legacy.Bu değişiklik için ",
+      "value": "Bu değişiklik için "
+    },
+    {
+      "key": "legacy. güncellendi",
+      "value": " güncellendi"
+    },
+    {
+      "key": "legacy.Kaldırmak için tekrar bas · iade ",
+      "value": "Kaldırmak için tekrar bas · iade "
+    },
+    {
+      "key": "legacy.Yük Treni ",
+      "value": "Yük Treni "
+    },
+    {
+      "key": "legacy.Yük treni alındı",
+      "value": "Yük treni alındı"
+    },
+    {
+      "key": "legacy.Silmek için tekrar bas · iade ",
+      "value": "Silmek için tekrar bas · iade "
+    },
+    {
+      "key": "legacy.Talep ve boşta bir yük treni seç",
+      "value": "Talep ve boşta bir yük treni seç"
+    },
+    {
+      "key": "legacy.Çıkış şehrinde yeterli yük yok",
+      "value": "Çıkış şehrinde yeterli yük yok"
+    },
+    {
+      "key": "legacy.Bu yük treni için uygun hat yok",
+      "value": "Bu yük treni için uygun hat yok"
+    },
+    {
+      "key": "legacy.Elektrifikasyon tamamlandı: ",
+      "value": "Elektrifikasyon tamamlandı: "
+    },
+    {
+      "key": "legacy.Ray çiz modu açık",
+      "value": "Ray çiz modu açık"
+    },
+    {
+      "key": "legacy.zaten var",
+      "value": "zaten var"
+    },
+    {
+      "key": "legacy. (dolaylı bağlı)",
+      "value": " (dolaylı bağlı)"
     }
   ]
 }
