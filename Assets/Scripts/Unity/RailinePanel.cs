@@ -418,12 +418,19 @@ namespace Railine
         // ---- Harita üstü araç çubuğu ve rozetler ----
         void DrawTutorialOverlay()
         {
-            var steps = g.TS();
-            if (inMenu || g == null || g.tu >= steps.Length)
+            if (inMenu || g == null)
             {
                 tutorialOverlayRect = new Rect(0, 0, 0, 0);
                 return;
             }
+
+            var steps = g.TS();
+            if (steps == null || steps.Length == 0 || g.tu >= steps.Length)
+            {
+                tutorialOverlayRect = new Rect(0, 0, 0, 0);
+                return;
+            }
+            if (g.tu < 0) g.tu = 0;
 
             string[] step = steps[g.tu];
             float cardW = Mathf.Min(700f, mapR.width * .70f);
