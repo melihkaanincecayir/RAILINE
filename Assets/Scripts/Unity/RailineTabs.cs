@@ -458,7 +458,7 @@ namespace Railine
                 string deadline = r.tier == 1 ? "1 gün içinde teslim  ·  zamanında +%90"
                                 : r.tier == 2 ? "5 gün içinde teslim  ·  zamanında +%75"
                                 : "3 gün içinde teslim  ·  zamanında +%40";
-                string remaining = "Kalan süre: " + Math.Max(0, (r.exp - g.Gm()) / 1440).ToString("0.0") + " gün";
+                string remaining = Localization.TranslateLegacy("Kalan süre: ") + Math.Max(0, (r.exp - g.Gm()) / 1440).ToString("0.0") + (Localization.CurrentLanguage == "en" ? " days" : " gün");
 
                 // Başlığın tamamı buton alanıdır; yalnızca yazıya değil kartın her yerine tıklanabilir.
                 Rect contractRect = GUILayoutUtility.GetRect(1f, 78f,
