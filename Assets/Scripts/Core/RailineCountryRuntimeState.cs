@@ -190,6 +190,28 @@ namespace Railine
             state.stats.earn += amount;
         }
 
+        void AddCountryTransportTotals(string countryId, double passengers, double freightTons, double touristPassengers)
+        {
+            if (string.IsNullOrWhiteSpace(countryId)) countryId = CountryId;
+            if (string.Equals(countryId, CountryId, StringComparison.OrdinalIgnoreCase))
+            {
+                delivered += passengers;
+                ftons += freightTons;
+                tourists += touristPassengers;
+                return;
+            }
+
+            RailineCountryRuntimeState state;
+            if (!countryRuntimeStates.TryGetValue(countryId, out state) || state == null)
+            {
+                state = new RailineCountryRuntimeState { countryId = countryId, stats = new Stats() };
+                countryRuntimeStates[countryId] = state;
+            }
+            state.delivered += passengers;
+            state.freightTons += freightTons;
+            state.tourists += touristPassengers;
+        }
+
         // Aktif ülkenin yönetim verilerini kararlı kimliklerle belleğe al.
         // Dünya simülasyonuna ait para, şehirler, raylar ve trenler özellikle dışarıda bırakılır.
         public RailineCountryRuntimeState CaptureCountryRuntimeState()
