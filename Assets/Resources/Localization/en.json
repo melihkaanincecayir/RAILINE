@@ -2441,6 +2441,58 @@
     {
       "key": "legacy.bağlanabilir",
       "value": "can be connected"
+    },
+    {
+      "key": "legacy. Hızlı Koridoru",
+      "value": " High-Speed Corridor"
+    },
+    {
+      "key": "legacy. Tek Trenle",
+      "value": " by One Train"
+    },
+    {
+      "key": "legacy.Net kâr",
+      "value": "Net profit"
+    },
+    {
+      "key": "legacy.Açık şehir",
+      "value": "Unlocked city"
+    },
+    {
+      "key": "legacy.Bakiye",
+      "value": "Balance"
+    },
+    {
+      "key": "legacy.Kalan süre",
+      "value": "Time remaining"
+    },
+    {
+      "key": "legacy.İlk hattı",
+      "value": "your first line"
+    },
+    {
+      "key": "legacy.Yük taşımacılığı",
+      "value": "Freight transport"
+    },
+    {
+      "key": "legacy.Turistik seferler",
+      "value": "Tourist services"
+    },
+    {
+      "key": "legacy.Hub’lar",
+      "value": "Hubs"
+    },
+    {
+      "key": "legacy.hub’larda",
+      "value": "at hubs"
+    },
+    {
+      "key": "legacy.Yolcu yoğunluğu",
+      "value": "Passenger traffic"
+    },
+    {
+      "key": "legacy.Hava koşulları",
+      "value": "Weather conditions"
     }
   ]
 }
