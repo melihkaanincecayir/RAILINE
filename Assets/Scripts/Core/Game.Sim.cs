@@ -570,14 +570,20 @@ namespace Railine
 
                 if (activeEvent.c == null) continue;
                 if (activeEvent.t == "acilis")
+                {
                     foreach (int city in activeEvent.c)
                         if (city >= 0 && city < stepOpeningCities.Length) stepOpeningCities[city] = true;
+                }
                 else if (activeEvent.t == "festival")
+                {
                     foreach (int city in activeEvent.c)
                         if (city >= 0 && city < stepFestivalCities.Length) stepFestivalCities[city] = true;
+                }
                 else if (activeEvent.t == "elektrik")
+                {
                     foreach (int city in activeEvent.c)
                         if (city >= 0 && city < stepPowerOutCities.Length) stepPowerOutCities[city] = true;
+                }
             }
             // Mevcut peron doluluğunu bir kez hesapla. Kuyruk açılıp kapanırken
             // aynı sayaç güncellenir; her tren için tekrar tüm tren listesini taramayız.
