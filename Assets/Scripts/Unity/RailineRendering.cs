@@ -1237,6 +1237,8 @@ namespace Railine
                 if (definition == null || !definition.playable || pair.Key == g.CountryId) continue;
                 worldBadgeIds.Add(pair.Key);
                 worldBadgeNames[pair.Key] = definition.name;
+                // Rozet merkezi ilk çizimden önce hazırlanır; ilk tıklama/çizim takılması önlenir.
+                worldBadgeAnchors[pair.Key] = CountryBadgeAnchor(ring.points);
             }
         }
 
@@ -1299,40 +1301,25 @@ namespace Railine
             return best;
         }
 
-        Vector2 CountryBadgeAnchor(string countryId)
+        Vector2 CountryBadgeAnchor(P2[] points)
         {
-            P2[] best = null;
-            double bestArea = -1;
-            foreach (var ring in g.WorldMap)
-            {
-                if (ring == null || ring.countryId != countryId || ring.points == null || ring.points.Length < 3) continue;
-                double area2 = 0; var pts = ring.points;
-                for (int i = 0; i < pts.Length; i++)
-                {
-                    var p = pts[i]; var q = pts[(i + 1) % pts.Length];
-                    area2 += p.X * q.Y - q.X * p.Y;
-                }
-                double area = Math.Abs(area2);
-                if (area > bestArea) { bestArea = area; best = pts; }
-            }
-            if (best == null) return Vector2.zero;
+            if (points == null || points.Length < 3) return Vector2.zero;
             double crossSum = 0, cx = 0, cy = 0;
-            for (int i = 0; i < best.Length; i++)
+            for (int i = 0; i < points.Length; i++)
             {
-                var p = best[i]; var q = best[(i + 1) % best.Length];
+                var p = points[i]; var q = points[(i + 1) % points.Length];
                 double cross = p.X * q.Y - q.X * p.Y;
                 crossSum += cross; cx += (p.X + q.X) * cross; cy += (p.Y + q.Y) * cross;
             }
             if (Math.Abs(crossSum) > 1e-8)
             {
                 var centroid = new P2(cx / (3 * crossSum), cy / (3 * crossSum));
-                if (CountryPointInRing(best, centroid.X, centroid.Y))
+                if (CountryPointInRing(points, centroid.X, centroid.Y))
                     return new Vector2((float)centroid.X, (float)centroid.Y);
             }
-            var interior = CountryRingInteriorPoint(best);
+            var interior = CountryRingInteriorPoint(points);
             return new Vector2((float)interior.X, (float)interior.Y);
         }
-
         Vector2 CachedCountryBadgeAnchor(string countryId)
         {
             Vector2 anchor;
