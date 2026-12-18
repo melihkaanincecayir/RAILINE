@@ -1175,7 +1175,7 @@ namespace Railine
             unchecked
             {
                 int hash = 17;
-                for (int i = 0; i < g.lv.Count; i++) hash = hash * 31 + g.lv[i];
+                for (int i = 0; i < g.lv.Length; i++) hash = hash * 31 + g.lv[i];
                 return hash;
             }
         }
