@@ -1312,12 +1312,6 @@ namespace Railine
             catch { worldCatalogCache = null; }
             return worldCatalogCache;
         }
-        CountryCatalogFile GetCountryCatalogForMap()
-        {
-            var asset = Resources.Load<TextAsset>("Data/Countries");
-            if (asset == null) return null;
-            try { return CountryCatalog.Load(asset); } catch { return null; }
-        }
 
         void DrawInternationalRailLabels()
         {
