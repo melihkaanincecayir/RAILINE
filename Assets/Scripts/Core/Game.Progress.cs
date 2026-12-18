@@ -29,7 +29,7 @@ namespace Railine
         int MaxTracks() { double m = 0; foreach (var e in E) m = Math.Max(m, eidT[e.a][e.b].Count); return (int)m; }
 
         const double AchievementRewardScale = .25; // Başarım ödülleri: erken oyunda ekonomiyi şişirmesin.
-        void A(string id, string cat, string n, string d, Func<double[]> fn, double r) { AC.Add(new Ach { id = id, cat = cat, n = n, d = d, fn = fn, r = Math.Max(10, Math.Round(r * AchievementRewardScale)) }); }
+        void A(string id, string cat, string n, string d, Func<double[]> fn, double r) { AC.Add(new Ach { id = id, cat = Localization.TranslateLegacy(cat), n = Localization.TranslateLegacy(n), d = Localization.TranslateLegacy(d), fn = fn, r = Math.Max(10, Math.Round(r * AchievementRewardScale)) }); }
         public static string N0(double n) { return Grp(Math.Floor(n)); }
 
         public void BuildAch()
@@ -183,7 +183,7 @@ namespace Railine
                 if (v[1] > 0 && v[0] >= v[1]) { AU.Add(a.id); money += a.r; tot += a.r; got.Add(a.n); }
             }
             foreach (var q in QS)
-                if (!q.d && QV[q.k]() - q.b >= q.t) { q.d = true; ST.qdone++; money += q.r; tot += q.r; got.Add("Görev: " + QD[q.k].n(q.t)); }
+                if (!q.d && QV[q.k]() - q.b >= q.t) { q.d = true; ST.qdone++; money += q.r; tot += q.r; got.Add(Localization.TranslateLegacy("Görev: ") + Localization.TranslateLegacy(QD[q.k].n(q.t))); }
             if (got.Count > 0) { Toast("🏆 " + string.Join(", ", got.Take(2)) + (got.Count > 2 ? " +" + (got.Count - 2) : "") + " · +" + Fmt(tot)); NeedSave = true; }
         }
 
@@ -203,7 +203,7 @@ namespace Railine
         // ---- Eğitim ----
         public string[][] TS()
         {
-            return new[]
+            var steps = new[]
             {
                 new[]
                 {
@@ -328,6 +328,12 @@ namespace Railine
                     "Bitir", null
                 }
             };
+            // Başlık, açıklama ve eylem metinlerini aynı sözlük üzerinden çevir.
+            // Şehir adları gibi dinamik içerikler eşleşen sabit ifadeler dışında korunur.
+            foreach (var step in steps)
+                for (int i = 0; i < step.Length; i++)
+                    if (!string.IsNullOrEmpty(step[i])) step[i] = Localization.TranslateLegacy(step[i]);
+            return steps;
         }
         public void Adv(int n) { if (tu == n) { tu++; NeedSave = true; } }
 
