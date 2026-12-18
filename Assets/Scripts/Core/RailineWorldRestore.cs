@@ -10,7 +10,7 @@ namespace Railine
         /// <summary>
         /// Restores city and rail infrastructure from a validated world snapshot.
         /// All replacement data is staged before the live Game state is changed.
-        /// Train restoration is intentionally handled by a later phase.
+        /// Train restoration is exposed separately so it can be validated before commit.
         /// </summary>
         public void RestoreWorldInfrastructure(RailineWorldSessionSave save)
         {
@@ -158,7 +158,7 @@ namespace Railine
                 var restored = new Train
                 {
                     trainId = source.trainId,
-                    ownerCountryId = source.ownerCountryId,
+                    ownerCountryId = string.IsNullOrWhiteSpace(source.ownerCountryId) ? CountryId : source.ownerCountryId,
                     name = source.name ?? "",
                     kind = kind,
                     ty = source.trainType,
