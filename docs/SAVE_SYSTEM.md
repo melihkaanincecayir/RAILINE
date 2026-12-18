@@ -51,7 +51,9 @@ The source was reviewed for balanced braces and stale split-save references afte
 
 Phase 1 (schema v2) is a compatibility and preservation step only. It guarantees that all previously saved country partitions survive the transition and that their source country IDs are normalized. It does **not** merge local city indices, edges, or train stop indices yet.
 
-Phase 2 will construct one deterministic world-city index using the key `COUNTRY_ID|CITY_NAME`, then remap every saved edge endpoint and every train stop from its source country's local index into the world index. A migration must validate all references before committing the new world save. If any reference cannot be resolved, the original country partition remains available and the migration must not overwrite it.
+Phase 2 adds `WorldCityIndex`. It creates deterministic IDs in the form `COUNTRY_ID|NORMALIZED_CITY_NAME`, independent of the order in which country files are loaded. `RemapCountrySave` converts local level/platform arrays, hub indices, edge endpoints, and train stop indices into a supplied world index. It validates every referenced index before returning and never mutates the source save. The helper is deliberately not wired into live country loading or profile writes yet: the next phase must define how country-specific statistics, economy, quests, and a single shared train/rail network are merged before any converted data can safely replace the current save.
+
+Phase 3 will load all playable city catalogs into one deterministic world-city index, remap each saved country partition, and define merge rules for economy, statistics, quests, achievements, and the shared company network. A migration must validate all references before committing the new world save. If any reference cannot be resolved, the original country partition remains available and the migration must not overwrite it.
 
 ## Validation status
 
