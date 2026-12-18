@@ -27,13 +27,12 @@ namespace Railine
             for (int i = 0; i < game.D.Count; i++)
             {
                 City city = game.D[i];
-                if (city == null || string.IsNullOrWhiteSpace(city.countryId))
-                    throw new InvalidOperationException("Çalışan haritada kimliği olmayan şehir var.");
-                string name = (city.n ?? "").Trim();
-                string suffix = " (" + city.countryId.Trim() + ")";
-                if (name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
-                    name = name.Substring(0, name.Length - suffix.Length).Trim();
-                string id = WorldCityId.Create(city.countryId, name);
+                string id;
+                try { id = WorldCityId.FromRuntimeCity(city); }
+                catch (ArgumentException)
+                {
+                    throw new InvalidOperationException("Çalışan haritada kimliği olmayan şehir var: " + i);
+                }
                 if (runtimeById.ContainsKey(id))
                     throw new InvalidOperationException("Çalışan haritada yinelenen şehir kimliği: " + id);
                 runtimeById.Add(id, i);
