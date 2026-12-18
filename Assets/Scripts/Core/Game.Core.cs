@@ -189,6 +189,8 @@ namespace Railine
         public double[] WTs; public double[][] WTw;
         public List<Train> trains = new List<Train>();
         public Stats ST = new Stats();
+        readonly Dictionary<string, RailineCountryRuntimeState> countryRuntimeStates =
+            new Dictionary<string, RailineCountryRuntimeState>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> AU = new HashSet<string>();
         public List<Quest> QS = new List<Quest>();
         public List<Ev> EV = new List<Ev>();
