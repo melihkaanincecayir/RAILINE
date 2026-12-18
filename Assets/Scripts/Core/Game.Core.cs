@@ -275,9 +275,10 @@ namespace Railine
         public double PriceJs(int ty) { return Nice(TT[ty].cost * Math.Pow(1.15, OwnedJs(ty))); }
         public static TInfo PassengerElectricSpec(TX x)
         {
-            var c = TCFG[Math.Max(0, Math.Min(TCFG.Length - 1, x != null ? x.cfg : 0))];
-            int seats = c.S + (x != null && x.exK != 0 ? 30 : 0);
-            int sleepers = c.Z + (x != null && x.exY != 0 ? 20 : 0);
+            int cfg = Math.Max(0, Math.Min(TCFG.Length - 1, x != null ? x.cfg : 0));
+            // Elektrikli trenin eski kayıtlarla uyumlu temel kapasitesi 90 yolcudur.
+            int seats = (cfg == 0 ? 90 : cfg == 1 ? 0 : 60) + (x != null && x.exK != 0 ? 30 : 0);
+            int sleepers = (cfg == 0 ? 0 : cfg == 1 ? 60 : 30) + (x != null && x.exY != 0 ? 20 : 0);
             return new TInfo { n = "Elektrikli", S = seats, Z = sleepers, cap = Math.Max(20, seats + sleepers), sp = TT[2].sp,
                 cost = TT[2].cost, ox = TT[2].ox, col = TT[2].col, fm = (seats * 3.0 + sleepers * 5.0) / Math.Max(1, seats + sleepers) };
         }
