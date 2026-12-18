@@ -181,11 +181,11 @@ namespace Railine
         {
             if (profile == null) throw new ArgumentNullException("profile");
             Normalize(profile);
-            string json = JsonUtility.ToJson(profile);
-            RailineProfile check = JsonUtility.FromJson<RailineProfile>(json);
-            if (check == null || check.schemaVersion != 1 || check.countries == null)
+            // Profil nesnesi Normalize ile bellekte doğrulanır. Her autosave'de
+            // aynı JSON'u tekrar FromJson ile ayrıştırmak ana iş parçacığını gereksiz yorar.
+            if (profile.schemaVersion != 1 || profile.countries == null)
                 throw new IOException("Yeni RAILINE profili doğrulanamadı.");
-            return json;
+            return JsonUtility.ToJson(profile);
         }
 
         static bool WriteProfileJson(long sequence, string path, string temp, string backup, string json)
@@ -229,7 +229,8 @@ namespace Railine
             string json = PrepareSaveJson(profile);
             string path = PathFor(ProfileFile), temp = PathFor(TempFile), backup = PathFor(BackupFile);
             long sequence = Interlocked.Increment(ref saveSequence);
-            MirrorPreferences(profile);
+            // PlayerPrefs Unity ana iş parçacığında ve yalnızca ayar/ülke geçişlerinde
+            // senkron Save() tarafından güncellenir; periyodik autosave disk JSON'u yazar.
             return Task.Run(() => WriteProfileJson(sequence, path, temp, backup, json));
         }
 
