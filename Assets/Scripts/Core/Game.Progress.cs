@@ -246,7 +246,7 @@ namespace Railine
                         "Start", null },
                     new[] { "Build your first railway line",
                         "Connect your first two cities. Follow the cities marked with pink rings during the tutorial.\n\n1. Press Draw Rail at the top of the map to enable track drawing.\n2. Choose the Standard track type and a rail color.\n3. Select " + TutorialCityName(TutorialStartCityIndex(false)) + ", then " + TutorialCityName(TutorialStartCityIndex(true)) + ". Construction starts after the second selection.\n4. Check the displayed cost and estimated construction time. The line completes as game time advances.\n\nCancel with the Cancel button or Esc. Press R to toggle rail drawing mode.",
-                        null, Data.TutHub },
+                        null, TutorialCityName(TutorialStartCityIndex(false)) },
                     new[] { "Track types and construction",
                         "Infrastructure must match the train type.\n\n• Standard track: steam and diesel trains can use it. Electric trains require electrification on a completed standard line.\n• High-speed track: dedicated infrastructure for high-speed trains.\n• Maglev track: separate, more expensive infrastructure for maglev trains.\n\nThe progress line on the map shows construction progress. Use the Tracks section to review, remove, or electrify your lines. Check the track type before starting construction.",
                         null, null },
@@ -258,7 +258,7 @@ namespace Railine
                         "Continue", null },
                     new[] { "Unlock and upgrade cities",
                         "As your network grows, unlock more cities. Select a locked city on the map to see its purchase price. Select it again within three seconds to unlock it if you have enough money. During the tutorial, try this with " + TutorialNextCityName() + ".\n\nManage open cities in the Cities section:\n• Hub: turn a city into a major interchange or disable its hub status.\n• Platforms: increase the number of trains that can be served at once.\n• Upgrade: improve a city's level, passenger capacity, and generation.\n\nAll upgrades cost money. Check the displayed price and your company balance before purchasing.",
-                        null, Data.TutUnlock },
+                        null, TutorialNextCityName() },
                     new[] { "Time, freight, and tourist services",
                         "Game time moves faster than real time. Pause stops the simulation; 1× / 2× / 4× / 8× changes its speed. Unless scheduled otherwise, passenger trains depart every two hours between 06:00 and 22:00. High-speed and maglev trains do not start between 00:00 and 06:00; freight trains operate during that period.\n\nFREIGHT\n• Select a contract in Freight & Logistics. Standard contracts allow 3 days, urgent contracts 1 day, and long-distance contracts 5 days.\n• Choose an origin city and an idle freight train, then press Dispatch. The producer city needs stock and a valid route to the destination.\n\nTOURIST SERVICES\n• In Tourist Routes, choose a locomotive, carriage layout, origin and destination, intermediate stops, and departure times.\n• Select an existing route to edit or remove it.\n\nSeasons, holidays, and random incidents can affect passenger demand and operating conditions.",
                         null, null },
@@ -301,7 +301,7 @@ namespace Railine
                     "3. Önce " + TutorialCityName(TutorialStartCityIndex(false)) + " şehrine, ardından " + TutorialCityName(TutorialStartCityIndex(true)) + " şehrine tıkla. İkinci seçimden sonra inşaat başlar.\n" +
                     "4. Çizginin yanında gösterilen maliyet ve tahmini süreyi kontrol et. İnşaat, oyun zamanı ilerledikçe tamamlanır.\n\n" +
                     "Ray çizimini “İptal” düğmesi veya Esc ile iptal edebilirsin. R tuşu ray çizme modunu açıp kapatır.",
-                    null, Data.TutHub
+                    null, TutorialCityName(TutorialStartCityIndex(false))
                 },
                 new[]
                 {
@@ -345,7 +345,7 @@ namespace Railine
                     "• Peron: İstasyonda aynı anda hizmet verebilecek tren sayısını artırır.\n" +
                     "• Yükselt: Şehir seviyesini artırarak yolcu kapasitesini ve üretimini geliştirir.\n\n" +
                     "Tüm geliştirmeler ücretlidir. Satın almadan önce gösterilen maliyeti ve şirket bakiyeni kontrol et.",
-                    null, Data.TutUnlock
+                    null, TutorialNextCityName()
                 },
                 new[]
                 {
