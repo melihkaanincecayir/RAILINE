@@ -44,6 +44,13 @@ namespace Railine
                 if (!active.ContainsKey(pair.Key) && pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7)
                     legacyReplacements.Add(new KeyValuePair<string, string>(pair.Key.Substring(7), pair.Value));
 
+            // Türkçe seçildiğinde, daha önce İngilizce oluşturulmuş olay/bildirim metinlerini de geri çevir.
+            if (current == "tr")
+                foreach (var pair in english)
+                    if (pair.Key.StartsWith("legacy.", StringComparison.Ordinal) && pair.Key.Length > 7 &&
+                        !string.IsNullOrEmpty(pair.Value) && pair.Value != pair.Key.Substring(7))
+                        legacyReplacements.Add(new KeyValuePair<string, string>(pair.Value, pair.Key.Substring(7)));
+
             legacyReplacements.Sort((a, b) => b.Key.Length.CompareTo(a.Key.Length));
             foreach (var pair in legacyReplacements)
             {
