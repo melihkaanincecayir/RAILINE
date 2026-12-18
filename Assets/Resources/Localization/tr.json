@@ -1889,6 +1889,150 @@
     {
       "key": "legacy. (dolaylı bağlı)",
       "value": " (dolaylı bağlı)"
+    },
+    {
+      "key": "legacy.Bayram Seferi",
+      "value": "Bayram Seferi"
+    },
+    {
+      "key": "legacy.Büyüyen İstasyon",
+      "value": "Büyüyen İstasyon"
+    },
+    {
+      "key": "legacy.Büyük İstasyon",
+      "value": "Büyük İstasyon"
+    },
+    {
+      "key": "legacy.Mega İstasyon",
+      "value": "Mega İstasyon"
+    },
+    {
+      "key": "legacy.Çok Peronlu",
+      "value": "Çok Peronlu"
+    },
+    {
+      "key": "legacy.Dev Terminal",
+      "value": "Dev Terminal"
+    },
+    {
+      "key": "legacy.Gelir Akışı",
+      "value": "Gelir Akışı"
+    },
+    {
+      "key": "legacy.Yarım Milyon Ciro",
+      "value": "Yarım Milyon Ciro"
+    },
+    {
+      "key": "legacy.Milyonluk Ciro",
+      "value": "Milyonluk Ciro"
+    },
+    {
+      "key": "legacy.Tarife Ustası",
+      "value": "Tarife Ustası"
+    },
+    {
+      "key": "legacy.Kârlı Sefer",
+      "value": "Kârlı Sefer"
+    },
+    {
+      "key": "legacy.Dolu Dolu",
+      "value": "Dolu Dolu"
+    },
+    {
+      "key": "legacy.Filo Yöneticisi",
+      "value": "Filo Yöneticisi"
+    },
+    {
+      "key": "legacy.Dizel Çağı",
+      "value": "Dizel Çağı"
+    },
+    {
+      "key": "legacy.Elektrikli Tren",
+      "value": "Elektrikli Tren"
+    },
+    {
+      "key": "legacy.Hızlı Tren Sahibi",
+      "value": "Hızlı Tren Sahibi"
+    },
+    {
+      "key": "legacy.Maglev Sahibi",
+      "value": "Maglev Sahibi"
+    },
+    {
+      "key": "legacy.Çift Hat",
+      "value": "Çift Hat"
+    },
+    {
+      "key": "legacy.Üçlü Koridor",
+      "value": "Üçlü Koridor"
+    },
+    {
+      "key": "legacy.Bir şehirde 4 peron",
+      "value": "Bir şehirde 4 peron"
+    },
+    {
+      "key": "legacy.Bir şehirde 6 peron",
+      "value": "Bir şehirde 6 peron"
+    },
+    {
+      "key": "legacy. bölgesindeki ",
+      "value": " bölgesindeki "
+    },
+    {
+      "key": "legacy. bölgesindeki tüm illeri birbirine bağla",
+      "value": " bölgesindeki tüm illeri birbirine bağla"
+    },
+    {
+      "key": "legacy. Bölgesi Açık",
+      "value": " Bölgesi Açık"
+    },
+    {
+      "key": "legacy. Ağı",
+      "value": " Ağı"
+    },
+    {
+      "key": "legacy. ilin hepsini aç",
+      "value": " ilin hepsini aç"
+    },
+    {
+      "key": "legacy. ile ",
+      "value": " ile "
+    },
+    {
+      "key": "legacy. arasında kesintisiz hızlı tren hattı kur",
+      "value": " arasında kesintisiz hızlı tren hattı kur"
+    },
+    {
+      "key": "legacy. ve ",
+      "value": " ve "
+    },
+    {
+      "key": "legacy. şehirlerini tek trenin durakları yap",
+      "value": " şehirlerini tek trenin durakları yap"
+    },
+    {
+      "key": "legacy. günlük görev",
+      "value": " günlük görev"
+    },
+    {
+      "key": "legacy. olay atlat",
+      "value": " olay atlat"
+    },
+    {
+      "key": "legacy. yeni ray tamamla",
+      "value": " yeni ray tamamla"
+    },
+    {
+      "key": "legacy. siparişi teslim et",
+      "value": " siparişi teslim et"
+    },
+    {
+      "key": "legacy. bir yük treni satın al",
+      "value": " bir yük treni satın al"
+    },
+    {
+      "key": "legacy. elektrikli bir turistik tren kur",
+      "value": " elektrikli bir turistik tren kur"
     }
   ]
 }
