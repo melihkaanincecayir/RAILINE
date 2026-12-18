@@ -281,9 +281,12 @@ namespace Railine
             while (REQ.Count < 5 && ad < 2 && g++ < 30)
             {
                 int ci = (int)(rng.NextDouble() * CG.Length);
-                var producers = CGfi[ci].Where(p => lv[p] > 0).ToList();
+                var producers = CGfi[ci].Where(p => lv[p] > 0 &&
+                    (string.IsNullOrEmpty(D[p].countryId) ? CountryId == "TR" : D[p].countryId == CountryId)).ToList();
                 var candidates = CGti[ci]
-                    .Where(j => lv[j] > 0 && !REQ.Any(r => r.ci == ci && r.to == j))
+                    .Where(j => lv[j] > 0 &&
+                        (string.IsNullOrEmpty(D[j].countryId) ? CountryId == "TR" : D[j].countryId == CountryId) &&
+                        !REQ.Any(r => r.ci == ci && r.to == j))
                     .Select(j => new
                     {
                         city = j,
@@ -331,7 +334,8 @@ namespace Railine
         {
             if (RND.Contains(t) || t == "kar") ST.events++;
             msg = Localization.TranslateLegacy(msg);
-            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain, actionCost = actionCost }); Toast(msg);
+            EV.Add(new Ev { t = t, msg = msg, until = Gm() + mins, k = k, c = c, targetTrain = targetTrain, actionCost = actionCost });
+            if (!processingBackgroundCountryDaily) Toast(msg);
         }
         bool Has(string t) { return EV.Any(e => e.t == t); }
 
@@ -392,9 +396,11 @@ namespace Railine
         T Pick<T>(IList<T> a) { return a[(int)(rng.NextDouble() * a.Count)]; }
         public void RandEv()
         {
-            var dn = E.Where(e => e.done).ToList();
             var U = Enumerable.Range(0, D.Count).Where(i => lv[i] > 0 &&
                 (string.IsNullOrEmpty(D[i].countryId) ? CountryId == "TR" : D[i].countryId == CountryId)).ToList();
+            var countryCities = new HashSet<int>(U);
+            var dn = E.Where(e => e.done && (countryCities.Contains(e.a) || countryCities.Contains(e.b))).ToList();
+            var countryTrains = trains.Where(t => t != null && t.P != null && t.P.Any(countryCities.Contains)).ToList();
             double strikeWeight = 1.0, signalWeight = 2.0, terrainWeight = 1.5, repairWeight = 2.0, powerWeight = 1.5, climateWeight = 1.0, festivalWeight = 1.5;
             if (new[] { "NO", "SE", "FI", "IS", "CA", "RU", "CH", "AT" }.Contains(CountryId)) { climateWeight = 2.0; terrainWeight = 1.8; }
             if (new[] { "ES", "IT", "GR", "TR", "PT", "EG", "SA", "AE", "IN", "AU" }.Contains(CountryId)) { climateWeight = 1.8; powerWeight = 2.0; }
@@ -437,9 +443,9 @@ namespace Railine
                                    : "Şiddetli yağış ve zemin kayması: " + D[edge.a].n + " – " + D[edge.b].n + " hattı 1,5 gün kapalı";
                 AddEv("heyelan", msg, duration, Ek(edge.a, edge.b), null, null, cost);
             }
-            else if (t == "ariza" && trains.Count > 0)
+            else if (t == "ariza" && countryTrains.Count > 0)
             {
-                var tr = Pick(trains);
+                var tr = Pick(countryTrains);
                 double duration = major ? (3 + rng.Next(0, 5)) * 1440 : 480;
                 double cost = major ? Nice(4500 + TY(tr).cost * .12) : 0;
                 tr.broken = Gm() + duration;
@@ -485,8 +491,11 @@ namespace Railine
             if ((mo >= 11 || mo <= 1) && !Has("kar") && rng.NextDouble() < (new[] { "NO", "SE", "FI", "IS", "CA", "RU", "CH", "AT", "DE", "PL" }.Contains(CountryId) ? .12 : .035))
                 AddEv("kar", CountryName + " demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı", 2 * 1440);
             if (rng.NextDouble() < .1 && EV.Count(e => RND.Contains(e.t)) < 2) RandEv();
-            if (mo == 5 && dy == 1) Toast(CountryName + " yaz sezonu başladı: turistik hatlarda yolcu artışı!");
-            if (mo == 11 && dy == 1) Toast(CountryName + " kış sezonuna giriyor: hava koşullarını takip et.");
+            if (!processingBackgroundCountryDaily)
+            {
+                if (mo == 5 && dy == 1) Toast(CountryName + " yaz sezonu başladı: turistik hatlarda yolcu artışı!");
+                if (mo == 11 && dy == 1) Toast(CountryName + " kış sezonuna giriyor: hava koşullarını takip et.");
+            }
             GenReq(); GenQuests();
         }
 
@@ -494,7 +503,11 @@ namespace Railine
         public void Step(double dt)
         {
             gT += dt; double m = Gm(); int mo = Gdt().Month - 1, dI = (int)Math.Floor(m / 1440);
-            if (dI != lastDay) { lastDay = dI; Daily(); }
+            if (dI != lastDay)
+            {
+                lastDay = dI;
+                ProcessDailyForKnownCountries(dI);
+            }
             foreach (var e in E)
             {
                 if (!e.done && m >= e.be) { e.done = true; e.t0 = gT; DoneEdge(e); }
