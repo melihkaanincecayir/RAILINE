@@ -916,7 +916,7 @@ namespace Railine
                 rayHintStyle.normal.textColor = Color.white;
                 rayHintStyle.padding = new RectOffset(12, 12, 5, 5);
             }
-            string message = g.D[sel].n + " → ikinci şehri seç";
+            string message = Localization.TranslateLegacy(g.D[sel].n + " → ikinci şehri seç");
             float width = Mathf.Min(mapR.width - 24, rayHintStyle.CalcSize(new GUIContent(message)).x + 24);
             GUI.Box(new Rect(mapR.x + 10, mapR.y + 10, width, 30), message, rayHintStyle);
         }
