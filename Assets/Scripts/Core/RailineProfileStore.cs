@@ -38,6 +38,7 @@ namespace Railine
         // cityIds dizisinin sırası, data.lv/data.pl ve tüm şehir indeksli referansların sırasıdır.
         public string[] cityIds = new string[0];
         public SaveData data;
+        public RailineWorldSessionSave snapshot;
         public bool migrationComplete;
     }
 
@@ -203,16 +204,30 @@ namespace Railine
         {
             if (profile == null) throw new ArgumentNullException("profile");
             if (worldSave == null) { profile.worldSave = null; return; }
-            if (worldSave.data == null || worldSave.cityIds == null || worldSave.data.lv == null ||
-                worldSave.data.lv.Length != worldSave.cityIds.Length)
-                throw new InvalidOperationException("Dünya kaydı şehir kimlikleriyle eşleşmiyor.");
-            if (worldSave.data.pl != null && worldSave.data.pl.Length != worldSave.cityIds.Length)
+            if (worldSave.cityIds == null)
+                throw new InvalidOperationException("Dünya kaydında şehir kimlikleri eksik.");
+            if (worldSave.data == null && worldSave.snapshot == null)
+                throw new InvalidOperationException("Dünya kaydında doğrulanabilir veri yok.");
+            if (worldSave.data != null && (worldSave.data.lv == null ||
+                worldSave.data.lv.Length != worldSave.cityIds.Length))
+                throw new InvalidOperationException("Dünya kaydı şehir dizileriyle eşleşmiyor.");
+            if (worldSave.data != null && worldSave.data.pl != null &&
+                worldSave.data.pl.Length != worldSave.cityIds.Length)
                 throw new InvalidOperationException("Dünya kaydı peron dizisi şehir kimlikleriyle eşleşmiyor.");
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (string cityId in worldSave.cityIds)
                 if (string.IsNullOrWhiteSpace(cityId) || !ids.Add(cityId.Trim()))
                     throw new InvalidOperationException("Dünya kaydında boş veya yinelenen şehir kimliği var.");
-            worldSave.data.countryId = "WORLD";
+            if (worldSave.snapshot != null)
+            {
+                RailineWorldSnapshot.Validate(worldSave.snapshot);
+                if (worldSave.snapshot.cities.Count != worldSave.cityIds.Length)
+                    throw new InvalidOperationException("Dünya anlık görüntüsü şehir kimlikleriyle eşleşmiyor.");
+                for (int i = 0; i < worldSave.cityIds.Length; i++)
+                    if (!string.Equals(worldSave.cityIds[i], worldSave.snapshot.cities[i].cityId, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException("Dünya anlık görüntüsü şehir sırası değişmiş.");
+            }
+            if (worldSave.data != null) worldSave.data.countryId = "WORLD";
             profile.worldSave = worldSave;
         }
 
