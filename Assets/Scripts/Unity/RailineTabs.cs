@@ -44,12 +44,12 @@ namespace Railine
             int rails = countries.Sum(x => x.Item3.E == null ? 0 : x.Item3.E.Count(e => e != null && e.done != 0));
             double earned = countries.Sum(x => x.Item3.st == null ? 0 : x.Item3.st.earn);
             var achievements = new HashSet<string>(countries.Where(x => x.Item3.ach != null).SelectMany(x => x.Item3.ach));
-            GUILayout.Label("TEK ŞİRKET · GENEL DURUM", sBold);
+            GUILayout.Label(Localization.TranslateLegacy("TEK ŞİRKET · GENEL DURUM"), sBold);
             GUILayout.BeginVertical(sBox);
-            GUILayout.Label("Ortak bakiye: " + Game.Fmt(g.money), sBold);
-            GUILayout.Label("Açık ülke: " + countries.Count + " · Açık istasyon: " + stations + " · Tamamlanan hat: " + rails, sSmall);
-            GUILayout.Label("Toplam tren filosu: " + trains + " · Şirket genelinde kazanılan: " + Game.Fmt(earned), sSmall);
-            GUILayout.Label("Tamamlanan başarımlar: " + achievements.Count, sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Ortak bakiye: " + Game.Fmt(g.money)), sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Açık ülke: " + countries.Count + " · Açık istasyon: " + stations + " · Tamamlanan hat: " + rails), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Toplam tren filosu: " + trains + " · Şirket genelinde kazanılan: " + Game.Fmt(earned)), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Tamamlanan başarımlar: " + achievements.Count), sSmall);
             GUILayout.EndVertical();
             foreach (var country in countries)
             {
@@ -57,7 +57,7 @@ namespace Railine
                 int countryTrains = data.tr == null ? 0 : data.tr.Length;
                 int countryStations = data.lv == null ? 0 : data.lv.Count(v => v > 0);
                 int countryRails = data.E == null ? 0 : data.E.Count(e => e != null && e.done != 0);
-                GUILayout.Label(country.Item2 + " · " + countryStations + " istasyon · " + countryRails + " hat · " + countryTrains + " tren", sSmall);
+                GUILayout.Label(Localization.TranslateLegacy(country.Item2 + " · " + countryStations + " istasyon · " + countryRails + " hat · " + countryTrains + " tren"), sSmall);
             }
             GUILayout.Space(6);
         }
@@ -68,7 +68,7 @@ namespace Railine
             var catalog = GetCountryCatalog();
             if (catalog == null || catalog.countries == null)
             {
-                GUILayout.Label("Ülke kataloğu yüklenemedi.", sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Ülke kataloğu yüklenemedi."), sSmall);
                 return;
             }
 
@@ -76,11 +76,11 @@ namespace Railine
                 .Where(i => catalog.countries[i] != null && catalog.countries[i].playable && IsCountryUnlocked(catalog.countries[i].id))
                 .ToList();
 
-            GUILayout.Label("Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur.", sSmall);
-            GUILayout.Label("Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur."), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir."), sSmall);
             if (countryOptions.Count < 2)
             {
-                GUILayout.Label("Uluslararası hat kurmak için en az iki ülke açmalısın.", sItem);
+                GUILayout.Label(Localization.TranslateLegacy("Uluslararası hat kurmak için en az iki ülke açmalısın."), sItem);
                 return;
             }
 
@@ -91,9 +91,9 @@ namespace Railine
             if (!countryOptions.Contains(internationalToCountryIndex) || internationalToCountryIndex == internationalFromCountryIndex)
                 internationalToCountryIndex = countryOptions.First(i => i != internationalFromCountryIndex);
 
-            ListSel("Kalkış ülkesi", internationalFromCountryIndex, countryOptions,
+            ListSel(Localization.TranslateLegacy("Kalkış ülkesi"), internationalFromCountryIndex, countryOptions,
                 i => catalog.countries[i].name, v => { internationalFromCountryIndex = v; internationalFromCity = -1; });
-            ListSel("Varış ülkesi", internationalToCountryIndex, countryOptions.Where(i => i != internationalFromCountryIndex).ToList(),
+            ListSel(Localization.TranslateLegacy("Varış ülkesi"), internationalToCountryIndex, countryOptions.Where(i => i != internationalFromCountryIndex).ToList(),
                 i => catalog.countries[i].name, v => { internationalToCountryIndex = v; internationalToCity = -1; });
 
             string fromId = catalog.countries[internationalFromCountryIndex].id;
@@ -102,21 +102,21 @@ namespace Railine
             var toCities = Enumerable.Range(0, g.D.Count).Where(i => g.D[i].countryId == toId && g.lv[i] > 0).ToList();
 
             GUILayout.Space(6);
-            GUILayout.Label("İstasyon seçimi", sBold);
+            GUILayout.Label(Localization.TranslateLegacy("İstasyon seçimi"), sBold);
             if (fromCities.Count == 0 || toCities.Count == 0)
             {
-                GUILayout.Label(fromCities.Count == 0
+                GUILayout.Label(Localization.TranslateLegacy(fromCities.Count == 0
                     ? catalog.countries[internationalFromCountryIndex].name + " içinde henüz açılmış istasyon yok."
-                    : catalog.countries[internationalToCountryIndex].name + " içinde henüz açılmış istasyon yok.", sSmall);
-                GUILayout.Label("Önce o ülkede en az bir şehirde istasyon kurmalısın.", sSmall);
+                    : catalog.countries[internationalToCountryIndex].name + " içinde henüz açılmış istasyon yok."), sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Önce o ülkede en az bir şehirde istasyon kurmalısın."), sSmall);
                 return;
             }
 
             if (!fromCities.Contains(internationalFromCity)) internationalFromCity = fromCities[0];
             if (!toCities.Contains(internationalToCity)) internationalToCity = toCities[0];
-            CitySel("Kalkış istasyonu", internationalFromCity, fromCities, v => internationalFromCity = v);
-            CitySel("Varış istasyonu", internationalToCity, toCities, v => internationalToCity = v);
-            IntSel("Hat türü", g.bt, 0, 2, i => Game.BTN[i], v => g.bt = v);
+            CitySel(Localization.TranslateLegacy("Kalkış istasyonu"), internationalFromCity, fromCities, v => internationalFromCity = v);
+            CitySel(Localization.TranslateLegacy("Varış istasyonu"), internationalToCity, toCities, v => internationalToCity = v);
+            IntSel(Localization.TranslateLegacy("Hat türü"), g.bt, 0, 2, i => Game.BTN[i], v => g.bt = v);
 
             bool same = internationalFromCity == internationalToCity;
             bool already = false;
@@ -125,25 +125,25 @@ namespace Railine
                 already = existing.Any(i => g.E[i].kl == g.bt);
             double price = same ? 0 : Game.Nice(g.Rcost(internationalFromCity, internationalToCity, g.bt) * 1.25);
             GUILayout.Space(5);
-            GUILayout.Label("Uluslararası bağlantı", sBold);
-            GUILayout.Label(catalog.countries[internationalFromCountryIndex].name + " · " + g.D[internationalFromCity].n
-                + "  →  " + catalog.countries[internationalToCountryIndex].name + " · " + g.D[internationalToCity].n, sSmall);
-            GUILayout.Label("Tahmini maliyet: " + Game.Fmt(price) + " · %25 sınır geçiş bedeli dahil.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Uluslararası bağlantı"), sBold);
+            GUILayout.Label(Localization.TranslateLegacy(catalog.countries[internationalFromCountryIndex].name + " · " + g.D[internationalFromCity].n
+                + "  →  " + catalog.countries[internationalToCountryIndex].name + " · " + g.D[internationalToCity].n), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Tahmini maliyet: " + Game.Fmt(price) + " · %25 sınır geçiş bedeli dahil."), sSmall);
 
             bool canBuild = !same && !already && g.money >= price;
             string buttonText = same ? "Farklı istasyonlar seç" : already ? "Bu türde bağlantı zaten var"
                 : "Uluslararası hattı inşa et · " + Game.Fmt(price);
-            if (BuyBtn(buttonText, price, !canBuild))
+            if (BuyBtn(Localization.TranslateLegacy(buttonText), price, !canBuild))
             {
                 int a = internationalFromCity, b = internationalToCity;
                 Do(() => g.Build(a, b));
             }
-            GUILayout.Label("İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı."), sSmall);
 
             // Ülke kayıtları arasında gezerek tüm açık ülkelerin trenlerini tek listede göster.
             GUILayout.Space(14);
-            GUILayout.Label("Tüm ülkelerdeki trenler", sBold);
-            GUILayout.Label("Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Tüm ülkelerdeki trenler"), sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir."), sSmall);
             int totalInternational = 0;
             foreach (int countryIndex in countryOptions)
             {
@@ -159,7 +159,7 @@ namespace Railine
                 var savedTrains = countrySave != null && countrySave.tr != null ? countrySave.tr : new STrain[0];
                 if (savedTrains.Length == 0) continue;
                 GUILayout.BeginVertical(sBox);
-                GUILayout.Label(country.name + " · " + savedTrains.Length + " tren", sBold);
+                GUILayout.Label(Localization.TranslateLegacy(country.name + " · " + savedTrains.Length + " tren"), sBold);
                 foreach (var train in savedTrains)
                 {
                     if (train == null) continue;
@@ -168,14 +168,14 @@ namespace Railine
                         .Select(index => g.D[index].n).ToList();
                     string route = stops.Count > 0 ? string.Join(" → ", stops) : "Güzergâh bilgisi yok";
                     string type = train.kind == "f" ? "Yük" : train.kind == "t" ? "Turistik" : "Yolcu";
-                    GUILayout.Label((string.IsNullOrEmpty(train.name) ? type + " treni" : train.name) + " · " + type, sBold);
-                    GUILayout.Label(route, sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy((string.IsNullOrEmpty(train.name) ? type + " treni" : train.name) + " · " + type), sBold);
+                    GUILayout.Label(Localization.TranslateLegacy(route), sSmall);
                     totalInternational++;
                 }
                 GUILayout.EndVertical();
             }
             if (totalInternational == 0)
-                GUILayout.Label("Açılmış ülkelerde henüz kayıtlı tren bulunmuyor.", sItem);
+                GUILayout.Label(Localization.TranslateLegacy("Açılmış ülkelerde henüz kayıtlı tren bulunmuyor."), sItem);
         }
 
         // ---- Sekme: Ülkeler ----
@@ -184,7 +184,7 @@ namespace Railine
             var catalog = GetCountryCatalog();
             if (catalog == null || catalog.countries == null)
             {
-                GUILayout.Label("Ülke kataloğu yüklenemedi.", sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Ülke kataloğu yüklenemedi."), sSmall);
                 return;
             }
 
@@ -194,19 +194,19 @@ namespace Railine
                 .ThenBy(c => c.name, StringComparer.CurrentCulture)
                 .ToList();
 
-            GUILayout.Label("Açtığın ülkeler · " + owned.Count, sBold);
-            GUILayout.Label("Bir ülke seçtiğinde o ülkenin kendi haritası, istasyonları, trenleri, rayları ve şirket kayıtları açılır.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Açtığın ülkeler · " + owned.Count), sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Bir ülke seçtiğinde o ülkenin kendi haritası, istasyonları, trenleri, rayları ve şirket kayıtları açılır."), sSmall);
             foreach (var country in owned)
             {
                 bool active = country.id == g.CountryId;
                 GUILayout.BeginVertical(active ? sBox : sItem);
                 GUILayout.BeginHorizontal();
-                GUILayout.Label((active ? "●  " : "○  ") + country.name, sBold);
+                GUILayout.Label(Localization.TranslateLegacy((active ? "●  " : "○  ") + country.name), sBold);
                 GUILayout.FlexibleSpace();
-                if (active) GUILayout.Label("AKTİF", sSmall);
+                if (active) GUILayout.Label(Localization.TranslateLegacy("AKTİF"), sSmall);
                 GUILayout.EndHorizontal();
-                GUILayout.Label((country.capital ?? "") + " · " + (country.id ?? ""), sSmall);
-                if (!active && Btn("Bu ülkeye geç  →", sBtn, true, GUILayout.ExpandWidth(true)))
+                GUILayout.Label(Localization.TranslateLegacy((country.capital ?? "") + " · " + (country.id ?? "")), sSmall);
+                if (!active && Btn(Localization.TranslateLegacy("Bu ülkeye geç  →"), sBtn, true, GUILayout.ExpandWidth(true)))
                 {
                     string id = country.id;
                     Do(() => OpenCountry(id));
@@ -214,7 +214,7 @@ namespace Railine
                 GUILayout.EndVertical();
             }
             GUILayout.Space(8);
-            GUILayout.Label("Yeni ülkeler haritada ülke işaretine tıklayıp açıldığında bu listeye eklenir.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Yeni ülkeler haritada ülke işaretine tıklayıp açıldığında bu listeye eklenir."), sSmall);
         }
 
         // ---- Sekme: Şehirler ----
@@ -233,19 +233,19 @@ namespace Railine
                 GUILayout.BeginVertical(sItem);
                 if (g.lv[i] > 0)
                 {
-                    GUILayout.Label(d.n + (d.h ? " ★ Hub" : ""), sBold);
-                    GUILayout.Label(Pop(i) + " nüfus · Sev. " + g.lv[i] + " · kapasite " + g.Cap(i) + " · " + g.Spawn(i).ToString("0.0") + " yolcu/sn · " + g.plat[i] + " peron", sSmall);
-                    if (g.lv[i] < 8) GUILayout.Label("Seviye " + g.lv[i] + " → " + (g.lv[i] + 1) + ": kapasite " + g.Cap(i) + " → " + g.CapAt(i, g.lv[i] + 1) + " · " + g.Spawn(i).ToString("0.0") + " → " + g.SpawnAt(i, g.lv[i] + 1).ToString("0.0") + " yolcu/sn", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy(d.n + (d.h ? " ★ Hub" : "")), sBold);
+                    GUILayout.Label(Localization.TranslateLegacy(Pop(i) + " nüfus · Sev. " + g.lv[i] + " · kapasite " + g.Cap(i) + " · " + g.Spawn(i).ToString("0.0") + " yolcu/sn · " + g.plat[i] + " peron"), sSmall);
+                    if (g.lv[i] < 8) GUILayout.Label(Localization.TranslateLegacy("Seviye " + g.lv[i] + " → " + (g.lv[i] + 1) + ": kapasite " + g.Cap(i) + " → " + g.CapAt(i, g.lv[i] + 1) + " · " + g.Spawn(i).ToString("0.0") + " → " + g.SpawnAt(i, g.lv[i] + 1).ToString("0.0") + " yolcu/sn"), sSmall);
                     GUILayout.BeginHorizontal();
-                    if (Btn(d.h ? "★ Hub" : "☆ Hub", d.h ? sGhostOn : sGhost)) Do(() => g.HubT(ii));
-                    if (g.plat[i] < 6 && BuyBtn("Peron: " + Game.Fmt(g.Pcost(i)), g.Pcost(i))) Do(() => g.PlatUp(ii));
-                    if (g.lv[i] < 8) { if (BuyBtn("Yükselt: " + Game.Fmt(Game.Upc(g.lv[i])), Game.Upc(g.lv[i]))) Do(() => g.Upgrade(ii)); } else GUILayout.Label("Maks", sSmall);
+                    if (Btn(Localization.TranslateLegacy(d.h ? "★ Hub" : "☆ Hub"), d.h ? sGhostOn : sGhost)) Do(() => g.HubT(ii));
+                    if (g.plat[i] < 6 && BuyBtn(Localization.TranslateLegacy("Peron: " + Game.Fmt(g.Pcost(i))), g.Pcost(i))) Do(() => g.PlatUp(ii));
+                    if (g.lv[i] < 8) { if (BuyBtn(Localization.TranslateLegacy("Yükselt: " + Game.Fmt(Game.Upc(g.lv[i]))), Game.Upc(g.lv[i]))) Do(() => g.Upgrade(ii)); } else GUILayout.Label(Localization.TranslateLegacy("Maks"), sSmall);
                     GUILayout.EndHorizontal();
                 }
                 else
                 {
-                    GUILayout.Label(d.n + (d.h ? " ★ Hub" : ""), sBold); GUILayout.Label("Kilitli · bağlanabilir", sSmall);
-                    if (BuyBtn(Game.Fmt(g.cost[i]), g.cost[i])) Do(() => g.Unlock(ii));
+                    GUILayout.Label(Localization.TranslateLegacy(d.n + (d.h ? " ★ Hub" : "")), sBold); GUILayout.Label(Localization.TranslateLegacy("Kilitli · bağlanabilir"), sSmall);
+                    if (BuyBtn(Localization.TranslateLegacy(Game.Fmt(g.cost[i])), g.cost[i])) Do(() => g.Unlock(ii));
                 }
                 GUILayout.EndVertical();
             }
@@ -255,21 +255,21 @@ namespace Railine
         void TabRails()
         {
             var U = UnlockedSorted(); int k = g.bt;
-            GUILayout.Label("Yeni ray döşe (haritada “Ray çiz” ile de yapabilirsin)", sSmall);
-            if (!dm) GUILayout.Label("Hat türü ve renk seçenekleri için haritanın üstündeki “Ray çiz” modunu aç. Mod kapalıyken hat normal türde döşenir.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Yeni ray döşe (haritada “Ray çiz” ile de yapabilirsin)"), sSmall);
+            if (!dm) GUILayout.Label(Localization.TranslateLegacy("Hat türü ve renk seçenekleri için haritanın üstündeki “Ray çiz” modunu aç. Mod kapalıyken hat normal türde döşenir."), sSmall);
             if (U.Count > 0)
             {
                 if (!U.Contains(g.RB.a)) g.RB.a = U[0]; if (!U.Contains(g.RB.b)) g.RB.b = U[U.Count - 1];
-                CitySel("Nereden", g.RB.a, U, v => g.RB.a = v); CitySel("Nereye", g.RB.b, U, v => g.RB.b = v);
+                CitySel(Localization.TranslateLegacy("Nereden"), g.RB.a, U, v => g.RB.a = v); CitySel(Localization.TranslateLegacy("Nereye"), g.RB.b, U, v => g.RB.b = v);
                 int kk = dm ? k : 0; List<int> lst;
                 bool exists = g.eidT[g.RB.a].TryGetValue(g.RB.b, out lst) && lst.Any(i => g.E[i].kl == kk);
                 bool ok = g.RB.a != g.RB.b && !exists; double c = g.Rcost(g.RB.a, g.RB.b, kk);
                 var cp = g.RB.a != g.RB.b ? g.PathF(g.RB.a, g.RB.b, new[] { 0, 2, 3 }[kk]) : null;
                 string txt = ok ? (cp != null ? "Yine de doğrudan bağla · " : "Bağla · ") + Game.Fmt(c) + " · " + Game.FmtDur(g.Bdur(g.RB.a, g.RB.b, kk)) : (g.RB.a == g.RB.b ? "Aynı şehir seçildi" : "Bu iki şehir arasında zaten " + Game.BTN[kk] + " var");
-                if (BuyBtn(txt, c, !ok)) { int a = g.RB.a, b = g.RB.b; int sv = g.bt; Do(() => { g.bt = kk; g.Build(a, b); g.bt = sv; }); }
+                if (BuyBtn(Localization.TranslateLegacy(txt), c, !ok)) { int a = g.RB.a, b = g.RB.b; int sv = g.bt; Do(() => { g.bt = kk; g.Build(a, b); g.bt = sv; }); }
             }
             GUILayout.Space(6);
-            GUILayout.Label("Normal hatta buharlı ve dizel çalışır. Elektrikli tren için hat elektrifiye edilmeli. Hızlı tren ve maglev kendi özel hatlarını ister.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Normal hatta buharlı ve dizel çalışır. Elektrikli tren için hat elektrifiye edilmeli. Hızlı tren ve maglev kendi özel hatlarını ister."), sSmall);
             var order = Enumerable.Range(0, g.E.Count).OrderByDescending(i => g.E[i].km).ToList();
             foreach (int i in order)
             {
@@ -278,20 +278,20 @@ namespace Railine
                 GUILayout.BeginHorizontal(); Swatch(KCol(e));
                 if (GUILayout.Button(g.Rn(i), sBold)) Do(() => { g.selE = ii; g.selT = -1; });
                 GUILayout.EndHorizontal();
-                GUILayout.Label(e.km + " km · " + new[] { "Normal hat", "Hızlı tren hattı", "Maglev hattı" }[e.kl] + (e.done ? "" : " · 🚧 inşaatta"), sSmall);
+                GUILayout.Label(Localization.TranslateLegacy(e.km + " km · " + new[] { "Normal hat", "Hızlı tren hattı", "Maglev hattı" }[e.kl] + (e.done ? "" : " · 🚧 inşaatta")), sSmall);
                 GUILayout.BeginHorizontal();
-                if (!e.done) GUILayout.Label(g.BpText(e), sSmall);
+                if (!e.done) GUILayout.Label(Localization.TranslateLegacy(g.BpText(e)), sSmall);
                 else if (e.kl == 0)
                 {
-                    if (e.el) GUILayout.Label("Elektrikli ⚡", sSmall);
-                    else if (e.HasEE) GUILayout.Label("Elektrifikasyon ⚡ " + g.EpText(e), sSmall);
-                    else if (BuyBtn("Elektrifikasyon: " + Game.Fmt(ec), ec)) Do(() => g.Elec(ii));
+                    if (e.el) GUILayout.Label(Localization.TranslateLegacy("Elektrikli ⚡"), sSmall);
+                    else if (e.HasEE) GUILayout.Label(Localization.TranslateLegacy("Elektrifikasyon ⚡ " + g.EpText(e)), sSmall);
+                    else if (BuyBtn(Localization.TranslateLegacy("Elektrifikasyon: " + Game.Fmt(ec)), ec)) Do(() => g.Elec(ii));
                 }
-                if (Btn(g.cfm == "e" + i ? "Emin misin?" : "Sil", sDanger)) Do(() => g.DelE(ii));
+                if (Btn(Localization.TranslateLegacy(g.cfm == "e" + i ? "Emin misin?" : "Sil"), sDanger)) Do(() => g.DelE(ii));
                 GUILayout.EndHorizontal();
                 if (g.selE == i && e.kl == 0)
                 {
-                    GUILayout.BeginHorizontal(); GUILayout.Label("Renk:", sSmall);
+                    GUILayout.BeginHorizontal(); GUILayout.Label(Localization.TranslateLegacy("Renk:"), sSmall);
                     for (int q = 0; q < Game.RCc.Length; q++) { int qq = q; var col = Game.RCc[q] == null ? Color.gray : C(Game.RCc[q]); if (GUILayout.Button(new GUIContent(" ", Game.RCn[q]), Mk(col, col, 12, FontStyle.Normal, TextAnchor.MiddleCenter, 2), GUILayout.Width(22))) Do(() => { g.E[ii].col = Game.RCc[qq]; g.Struct(); }); }
                     GUILayout.EndHorizontal();
                 }
@@ -306,15 +306,15 @@ namespace Railine
             if (U.Count == 0) return;
             if (!U.Contains(F.a)) F.a = U[0]; if (!U.Contains(F.b)) F.b = U[U.Count - 1];
             var ed = F.edit >= 0 && F.edit < g.trains.Count ? g.trains[F.edit] : null;
-            if (ed != null) GUILayout.Label("Düzenleniyor: " + ed.name, sBold);
-            CitySel("Nereden", F.a, U, v => { F.a = v; F.on = null; }); CitySel("Nereye", F.b, U, v => { F.b = v; F.on = null; });
+            if (ed != null) GUILayout.Label(Localization.TranslateLegacy("Düzenleniyor: " + ed.name), sBold);
+            CitySel(Localization.TranslateLegacy("Nereden"), F.a, U, v => { F.a = v; F.on = null; }); CitySel(Localization.TranslateLegacy("Nereye"), F.b, U, v => { F.b = v; F.on = null; });
             int rq = Game.RQT[F.ty]; var P = g.PathF(F.a, F.b, rq); var Pa = P ?? g.PathF(F.a, F.b, -1);
             if (F.on == null && P != null) { F.on = new HashSet<int>(); foreach (int c in P) if (g.D[c].h) F.on.Add(c); }
             if (P != null)
             {
                 double km = 0; for (int i = 1; i < P.Count; i++) km += g.E[g.eid[P[i - 1]][P[i]]].km;
-                GUILayout.Label("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km", sBold);
-                GUILayout.Label("Ara durak eklemek veya çıkarmak için şehir satırına tıkla.", sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km"), sBold);
+                GUILayout.Label(Localization.TranslateLegacy("Ara durak eklemek veya çıkarmak için şehir satırına tıkla."), sSmall);
                 for (int i = 0; i < P.Count; i++)
                 {
                     int c = P[i];
@@ -326,31 +326,31 @@ namespace Railine
                             if (on) F.on.Remove(c); else F.on.Add(c);
                         }
                     }
-                    else GUILayout.Label((i == 0 ? "●  KALKIŞ  ·  " : "◆  VARIŞ  ·  ") + g.D[c].n, sBold);
+                    else GUILayout.Label(Localization.TranslateLegacy((i == 0 ? "●  KALKIŞ  ·  " : "◆  VARIŞ  ·  ") + g.D[c].n), sBold);
                 }
             }
-            else GUILayout.Label(Pa != null ? "Bu tren tipi için " + Game.RQN[rq] + " gerekli (Raylar sekmesinden inşa et / elektrifiye et)." : "Bu iki şehir arasında açık bir hat yok.", sSmall);
-            SchedEditor(F.sched, g.AddTime, x => F.sched.Remove(x), "(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)" + (F.ty >= 3 ? " · hızlı tren ve maglev 00:00–06:00 arası çalışmaz" : ""));
+            else GUILayout.Label(Localization.TranslateLegacy(Pa != null ? "Bu tren tipi için " + Game.RQN[rq] + " gerekli (Raylar sekmesinden inşa et / elektrifiye et)." : "Bu iki şehir arasında açık bir hat yok."), sSmall);
+            SchedEditor(Localization.TranslateLegacy(F.sched), g.AddTime, x => F.sched.Remove(x), "(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)" + (F.ty >= 3 ? " · hızlı tren ve maglev 00:00–06:00 arası çalışmaz" : ""));
             F.name = TrainNameField("railine-passenger-train-name", F.name, 24);
-            IntSel("Tren tipi", F.ty, 0, Game.TT.Length - 1, t => Game.TT[t].n + " · " + Game.TT[t].cap + " yolcu · " + Game.TT[t].sp + " km/sa · " + Game.Fmt(g.PriceJs(t)) + (Game.RQT[t] > 0 ? " · " + Game.RQN[Game.RQT[t]] : ""), v => F.ty = v);
+            IntSel(Localization.TranslateLegacy("Tren tipi"), F.ty, 0, Game.TT.Length - 1, t => Game.TT[t].n + " · " + Game.TT[t].cap + " yolcu · " + Game.TT[t].sp + " km/sa · " + Game.Fmt(g.PriceJs(t)) + (Game.RQT[t] > 0 ? " · " + Game.RQN[Game.RQT[t]] : ""), v => F.ty = v);
             double p = g.PriceJs(F.ty), dif = ed != null && F.ty != ed.ty ? p - Game.Nice(Game.TT[ed.ty].cost / 2) : 0;
             if (ed != null)
             {
-                if (BuyBtn(dif != 0 ? "Kaydet · " + (dif > 0 ? Game.Fmt(dif) : "iade " + Game.Fmt(-dif)) : "Değişiklikleri kaydet", Math.Max(0, dif), P == null)) Do(() => g.SaveT());
-                if (Btn("Vazgeç", sGhost)) Do(() => { F.edit = -1; F.name = ""; F.on = null; });
+                if (BuyBtn(Localization.TranslateLegacy(dif != 0 ? "Kaydet · " + (dif > 0 ? Game.Fmt(dif) : "iade " + Game.Fmt(-dif)) : "Değişiklikleri kaydet"), Math.Max(0, dif), P == null)) Do(() => g.SaveT());
+                if (Btn(Localization.TranslateLegacy("Vazgeç"), sGhost)) Do(() => { F.edit = -1; F.name = ""; F.on = null; });
             }
-            else if (BuyBtn(P != null ? "Hattı kur · " + Game.Fmt(p) : (Pa != null ? Game.RQN[rq] + " gerekli · Raylar sekmesi" : "Hat yok"), p, P == null)) Do(() => g.Buy());
-            GUILayout.Label("Trenlerim (" + g.trains.Count(t => t.kind == 'p') + ")", sBold);
+            else if (BuyBtn(Localization.TranslateLegacy(P != null ? "Hattı kur · " + Game.Fmt(p) : (Pa != null ? Game.RQN[rq] + " gerekli · Raylar sekmesi" : "Hat yok")), p, P == null)) Do(() => g.Buy());
+            GUILayout.Label(Localization.TranslateLegacy("Trenlerim (" + g.trains.Count(t => t.kind == 'p') + ")"), sBold);
             for (int ti = 0; ti < g.trains.Count; ti++)
             {
                 var t = g.trains[ti]; if (t.kind != 'p') continue; int tti = ti;
                 GUILayout.BeginVertical(g.selT == ti ? sBox : sItem);
                 GUILayout.BeginHorizontal(); Swatch(C(Game.TT[t.ty].col));
                 if (GUILayout.Button(t.name, sBold)) Do(() => { g.selT = tti; g.selE = -1; }); GUILayout.EndHorizontal();
-                GUILayout.Label(Game.TT[t.ty].n + " · " + g.D[t.P[0]].n + " – " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : "") + (t.age > 8 ? " · kâr " + Game.Fmt(t.rev - t.cost) : ""), sSmall);
+                GUILayout.Label(Localization.TranslateLegacy(Game.TT[t.ty].n + " · " + g.D[t.P[0]].n + " – " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : "") + (t.age > 8 ? " · kâr " + Game.Fmt(t.rev - t.cost) : "")), sSmall);
                 GUILayout.BeginHorizontal();
-                if (Btn("Düzenle", sGhost)) Do(() => g.EditT(tti));
-                if (Btn(g.cfm == "t" + ti ? "Emin misin?" : "Sil", sDanger)) Do(() => g.DelT(tti));
+                if (Btn(Localization.TranslateLegacy("Düzenle"), sGhost)) Do(() => g.EditT(tti));
+                if (Btn(Localization.TranslateLegacy(g.cfm == "t" + ti ? "Emin misin?" : "Sil"), sDanger)) Do(() => g.DelT(tti));
                 GUILayout.EndHorizontal(); GUILayout.EndVertical();
             }
         }
@@ -365,22 +365,22 @@ namespace Railine
             var x = g.TXNow(); var sp = Game.TSpec(TF.ty, x); double km = P != null ? g.TKm(P) : 0, pr = Game.TCost(km, TF.ty, x);
             var ed = TF.edit >= 0 && TF.edit < g.trains.Count ? g.trains[TF.edit] : null; double dif = ed != null ? pr - ed.price : 0;
             GUILayout.BeginVertical(sItem);
-            GUILayout.Label(ed == null ? "YENİ TURİSTİK HAT OLUŞTUR" : "TURİSTİK HATTI DÜZENLE", sBold);
-            GUILayout.Label("Önce lokomotifi ve vagon düzenini seç; sonra kalkış/varış şehirlerini, ara durakları ve sefer saatlerini ayarla. Turistik trenler normal veya elektrikli hatta çalışır; hızlı tren ve Maglev hattını kullanamaz. Yaz aylarında turist talebi artar. Toplam turist: " + Math.Round(g.tourists), sSmall);
-            if (ed != null) GUILayout.Label("Düzenleniyor: " + ed.name, sBold);
-            IntSel("Hazır şablon (isteğe bağlı)", TF.tpl, -1, g.TouristRoutes.Length - 1, v => v < 0 ? "— Özel hat —" : g.TouristRoutes[v].n, v => g.TfSet("tpl", v));
-            if (TF.tpl >= 0) { var miss = g.TouristRoutes[TF.tpl].stops.Select(g.Ix).Where(i => g.lv[i] == 0).Select(i => g.D[i].n).ToList(); if (miss.Count > 0) GUILayout.Label("Şablondaki açılmamış şehirler: " + string.Join(", ", miss), sSmall); }
+            GUILayout.Label(Localization.TranslateLegacy(ed == null ? "YENİ TURİSTİK HAT OLUŞTUR" : "TURİSTİK HATTI DÜZENLE"), sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Önce lokomotifi ve vagon düzenini seç; sonra kalkış/varış şehirlerini, ara durakları ve sefer saatlerini ayarla. Turistik trenler normal veya elektrikli hatta çalışır; hızlı tren ve Maglev hattını kullanamaz. Yaz aylarında turist talebi artar. Toplam turist: " + Math.Round(g.tourists)), sSmall);
+            if (ed != null) GUILayout.Label(Localization.TranslateLegacy("Düzenleniyor: " + ed.name), sBold);
+            IntSel(Localization.TranslateLegacy("Hazır şablon (isteğe bağlı)"), TF.tpl, -1, g.TouristRoutes.Length - 1, v => v < 0 ? "— Özel hat —" : g.TouristRoutes[v].n, v => g.TfSet("tpl", v));
+            if (TF.tpl >= 0) { var miss = g.TouristRoutes[TF.tpl].stops.Select(g.Ix).Where(i => g.lv[i] == 0).Select(i => g.D[i].n).ToList(); if (miss.Count > 0) GUILayout.Label(Localization.TranslateLegacy("Şablondaki açılmamış şehirler: " + string.Join(", ", miss)), sSmall); }
             string[] rqs = { "normal veya elektrikli hat", "normal veya elektrikli hat", "yalnızca elektrifikasyonlu hat" };
-            IntSel("Tren tipi (lokomotif)", TF.ty, 0, 2, t => Game.TLOCO[t].n + " · " + Game.TLOCO[t].sp + " km/sa · " + rqs[t], v => g.TfSet("ty", v));
-            IntSel("Vagon düzeni", TF.cfg, 0, 2, c => Game.TCFG[c].n + " (" + (Game.TCFG[c].S + Game.TCFG[c].Z) + " yolcu)", v => g.TfSet("cfg", v));
+            IntSel(Localization.TranslateLegacy("Tren tipi (lokomotif)"), TF.ty, 0, 2, t => Game.TLOCO[t].n + " · " + Game.TLOCO[t].sp + " km/sa · " + rqs[t], v => g.TfSet("ty", v));
+            IntSel(Localization.TranslateLegacy("Vagon düzeni"), TF.cfg, 0, 2, c => Game.TCFG[c].n + " (" + (Game.TCFG[c].S + Game.TCFG[c].Z) + " yolcu)", v => g.TfSet("cfg", v));
             if (FormOptionToggle(TF.exK != 0, "+1 koltuklu vagon", "+30 yolcu")) TF.exK = TF.exK != 0 ? 0 : 1;
             if (FormOptionToggle(TF.exY != 0, "+1 yataklı vagon", "+20 yolcu")) TF.exY = TF.exY != 0 ? 0 : 1;
-            GUILayout.Label("Toplam kapasite: " + sp.cap + " yolcu (" + sp.S + " koltuklu · " + sp.Z + " yataklı) · " + sp.sp + " km/sa", sSmall);
-            CitySel("Nereden", TF.a, U, v => g.TfSet("a", v)); CitySel("Nereye", TF.b, U, v => g.TfSet("b", v));
+            GUILayout.Label(Localization.TranslateLegacy("Toplam kapasite: " + sp.cap + " yolcu (" + sp.S + " koltuklu · " + sp.Z + " yataklı) · " + sp.sp + " km/sa"), sSmall);
+            CitySel(Localization.TranslateLegacy("Nereden"), TF.a, U, v => g.TfSet("a", v)); CitySel(Localization.TranslateLegacy("Nereye"), TF.b, U, v => g.TfSet("b", v));
             if (P != null)
             {
-                GUILayout.Label("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km", sBold);
-                GUILayout.Label("Ara durak eklemek veya çıkarmak için şehir satırına tıkla.", sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km"), sBold);
+                GUILayout.Label(Localization.TranslateLegacy("Ara durak eklemek veya çıkarmak için şehir satırına tıkla."), sSmall);
                 for (int i = 0; i < P.Count; i++)
                 {
                     int c = P[i];
@@ -392,40 +392,40 @@ namespace Railine
                             if (on) TF.on.Remove(c); else TF.on.Add(c);
                         }
                     }
-                    else GUILayout.Label((i == 0 ? "●  KALKIŞ  ·  " : "◆  VARIŞ  ·  ") + g.D[c].n, sBold);
+                    else GUILayout.Label(Localization.TranslateLegacy((i == 0 ? "●  KALKIŞ  ·  " : "◆  VARIŞ  ·  ") + g.D[c].n), sBold);
                 }
             }
-            else GUILayout.Label("Bu tren tipi için " + (TF.ty == 2 ? "elektrifikasyonlu" : "normal veya elektrikli") + " hatta bu iki şehir arasında yol yok (hat tamamlanmış olmalı).", sSmall);
-            SchedEditor(TF.sched, g.TAddTime, v => TF.sched.Remove(v), "(boş: 06:00–24:00 arası turist birikince kalkar)");
+            else GUILayout.Label(Localization.TranslateLegacy("Bu tren tipi için " + (TF.ty == 2 ? "elektrifikasyonlu" : "normal veya elektrikli") + " hatta bu iki şehir arasında yol yok (hat tamamlanmış olmalı)."), sSmall);
+            SchedEditor(Localization.TranslateLegacy(TF.sched), g.TAddTime, v => TF.sched.Remove(v), "(boş: 06:00–24:00 arası turist birikince kalkar)");
             TF.name = TrainNameField("railine-tourist-train-name", TF.name, 28);
             if (ed != null)
             {
-                if (BuyBtn("Değişiklikleri kaydet" + (dif != 0 ? (dif > 0 ? " · " + Game.Fmt(dif) : " · iade " + Game.Fmt(-dif)) : ""), Math.Max(0, dif), P == null)) Do(() => g.TSave());
-                if (Btn("Vazgeç", sGhost)) Do(() => { TF.edit = -1; TF.name = ""; TF.on = null; TF.sched = new List<int>(); });
+                if (BuyBtn(Localization.TranslateLegacy("Değişiklikleri kaydet" + (dif != 0 ? (dif > 0 ? " · " + Game.Fmt(dif) : " · iade " + Game.Fmt(-dif)) : "")), Math.Max(0, dif), P == null)) Do(() => g.TSave());
+                if (Btn(Localization.TranslateLegacy("Vazgeç"), sGhost)) Do(() => { TF.edit = -1; TF.name = ""; TF.on = null; TF.sched = new List<int>(); });
             }
-            else if (BuyBtn("Yeni turistik hattı oluştur · " + Game.Fmt(pr), pr, P == null)) Do(() => g.TCreate());
+            else if (BuyBtn(Localization.TranslateLegacy("Yeni turistik hattı oluştur · " + Game.Fmt(pr)), pr, P == null)) Do(() => g.TCreate());
             GUILayout.EndVertical();
 
             var tl = g.trains.Select((t, i) => new { t, i }).Where(q => q.t.kind == 't').ToList();
             GUILayout.Space(10);
             GUILayout.BeginVertical(sItem);
-            if (Btn("MEVCUT HATLAR  (" + tl.Count + ")   " + (touristExistingExpanded ? "▾" : "▸"),
+            if (Btn(Localization.TranslateLegacy("MEVCUT HATLAR  (" + tl.Count + ")   " + (touristExistingExpanded ? "▾" : "▸")),
                 touristExistingExpanded ? sSectionDropOn : sSectionDrop, true, GUILayout.Height(40)))
                 Do(() => touristExistingExpanded = !touristExistingExpanded);
 
             if (touristExistingExpanded)
             {
-                if (tl.Count == 0) GUILayout.Label("Henüz turistik hat oluşturmadın. Yeni turistik hat oluşturma formunu yukarıdan doldur.", sSmall);
+                if (tl.Count == 0) GUILayout.Label(Localization.TranslateLegacy("Henüz turistik hat oluşturmadın. Yeni turistik hat oluşturma formunu yukarıdan doldur."), sSmall);
                 foreach (var q in tl)
                 {
                     var t = q.t; int ti = q.i;
                     GUILayout.BeginVertical(g.selT == ti ? sBox : sItem);
                     GUILayout.BeginHorizontal(); Swatch(C(t.spec.col)); if (GUILayout.Button(t.name, sBold)) Do(() => { g.selT = ti; g.selE = -1; }); GUILayout.EndHorizontal();
-                    GUILayout.Label(t.spec.n + " · " + Game.TCFG[t.x.cfg].n + (t.x.exK != 0 ? " +koltuklu" : "") + (t.x.exY != 0 ? " +yataklı" : "") + " · " + g.D[t.P[0]].n + " → " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : ""), sSmall);
-                    GUILayout.Label("Seferde · " + t.spec.cap + " yolcu · gelir " + Game.Fmt(t.rev) + " · gider " + Game.Fmt(t.cost) + " · bekleyen turist " + Math.Floor(t.ts[0]) + " / " + Math.Floor(t.ts[1]), sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy(t.spec.n + " · " + Game.TCFG[t.x.cfg].n + (t.x.exK != 0 ? " +koltuklu" : "") + (t.x.exY != 0 ? " +yataklı" : "") + " · " + g.D[t.P[0]].n + " → " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : "")), sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("Seferde · " + t.spec.cap + " yolcu · gelir " + Game.Fmt(t.rev) + " · gider " + Game.Fmt(t.cost) + " · bekleyen turist " + Math.Floor(t.ts[0]) + " / " + Math.Floor(t.ts[1])), sSmall);
                     GUILayout.BeginHorizontal();
-                    if (Btn("Düzenle", sGhost)) Do(() => g.TEdit(ti));
-                    if (Btn(g.cfm == "k" + ti ? "Emin misin?" : "Kaldır", sDanger)) Do(() => g.TourDel(ti));
+                    if (Btn(Localization.TranslateLegacy("Düzenle"), sGhost)) Do(() => g.TEdit(ti));
+                    if (Btn(Localization.TranslateLegacy(g.cfm == "k" + ti ? "Emin misin?" : "Kaldır"), sDanger)) Do(() => g.TourDel(ti));
                     GUILayout.EndHorizontal(); GUILayout.EndVertical();
                 }
             }
@@ -444,9 +444,9 @@ namespace Railine
             var prods = sel2 != null ? g.CGfi[sel2.ci].Where(i => g.lv[i] > 0 && i != sel2.to && g.ND[i][sel2.to] < 1e8).ToList() : new List<int>();
             if (sel2 != null && !prods.Contains(FF.orig)) FF.orig = prods.Count > 0 ? prods[0] : -1;
             if (!U.Contains(FF.home)) FF.home = U[0];
-            GUILayout.Label("Yük trenleri 00:00–06:00 arasında kalkar. Boşta bir tren, üretici şehir ve sözleşme seçerek gönder. Taşınan yük: " + Math.Round(g.ftons) + " t", sSmall);
-            GUILayout.Label("Standart: 3 gün · Acil: 1 gün ve zamanında +%90 · Uzun mesafe: 5 gün ve zamanında +%75. Geciken özel sözleşmelerin ödülü azalır.", sSmall);
-            if (g.REQ.Count == 0) GUILayout.Label("Şu an yük talebi yok. Üretici şehirleri ağa bağladıkça yeni talepler oluşur.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Yük trenleri 00:00–06:00 arasında kalkar. Boşta bir tren, üretici şehir ve sözleşme seçerek gönder. Taşınan yük: " + Math.Round(g.ftons) + " t"), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Standart: 3 gün · Acil: 1 gün ve zamanında +%90 · Uzun mesafe: 5 gün ve zamanında +%75. Geciken özel sözleşmelerin ödülü azalır."), sSmall);
+            if (g.REQ.Count == 0) GUILayout.Label(Localization.TranslateLegacy("Şu an yük talebi yok. Üretici şehirleri ağa bağladıkça yeni talepler oluşur."), sSmall);
             foreach (var r in g.REQ)
             {
                 int rid = r.id;
@@ -486,21 +486,21 @@ namespace Railine
                     contractRect.width - 28f, 18f), deadline + "  ·  " + remaining, sContractMeta);
             }
             GUILayout.Space(8);
-            GUILayout.Label("YÜK TRENİ SEÇİMİ", sBold);
-            GUILayout.Label("Gönderim için boşta olan trenlerden birini seç. Seçimin mavi kart ve ✓ işaretiyle gösterilir.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("YÜK TRENİ SEÇİMİ"), sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Gönderim için boşta olan trenlerden birini seç. Seçimin mavi kart ve ✓ işaretiyle gösterilir."), sSmall);
             if (fr.Count == 0)
             {
                 GUILayout.BeginVertical(sFreightCard);
-                GUILayout.Label("Henüz yük trenin yok.", sBold);
-                GUILayout.Label("Aşağıdaki satın alma bölümünden ilk yük trenini alabilirsin.", sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Henüz yük trenin yok."), sBold);
+                GUILayout.Label(Localization.TranslateLegacy("Aşağıdaki satın alma bölümünden ilk yük trenini alabilirsin."), sSmall);
                 GUILayout.EndVertical();
             }
             else
             {
                 GUILayout.BeginHorizontal();
-                GUILayout.Label("Filodaki yük treni: " + fr.Count, sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Filodaki yük treni: " + fr.Count), sSmall);
                 GUILayout.FlexibleSpace();
-                GUILayout.Label("Boşta: " + idle.Count, sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Boşta: " + idle.Count), sSmall);
                 GUILayout.EndHorizontal();
 
                 foreach (var q in fr)
@@ -524,21 +524,21 @@ namespace Railine
                     GUILayout.BeginHorizontal();
                     Swatch(C(Game.FR[train.ty].col), 18f);
                     GUILayout.BeginVertical();
-                    GUILayout.Label(train.name, sBold);
+                    GUILayout.Label(Localization.TranslateLegacy(train.name), sBold);
                     string location = train.P.Count > 0 ? g.D[train.P[0]].n : "Konum bilinmiyor";
                     string detail = Game.FR[train.ty].n + " · " + Game.FR[train.ty].cap + " t · " + location;
                     if (train.state != TState.Idle && train.P.Count > 1)
                         detail += " → " + g.D[train.P[train.P.Count - 1]].n;
-                    GUILayout.Label(detail, sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy(detail), sSmall);
                     GUILayout.EndVertical();
                     GUILayout.FlexibleSpace();
-                    GUILayout.Label(status, badge, GUILayout.MinWidth(74f));
+                    GUILayout.Label(Localization.TranslateLegacy(status), badge, GUILayout.MinWidth(74f));
                     GUILayout.EndHorizontal();
 
                     if (available)
                     {
                         string buttonText = selected ? "✓  BU TREN SEÇİLDİ" : "＋  BU TRENİ SEÇ";
-                        if (Btn(buttonText, selected ? sFreightPickOn : sFreightPick,
+                        if (Btn(Localization.TranslateLegacy(buttonText), selected ? sFreightPickOn : sFreightPick,
                             true, GUILayout.ExpandWidth(true), GUILayout.Height(34f)))
                             Do(() => FF.tr = trainIndex);
                     }
@@ -548,7 +548,7 @@ namespace Railine
                                       : train.state == TState.Queue ? "Peron kuyruğunda; seferini tamamlaması gerekiyor."
                                       : train.hold ? "Planlanan kalkış saatini bekliyor."
                                       : "Bu tren şu anda yük taşıyor.";
-                        GUILayout.Label(reason, sSmall);
+                        GUILayout.Label(Localization.TranslateLegacy(reason), sSmall);
                     }
                     GUILayout.EndVertical();
                 }
@@ -563,42 +563,42 @@ namespace Railine
                 double ld = FF.orig >= 0 && t0 != null ? Math.Min(Game.FR[t0.ty].cap, Math.Min(st(FF.orig), sel2.tons)) : 0;
                 double baseEstimate = FF.orig >= 0 && t0 != null ? Game.Nice(Math.Max(1, ld * g.ND[FF.orig][sel2.to] * g.CG[sel2.ci].rate * Game.FM)) : 0;
                 double est = Game.Nice(baseEstimate * (sel2.tier == 1 ? 1.90 : sel2.tier == 2 ? 1.75 : 1.40));
-                if (prods.Count > 0) CitySel("Çıkış şehri", FF.orig, prods, v => FF.orig = v);
-                else GUILayout.Label("Bağlı üretici şehir yok; bu sözleşmeye çıkış noktası bulunamadı.", sSmall);
+                if (prods.Count > 0) CitySel(Localization.TranslateLegacy("Çıkış şehri"), FF.orig, prods, v => FF.orig = v);
+                else GUILayout.Label(Localization.TranslateLegacy("Bağlı üretici şehir yok; bu sözleşmeye çıkış noktası bulunamadı."), sSmall);
 
                 if (t0 != null)
                 {
-                    GUILayout.Label("SEÇİLİ TREN  ·  " + t0.name, sBold);
-                    GUILayout.Label(Game.FR[t0.ty].n + " · Kapasite " + Game.FR[t0.ty].cap + " ton · Yük " + ld + " ton", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("SEÇİLİ TREN  ·  " + t0.name), sBold);
+                    GUILayout.Label(Localization.TranslateLegacy(Game.FR[t0.ty].n + " · Kapasite " + Game.FR[t0.ty].cap + " ton · Yük " + ld + " ton"), sSmall);
                 }
                 else if (idle.Count > 0)
-                    GUILayout.Label("Gönderimden önce yukarıdaki kartlardan bir yük treni seç.", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("Gönderimden önce yukarıdaki kartlardan bir yük treni seç."), sSmall);
                 else if (fr.Count > 0)
-                    GUILayout.Label("Şu anda boşta yük treni yok. Seferdeki trenlerden biri boşaldığında seçebilirsin.", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("Şu anda boşta yük treni yok. Seferdeki trenlerden biri boşaldığında seçebilirsin."), sSmall);
                 else
-                    GUILayout.Label("Gönderim yapabilmek için önce yük treni satın almalısın.", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("Gönderim yapabilmek için önce yük treni satın almalısın."), sSmall);
 
                 string dispatchText = t0 == null ? "Önce yük treni seç"
                                     : FF.orig < 0 ? "Çıkış şehri seç"
                                     : ld <= 0 ? "Yeterli yük stoku yok"
                                     : "Gönder  ·  " + ld + " t  ·  zamanında " + Game.Fmt(est);
                 bool canDispatch = t0 != null && FF.orig >= 0 && ld > 0;
-                if (Btn(dispatchText, canDispatch ? sBtn : sGhost, canDispatch,
+                if (Btn(Localization.TranslateLegacy(dispatchText), canDispatch ? sBtn : sGhost, canDispatch,
                     GUILayout.ExpandWidth(true), GUILayout.Height(40f)))
                     Do(() => g.Dispatch());
             }
-            GUILayout.Space(8); GUILayout.Label("Yük treni satın al", sBold);
-            CitySel("Üs şehri", FF.home, U, v => FF.home = v);
-            IntSel("Tür", FF.ty, 0, Game.FR.Length - 1,
+            GUILayout.Space(8); GUILayout.Label(Localization.TranslateLegacy("Yük treni satın al"), sBold);
+            CitySel(Localization.TranslateLegacy("Üs şehri"), FF.home, U, v => FF.home = v);
+            IntSel(Localization.TranslateLegacy("Tür"), FF.ty, 0, Game.FR.Length - 1,
                 i => Game.FR[i].n + " · " + Game.FR[i].cap + " t · " + Game.FR[i].sp + " km/sa · " + Game.Fmt(g.FPrice(i)),
                 v => FF.ty = v);
-            GUILayout.Label(FF.ty == 1 ? "Yalnızca elektrifikasyonlu hatlarda çalışır." : "Normal veya elektrikli hatlarda çalışır.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy(FF.ty == 1 ? "Yalnızca elektrifikasyonlu hatlarda çalışır." : "Normal veya elektrikli hatlarda çalışır."), sSmall);
             FF.name = TrainNameField("railine-freight-train-name", FF.name, 24);
-            if (BuyBtn("Yük treni al · " + Game.Fmt(g.FPrice(FF.ty)), g.FPrice(FF.ty), false,
+            if (BuyBtn(Localization.TranslateLegacy("Yük treni al · " + Game.Fmt(g.FPrice(FF.ty))), g.FPrice(FF.ty), false,
                 GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
                 GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(40f)))
                 Do(() => g.FBuy());
-            GUILayout.Label("Yük trenlerim (" + fr.Count + ")", sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Yük trenlerim (" + fr.Count + ")"), sBold);
             foreach (var q in fr)
             {
                 var t = q.t; int ti = q.i;
@@ -607,13 +607,13 @@ namespace Railine
                 GUILayout.BeginVertical(sFreightCard);
                 GUILayout.BeginHorizontal();
                 Swatch(C(Game.FR[t.ty].col));
-                GUILayout.Label(t.name, sBold);
+                GUILayout.Label(Localization.TranslateLegacy(t.name), sBold);
                 GUILayout.FlexibleSpace();
-                GUILayout.Label(broken ? "ARIZALI" : available ? "BOŞTA" : t.hold ? "BEKLİYOR" : "SEFERDE",
+                GUILayout.Label(Localization.TranslateLegacy(broken ? "ARIZALI" : available ? "BOŞTA" : t.hold ? "BEKLİYOR" : "SEFERDE"),
                     broken || !available ? sFreightBadgeBusy : sFreightBadgeIdle, GUILayout.MinWidth(72f));
                 GUILayout.EndHorizontal();
-                GUILayout.Label(Game.FR[t.ty].n + " · " + Game.FR[t.ty].cap + " t", sSmall);
-                if (Btn(g.cfm == "f" + ti ? "Emin misin? · Sil" : "Yük trenini kaldır · " + Game.Fmt(Game.Nice(Game.FR[t.ty].cost / 2)), sDanger))
+                GUILayout.Label(Localization.TranslateLegacy(Game.FR[t.ty].n + " · " + Game.FR[t.ty].cap + " t"), sSmall);
+                if (Btn(Localization.TranslateLegacy(g.cfm == "f" + ti ? "Emin misin? · Sil" : "Yük trenini kaldır · " + Game.Fmt(Game.Nice(Game.FR[t.ty].cost / 2))), sDanger))
                     Do(() => g.FDel(ti));
                 GUILayout.EndVertical();
             }
@@ -622,12 +622,12 @@ namespace Railine
         // ---- Sekme: Olay Merkezi ----
         void TabEvents()
         {
-            GUILayout.Label("Ağını etkileyen olayları buradan takip et. Olumsuz olaylarda bakım veya operasyon ekibi göndererek kesintiyi hemen kaldırabilirsin.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Ağını etkileyen olayları buradan takip et. Olumsuz olaylarda bakım veya operasyon ekibi göndererek kesintiyi hemen kaldırabilirsin."), sSmall);
             if (g.EV.Count == 0)
             {
                 GUILayout.BeginVertical(sItem);
-                GUILayout.Label("Şu anda aktif olay yok.", sBold);
-                GUILayout.Label("Yeni bir olay oluştuğunda burada müdahale seçenekleriyle görünecek.", sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Şu anda aktif olay yok."), sBold);
+                GUILayout.Label(Localization.TranslateLegacy("Yeni bir olay oluştuğunda burada müdahale seçenekleriyle görünecek."), sSmall);
                 GUILayout.EndVertical();
                 return;
             }
@@ -637,8 +637,8 @@ namespace Railine
                 double cost = g.EventActionCost(ev);
                 bool actionable = cost > 0;
                 GUILayout.BeginVertical(sItem);
-                GUILayout.Label(ev.msg, sBold);
-                GUILayout.Label("Kalan süre: " + Game.FmtDur(ev.until - g.Gm()), sSmall);
+                GUILayout.Label(Localization.TranslateLegacy(ev.msg), sBold);
+                GUILayout.Label(Localization.TranslateLegacy("Kalan süre: " + Game.FmtDur(ev.until - g.Gm())), sSmall);
                 if (actionable)
                 {
                     string action = ev.t == "ariza" ? "Teknik ekip gönder"
@@ -648,17 +648,17 @@ namespace Railine
                                   : ev.t == "grev" ? "Uzlaşma sağla"
                                   : ev.t == "kar" ? "Kar temizleme ekibi gönder"
                                   : "Acil müdahale ekibi gönder";
-                    if (BuyBtn(action + " · " + Game.Fmt(cost), cost))
+                    if (BuyBtn(Localization.TranslateLegacy(action + " · " + Game.Fmt(cost)), cost))
                     {
                         Ev selectedEvent = ev;
                         Do(() => g.ResolveEvent(selectedEvent));
                     }
-                    GUILayout.Label("Ödeme yapıldığında bu olayın etkisi hemen kaldırılır.", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("Ödeme yapıldığında bu olayın etkisi hemen kaldırılır."), sSmall);
                 }
                 else if (ev.t == "acilis" || ev.t == "festival" || ev.t == "bayram")
-                    GUILayout.Label("Olumlu olay · ağındaki yolcu talebini veya gelirini destekliyor.", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("Olumlu olay · ağındaki yolcu talebini veya gelirini destekliyor."), sSmall);
                 else
-                    GUILayout.Label("Bu olay için müdahale seçeneği bulunmuyor.", sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy("Bu olay için müdahale seçeneği bulunmuyor."), sSmall);
                 GUILayout.EndVertical();
             }
         }
@@ -666,18 +666,18 @@ namespace Railine
         // ---- Sekme: Talep ----
         void TabDemand()
         {
-            GUILayout.Label("Bekleyen yolcular ve gitmek istedikleri şehirler. Doğrudan hat yoksa hub’larda aktarma yaparlar.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Bekleyen yolcular ve gitmek istedikleri şehirler. Doğrudan hat yoksa hub’larda aktarma yaparlar."), sSmall);
             var L = Enumerable.Range(0, g.D.Count).Where(i => g.lv[i] > 0 && (g.w[i] >= 1 || g.eid[i].Count == 0)).OrderByDescending(i => g.w[i] / g.Cap(i)).ToList();
-            if (L.Count == 0) GUILayout.Label("Henüz bekleyen yolcu yok.", sSmall);
+            if (L.Count == 0) GUILayout.Label(Localization.TranslateLegacy("Henüz bekleyen yolcu yok."), sSmall);
             foreach (int i in L)
             {
                 float f = Mathf.Min(1, (float)(g.w[i] / g.Cap(i)));
                 int q = g.trains.Count(t => t.state == TState.Queue && t.P[t.idx] == i);
                 var top = Enumerable.Range(0, g.D.Count).Select(j => new { j, v = g.wq[i][j] }).Where(x => x.v >= 1).OrderByDescending(x => x.v).Take(3).Select(x => g.D[x.j].n + " " + Math.Floor(x.v));
                 GUILayout.BeginVertical(sItem);
-                GUILayout.Label(g.D[i].n + (g.D[i].h ? " ★" : ""), sBold);
-                GUILayout.Label(Math.Floor(g.w[i]) + " / " + g.Cap(i) + " bekliyor · +" + g.Spawn(i).ToString("0.0") + "/sn" + (g.eid[i].Count > 0 ? "" : " · rayı yok!") + (f >= 1 ? " · DOLU" : "") + (q > 0 ? " · ⏳ " + q + " tren peron bekliyor" : ""), sSmall);
-                string ts = string.Join(" · ", top); if (ts != "") GUILayout.Label("→ " + ts, sSmall);
+                GUILayout.Label(Localization.TranslateLegacy(g.D[i].n + (g.D[i].h ? " ★" : "")), sBold);
+                GUILayout.Label(Localization.TranslateLegacy(Math.Floor(g.w[i]) + " / " + g.Cap(i) + " bekliyor · +" + g.Spawn(i).ToString("0.0") + "/sn" + (g.eid[i].Count > 0 ? "" : " · rayı yok!") + (f >= 1 ? " · DOLU" : "") + (q > 0 ? " · ⏳ " + q + " tren peron bekliyor" : "")), sSmall);
+                string ts = string.Join(" · ", top); if (ts != "") GUILayout.Label(Localization.TranslateLegacy("→ " + ts), sSmall);
                 Bar(f, f > .8f ? C("#e5484d") : (dark ? C("#4f74ff") : C("#2b59ff"))); GUILayout.EndVertical();
             }
         }
@@ -691,25 +691,25 @@ namespace Railine
             double tot = T.Sum(x => x.r ?? 0);
             Func<IEnumerable<double?>, double> av = a => { var v = a.Where(x => x != null).Select(x => x.Value).ToList(); return v.Count > 1 ? v.Average() : 0; };
             double at = av(T.Select(x => x.r)), ae = av(Eg.Select(x => x.r));
-            GUILayout.Label("Net kâr toplamı: " + Game.Fmt(tot) + "/dk · veriler bu oturuma ait. Kırmızı: zarar eden ya da ortalamanın çok altındaki hat; düzenle veya sil.", sSmall);
-            GUILayout.Label("Trenler", sBold);
-            if (T.Count == 0) GUILayout.Label("Tren yok.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Net kâr toplamı: " + Game.Fmt(tot) + "/dk · veriler bu oturuma ait. Kırmızı: zarar eden ya da ortalamanın çok altındaki hat; düzenle veya sil."), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Trenler"), sBold);
+            if (T.Count == 0) GUILayout.Label(Localization.TranslateLegacy("Tren yok."), sSmall);
             foreach (var x in T)
             {
                 var t = x.t; GUILayout.BeginVertical(g.selT == x.i ? sBox : sItem); int ti = x.i;
                 GUILayout.BeginHorizontal(); Swatch(C(g.TY(t).col)); if (GUILayout.Button(t.name, sBold)) Do(() => { g.selT = ti; g.selE = -1; });
                 bool bad = x.r != null && (x.r < 0 || x.r < at * .35); GUI.color = x.r == null ? Color.gray : bad ? C("#e5484d") : C("#c98400");
-                GUILayout.Label(x.r == null ? "…" : Game.Fmt(x.r.Value) + "/dk", sBold, GUILayout.Width(110)); GUI.color = Color.white; GUILayout.EndHorizontal();
-                GUILayout.Label(g.TY(t).n + " · doluluk %" + (t.dep > 0 ? Math.Round(t.lsum / t.dep * 100) : 0) + " · gelir " + Game.Fmt(t.rev) + " · gider " + Game.Fmt(t.cost) + " · kâr " + Game.Fmt(t.rev - t.cost), sSmall); GUILayout.EndVertical();
+                GUILayout.Label(Localization.TranslateLegacy(x.r == null ? "…" : Game.Fmt(x.r.Value) + "/dk"), sBold, GUILayout.Width(110)); GUI.color = Color.white; GUILayout.EndHorizontal();
+                GUILayout.Label(Localization.TranslateLegacy(g.TY(t).n + " · doluluk %" + (t.dep > 0 ? Math.Round(t.lsum / t.dep * 100) : 0) + " · gelir " + Game.Fmt(t.rev) + " · gider " + Game.Fmt(t.cost) + " · kâr " + Game.Fmt(t.rev - t.cost)), sSmall); GUILayout.EndVertical();
             }
-            GUILayout.Label("Raylar", sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Raylar"), sBold);
             foreach (var x in Eg)
             {
                 var e = x.e; int ei = x.i; GUILayout.BeginVertical(g.selE == x.i ? sBox : sItem);
                 GUILayout.BeginHorizontal(); Swatch(C(Game.KC[e.kl])); if (GUILayout.Button(g.Rn(x.i), sBold)) Do(() => { g.selE = ei; g.selT = -1; });
                 bool bad = x.r != null && (x.r < 0 || x.r < ae * .35); GUI.color = x.r == null ? Color.gray : bad ? C("#e5484d") : C("#c98400");
-                GUILayout.Label(x.r == null ? "…" : Game.Fmt(x.r.Value) + "/dk", sBold, GUILayout.Width(110)); GUI.color = Color.white; GUILayout.EndHorizontal();
-                GUILayout.Label(e.km + " km · " + Game.KN[e.kl] + " · toplam " + Game.Fmt(e.rev), sSmall); GUILayout.EndVertical();
+                GUILayout.Label(Localization.TranslateLegacy(x.r == null ? "…" : Game.Fmt(x.r.Value) + "/dk"), sBold, GUILayout.Width(110)); GUI.color = Color.white; GUILayout.EndHorizontal();
+                GUILayout.Label(Localization.TranslateLegacy(e.km + " km · " + Game.KN[e.kl] + " · toplam " + Game.Fmt(e.rev)), sSmall); GUILayout.EndVertical();
             }
         }
 
@@ -718,26 +718,26 @@ namespace Railine
         {
             DrawCompanyOverview();
             int done = g.AC.Count(a => g.AU.Contains(a.id));
-            GUILayout.Label("Başarımlar: " + done + " / " + g.AC.Count + " · görev tamamlama: " + g.ST.qdone + " · Başarım ve görevler tamamlanınca ödül otomatik verilir.", sBold);
+            GUILayout.Label(Localization.TranslateLegacy("Başarımlar: " + done + " / " + g.AC.Count + " · görev tamamlama: " + g.ST.qdone + " · Başarım ve görevler tamamlanınca ödül otomatik verilir."), sBold);
             Bar((float)done / g.AC.Count, dark ? C("#4f74ff") : C("#2b59ff"));
-            GUILayout.Label("Günlük görevler (her biri 3 oyun günü sürer)", sBold);
-            if (g.QS.Count == 0) GUILayout.Label("Şu an görev yok, yarın yenileri gelecek.", sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Günlük görevler (her biri 3 oyun günü sürer)"), sBold);
+            if (g.QS.Count == 0) GUILayout.Label(Localization.TranslateLegacy("Şu an görev yok, yarın yenileri gelecek."), sSmall);
             foreach (var q in g.QS) Row("📋", g.QD[q.k].n(q.t), q.d ? "" : "Kalan süre: " + Game.FmtDur(q.u - g.Gm()), g.QV[q.k]() - q.b, q.t, q.r, q.d);
             foreach (var cat in Game.CATS)
             {
                 var L = g.AC.Where(a => a.cat == cat).Select(a => { double[] v; try { v = a.fn(); } catch (Exception) { v = new double[] { 0, 1 }; } return new { a, v, ok = g.AU.Contains(a.id) }; })
                     .OrderBy(x => x.ok ? 1 : 0).ThenByDescending(x => x.v[0] / x.v[1]).ToList();
-                GUILayout.Label(cat + " · " + L.Count(x => x.ok) + " / " + L.Count, sBold);
+                GUILayout.Label(Localization.TranslateLegacy(cat + " · " + L.Count(x => x.ok) + " / " + L.Count), sBold);
                 foreach (var x in L) Row(x.ok ? "🏆" : "🔒", x.a.n, x.a.d, x.v[0], x.v[1], x.a.r, x.ok);
             }
         }
         void Row(string ic, string n, string d, double cur, double tg, double r, bool ok)
         {
             GUILayout.BeginVertical(sItem);
-            GUILayout.BeginHorizontal(); GUILayout.Label(ic + " " + n, sBold);
-            GUI.color = ok ? C("#16a34a") : C("#c98400"); GUILayout.Label(ok ? "✓" : "+" + Game.Fmt(r), sBold, GUILayout.Width(100)); GUI.color = Color.white; GUILayout.EndHorizontal();
-            if (d != "") GUILayout.Label(d, sSmall);
-            GUILayout.Label(ok ? "Tamamlandı" : Game.N0(Math.Min(cur, tg)) + " / " + Game.N0(tg), sSmall);
+            GUILayout.BeginHorizontal(); GUILayout.Label(Localization.TranslateLegacy(ic + " " + n), sBold);
+            GUI.color = ok ? C("#16a34a") : C("#c98400"); GUILayout.Label(Localization.TranslateLegacy(ok ? "✓" : "+" + Game.Fmt(r)), sBold, GUILayout.Width(100)); GUI.color = Color.white; GUILayout.EndHorizontal();
+            if (d != "") GUILayout.Label(Localization.TranslateLegacy(d), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy(ok ? "Tamamlandı" : Game.N0(Math.Min(cur, tg)) + " / " + Game.N0(tg)), sSmall);
             Bar(ok ? 1 : (float)(tg > 0 ? cur / tg : 0), ok ? C("#16a34a") : (dark ? C("#4f74ff") : C("#2b59ff")));
             GUILayout.EndVertical();
         }
@@ -808,10 +808,10 @@ namespace Railine
             }
 
             float by = panel.yMax - 58f, bw = (contentW - 12f) * .5f;
-            if (MBtn(new Rect(x, by, bw, 40f), L("menu.back"), false))
+            if (MBtn(Localization.TranslateLegacy(new Rect(x, by, bw, 40f)), L("menu.back"), false))
                 Do(() => { choosingCountry = false; newConfirm = false; });
             bool canStart = !string.IsNullOrEmpty(selectedCountryId) && catalog != null && CountryCatalog.Find(catalog, selectedCountryId) != null;
-            if (MBtn(new Rect(x + bw + 12f, by, bw, 40f), L("menu.select_country"), true, canStart))
+            if (MBtn(Localization.TranslateLegacy(new Rect(x + bw + 12f, by, bw, 40f)), L("menu.select_country"), true, canStart))
                 Do(() =>
                 {
                     PlayerPrefs.SetString("railine-selected-country-v1", selectedCountryId);
@@ -837,7 +837,7 @@ namespace Railine
         }
         readonly Dictionary<string, float> hov = new Dictionary<string, float>();
         // Menü düğmesi: üzerine gelince 0.15 sn'de 2px yukarı kalkar ve parlar
-        bool MBtn(Rect r, string txt, bool primary, bool enabled = true)
+        bool MBtn(Localization.TranslateLegacy(Rect r), string txt, bool primary, bool enabled = true)
         {
             float a; hov.TryGetValue(txt, out a);
             bool over = enabled && r.Contains(Event.current.mousePosition);
