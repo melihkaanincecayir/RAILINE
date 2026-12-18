@@ -1,113 +1,970 @@
 {
-  "code":"tr",
-  "displayName":"Türkçe",
-  "entries":[
-    {"key":"menu.continue","value":"Devam Et"},
-    {"key":"menu.new_game","value":"Yeni Oyun"},
-    {"key":"menu.settings","value":"Ayarlar"},
-    {"key":"menu.exit","value":"Çıkış"},
-    {"key":"menu.controls","value":"Kontroller"},
-    {"key":"menu.language","value":"Dil"},
-    {"key":"menu.back","value":"Geri"},
-    {"key":"menu.dark_theme","value":"Koyu tema"},
-    {"key":"menu.save_replaced","value":"KAYIT SİLİNECEK · TEKRAR BAS"},
-    {"key":"menu.quit_hint","value":"Oyundan çıkmak için oyun penceresini kapatabilirsin."},
-    {"key":"menu.choose_country","value":"Başlangıç ülkeni seç"},
-    {"key":"menu.country_subtitle","value":"Demiryolu şirketini kuracağın ülkeyi belirle."},
-    {"key":"menu.country_data_error","value":"Ülke verileri yüklenemedi. Countries.json dosyasını kontrol et."},
-    {"key":"menu.capital","value":"Başkent"},
-    {"key":"menu.selected","value":"SEÇİLDİ"},
-    {"key":"menu.select_country","value":"ÜLKEYİ SEÇ"},
-    {"key":"hud.resume","value":"DEVAM ET"},
-    {"key":"hud.pause","value":"DURAKLAT"},
-    {"key":"hud.speed","value":"HIZ"},
-    {"key":"hud.music_off","value":"MÜZİK KAPALI"},
-    {"key":"hud.music_on","value":"MÜZİK AÇIK"},
-    {"key":"hud.currency","value":"PARA"},
-    {"key":"hud.menu","value":"MENÜ"},
-    {"key":"hud.balance","value":"Bakiye"},
-    {"key":"hud.net_income","value":"Net kazanç / sn"},
-    {"key":"hud.passengers","value":"Taşınan yolcu"},
-    {"key":"hud.trains","value":"Tren"},
-    {"key":"hud.connected_cities","value":"Bağlı il"},
-    {"key":"hud.time_date","value":"Saat · tarih"},
-    {"key":"tutorial.previous","value":"← Önceki"},
-    {"key":"tutorial.next","value":"Sonraki →"},
-    {"key":"tutorial.finish","value":"Bitir ✓"},
-    {"key":"tutorial.skip","value":"Eğitimi atla"},
-    {"key":"map.fit","value":"⌂ Sığdır"},
-    {"key":"map.heatmap","value":"Yoğunluk"},
-    {"key":"map.draw_rail","value":"Ray çiz"},
-    {"key":"map.on","value":"Açık"},
-    {"key":"map.off","value":"Kapalı"},
-    {"key":"map.cancel","value":"✕ İptal"},
-    {"key":"map.rail_type","value":"Hat türü"},
-    {"key":"rail.normal","value":"Normal"},
-    {"key":"rail.high_speed","value":"Hızlı tren"},
-    {"key":"rail.maglev","value":"Maglev"},
-    {"key":"common.select","value":"Seçiniz"},
-    {"key":"common.train_name","value":"Tren adı"},
-    {"key":"common.name","value":"ADI"},
-    {"key":"common.train_name_hint","value":"Bu alana trenine özel bir isim verebilirsin. Boş bırakılırsa otomatik adlandırılır."},
-    {"key":"common.add_time","value":"Saat ekle"},
-    {"key":"common.invalid_time","value":"Saat 08:00 biçiminde yazılmalı"},
-    {"key":"status.music_off","value":"Müzik kapatıldı"},
-    {"key":"status.music_on","value":"Müzik açıldı"},
-    {"key":"status.heatmap_on","value":"Yolcu yoğunluğu haritası açıldı"},
-    {"key":"status.heatmap_off","value":"Yolcu yoğunluğu haritası kapatıldı"},
-    {"key":"status.paused","value":"Oyun duraklatıldı"},
-    {"key":"status.resumed","value":"Oyun devam ediyor"},
-    {"key":"status.rail_mode_on","value":"Ray modu: sırayla iki şehre dokun"},
-    {"key":"status.rail_mode_off","value":"Ray modu kapalı"},
-    {"key":"status.unlocked_country","value":"Bu ülkeyi açmak için {0} gerekiyor."},
-    {"key":"status.speed","value":"Oyun hızı: {0}×"},
-    {"key":"status.new_country","value":"{0} şirketine hoş geldin!"},
-    {"key":"event.no_action","value":"Bu olay için müdahale seçeneği bulunmuyor"},
-    {"key":"event.need_money","value":"Müdahale için {0} gerekli"},
-    {"key":"event.resolved","value":"Müdahale tamamlandı · {0} · olay çözüldü"},
-    {"key":"event.rail_completed","value":"Ray tamamlandı: {0} – {1}"},
-    {"key":"tabs.company_overview","value":"TEK ŞİRKET · GENEL DURUM"},
-    {"key":"tabs.shared_balance","value":"Ortak bakiye"},
-    {"key":"tabs.open_countries","value":"Açık ülke"},
-    {"key":"tabs.open_stations","value":"Açık istasyon"},
-    {"key":"tabs.completed_lines","value":"Tamamlanan hat"},
-    {"key":"tabs.total_fleet","value":"Toplam tren filosu"},
-    {"key":"tabs.earned_company","value":"Şirket genelinde kazanılan"},
-    {"key":"tabs.completed_achievements","value":"Tamamlanan başarımlar"},
-    {"key":"tabs.achievements","value":"Başarımlar"},
-    {"key":"tabs.daily_quests","value":"Günlük görevler (her biri 3 oyun günü sürer)"},
-    {"key":"tabs.no_quests","value":"Şu an görev yok, yarın yenileri gelecek."},
-    {"key":"tabs.completed","value":"Tamamlandı"},
-    {"key":"controls.title","value":"Kontroller"},
-    {"key":"controls.subtitle","value":"Klavye kısayolları ve fare hareketleri"},
-    {"key":"controls.pan","value":"Haritayı yukarı, aşağı, sağa ve sola kaydır."},
-    {"key":"controls.drag","value":"Haritayı fareyle tutup kaydır."},
-    {"key":"controls.zoom","value":"İmlecin bulunduğu noktaya yakınlaş veya uzaklaş."},
-    {"key":"controls.zoom_in","value":"Haritaya yakınlaş."},
-    {"key":"controls.zoom_out","value":"Haritadan uzaklaş."},
-    {"key":"controls.fit","value":"Haritayı ekrana sığdır."},
-    {"key":"controls.rail","value":"Ray çizme modunu aç veya kapat."},
-    {"key":"controls.heatmap","value":"Yolcu yoğunluğu haritasını aç veya kapat."},
-    {"key":"controls.escape","value":"Ray modu açıksa çizimi iptal eder; kapalıysa sağ üstteki ☰ menüsünü açar."},
-    {"key":"controls.pause","value":"Oyunu duraklat veya devam ettir."},
-    {"key":"controls.speed","value":"Oyun hızını 1× / 2× / 4× / 8× olarak ayarla."},
-    {"key":"controls.music","value":"Arka plan müziğini aç veya kapat. Ses efektleri açık kalır."},
-    {"key":"controls.city","value":"Şehri seç; ray modunda ilk ve ikinci şehri sırayla belirle."},
-    {"key":"controls.left_drag","value":"Sol fare tuşu + sürükle"},
-    {"key":"controls.mouse_wheel","value":"Fare tekerleği"},
-    {"key":"controls.city_click","value":"Şehre sol tık"},
-    {"key":"game.need_money","value":"{0} gerekli."},
-    {"key":"game.city_connected","value":"{0} bağlandı!"},
-    {"key":"game.platform_built","value":"{0}: {1} peron"},
-    {"key":"game.hub_disabled","value":"{0} artık hub değil"},
-    {"key":"game.max_hubs","value":"En fazla {0} hub olabilir"},
-    {"key":"game.hub_enabled","value":"{0} hub oldu!"},
-    {"key":"game.no_country_connection","value":"Bu ülkeler arasında doğrudan geçiş yok. Kara komşularını kullan veya uygun deniz geçişi seç."},
-    {"key":"game.track_exists","value":"Bu iki şehir arasında zaten {0} var"},
-    {"key":"game.track_removed","value":"Ray silindi · iade {0}"},
-    {"key":"game.train_sold","value":"{0} satıldı · iade {1}"},
-    {"key":"game.train_departed","value":"{0} yola çıktı!"},
-    {"key":"game.change_cost","value":"Bu değişiklik için {0} gerekli"},
-    {"key":"game.train_updated","value":"{0} güncellendi"}
+  "code": "tr",
+  "displayName": "Türkçe",
+  "entries": [
+    {
+      "key": "menu.continue",
+      "value": "Devam Et"
+    },
+    {
+      "key": "menu.new_game",
+      "value": "Yeni Oyun"
+    },
+    {
+      "key": "menu.settings",
+      "value": "Ayarlar"
+    },
+    {
+      "key": "menu.exit",
+      "value": "Çıkış"
+    },
+    {
+      "key": "menu.controls",
+      "value": "Kontroller"
+    },
+    {
+      "key": "menu.language",
+      "value": "Dil"
+    },
+    {
+      "key": "menu.back",
+      "value": "Geri"
+    },
+    {
+      "key": "menu.dark_theme",
+      "value": "Koyu tema"
+    },
+    {
+      "key": "menu.save_replaced",
+      "value": "KAYIT SİLİNECEK · TEKRAR BAS"
+    },
+    {
+      "key": "menu.quit_hint",
+      "value": "Oyundan çıkmak için oyun penceresini kapatabilirsin."
+    },
+    {
+      "key": "menu.choose_country",
+      "value": "Başlangıç ülkeni seç"
+    },
+    {
+      "key": "menu.country_subtitle",
+      "value": "Demiryolu şirketini kuracağın ülkeyi belirle."
+    },
+    {
+      "key": "menu.country_data_error",
+      "value": "Ülke verileri yüklenemedi. Countries.json dosyasını kontrol et."
+    },
+    {
+      "key": "menu.capital",
+      "value": "Başkent"
+    },
+    {
+      "key": "menu.selected",
+      "value": "SEÇİLDİ"
+    },
+    {
+      "key": "menu.select_country",
+      "value": "ÜLKEYİ SEÇ"
+    },
+    {
+      "key": "hud.resume",
+      "value": "DEVAM ET"
+    },
+    {
+      "key": "hud.pause",
+      "value": "DURAKLAT"
+    },
+    {
+      "key": "hud.speed",
+      "value": "HIZ"
+    },
+    {
+      "key": "hud.music_off",
+      "value": "MÜZİK KAPALI"
+    },
+    {
+      "key": "hud.music_on",
+      "value": "MÜZİK AÇIK"
+    },
+    {
+      "key": "hud.currency",
+      "value": "PARA"
+    },
+    {
+      "key": "hud.menu",
+      "value": "MENÜ"
+    },
+    {
+      "key": "hud.balance",
+      "value": "Bakiye"
+    },
+    {
+      "key": "hud.net_income",
+      "value": "Net kazanç / sn"
+    },
+    {
+      "key": "hud.passengers",
+      "value": "Taşınan yolcu"
+    },
+    {
+      "key": "hud.trains",
+      "value": "Tren"
+    },
+    {
+      "key": "hud.connected_cities",
+      "value": "Bağlı il"
+    },
+    {
+      "key": "hud.time_date",
+      "value": "Saat · tarih"
+    },
+    {
+      "key": "tutorial.previous",
+      "value": "← Önceki"
+    },
+    {
+      "key": "tutorial.next",
+      "value": "Sonraki →"
+    },
+    {
+      "key": "tutorial.finish",
+      "value": "Bitir ✓"
+    },
+    {
+      "key": "tutorial.skip",
+      "value": "Eğitimi atla"
+    },
+    {
+      "key": "map.fit",
+      "value": "⌂ Sığdır"
+    },
+    {
+      "key": "map.heatmap",
+      "value": "Yoğunluk"
+    },
+    {
+      "key": "map.draw_rail",
+      "value": "Ray çiz"
+    },
+    {
+      "key": "map.on",
+      "value": "Açık"
+    },
+    {
+      "key": "map.off",
+      "value": "Kapalı"
+    },
+    {
+      "key": "map.cancel",
+      "value": "✕ İptal"
+    },
+    {
+      "key": "map.rail_type",
+      "value": "Hat türü"
+    },
+    {
+      "key": "rail.normal",
+      "value": "Normal"
+    },
+    {
+      "key": "rail.high_speed",
+      "value": "Hızlı tren"
+    },
+    {
+      "key": "rail.maglev",
+      "value": "Maglev"
+    },
+    {
+      "key": "common.select",
+      "value": "Seçiniz"
+    },
+    {
+      "key": "common.train_name",
+      "value": "Tren adı"
+    },
+    {
+      "key": "common.name",
+      "value": "ADI"
+    },
+    {
+      "key": "common.train_name_hint",
+      "value": "Bu alana trenine özel bir isim verebilirsin. Boş bırakılırsa otomatik adlandırılır."
+    },
+    {
+      "key": "common.add_time",
+      "value": "Saat ekle"
+    },
+    {
+      "key": "common.invalid_time",
+      "value": "Saat 08:00 biçiminde yazılmalı"
+    },
+    {
+      "key": "status.music_off",
+      "value": "Müzik kapatıldı"
+    },
+    {
+      "key": "status.music_on",
+      "value": "Müzik açıldı"
+    },
+    {
+      "key": "status.heatmap_on",
+      "value": "Yolcu yoğunluğu haritası açıldı"
+    },
+    {
+      "key": "status.heatmap_off",
+      "value": "Yolcu yoğunluğu haritası kapatıldı"
+    },
+    {
+      "key": "status.paused",
+      "value": "Oyun duraklatıldı"
+    },
+    {
+      "key": "status.resumed",
+      "value": "Oyun devam ediyor"
+    },
+    {
+      "key": "status.rail_mode_on",
+      "value": "Ray modu: sırayla iki şehre dokun"
+    },
+    {
+      "key": "status.rail_mode_off",
+      "value": "Ray modu kapalı"
+    },
+    {
+      "key": "status.unlocked_country",
+      "value": "Bu ülkeyi açmak için {0} gerekiyor."
+    },
+    {
+      "key": "status.speed",
+      "value": "Oyun hızı: {0}×"
+    },
+    {
+      "key": "status.new_country",
+      "value": "{0} şirketine hoş geldin!"
+    },
+    {
+      "key": "event.no_action",
+      "value": "Bu olay için müdahale seçeneği bulunmuyor"
+    },
+    {
+      "key": "event.need_money",
+      "value": "Müdahale için {0} gerekli"
+    },
+    {
+      "key": "event.resolved",
+      "value": "Müdahale tamamlandı · {0} · olay çözüldü"
+    },
+    {
+      "key": "event.rail_completed",
+      "value": "Ray tamamlandı: {0} – {1}"
+    },
+    {
+      "key": "tabs.company_overview",
+      "value": "TEK ŞİRKET · GENEL DURUM"
+    },
+    {
+      "key": "tabs.shared_balance",
+      "value": "Ortak bakiye"
+    },
+    {
+      "key": "tabs.open_countries",
+      "value": "Açık ülke"
+    },
+    {
+      "key": "tabs.open_stations",
+      "value": "Açık istasyon"
+    },
+    {
+      "key": "tabs.completed_lines",
+      "value": "Tamamlanan hat"
+    },
+    {
+      "key": "tabs.total_fleet",
+      "value": "Toplam tren filosu"
+    },
+    {
+      "key": "tabs.earned_company",
+      "value": "Şirket genelinde kazanılan"
+    },
+    {
+      "key": "tabs.completed_achievements",
+      "value": "Tamamlanan başarımlar"
+    },
+    {
+      "key": "tabs.achievements",
+      "value": "Başarımlar"
+    },
+    {
+      "key": "tabs.daily_quests",
+      "value": "Günlük görevler (her biri 3 oyun günü sürer)"
+    },
+    {
+      "key": "tabs.no_quests",
+      "value": "Şu an görev yok, yarın yenileri gelecek."
+    },
+    {
+      "key": "tabs.completed",
+      "value": "Tamamlandı"
+    },
+    {
+      "key": "controls.title",
+      "value": "Kontroller"
+    },
+    {
+      "key": "controls.subtitle",
+      "value": "Klavye kısayolları ve fare hareketleri"
+    },
+    {
+      "key": "controls.pan",
+      "value": "Haritayı yukarı, aşağı, sağa ve sola kaydır."
+    },
+    {
+      "key": "controls.drag",
+      "value": "Haritayı fareyle tutup kaydır."
+    },
+    {
+      "key": "controls.zoom",
+      "value": "İmlecin bulunduğu noktaya yakınlaş veya uzaklaş."
+    },
+    {
+      "key": "controls.zoom_in",
+      "value": "Haritaya yakınlaş."
+    },
+    {
+      "key": "controls.zoom_out",
+      "value": "Haritadan uzaklaş."
+    },
+    {
+      "key": "controls.fit",
+      "value": "Haritayı ekrana sığdır."
+    },
+    {
+      "key": "controls.rail",
+      "value": "Ray çizme modunu aç veya kapat."
+    },
+    {
+      "key": "controls.heatmap",
+      "value": "Yolcu yoğunluğu haritasını aç veya kapat."
+    },
+    {
+      "key": "controls.escape",
+      "value": "Ray modu açıksa çizimi iptal eder; kapalıysa sağ üstteki ☰ menüsünü açar."
+    },
+    {
+      "key": "controls.pause",
+      "value": "Oyunu duraklat veya devam ettir."
+    },
+    {
+      "key": "controls.speed",
+      "value": "Oyun hızını 1× / 2× / 4× / 8× olarak ayarla."
+    },
+    {
+      "key": "controls.music",
+      "value": "Arka plan müziğini aç veya kapat. Ses efektleri açık kalır."
+    },
+    {
+      "key": "controls.city",
+      "value": "Şehri seç; ray modunda ilk ve ikinci şehri sırayla belirle."
+    },
+    {
+      "key": "controls.left_drag",
+      "value": "Sol fare tuşu + sürükle"
+    },
+    {
+      "key": "controls.mouse_wheel",
+      "value": "Fare tekerleği"
+    },
+    {
+      "key": "controls.city_click",
+      "value": "Şehre sol tık"
+    },
+    {
+      "key": "game.need_money",
+      "value": "{0} gerekli."
+    },
+    {
+      "key": "game.city_connected",
+      "value": "{0} bağlandı!"
+    },
+    {
+      "key": "game.platform_built",
+      "value": "{0}: {1} peron"
+    },
+    {
+      "key": "game.hub_disabled",
+      "value": "{0} artık hub değil"
+    },
+    {
+      "key": "game.max_hubs",
+      "value": "En fazla {0} hub olabilir"
+    },
+    {
+      "key": "game.hub_enabled",
+      "value": "{0} hub oldu!"
+    },
+    {
+      "key": "game.no_country_connection",
+      "value": "Bu ülkeler arasında doğrudan geçiş yok. Kara komşularını kullan veya uygun deniz geçişi seç."
+    },
+    {
+      "key": "game.track_exists",
+      "value": "Bu iki şehir arasında zaten {0} var"
+    },
+    {
+      "key": "game.track_removed",
+      "value": "Ray silindi · iade {0}"
+    },
+    {
+      "key": "game.train_sold",
+      "value": "{0} satıldı · iade {1}"
+    },
+    {
+      "key": "game.train_departed",
+      "value": "{0} yola çıktı!"
+    },
+    {
+      "key": "game.change_cost",
+      "value": "Bu değişiklik için {0} gerekli"
+    },
+    {
+      "key": "game.train_updated",
+      "value": "{0} güncellendi"
+    },
+    {
+      "key": "legacy.TEK ŞİRKET · GENEL DURUM",
+      "value": "TEK ŞİRKET · GENEL DURUM"
+    },
+    {
+      "key": "legacy.Ortak bakiye",
+      "value": "Ortak bakiye"
+    },
+    {
+      "key": "legacy.Açık ülke",
+      "value": "Açık ülke"
+    },
+    {
+      "key": "legacy.Açık istasyon",
+      "value": "Açık istasyon"
+    },
+    {
+      "key": "legacy.Tamamlanan hat",
+      "value": "Tamamlanan hat"
+    },
+    {
+      "key": "legacy.Toplam tren filosu",
+      "value": "Toplam tren filosu"
+    },
+    {
+      "key": "legacy.Şirket genelinde kazanılan",
+      "value": "Şirket genelinde kazanılan"
+    },
+    {
+      "key": "legacy.Tamamlanan başarımlar",
+      "value": "Tamamlanan başarımlar"
+    },
+    {
+      "key": "legacy.Ülke kataloğu yüklenemedi.",
+      "value": "Ülke kataloğu yüklenemedi."
+    },
+    {
+      "key": "legacy.Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur.",
+      "value": "Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur."
+    },
+    {
+      "key": "legacy.Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir.",
+      "value": "Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir."
+    },
+    {
+      "key": "legacy.Uluslararası hat kurmak için en az iki ülke açmalısın.",
+      "value": "Uluslararası hat kurmak için en az iki ülke açmalısın."
+    },
+    {
+      "key": "legacy.Kalkış ülkesi",
+      "value": "Kalkış ülkesi"
+    },
+    {
+      "key": "legacy.Varış ülkesi",
+      "value": "Varış ülkesi"
+    },
+    {
+      "key": "legacy.İstasyon seçimi",
+      "value": "İstasyon seçimi"
+    },
+    {
+      "key": "legacy.Önce o ülkede en az bir şehirde istasyon kurmalısın.",
+      "value": "Önce o ülkede en az bir şehirde istasyon kurmalısın."
+    },
+    {
+      "key": "legacy.Kalkış istasyonu",
+      "value": "Kalkış istasyonu"
+    },
+    {
+      "key": "legacy.Varış istasyonu",
+      "value": "Varış istasyonu"
+    },
+    {
+      "key": "legacy.Hat türü",
+      "value": "Hat türü"
+    },
+    {
+      "key": "legacy.Uluslararası bağlantı",
+      "value": "Uluslararası bağlantı"
+    },
+    {
+      "key": "legacy.Tahmini maliyet: ",
+      "value": "Tahmini maliyet: "
+    },
+    {
+      "key": "legacy. · %25 sınır geçiş bedeli dahil.",
+      "value": " · %25 sınır geçiş bedeli dahil."
+    },
+    {
+      "key": "legacy.Farklı istasyonlar seç",
+      "value": "Farklı istasyonlar seç"
+    },
+    {
+      "key": "legacy.Bu türde bağlantı zaten var",
+      "value": "Bu türde bağlantı zaten var"
+    },
+    {
+      "key": "legacy.Uluslararası hattı inşa et · ",
+      "value": "Uluslararası hattı inşa et · "
+    },
+    {
+      "key": "legacy.İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı.",
+      "value": "İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı."
+    },
+    {
+      "key": "legacy.Tüm ülkelerdeki trenler",
+      "value": "Tüm ülkelerdeki trenler"
+    },
+    {
+      "key": "legacy.Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir.",
+      "value": "Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir."
+    },
+    {
+      "key": "legacy.Güzergâh bilgisi yok",
+      "value": "Güzergâh bilgisi yok"
+    },
+    {
+      "key": "legacy.Açılmış ülkelerde henüz kayıtlı tren bulunmuyor.",
+      "value": "Açılmış ülkelerde henüz kayıtlı tren bulunmuyor."
+    },
+    {
+      "key": "legacy.Açtığın ülkeler · ",
+      "value": "Açtığın ülkeler · "
+    },
+    {
+      "key": "legacy.Bir ülke seçtiğinde o ülkenin kendi haritası, istasyonları, trenleri, rayları ve şirket kayıtları açılır.",
+      "value": "Bir ülke seçtiğinde o ülkenin kendi haritası, istasyonları, trenleri, rayları ve şirket kayıtları açılır."
+    },
+    {
+      "key": "legacy.AKTİF",
+      "value": "AKTİF"
+    },
+    {
+      "key": "legacy.Bu ülkeye geç  →",
+      "value": "Bu ülkeye geç  →"
+    },
+    {
+      "key": "legacy.Yeni ülkeler haritada ülke işaretine tıklayıp açıldığında bu listeye eklenir.",
+      "value": "Yeni ülkeler haritada ülke işaretine tıklayıp açıldığında bu listeye eklenir."
+    },
+    {
+      "key": "legacy.İstasyonlar",
+      "value": "İstasyonlar"
+    },
+    {
+      "key": "legacy.Ray Ağı",
+      "value": "Ray Ağı"
+    },
+    {
+      "key": "legacy.Yolcu Trenleri",
+      "value": "Yolcu Trenleri"
+    },
+    {
+      "key": "legacy.Turistik Hatlar",
+      "value": "Turistik Hatlar"
+    },
+    {
+      "key": "legacy.Uluslararası Trenler",
+      "value": "Uluslararası Trenler"
+    },
+    {
+      "key": "legacy.Yük & Lojistik",
+      "value": "Yük & Lojistik"
+    },
+    {
+      "key": "legacy.Olay Merkezi",
+      "value": "Olay Merkezi"
+    },
+    {
+      "key": "legacy.Yolcu Talebi",
+      "value": "Yolcu Talebi"
+    },
+    {
+      "key": "legacy.Performans",
+      "value": "Performans"
+    },
+    {
+      "key": "legacy.Hedefler",
+      "value": "Hedefler"
+    },
+    {
+      "key": "legacy.Ülkeler",
+      "value": "Ülkeler"
+    },
+    {
+      "key": "legacy.Ray çiz modu açık · ilk şehri seç",
+      "value": "Ray çiz modu açık · ilk şehri seç"
+    },
+    {
+      "key": "legacy. → ikinci şehri seç",
+      "value": " → ikinci şehri seç"
+    },
+    {
+      "key": "legacy.DURAKLATILDI",
+      "value": "DURAKLATILDI"
+    },
+    {
+      "key": "legacy.YOLCU TALEBİ",
+      "value": "YOLCU TALEBİ"
+    },
+    {
+      "key": "legacy.Düşük",
+      "value": "Düşük"
+    },
+    {
+      "key": "legacy.Orta",
+      "value": "Orta"
+    },
+    {
+      "key": "legacy.Yüksek",
+      "value": "Yüksek"
+    },
+    {
+      "key": "legacy.İlk Adım",
+      "value": "İlk Adım"
+    },
+    {
+      "key": "legacy.Genişleyen Ufuk",
+      "value": "Genişleyen Ufuk"
+    },
+    {
+      "key": "legacy.Bölgesel Ağ",
+      "value": "Bölgesel Ağ"
+    },
+    {
+      "key": "legacy.Ülke Ağı",
+      "value": "Ülke Ağı"
+    },
+    {
+      "key": "legacy.Neredeyse Hepsi",
+      "value": "Neredeyse Hepsi"
+    },
+    {
+      "key": "legacy.Tüm İller Açık",
+      "value": "Tüm İller Açık"
+    },
+    {
+      "key": "legacy.Hub Başlangıcı",
+      "value": "Hub Başlangıcı"
+    },
+    {
+      "key": "legacy.Hub Ağı",
+      "value": "Hub Ağı"
+    },
+    {
+      "key": "legacy.Tüm Hub’lar Açık",
+      "value": "Tüm Hub’lar Açık"
+    },
+    {
+      "key": "legacy.Tüm Hub’ları Birleştir",
+      "value": "Tüm Hub’ları Birleştir"
+    },
+    {
+      "key": "legacy.Hızlı Omurga",
+      "value": "Hızlı Omurga"
+    },
+    {
+      "key": "legacy.Maglev Omurgası",
+      "value": "Maglev Omurgası"
+    },
+    {
+      "key": "legacy.Kendi Hub’ın",
+      "value": "Kendi Hub’ın"
+    },
+    {
+      "key": "legacy.Hub Mimarı",
+      "value": "Hub Mimarı"
+    },
+    {
+      "key": "legacy.İlk Ray",
+      "value": "İlk Ray"
+    },
+    {
+      "key": "legacy.Ray Döşeyici",
+      "value": "Ray Döşeyici"
+    },
+    {
+      "key": "legacy.Ray Ustası",
+      "value": "Ray Ustası"
+    },
+    {
+      "key": "legacy.Hat Mühendisi",
+      "value": "Hat Mühendisi"
+    },
+    {
+      "key": "legacy.Demiryolu Devi",
+      "value": "Demiryolu Devi"
+    },
+    {
+      "key": "legacy.Kilometre Avcısı",
+      "value": "Kilometre Avcısı"
+    },
+    {
+      "key": "legacy.Uzun Yol",
+      "value": "Uzun Yol"
+    },
+    {
+      "key": "legacy.Ülkeyi Aşan Ray",
+      "value": "Ülkeyi Aşan Ray"
+    },
+    {
+      "key": "legacy.Kıtalar Boyu",
+      "value": "Kıtalar Boyu"
+    },
+    {
+      "key": "legacy.Elektrikli Çağ",
+      "value": "Elektrikli Çağ"
+    },
+    {
+      "key": "legacy.Elektrik Ağı",
+      "value": "Elektrik Ağı"
+    },
+    {
+      "key": "legacy.Hızlı Hat",
+      "value": "Hızlı Hat"
+    },
+    {
+      "key": "legacy.Hızlı Tren Ağı",
+      "value": "Hızlı Tren Ağı"
+    },
+    {
+      "key": "legacy.Geleceğin Rayı",
+      "value": "Geleceğin Rayı"
+    },
+    {
+      "key": "legacy.Maglev Ağı",
+      "value": "Maglev Ağı"
+    },
+    {
+      "key": "legacy.İlk Tren",
+      "value": "İlk Tren"
+    },
+    {
+      "key": "legacy.Küçük Filo",
+      "value": "Küçük Filo"
+    },
+    {
+      "key": "legacy.Filo",
+      "value": "Filo"
+    },
+    {
+      "key": "legacy.Büyük Filo",
+      "value": "Büyük Filo"
+    },
+    {
+      "key": "legacy.Demiryolu İmparatorluğu",
+      "value": "Demiryolu İmparatorluğu"
+    },
+    {
+      "key": "legacy.İlk Birikim",
+      "value": "İlk Birikim"
+    },
+    {
+      "key": "legacy.Yüz Bin",
+      "value": "Yüz Bin"
+    },
+    {
+      "key": "legacy.Milyoner",
+      "value": "Milyoner"
+    },
+    {
+      "key": "legacy.On Milyon",
+      "value": "On Milyon"
+    },
+    {
+      "key": "legacy.İlk Yolcular",
+      "value": "İlk Yolcular"
+    },
+    {
+      "key": "legacy.Binlerce Yolcu",
+      "value": "Binlerce Yolcu"
+    },
+    {
+      "key": "legacy.On Bin Yolcu",
+      "value": "On Bin Yolcu"
+    },
+    {
+      "key": "legacy.Yüz Bin Yolcu",
+      "value": "Yüz Bin Yolcu"
+    },
+    {
+      "key": "legacy.İlk Yük",
+      "value": "İlk Yük"
+    },
+    {
+      "key": "legacy.Bin Ton",
+      "value": "Bin Ton"
+    },
+    {
+      "key": "legacy.On Bin Ton",
+      "value": "On Bin Ton"
+    },
+    {
+      "key": "legacy.İlk Sipariş",
+      "value": "İlk Sipariş"
+    },
+    {
+      "key": "legacy.Güvenilir Taşıyıcı",
+      "value": "Güvenilir Taşıyıcı"
+    },
+    {
+      "key": "legacy.Lojistik Devi",
+      "value": "Lojistik Devi"
+    },
+    {
+      "key": "legacy.Zamanında Teslim",
+      "value": "Zamanında Teslim"
+    },
+    {
+      "key": "legacy.Dakik Lojistik",
+      "value": "Dakik Lojistik"
+    },
+    {
+      "key": "legacy.Liman Bağlantısı",
+      "value": "Liman Bağlantısı"
+    },
+    {
+      "key": "legacy.Liman Kenti",
+      "value": "Liman Kenti"
+    },
+    {
+      "key": "legacy.Üç Çeşit Yük",
+      "value": "Üç Çeşit Yük"
+    },
+    {
+      "key": "legacy.Yük Treni Sahibi",
+      "value": "Yük Treni Sahibi"
+    },
+    {
+      "key": "legacy.Ağır Yük",
+      "value": "Ağır Yük"
+    },
+    {
+      "key": "legacy.İlk Turistik Tren",
+      "value": "İlk Turistik Tren"
+    },
+    {
+      "key": "legacy.Turist Akını",
+      "value": "Turist Akını"
+    },
+    {
+      "key": "legacy.Bin Turist",
+      "value": "Bin Turist"
+    },
+    {
+      "key": "legacy.On Bin Turist",
+      "value": "On Bin Turist"
+    },
+    {
+      "key": "legacy.Doğu Ekspresi Seferde",
+      "value": "Doğu Ekspresi Seferde"
+    },
+    {
+      "key": "legacy.Elektrikli Turistik",
+      "value": "Elektrikli Turistik"
+    },
+    {
+      "key": "legacy.Üç Turistik Hat",
+      "value": "Üç Turistik Hat"
+    },
+    {
+      "key": "legacy.İlk Hafta",
+      "value": "İlk Hafta"
+    },
+    {
+      "key": "legacy.Bir Ay",
+      "value": "Bir Ay"
+    },
+    {
+      "key": "legacy.Yüz Gün",
+      "value": "Yüz Gün"
+    },
+    {
+      "key": "legacy.Bir Yıl",
+      "value": "Bir Yıl"
+    },
+    {
+      "key": "legacy.Zorlu Günler",
+      "value": "Zorlu Günler"
+    },
+    {
+      "key": "legacy.Krizlerden Geçen",
+      "value": "Krizlerden Geçen"
+    },
+    {
+      "key": "legacy.Demir İrade",
+      "value": "Demir İrade"
+    },
+    {
+      "key": "legacy.Açılış Kurdelesi",
+      "value": "Açılış Kurdelesi"
+    },
+    {
+      "key": "legacy.Kurdele Kesen",
+      "value": "Kurdele Kesen"
+    },
+    {
+      "key": "legacy.Görev Avcısı",
+      "value": "Görev Avcısı"
+    },
+    {
+      "key": "legacy.Görev Ustası",
+      "value": "Görev Ustası"
+    },
+    {
+      "key": "legacy.Görev Efsanesi",
+      "value": "Görev Efsanesi"
+    },
+    {
+      "key": "legacy.Şehirler",
+      "value": "Şehirler"
+    },
+    {
+      "key": "legacy.Ağ",
+      "value": "Ağ"
+    },
+    {
+      "key": "legacy.Trenler",
+      "value": "Trenler"
+    },
+    {
+      "key": "legacy.Ekonomi",
+      "value": "Ekonomi"
+    },
+    {
+      "key": "legacy.Yük",
+      "value": "Yük"
+    },
+    {
+      "key": "legacy.Zaman",
+      "value": "Zaman"
+    },
+    {
+      "key": "legacy.Ülkeye Özel",
+      "value": "Ülkeye Özel"
+    }
   ]
 }
