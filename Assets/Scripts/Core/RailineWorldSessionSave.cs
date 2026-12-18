@@ -25,15 +25,15 @@ namespace Railine
     }
 
     /// <summary>
-    /// Versioned, index-independent world snapshot contract.
-    /// This model is deliberately separate from SaveData: country progression must
-    /// not be moved into the shared network when runtime integration is enabled.
+    /// Canonical, index-independent snapshot for the one shared simulation.
+    /// Country-specific achievements, quests, events and statistics do not belong here.
     /// </summary>
     [Serializable]
     public sealed class RailineWorldSessionSave
     {
-        public int formatVersion = 1;
+        public int formatVersion = 2;
         public double worldMinutes;
+        public double companyBalance;
         public List<RailineWorldCitySave> cities = new List<RailineWorldCitySave>();
         public List<RailineWorldRailSave> rails = new List<RailineWorldRailSave>();
         public List<RailineWorldTrainSave> trains = new List<RailineWorldTrainSave>();
@@ -46,6 +46,9 @@ namespace Railine
         public int stationLevel;
         public int platforms;
         public bool isHub;
+        public double waitingPassengers;
+        public double[] passengerDestinations = new double[0];
+        public double[] freightStock = new double[0];
     }
 
     [Serializable]
@@ -55,28 +58,82 @@ namespace Railine
         public string fromCityId;
         public string toCityId;
         public int railType;
+        public string color;
         public bool electrified;
+        public bool seaCrossing;
         public bool constructionComplete;
-        public double constructionProgress;
+        public double constructionStart;
+        public double constructionEnd;
+        public double electrificationStart;
+        public double electrificationEnd;
+        public int lengthKm;
+        public double revenue;
+        public double[] geometry = new double[0];
     }
 
     /// <summary>
-    /// Stable train identity and route contract. Runtime-specific train state is
-    /// added by the simulation adapter only after it has been mapped losslessly.
+    /// Full operational train snapshot. Routes use stable city IDs, while all
+    /// movement, dwell, schedule, passenger and freight state is retained.
     /// </summary>
     [Serializable]
     public sealed class RailineWorldTrainSave
     {
         public string trainId;
         public string ownerCountryId;
+        public string name;
+        public string kind;
+        public int trainType;
         public List<string> routeCityIds = new List<string>();
+        public List<bool> stopFlags = new List<bool>();
+        public List<int> schedule = new List<int>();
         public int routePosition;
+        public int direction = 1;
         public double routeProgress;
+        public int state;
+        public double dwell;
+        public double revenue;
+        public double operatingCost;
+        public double age;
+        public double departures;
+        public double loadSum;
+        public double price;
+        public double load;
+        public double nextDeparture;
+        public bool hold;
+        public double brokenUntil;
+        public int freightOriginPosition;
+        public int touristConfig;
+        public int touristExtraSeats;
+        public int touristExtraBeds;
+        public double[] touristStock = new double[2];
+        public List<RailineWorldPassengerSave> passengers = new List<RailineWorldPassengerSave>();
+        public RailineWorldFreightOrderSave freightOrder;
+    }
+
+    [Serializable]
+    public sealed class RailineWorldPassengerSave
+    {
+        public double amount;
+        public int boardingStopPosition;
+        public double boardingDistance;
+        public int destinationCityPosition;
+        public int originalRoutePosition;
+    }
+
+    [Serializable]
+    public sealed class RailineWorldFreightOrderSave
+    {
+        public int cargoType;
+        public int destinationCityPosition;
+        public int tier;
+        public double tons;
+        public double expiresAt;
     }
 
     /// <summary>
-    /// Per-country progression remains independent of the shared world session.
-    /// The existing SaveData is retained intact during the compatibility phase.
+    /// Country progress is stored independently from the world network and wallet.
+    /// The legacy payload remains available until a verified one-time migration
+    /// extracts the country-owned fields without losing old saves.
     /// </summary>
     [Serializable]
     public sealed class RailineCountryProgressSave
