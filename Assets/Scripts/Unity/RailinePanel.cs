@@ -216,8 +216,8 @@ namespace Railine
             sHud = sHudSmall; sHudBig = sHudVal;
 
             sTutBox = CardS(dark ? new Color(.035f, .075f, .12f, .97f) : new Color(.98f, .99f, 1f, .97f), acc, 16, 14, 1.5f);
-            sTutTitle = LabelS(20, dark ? C("#a9bcff") : C("#284fc0"), FontStyle.Bold);
-            sTutText = LabelS(18, dark ? C("#edf3fa") : C("#1c3046"), FontStyle.Normal);
+            sTutTitle = LabelS(23, dark ? C("#a9bcff") : C("#284fc0"), FontStyle.Bold);
+            sTutText = LabelS(20, dark ? C("#edf3fa") : C("#1c3046"), FontStyle.Normal);
             sTutText.wordWrap = true;
             sTutText.richText = false;
             sTutText.padding = new RectOffset(2, 8, 3, 5);
@@ -438,11 +438,10 @@ namespace Railine
             string[] step = steps[g.tu];
             // Eğitim kartı build çözünürlüğünde de rahat okunacak genişlik/yükseklik alır.
             // Küçük pencerelerde harita alanına uyum sağlar, büyük ekranda gereksiz küçülmez.
-            float cardW = Mathf.Min(820f, mapR.width * .80f);
-            cardW = Mathf.Min(mapR.width - 24f, Mathf.Max(300f, cardW));
-            // Metin alanını büyütmek için kartın üst kenarını yukarı taşı;
-            // alt kenar ve gezinme düğmeleri aynı yerde kalır.
-            float cardH = Mathf.Min(520f, Mathf.Max(360f, mapR.height * .66f));
+            float cardW = Mathf.Min(900f, mapR.width * .86f);
+            cardW = Mathf.Min(mapR.width - 24f, Mathf.Max(320f, cardW));
+            // Alt kenarı sabit tutup kartın üst kenarını daha yukarı al.
+            float cardH = Mathf.Min(620f, Mathf.Max(400f, mapR.height * .78f));
             cardH = Mathf.Min(cardH, mapR.height - 24f);
             cardW = Mathf.Max(240f, cardW);
             cardH = Mathf.Max(190f, cardH);
