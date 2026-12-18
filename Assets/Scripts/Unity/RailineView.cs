@@ -374,6 +374,7 @@ namespace Railine
             var ids = new HashSet<string>(PlayerPrefs.GetString("railine-unlocked-countries-v3", "")
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
             ids.Add(countryId);
+            worldUnlockedCountryIds.Add(countryId);
             PlayerPrefs.SetString("railine-unlocked-countries-v3", string.Join(",", ids.ToArray()));
             PlayerPrefs.Save();
             OpenCountry(countryId);
