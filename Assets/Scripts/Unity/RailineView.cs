@@ -146,15 +146,24 @@ namespace Railine
         static Texture2D MakeOutlinedHandCursor()
         {
             byte[] png = Convert.FromBase64String(HandCursorPngBase64);
-            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
-            if (!texture.LoadImage(png, false))
+            // PNG decoder bazı dosyalarda RGB24 döndürebilir. Cursor.SetCursor ise
+            // açıkça RGBA32, alpha kanallı, okunabilir ve mipmapsiz texture ister.
+            var decoded = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            if (!decoded.LoadImage(png, false))
             {
-                Destroy(texture);
+                Destroy(decoded);
                 throw new InvalidOperationException("RAILINE el imleci görseli yüklenemedi.");
             }
+
+            var pixels = decoded.GetPixels32();
+            var texture = new Texture2D(decoded.width, decoded.height, TextureFormat.RGBA32, false, true);
+            texture.SetPixels32(pixels);
+            texture.Apply(false, false);
+            Destroy(decoded);
+
             texture.name = "RAILINE_UserReferenceHandCursor";
             texture.hideFlags = HideFlags.HideAndDontSave;
-            texture.filterMode = FilterMode.Bilinear;
+            texture.filterMode = FilterMode.Point;
             texture.wrapMode = TextureWrapMode.Clamp;
             return texture;
         }
