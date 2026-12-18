@@ -118,3 +118,8 @@ This is a one-way capture/validation stage only. It is not yet wired to profile 
 ## Profile persistence for world snapshots
 
 The validated version-2 world snapshot is now captured by `RailineView.CaptureCurrentProfile` and stored in `RailineProfile.worldSave.snapshot` alongside its ordered `cityIds`. `RailineProfileStore.SetWorldSave` validates the snapshot and verifies that its city order exactly matches the profile index table before accepting it. Existing country `SaveData` entries are still written independently and remain authoritative for loading the current game. The world snapshot is deliberately marked `migrationComplete = false`; it is persisted as a recovery/verification artifact only and is not yet restored into `Game` or used as the live simulation source. The profile schema remains v3 because the added JSON field is optional and backward-compatible with older profiles.
+
+
+## Snapshot validation hardening
+
+World snapshot validation now checks city queue and freight-stock dimensions and non-negative finite values, rail endpoint/type/geometry integrity, and whether every consecutive city pair in a train route has a saved rail connection. It also validates train movement direction/progress and tourist stock dimensions, plus freight cargo type and quantity. These checks run both when capturing the runtime snapshot and when assigning it to the profile. This is still validation only: it does not reconstruct runtime objects or change country-switch behavior.
