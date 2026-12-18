@@ -3249,6 +3249,62 @@
     {
       "key": "status.save_failed",
       "value": "The save failed. The action was cancelled; check available disk space and write permissions, then try again."
+    },
+    {
+      "key": "controls.locked_city_click",
+      "value": "Left-click a locked city"
+    },
+    {
+      "key": "controls.locked_city",
+      "value": "See its unlock price. Click it again within 3 seconds and, if you have enough balance, unlock it."
+    },
+    {
+      "key": "controls.country_map_click",
+      "value": "Click a neighboring country"
+    },
+    {
+      "key": "controls.country_map",
+      "value": "Click a neighboring country silhouette to move the map to that country."
+    },
+    {
+      "key": "controls.station_upgrade",
+      "value": "City upgrades"
+    },
+    {
+      "key": "controls.upgrade",
+      "value": "Use Hub, Platform, and Upgrade in the Cities panel to increase capacity and production."
+    },
+    {
+      "key": "controls.train_management",
+      "value": "Train management"
+    },
+    {
+      "key": "controls.train",
+      "value": "Buy trains and manage their type and routes in the Trains section; check track compatibility and station capacity."
+    },
+    {
+      "key": "controls.freight_tourism",
+      "value": "Freight and tourism"
+    },
+    {
+      "key": "controls.freight",
+      "value": "Use the Freight and Tourism sections to manage cargo types, wagons, and service options."
+    },
+    {
+      "key": "controls.currency",
+      "value": "Currency selection"
+    },
+    {
+      "key": "controls.currency_help",
+      "value": "Choose TRY, EUR, or USD from the top menu. Displayed prices convert to the selected currency."
+    },
+    {
+      "key": "controls.tabs",
+      "value": "Side panel sections"
+    },
+    {
+      "key": "controls.tabs_help",
+      "value": "Click Stations, Tracks, Trains, Freight, Tourism, Reports, Achievements, and other sections to open them."
     }
   ]
 }
