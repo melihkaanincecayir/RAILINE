@@ -9,23 +9,66 @@ namespace Railine
     public partial class RailineView
     {
         // ---- GL ilkelleri (üçgen toplu çizim) ----
-        Material mat; bool glOn;
+        Material mat;
+        bool glOn;
+        bool glMatrixPushed;
+        bool glPrimitiveBegun;
+
         void GlBegin()
         {
+            if (glMatrixPushed || glPrimitiveBegun)
+                GlEnd();
+
             if (mat == null)
             {
                 var sh = Shader.Find("Hidden/Internal-Colored");
+                if (sh == null) throw new InvalidOperationException("Hidden/Internal-Colored shader bulunamadı.");
                 mat = new Material(sh); mat.hideFlags = HideFlags.HideAndDontSave;
                 mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
                 mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
                 mat.SetInt("_Cull", (int)UnityEngine.Rendering.CullMode.Off);
                 mat.SetInt("_ZWrite", 0);
             }
+
             mat.SetPass(0);
-            GL.PushMatrix(); GL.LoadPixelMatrix(0, Screen.width, Screen.height, 0);
-            GL.Begin(GL.TRIANGLES); glOn = true;
+            GL.PushMatrix();
+            glMatrixPushed = true;
+            try
+            {
+                GL.LoadPixelMatrix(0, Screen.width, Screen.height, 0);
+                GL.Begin(GL.TRIANGLES);
+                glPrimitiveBegun = true;
+                glOn = true;
+            }
+            catch
+            {
+                GlEnd();
+                throw;
+            }
         }
-        void GlEnd() { GL.End(); GL.PopMatrix(); glOn = false; }
+
+        void GlEnd()
+        {
+            glOn = false;
+            if (glPrimitiveBegun)
+            {
+                glPrimitiveBegun = false;
+                try { GL.End(); }
+                finally
+                {
+                    if (glMatrixPushed)
+                    {
+                        glMatrixPushed = false;
+                        GL.PopMatrix();
+                    }
+                }
+            }
+            else if (glMatrixPushed)
+            {
+                glMatrixPushed = false;
+                GL.PopMatrix();
+            }
+        }
         void V(Vector2 p, Color c) { GL.Color(c); GL.Vertex3(p.x, p.y, 0); }
         void Tri(Vector2 a, Vector2 b, Vector2 c, Color col) { V(a, col); V(b, col); V(c, col); }
         void Quad(Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color col) { Tri(a, b, c, col); Tri(a, c, d, col); }
