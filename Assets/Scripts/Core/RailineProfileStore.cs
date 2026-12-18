@@ -143,6 +143,20 @@ namespace Railine
             return profile;
         }
 
+        // Yeni kariyer başlangıcında tüm ülke ilerlemesini temizler;
+        // kullanıcı tercihlerini (dil, tema, para birimi) korur.
+        public static void ResetCareer(RailineProfile profile, string countryId)
+        {
+            if (profile == null) throw new ArgumentNullException("profile");
+            string id = NormalizeId(countryId);
+            if (id.Length == 0) id = "TR";
+            profile.selectedCountry = id;
+            profile.companyBalance = 0;
+            profile.unlockedCountries = new[] { id };
+            if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
+            else profile.countries.Clear();
+        }
+
         public static SaveData GetCountry(RailineProfile profile, string countryId)
         {
             RailineCountrySave entry = FindCountry(profile, countryId);
