@@ -2341,6 +2341,54 @@
     {
       "key": "legacy.Ray modu: sırayla iki şehre dokun",
       "value": "Ray modu: sırayla iki şehre dokun"
+    },
+    {
+      "key": "legacy. (acil sözleşme bonusu +%90)",
+      "value": " (acil sözleşme bonusu +%90)"
+    },
+    {
+      "key": "legacy. (gecikme indirimi)",
+      "value": " (gecikme indirimi)"
+    },
+    {
+      "key": "legacy. (süresinde +%40)",
+      "value": " (süresinde +%40)"
+    },
+    {
+      "key": "legacy. (elektrikli yük treni yalnızca elektrifikasyonlu hatta gider)",
+      "value": " (elektrikli yük treni yalnızca elektrifikasyonlu hatta gider)"
+    },
+    {
+      "key": "legacy. yükü yola çıkıyor: ",
+      "value": " yükü yola çıkıyor: "
+    },
+    {
+      "key": "legacy. (00:00’da kalkar)",
+      "value": " (00:00’da kalkar)"
+    },
+    {
+      "key": "legacy.istasyonunda bölgesel elektrik kesintisi (12 saat)",
+      "value": "istasyonunda bölgesel elektrik kesintisi (12 saat)"
+    },
+    {
+      "key": "legacy.yaz sezonu başladı: turistik hatlarda yolcu artışı!",
+      "value": "yaz sezonu başladı: turistik hatlarda yolcu artışı!"
+    },
+    {
+      "key": "legacy.kış sezonuna giriyor: hava koşullarını takip et.",
+      "value": "kış sezonuna giriyor: hava koşullarını takip et."
+    },
+    {
+      "key": "legacy.seferlere başladı!",
+      "value": "seferlere başladı!"
+    },
+    {
+      "key": "legacy.güncellendi",
+      "value": "güncellendi"
+    },
+    {
+      "key": "legacy.demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı",
+      "value": "demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı"
     }
   ]
 }
