@@ -382,8 +382,8 @@ namespace Railine
         void StartNew(string countryId)
         {
             countryId = string.IsNullOrEmpty(countryId) ? "TR" : countryId.Trim().ToUpperInvariant();
-            // Yeni kariyer yalnızca seçilen ülkenin ilerlemesini sıfırlar.
-            // Diğer ülkelerin kayıtları korunur; ortak şirket bakiyesi yeni kariyerle başlar.
+            // Yeni kariyer, önceki kariyerin tüm ülke ilerlemesini sıfırlar.
+            // Dil, tema ve para birimi gibi kullanıcı tercihleri korunur.
             if (profile == null) profile = new RailineProfile();
             profile.selectedCountry = countryId;
             profile.companyBalance = 0;
@@ -391,7 +391,8 @@ namespace Railine
             profile.language = menuLang;
             profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
             profile.currency = Game.CurrencyCode;
-            profile.countries.RemoveAll(x => x == null || string.Equals(x.countryId, countryId, StringComparison.OrdinalIgnoreCase));
+            if (profile.countries == null) profile.countries = new List<RailineCountrySave>();
+            profile.countries.Clear();
             saved = null;
             g = CreateCountryGame(null, countryId);
             profile.companyBalance = g.money;
