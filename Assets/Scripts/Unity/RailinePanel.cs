@@ -960,11 +960,18 @@ namespace Railine
                     new[]{"Space", L("controls.pause")},
                     new[]{"1  /  2  /  3  /  4", L("controls.speed")},
                     new[]{"M", L("controls.music")},
-                    new[]{L("controls.city_click"), L("controls.city")}
+                    new[]{L("controls.city_click"), L("controls.city")},
+                    new[]{L("controls.locked_city_click"), L("controls.locked_city")},
+                    new[]{L("controls.country_map_click"), L("controls.country_map")},
+                    new[]{L("controls.station_upgrade"), L("controls.upgrade")},
+                    new[]{L("controls.train_management"), L("controls.train")},
+                    new[]{L("controls.freight_tourism"), L("controls.freight")},
+                    new[]{L("controls.currency"), L("controls.currency_help")},
+                    new[]{L("controls.tabs"), L("controls.tabs_help")}
                 };
 
                 Rect body = new Rect(px, cc.y + 94f, pw, sh - 164f);
-                float rowH = 43f;
+                float rowH = 46f;
                 Rect content = new Rect(0, 0, pw - 12f, rows.Length * rowH);
                 controlsScroll = GUI.BeginScrollView(body, controlsScroll, content, false, true);
                 for (int i = 0; i < rows.Length; i++)
