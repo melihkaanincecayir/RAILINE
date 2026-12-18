@@ -362,13 +362,7 @@ namespace Railine
                 if (!string.Equals(city.countryId, countryId, StringComparison.OrdinalIgnoreCase))
                     WorldMapCities.Add(city);
 
-            if (geo != null)
-            {
-                geo.Outlines = CountryOutline;
-                geo.Out = CountryOutline.OrderByDescending(x => x.Length).First();
-                geo.Sea = new P2[0][];
-                geo.Strait = new P2[0][];
-            }
+            if (geo != null) geo.SetCountryOutlines(CountryOutline);
 
             // Form varsayılanları yeni ülkenin başlangıç şehirlerine taşınır.
             F.a = S0[0]; F.b = S0[S0.Length - 1]; F.edit = -1; F.on = null;
