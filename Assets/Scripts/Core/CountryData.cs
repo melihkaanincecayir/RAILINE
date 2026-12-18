@@ -24,6 +24,7 @@ namespace Railine
         public string[] neighbors;
         public string cityDataPath;
         public bool playable;
+        public bool selectableAtStart;
         public double population;
     }
 
