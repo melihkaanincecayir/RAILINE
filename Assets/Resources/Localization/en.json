@@ -468,11 +468,11 @@
     },
     {
       "key": "legacy.Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur.",
-      "value": "Build international railway connections between countries you have unlocked."
+      "value": "Build international railway connections between the countries you have unlocked."
     },
     {
       "key": "legacy.Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir.",
-      "value": "You can only connect stations that are unlocked in both countries. Border adjacency and supported sea crossings are checked by the game."
+      "value": "You can only connect stations unlocked in both countries. Border adjacency and supported sea crossings are checked by the game."
     },
     {
       "key": "legacy.Uluslararası hat kurmak için en az iki ülke açmalısın.",
@@ -540,7 +540,7 @@
     },
     {
       "key": "legacy.Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir.",
-      "value": "Trains saved in every unlocked country are listed here, regardless of which country's map is open."
+      "value": "Trains saved in all unlocked countries are listed here, regardless of which country's map is open."
     },
     {
       "key": "legacy.Güzergâh bilgisi yok",
@@ -616,7 +616,7 @@
     },
     {
       "key": "legacy.Ray çiz modu açık · ilk şehri seç",
-      "value": "Rail drawing mode is on · select the first city"
+      "value": "Rail drawing mode enabled · select the first city"
     },
     {
       "key": "legacy. → ikinci şehri seç",
@@ -1120,7 +1120,7 @@
     },
     {
       "key": "legacy.Oktoberfest dönemi: şehirler arası yolcu talebi 2 kat!",
-      "value": "Oktoberfest period: intercity passenger demand doubled!"
+      "value": "Oktoberfest: intercity passenger demand doubled!"
     },
     {
       "key": "legacy.Sakura sezonu: turistik yolcu talebi 2 kat!",
@@ -1128,7 +1128,7 @@
     },
     {
       "key": "legacy.Diwali dönemi: yolcu yoğunluğu 2 kat!",
-      "value": "Diwali period: passenger traffic doubled!"
+      "value": "Diwali: passenger traffic doubled!"
     },
     {
       "key": "legacy. demiryollarında kış fırtınası ve buzlanma: trenler yavaşladı",
@@ -1136,11 +1136,11 @@
     },
     {
       "key": "legacy. yaz sezonu başladı: turistik hatlarda yolcu artışı!",
-      "value": " summer season has started: tourist route demand is up!"
+      "value": " summer season started: tourist route demand increased!"
     },
     {
       "key": "legacy. kış sezonuna giriyor: hava koşullarını takip et.",
-      "value": " is entering winter: keep an eye on weather conditions."
+      "value": " is entering winter: monitor weather conditions."
     },
     {
       "key": "legacy.RAILINE'e hoş geldin",
@@ -1292,7 +1292,7 @@
     },
     {
       "key": "legacy.ARIZALI",
-      "value": "OUT OF ORDER"
+      "value": "BROKEN"
     },
     {
       "key": "legacy.BEKLİYOR",
@@ -1644,7 +1644,7 @@
     },
     {
       "key": "legacy.Yataklı + Koltuklu",
-      "value": "Sleeper + seats"
+      "value": "Sleeper + Seated"
     },
     {
       "key": "legacy.Koltuklu",
@@ -1680,19 +1680,19 @@
     },
     {
       "key": "legacy.Normal hat",
-      "value": "Standard track"
+      "value": "Standard Track"
     },
     {
       "key": "legacy.Elektrikli (elektrifikasyonlu) hat",
-      "value": "Electrified track"
+      "value": "Electrified Track"
     },
     {
       "key": "legacy.Hızlı tren hattı",
-      "value": "High-speed rail"
+      "value": "High-Speed Track"
     },
     {
       "key": "legacy.Maglev hattı",
-      "value": "Maglev track"
+      "value": "Maglev Track"
     },
     {
       "key": "legacy.normal hat",
@@ -1764,15 +1764,15 @@
     },
     {
       "key": "legacy.Hammadde",
-      "value": "Raw materials"
+      "value": "Raw Materials"
     },
     {
       "key": "legacy.Tarım Ürünleri",
-      "value": "Agricultural goods"
+      "value": "Agricultural Goods"
     },
     {
       "key": "legacy.Sanayi Yükü",
-      "value": "Industrial freight"
+      "value": "Industrial Freight"
     },
     {
       "key": "legacy.Kömür",
@@ -1788,11 +1788,11 @@
     },
     {
       "key": "legacy.Dizel Yük Lokomotifi",
-      "value": "Diesel freight locomotive"
+      "value": "Diesel Freight Locomotive"
     },
     {
       "key": "legacy.Elektrikli Yük Treni",
-      "value": "Electric freight train"
+      "value": "Electric Freight Train"
     },
     {
       "key": "legacy.Türk lirası",
@@ -2056,7 +2056,7 @@
     },
     {
       "key": "legacy.durak",
-      "value": "stop"
+      "value": "stops"
     },
     {
       "key": "legacy.duraklar",
@@ -2128,11 +2128,11 @@
     },
     {
       "key": "legacy.Önce lokomotifi ve vagon düzenini seç; sonra kalkış/varış şehirlerini, ara durakları ve sefer saatlerini ayarla. Turistik trenler normal veya elektrikli hatta çalışır; hızlı tren ve Maglev hattını kullanamaz. Yaz aylarında turist talebi artar. Toplam turist: ",
-      "value": "Choose a locomotive and carriage layout, then set the origin, destination, intermediate stops, and departure times. Tourist trains use standard or electrified tracks, not high-speed or maglev tracks. Tourist demand rises in summer. Total tourists: "
+      "value": "Choose a locomotive and carriage layout, then set origin/destination cities, intermediate stops, and departure times. Tourist trains use standard or electrified tracks, not high-speed or maglev tracks. Tourist demand rises in summer. Total tourists: "
     },
     {
       "key": "legacy.Şablondaki açılmamış şehirler: ",
-      "value": "Cities in this template that are still locked: "
+      "value": "Locked cities in this template: "
     },
     {
       "key": "legacy.Toplam kapasite: ",
@@ -2156,15 +2156,15 @@
     },
     {
       "key": "legacy.Yük trenleri 00:00–06:00 arasında kalkar. Boşta bir tren, üretici şehir ve sözleşme seçerek gönder. Taşınan yük: ",
-      "value": "Freight trains depart between 00:00 and 06:00. Select an idle train, a producer city, and a contract to dispatch. Freight transported: "
+      "value": "Freight trains depart between 00:00 and 06:00. Select an idle train, producer city, and contract to dispatch. Freight transported: "
     },
     {
       "key": "legacy.Standart: 3 gün · Acil: 1 gün ve zamanında +%90 · Uzun mesafe: 5 gün ve zamanında +%75. Geciken özel sözleşmelerin ödülü azalır.",
-      "value": "Standard: 3 days · Urgent: 1 day with +90% on-time bonus · Long-distance: 5 days with +75% on-time bonus. Late special contracts have reduced rewards."
+      "value": "Standard: 3 days · Urgent: 1 day with +90% on-time bonus · Long-distance: 5 days with +75% on-time bonus. Late special contracts receive reduced rewards."
     },
     {
       "key": "legacy.Şu an yük talebi yok. Üretici şehirleri ağa bağladıkça yeni talepler oluşur.",
-      "value": "There are no freight requests right now. New requests appear as you connect producer cities to the network."
+      "value": "No freight requests right now. New requests appear as you connect producer cities to the network."
     },
     {
       "key": "legacy.YÜK TRENİ SEÇİMİ",
@@ -2176,7 +2176,7 @@
     },
     {
       "key": "legacy.Aşağıdaki satın alma bölümünden ilk yük trenini alabilirsin.",
-      "value": "You can purchase your first freight train in the section below."
+      "value": "You can buy your first freight train in the purchase section below."
     },
     {
       "key": "legacy.Filodaki yük treni: ",
@@ -2208,11 +2208,11 @@
     },
     {
       "key": "legacy.Gönderim yapabilmek için önce yük treni satın almalısın.",
-      "value": "You must purchase a freight train before dispatching."
+      "value": "You must buy a freight train before dispatching."
     },
     {
       "key": "legacy.Yük treni satın al",
-      "value": "Purchase freight train"
+      "value": "Buy freight train"
     },
     {
       "key": "legacy.Yalnızca elektrifikasyonlu hatlarda çalışır.",
@@ -2224,7 +2224,7 @@
     },
     {
       "key": "legacy.Ağını etkileyen olayları buradan takip et. Olumsuz olaylarda bakım veya operasyon ekibi göndererek kesintiyi hemen kaldırabilirsin.",
-      "value": "Monitor incidents affecting your network here. For negative incidents, send a maintenance or operations team to resolve the disruption immediately."
+      "value": "Monitor incidents affecting your network here. For negative incidents, send a maintenance or operations team to resolve disruptions immediately."
     },
     {
       "key": "legacy.Ödeme yapıldığında bu olayın etkisi hemen kaldırılır.",
@@ -2232,15 +2232,15 @@
     },
     {
       "key": "legacy.Olumlu olay · ağındaki yolcu talebini veya gelirini destekliyor.",
-      "value": "Positive incident · supports passenger demand or income on your network."
+      "value": "Positive event · supports passenger demand or income on your network."
     },
     {
       "key": "legacy.Bu olay için müdahale seçeneği bulunmuyor.",
-      "value": "No response option is available for this incident."
+      "value": "No response option is available for this event."
     },
     {
       "key": "legacy.Bekleyen yolcular ve gitmek istedikleri şehirler. Doğrudan hat yoksa hub’larda aktarma yaparlar.",
-      "value": "Waiting passengers and their destinations. If there is no direct line, they transfer at hubs."
+      "value": "Waiting passengers and their destinations. They transfer at hubs when no direct line is available."
     },
     {
       "key": "legacy.Henüz bekleyen yolcu yok.",
@@ -2252,7 +2252,7 @@
     },
     {
       "key": "legacy./dk · veriler bu oturuma ait. Kırmızı: zarar eden ya da ortalamanın çok altındaki hat; düzenle veya sil.",
-      "value": "/min · data is for this session. Red indicates an unprofitable or below-average line; edit or remove it."
+      "value": "/min · session data. Red indicates an unprofitable or far below-average line; edit or remove it."
     },
     {
       "key": "legacy.Tren yok.",
@@ -2276,7 +2276,7 @@
     },
     {
       "key": "legacy.Gönderimden önce ",
-      "value": "Before dispatch: "
+      "value": "Before dispatch, "
     },
     {
       "key": "legacy.Bu tren tipi için ",
@@ -2312,7 +2312,7 @@
     },
     {
       "key": "legacy.Kilitli · bağlanabilir",
-      "value": "Locked · can be connected"
+      "value": "Locked · available to connect"
     },
     {
       "key": "legacy.Yükselt: ",
@@ -2440,7 +2440,7 @@
     },
     {
       "key": "legacy.bağlanabilir",
-      "value": "can be connected"
+      "value": "available to connect"
     },
     {
       "key": "legacy. Hızlı Koridoru",
@@ -2493,6 +2493,650 @@
     {
       "key": "legacy.Hava koşulları",
       "value": "Weather conditions"
+    },
+    {
+      "key": "legacy.Türkiye",
+      "value": "Turkey"
+    },
+    {
+      "key": "legacy.Polonya",
+      "value": "Poland"
+    },
+    {
+      "key": "legacy.Almanya",
+      "value": "Germany"
+    },
+    {
+      "key": "legacy.Fransa",
+      "value": "France"
+    },
+    {
+      "key": "legacy.İtalya",
+      "value": "Italy"
+    },
+    {
+      "key": "legacy.İspanya",
+      "value": "Spain"
+    },
+    {
+      "key": "legacy.Portekiz",
+      "value": "Portugal"
+    },
+    {
+      "key": "legacy.Hollanda",
+      "value": "Netherlands"
+    },
+    {
+      "key": "legacy.Belçika",
+      "value": "Belgium"
+    },
+    {
+      "key": "legacy.Lüksemburg",
+      "value": "Luxembourg"
+    },
+    {
+      "key": "legacy.Avusturya",
+      "value": "Austria"
+    },
+    {
+      "key": "legacy.İsviçre",
+      "value": "Switzerland"
+    },
+    {
+      "key": "legacy.Çekya",
+      "value": "Czechia"
+    },
+    {
+      "key": "legacy.Slovakya",
+      "value": "Slovakia"
+    },
+    {
+      "key": "legacy.Macaristan",
+      "value": "Hungary"
+    },
+    {
+      "key": "legacy.Romanya",
+      "value": "Romania"
+    },
+    {
+      "key": "legacy.Bulgaristan",
+      "value": "Bulgaria"
+    },
+    {
+      "key": "legacy.Yunanistan",
+      "value": "Greece"
+    },
+    {
+      "key": "legacy.Sırbistan",
+      "value": "Serbia"
+    },
+    {
+      "key": "legacy.Hırvatistan",
+      "value": "Croatia"
+    },
+    {
+      "key": "legacy.Slovenya",
+      "value": "Slovenia"
+    },
+    {
+      "key": "legacy.Bosna-Hersek",
+      "value": "Bosnia and Herzegovina"
+    },
+    {
+      "key": "legacy.Karadağ",
+      "value": "Montenegro"
+    },
+    {
+      "key": "legacy.Kuzey Makedonya",
+      "value": "North Macedonia"
+    },
+    {
+      "key": "legacy.Arnavutluk",
+      "value": "Albania"
+    },
+    {
+      "key": "legacy.Danimarka",
+      "value": "Denmark"
+    },
+    {
+      "key": "legacy.İsveç",
+      "value": "Sweden"
+    },
+    {
+      "key": "legacy.Norveç",
+      "value": "Norway"
+    },
+    {
+      "key": "legacy.Finlandiya",
+      "value": "Finland"
+    },
+    {
+      "key": "legacy.Estonya",
+      "value": "Estonia"
+    },
+    {
+      "key": "legacy.Letonya",
+      "value": "Latvia"
+    },
+    {
+      "key": "legacy.Litvanya",
+      "value": "Lithuania"
+    },
+    {
+      "key": "legacy.İrlanda",
+      "value": "Ireland"
+    },
+    {
+      "key": "legacy.Birleşik Krallık",
+      "value": "United Kingdom"
+    },
+    {
+      "key": "legacy.İzlanda",
+      "value": "Iceland"
+    },
+    {
+      "key": "legacy.Ukrayna",
+      "value": "Ukraine"
+    },
+    {
+      "key": "legacy.Moldova",
+      "value": "Moldova"
+    },
+    {
+      "key": "legacy.Belarus",
+      "value": "Belarus"
+    },
+    {
+      "key": "legacy.Rusya",
+      "value": "Russia"
+    },
+    {
+      "key": "legacy.Kıbrıs",
+      "value": "Cyprus"
+    },
+    {
+      "key": "legacy.Gürcistan",
+      "value": "Georgia"
+    },
+    {
+      "key": "legacy.Ermenistan",
+      "value": "Armenia"
+    },
+    {
+      "key": "legacy.Azerbaycan",
+      "value": "Azerbaijan"
+    },
+    {
+      "key": "legacy.Andorra",
+      "value": "Andorra"
+    },
+    {
+      "key": "legacy.Monako",
+      "value": "Monaco"
+    },
+    {
+      "key": "legacy.Lihtenştayn",
+      "value": "Liechtenstein"
+    },
+    {
+      "key": "legacy.San Marino",
+      "value": "San Marino"
+    },
+    {
+      "key": "legacy.Vatikan",
+      "value": "Vatican City"
+    },
+    {
+      "key": "legacy.Marmara",
+      "value": "Marmara Region"
+    },
+    {
+      "key": "legacy.Ege",
+      "value": "Aegean Region"
+    },
+    {
+      "key": "legacy.Akdeniz",
+      "value": "Mediterranean Region"
+    },
+    {
+      "key": "legacy.İç Anadolu",
+      "value": "Central Anatolia"
+    },
+    {
+      "key": "legacy.Karadeniz",
+      "value": "Black Sea Region"
+    },
+    {
+      "key": "legacy.Doğu Anadolu",
+      "value": "Eastern Anatolia"
+    },
+    {
+      "key": "legacy.Güneydoğu Anadolu",
+      "value": "Southeastern Anatolia"
+    },
+    {
+      "key": "legacy.Ağır Yük Treni",
+      "value": "Heavy Freight Train"
+    },
+    {
+      "key": "legacy.Hızlı Tren",
+      "value": "High-Speed Train"
+    },
+    {
+      "key": "legacy.Doğu Ekspresi",
+      "value": "Eastern Express"
+    },
+    {
+      "key": "legacy.Boğaziçi Ekspresi",
+      "value": "Bosphorus Express"
+    },
+    {
+      "key": "legacy.Vangölü Ekspresi",
+      "value": "Lake Van Express"
+    },
+    {
+      "key": "legacy.Güney Kurtalan Ekspresi",
+      "value": "Southern Kurtalan Express"
+    },
+    {
+      "key": "legacy.Ege Ekspresi",
+      "value": "Aegean Express"
+    },
+    {
+      "key": "legacy.Pamukkale Ekspresi",
+      "value": "Pamukkale Express"
+    },
+    {
+      "key": "legacy.Ankara’dan Kars’a Anadolu’yu boydan boya geçen efsanevi hat.",
+      "value": "A legendary route crossing Anatolia from Ankara to Kars."
+    },
+    {
+      "key": "legacy.İstanbul ile başkent arasında klasik yolculuk.",
+      "value": "A classic journey between Istanbul and the capital."
+    },
+    {
+      "key": "legacy.Doğu’nun göllerine uzanan manzaralı hat.",
+      "value": "A scenic route extending to the lakes of the east."
+    },
+    {
+      "key": "legacy.Güneydoğu’nun tarihî şehirlerine yolculuk.",
+      "value": "A journey through the historic cities of southeastern Anatolia."
+    },
+    {
+      "key": "legacy.İç Anadolu’dan Ege kıyısına.",
+      "value": "From Central Anatolia to the Aegean coast."
+    },
+    {
+      "key": "legacy.Ege’nin termal ve antik şehirleri arasında kısa tur.",
+      "value": "A short tour among the Aegean's thermal springs and ancient cities."
+    },
+    {
+      "key": "legacy.nüfus",
+      "value": "population"
+    },
+    {
+      "key": "legacy. nüfus",
+      "value": " population"
+    },
+    {
+      "key": "legacy. milyon",
+      "value": " million"
+    },
+    {
+      "key": "legacy. bin",
+      "value": " thousand"
+    },
+    {
+      "key": "legacy.Sev. ",
+      "value": "Level "
+    },
+    {
+      "key": "legacy.kapasite",
+      "value": "capacity"
+    },
+    {
+      "key": "legacy.Hub’lar arasında",
+      "value": "Between hubs"
+    },
+    {
+      "key": "legacy.★ Hub",
+      "value": "★ Hub"
+    },
+    {
+      "key": "legacy.Peron: ",
+      "value": "Platform: "
+    },
+    {
+      "key": "legacy.KALKIŞ",
+      "value": "DEPARTURE"
+    },
+    {
+      "key": "legacy.VARIŞ",
+      "value": "ARRIVAL"
+    },
+    {
+      "key": "legacy.ACİL",
+      "value": "URGENT"
+    },
+    {
+      "key": "legacy.UZUN MESAFE",
+      "value": "LONG DISTANCE"
+    },
+    {
+      "key": "legacy.STANDART",
+      "value": "STANDARD"
+    },
+    {
+      "key": "legacy.1 gün içinde teslim  ·  zamanında +%90",
+      "value": "Deliver within 1 day · +90% on-time bonus"
+    },
+    {
+      "key": "legacy.5 gün içinde teslim  ·  zamanında +%75",
+      "value": "Deliver within 5 days · +75% on-time bonus"
+    },
+    {
+      "key": "legacy.3 gün içinde teslim  ·  zamanında +%40",
+      "value": "Deliver within 3 days · +40% on-time bonus"
+    },
+    {
+      "key": "legacy.✓ SEÇİLDİ",
+      "value": "✓ SELECTED"
+    },
+    {
+      "key": "legacy.SEÇİLDİ",
+      "value": "SELECTED"
+    },
+    {
+      "key": "legacy.BOŞTA",
+      "value": "IDLE"
+    },
+    {
+      "key": "legacy.PERONDA",
+      "value": "AT PLATFORM"
+    },
+    {
+      "key": "legacy.KALKIŞ BEKLİYOR",
+      "value": "AWAITING DEPARTURE"
+    },
+    {
+      "key": "legacy.Tamir edilene kadar gönderilemez.",
+      "value": "Cannot dispatch until repaired."
+    },
+    {
+      "key": "legacy.Peron kuyruğunda; seferini tamamlaması gerekiyor.",
+      "value": "Waiting in the platform queue; it must complete its service."
+    },
+    {
+      "key": "legacy.Planlanan kalkış saatini bekliyor.",
+      "value": "Waiting for its scheduled departure."
+    },
+    {
+      "key": "legacy.Bu tren şu anda yük taşıyor.",
+      "value": "This train is currently carrying freight."
+    },
+    {
+      "key": "legacy.Konum bilinmiyor",
+      "value": "Location unknown"
+    },
+    {
+      "key": "legacy.Gönder  ·  ",
+      "value": "Dispatch · "
+    },
+    {
+      "key": "legacy.zamanında ",
+      "value": "on time "
+    },
+    {
+      "key": "legacy.Teknik ekip gönder",
+      "value": "Send a technical team"
+    },
+    {
+      "key": "legacy.Hat temizleme ekibi gönder",
+      "value": "Send a track clearance team"
+    },
+    {
+      "key": "legacy.Sinyal bakım ekibi gönder",
+      "value": "Send a signalling maintenance team"
+    },
+    {
+      "key": "legacy.Jeneratör / enerji ekibi gönder",
+      "value": "Send a generator / power team"
+    },
+    {
+      "key": "legacy.Uzlaşma sağla",
+      "value": "Negotiate a settlement"
+    },
+    {
+      "key": "legacy.Kar temizleme ekibi gönder",
+      "value": "Send a snow clearance team"
+    },
+    {
+      "key": "legacy.Acil müdahale ekibi gönder",
+      "value": "Send an emergency response team"
+    },
+    {
+      "key": "legacy.✓  BU TREN SEÇİLDİ",
+      "value": "✓ THIS TRAIN IS SELECTED"
+    },
+    {
+      "key": "legacy.＋  BU TRENİ SEÇ",
+      "value": "＋ SELECT THIS TRAIN"
+    },
+    {
+      "key": "legacy.BU TREN SEÇİLDİ",
+      "value": "THIS TRAIN IS SELECTED"
+    },
+    {
+      "key": "legacy.BU TRENİ SEÇ",
+      "value": "SELECT THIS TRAIN"
+    },
+    {
+      "key": "legacy.Yük trenini kaldır · ",
+      "value": "Remove freight train · "
+    },
+    {
+      "key": "legacy.Üs şehri",
+      "value": "Base city"
+    },
+    {
+      "key": "legacy.Tür",
+      "value": "Type"
+    },
+    {
+      "key": "legacy.Yük trenlerim",
+      "value": "My freight trains"
+    },
+    {
+      "key": "legacy.Ortak bakiye: ",
+      "value": "Shared balance: "
+    },
+    {
+      "key": "legacy.Açık ülke: ",
+      "value": "Countries unlocked: "
+    },
+    {
+      "key": "legacy.Açık istasyon: ",
+      "value": "Stations opened: "
+    },
+    {
+      "key": "legacy.Tamamlanan hat: ",
+      "value": "Completed tracks: "
+    },
+    {
+      "key": "legacy.Toplam tren filosu: ",
+      "value": "Total train fleet: "
+    },
+    {
+      "key": "legacy.Şirket genelinde kazanılan: ",
+      "value": "Earned across company: "
+    },
+    {
+      "key": "legacy.Tamamlanan başarımlar: ",
+      "value": "Achievements completed: "
+    },
+    {
+      "key": "legacy. istasyon · ",
+      "value": " stations · "
+    },
+    {
+      "key": "legacy. hat · ",
+      "value": " tracks · "
+    },
+    {
+      "key": "legacy. tren",
+      "value": " trains"
+    },
+    {
+      "key": "legacy.Yolcu bekliyor",
+      "value": "passengers waiting"
+    },
+    {
+      "key": "legacy.yolcu bekliyor",
+      "value": "passengers waiting"
+    },
+    {
+      "key": "legacy.yolcu",
+      "value": "passengers"
+    },
+    {
+      "key": "legacy.gün",
+      "value": "days"
+    },
+    {
+      "key": "legacy.saat",
+      "value": "hours"
+    },
+    {
+      "key": "legacy.dakika",
+      "value": "minutes"
+    },
+    {
+      "key": "legacy.Gösterim para birimi: ",
+      "value": "Display currency: "
+    },
+    {
+      "key": "legacy.kapalı · açmak için tekrar dokun: ",
+      "value": "locked · tap again to unlock: "
+    },
+    {
+      "key": "legacy. kilitli ülke. Önce haritadaki kilidi açmalısın.",
+      "value": " is locked. Unlock it using the marker on the map first."
+    },
+    {
+      "key": "legacy. haritası",
+      "value": " map"
+    },
+    {
+      "key": "legacy.Deniz köprüsü",
+      "value": "Sea Bridge"
+    },
+    {
+      "key": "legacy.Deniz tüneli",
+      "value": "Sea Tunnel"
+    },
+    {
+      "key": "legacy.Uluslararası hat",
+      "value": "International Line"
+    },
+    {
+      "key": "legacy.KÖPRÜ / TÜNEL",
+      "value": "BRIDGE / TUNNEL"
+    },
+    {
+      "key": "legacy.Zaten ",
+      "value": "Already "
+    },
+    {
+      "key": "legacy. üzerinden ",
+      "value": " via "
+    },
+    {
+      "key": "legacy. ile bağlı. Yine de doğrudan hat çekmek için tekrar bas",
+      "value": " is connected. Press again to build a direct line anyway"
+    },
+    {
+      "key": "legacy.Ray için ",
+      "value": "Required for track: "
+    },
+    {
+      "key": "legacy.Köprü/tünel projesi için ",
+      "value": "Required for bridge/tunnel project: "
+    },
+    {
+      "key": "legacy.inşaatı başladı",
+      "value": "construction started"
+    },
+    {
+      "key": "legacy.Bu rayı kullanan ",
+      "value": "Using this track, "
+    },
+    {
+      "key": "legacy. tren de silinecek. Onaylamak için tekrar bas",
+      "value": " trains will also be deleted. Press again to confirm"
+    },
+    {
+      "key": "legacy.Bu tren için uygun hat yok: ",
+      "value": "No suitable track for this train: "
+    },
+    {
+      "key": "legacy.Hızlı tren ve maglev 00:00–06:00 arası çalışmaz; saat 06:00 veya sonrası olmalı",
+      "value": "High-speed and maglev trains do not operate between 00:00 and 06:00; departure must be at or after 06:00"
+    },
+    {
+      "key": "legacy.Normal veya elektrikli",
+      "value": "Standard or electrified"
+    },
+    {
+      "key": "legacy.yalnızca elektrifikasyonlu hat",
+      "value": "electrified track only"
+    },
+    {
+      "key": "legacy.elektrifikasyonlu",
+      "value": "electrified"
+    },
+    {
+      "key": "legacy.Raylar sekmesi",
+      "value": "Tracks tab"
+    },
+    {
+      "key": "legacy.Aynı şehir seçildi",
+      "value": "The same city is selected"
+    },
+    {
+      "key": "legacy.Bu iki şehir arasında zaten ",
+      "value": "There is already a "
+    },
+    {
+      "key": "legacy. var",
+      "value": " between these cities"
+    },
+    {
+      "key": "legacy.Yine de doğrudan bağla · ",
+      "value": "Build direct line anyway · "
+    },
+    {
+      "key": "legacy.Bağla · ",
+      "value": "Connect · "
+    },
+    {
+      "key": "legacy. grev",
+      "value": " strike"
+    },
+    {
+      "key": "legacy.Para birimi",
+      "value": "Currency"
+    },
+    {
+      "key": "legacy.Şirket genel durumu",
+      "value": "Company overview"
+    },
+    {
+      "key": "legacy.Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı.",
+      "value": "Countries must share a border or have a supported sea crossing."
+    },
+    {
+      "key": "legacy.İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin.",
+      "value": "Once construction is complete, you can run passenger trains over this connection."
     }
   ]
 }
