@@ -10,12 +10,13 @@ The game now stores its active profile in:
 
 The profile contains:
 
-- `schemaVersion`: format version (currently 2).
+- `schemaVersion`: format version (currently 3).
 - `selectedCountry`: last active country.
 - `unlockedCountries`: countries owned by the player.
 - `language` and `darkMode`: menu preferences.
 - `companyBalance`: one shared company balance.
 - `countries`: a serializable list of country IDs and their complete existing `SaveData`.
+- `worldSave`: reserved validated world-network snapshot, containing an ordered `cityIds` array and its matching `SaveData`. It remains empty until runtime can build and validate a canonical world snapshot.
 
 A list is used for country entries because Unity's `JsonUtility` does not serialize arbitrary dictionaries. Each country's existing `SaveData` shape is retained, so train, route, station, quest, achievement, and progression fields are not flattened into a new schema. This is intentionally a lossless transition format: city and edge indices remain scoped to their source country until the world-network migration can remap them using stable `countryId + cityName` identities.
 
@@ -30,7 +31,7 @@ On first launch after this change, the profile store imports:
 
 The shared balance file takes precedence over the selected country's old balance value. If no shared balance file exists, the selected country's saved balance is used as a fallback.
 
-Legacy files are intentionally not deleted. Schema v1 profiles are upgraded to schema v2 without flattening or changing any country's indexed game data. During normalization, country IDs are uppercased, duplicate country entries are reduced to one entry (the last valid entry wins), and every country with a saved career is retained in the unlocked-country list. The selected country is also retained as unlocked.
+Legacy files are intentionally not deleted. Schema v1 and v2 profiles are upgraded to schema v3 without flattening or changing any country's indexed game data. The new `worldSave` field remains empty during this compatibility migration; no guessed city-index conversion is performed. During normalization, country IDs are uppercased, duplicate country entries are reduced to one entry (the last valid entry wins), and every country with a saved career is retained in the unlocked-country list. The selected country is also retained as unlocked.
 
 The v1-to-v2 upgrade writes through the existing temporary-file and backup mechanism. The previous profile is retained as `.bak`; if the main file is missing or invalid, startup restores the backup before upgrading it. Legacy country save files are never deleted.
 
@@ -49,11 +50,13 @@ The source was reviewed for balanced braces and stale split-save references afte
 
 ## World-network migration plan
 
-Phase 1 (schema v2) is a compatibility and preservation step only. It guarantees that all previously saved country partitions survive the transition and that their source country IDs are normalized. It does **not** merge local city indices, edges, or train stop indices yet.
+Phase 1 (schema v2) was a compatibility and preservation step only. It guarantees that all previously saved country partitions survive the transition and that their source country IDs are normalized. It does **not** merge local city indices, edges, or train stop indices yet.
 
 Phase 2 adds `WorldCityIndex`. It creates deterministic IDs in the form `COUNTRY_ID|NORMALIZED_CITY_NAME`, independent of the order in which country files are loaded. `RemapCountrySave` converts local level/platform arrays, hub indices, edge endpoints, and train stop indices into a supplied world index. It validates every referenced index before returning and never mutates the source save. The helper is deliberately not wired into live country loading or profile writes yet: the next phase must define how country-specific statistics, economy, quests, and a single shared train/rail network are merged before any converted data can safely replace the current save.
 
-Phase 3 will load all playable city catalogs into one deterministic world-city index, remap each saved country partition, and define merge rules for economy, statistics, quests, achievements, and the shared company network. A migration must validate all references before committing the new world save. If any reference cannot be resolved, the original country partition remains available and the migration must not overwrite it.
+Phase 3 (schema v3) adds a dedicated `worldSave` envelope with an ordered `cityIds` array, the matching `SaveData`, and a completion flag. `SetWorldSave` rejects missing/duplicate IDs and mismatched level/platform array lengths; it marks the payload as `WORLD` and leaves every country partition intact. v1/v2 migration creates no world snapshot automatically. This is intentional: current runtime saves can contain the active country's cities followed by other playable countries, and that order can differ by active country. Blindly treating these arrays as local-only would corrupt edge and train-stop indices.
+
+The next runtime integration step must build a canonical city list from all playable catalogs, reconstruct the exact source index order for each legacy save, and then reconcile overlapping snapshots. Economy remains in `companyBalance`; network ownership, cumulative statistics, quests, and achievements need explicit merge semantics before a migration can be marked complete. Until then, the original country partitions remain authoritative and recoverable.
 
 ## Validation status
 
