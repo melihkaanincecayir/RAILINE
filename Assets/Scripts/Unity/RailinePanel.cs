@@ -500,7 +500,7 @@ namespace Railine
 
             Rect skipRect = new Rect(x + w - 28f, headerY - 2f, 28f, 27f);
             if (GUI.Button(skipRect, "×", sGhost))
-                Do(() => { g.tu = g.TS().Length; g.NeedSave = true; tutorialScroll = Vector2.zero; });
+                Do(() => { g.tu = g.TS().Length; MarkTutorialCompleted(); g.NeedSave = true; tutorialScroll = Vector2.zero; });
 
             float footerH = 35f;
             // Metin alanı, başlığın gerçek yüksekliğine göre başlar.
@@ -535,12 +535,13 @@ namespace Railine
                 Do(() =>
                 {
                     g.tu = g.tu >= g.TS().Length - 1 ? g.TS().Length : g.tu + 1;
+                    if (g.tu >= g.TS().Length) MarkTutorialCompleted();
                     g.NeedSave = true;
                     tutorialScroll = Vector2.zero;
                 });
             GUI.enabled = nextWasEnabled;
             if (GUI.Button(skipBottom, L("tutorial.skip"), sGhost))
-                Do(() => { g.tu = g.TS().Length; g.NeedSave = true; tutorialScroll = Vector2.zero; });
+                Do(() => { g.tu = g.TS().Length; MarkTutorialCompleted(); g.NeedSave = true; tutorialScroll = Vector2.zero; });
         }
 
         void DrawMapOverlays()
