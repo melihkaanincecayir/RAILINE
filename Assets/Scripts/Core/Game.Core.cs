@@ -152,7 +152,7 @@ namespace Railine
         {
             var d = Gdt(); int mo = d.Month - 1;
             string ic = mo >= 11 || mo <= 1 ? "❄" : mo <= 4 ? "✿" : mo <= 7 ? "☀" : "❋";
-            return ic + " " + Pad(d.Hour) + ":" + Pad(d.Minute) + " · " + d.Day + " " + MON[mo] + " " + d.Year;
+            return ic + " " + Pad(d.Hour) + ":" + Pad(d.Minute) + " · " + d.Day + " " + Localization.TranslateLegacy(MON[mo]) + " " + d.Year;
         }
 
         public double Pf(int i) { return .35 + .5 * Math.Sqrt(POP[i] / 1000); }
