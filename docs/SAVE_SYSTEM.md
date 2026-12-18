@@ -133,3 +133,9 @@ Passenger manifests and freight orders now store both their legacy runtime desti
 ## Side-effect-free restore index plan
 
 `RailineWorldRestorePlan.Build(game, snapshot)` now prepares the index remapping needed by a future runtime restore without mutating the running `Game`. It resolves every saved city ID against the current map, maps rail endpoints, converts each train route to runtime city indices, and resolves passenger/freight destinations from stable IDs. It fails before application if any saved city cannot be found. This separation is intentional: the plan can be inspected and validated before any live state is replaced. Runtime application, train reconstruction, and country-switch behavior are still not wired.
+
+## Transactional world infrastructure restore (phase 3.1)
+
+`Game.RestoreWorldInfrastructure(snapshot)` now applies the validated city and rail portion of a world snapshot to an existing `Game` instance. It first builds the side-effect-free restore plan, stages replacement station levels, platforms, hubs, waiting-passenger counts, destination queues, freight stock, and rail objects, and only then commits the staged state. Passenger destination arrays are remapped by stable city IDs into the runtime `Game.D` order. Rail endpoints are likewise mapped to runtime indices, while saved rail length, geometry, construction/electrification state, color, sea-crossing flag, and accumulated revenue are retained.
+
+After commit, the runtime edge lookup tables and shortest-path/demand matrices are rebuilt. The shared world clock and company balance are restored from the snapshot. Train objects are intentionally not reconstructed by this method yet, and `RailineView` does not call this method automatically. Existing profile loading and country switching therefore remain unchanged until train restoration and fallback handling are complete.
