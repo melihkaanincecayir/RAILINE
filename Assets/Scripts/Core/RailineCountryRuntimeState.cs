@@ -56,6 +56,9 @@ namespace Railine
                 {
                     RailineCountryRuntimeState state;
                     if (!countryRuntimeStates.TryGetValue(countryId, out state) || state == null) continue;
+                    // Günlük ülke işlemleri o ülkenin gerçek tanımlarıyla yürütülmeli:
+                    // kargo türleri, başlangıç şehirleri, turistik rotalar ve ülke etkinlikleri.
+                    if (!SwitchCountryContext(countryId)) continue;
                     if (!RestoreCountryRuntimeState(countryId)) continue;
                     if (state.lastDailyDay >= dayIndex) continue;
 
@@ -68,7 +71,9 @@ namespace Railine
             finally
             {
                 processingBackgroundCountryDaily = false;
-                RestoreCountryRuntimeState(visibleCountryId);
+                // Görünen ülkenin tanımlarını ve yönetim verilerini geri getir.
+                if (SwitchCountryContext(visibleCountryId))
+                    RestoreCountryRuntimeState(visibleCountryId);
             }
         }
 
