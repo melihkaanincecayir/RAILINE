@@ -9,6 +9,14 @@
       "population": 39000,
       "hub": true,
       "startingCity": true
+    },
+    {
+      "name": "Monte Carlo",
+      "longitude": 7.4265,
+      "latitude": 43.7396,
+      "population": 15000,
+      "hub": false,
+      "startingCity": false
     }
   ]
 }
