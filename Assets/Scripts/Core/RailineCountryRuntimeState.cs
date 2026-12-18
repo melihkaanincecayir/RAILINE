@@ -154,6 +154,8 @@ namespace Railine
             hist = (state.history ?? Array.Empty<double[]>())
                 .Select(x => x == null ? Array.Empty<double>() : (double[])x.Clone()).ToList();
             CountryId = state.countryId;
+            var countryRing = WorldMap.FirstOrDefault(x => string.Equals(x.countryId, state.countryId, StringComparison.OrdinalIgnoreCase));
+            if (countryRing != null && !string.IsNullOrEmpty(countryRing.countryName)) CountryName = countryRing.countryName;
             NeedSave = true;
             return true;
         }
