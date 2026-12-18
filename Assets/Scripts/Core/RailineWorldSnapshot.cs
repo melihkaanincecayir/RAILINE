@@ -176,11 +176,29 @@ namespace Railine
             foreach (var city in save.cities ?? new List<RailineWorldCitySave>())
                 if (city == null || string.IsNullOrWhiteSpace(city.cityId) || !cityIds.Add(city.cityId))
                     throw new InvalidOperationException("Dünya kaydında boş veya yinelenen şehir kimliği var.");
+            var cityCount = cityIds.Count;
+            foreach (var city in save.cities)
+            {
+                if (city.stationLevel < 0 || city.platforms < 0 ||
+                    double.IsNaN(city.waitingPassengers) || double.IsInfinity(city.waitingPassengers) ||
+                    city.waitingPassengers < 0 || city.passengerDestinations == null ||
+                    city.passengerDestinations.Length != cityCount ||
+                    city.passengerDestinations.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0) ||
+                    city.freightStock == null || city.freightStock.Length != 3 ||
+                    city.freightStock.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0))
+                    throw new InvalidOperationException("Dünya kaydında şehir yolcu/yük verisi geçersiz: " + city.cityId);
+            }
             var railIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var rail in save.rails ?? new List<RailineWorldRailSave>())
                 if (rail == null || string.IsNullOrWhiteSpace(rail.railId) || !railIds.Add(rail.railId) ||
-                    !cityIds.Contains(rail.fromCityId) || !cityIds.Contains(rail.toCityId))
+                    !cityIds.Contains(rail.fromCityId) || !cityIds.Contains(rail.toCityId) ||
+                    rail.fromCityId == rail.toCityId || rail.geometry == null || rail.geometry.Length % 2 != 0 ||
+                    rail.geometry.Any(v => double.IsNaN(v) || double.IsInfinity(v)) ||
+                    rail.lengthKm < 0 || rail.railType < 0 || rail.railType > 2)
                     throw new InvalidOperationException("Dünya kaydında geçersiz veya yinelenen ray kaydı var.");
+            var railPairs = new HashSet<string>(save.rails.Select(r =>
+                string.CompareOrdinal(r.fromCityId, r.toCityId) <= 0
+                    ? r.fromCityId + "~" + r.toCityId : r.toCityId + "~" + r.fromCityId), StringComparer.Ordinal);
             var trainIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var train in save.trains ?? new List<RailineWorldTrainSave>())
             {
@@ -190,8 +208,17 @@ namespace Railine
                     train.routeCityIds.Count == 0 || train.routeCityIds.Count != train.stopFlags.Count ||
                     train.routeCityIds.Any(id => !cityIds.Contains(id)))
                     throw new InvalidOperationException("Dünya kaydında geçersiz tren güzergâhı var: " + train.trainId);
-                if (train.routePosition < 0 || train.routePosition >= train.routeCityIds.Count)
-                    throw new InvalidOperationException("Dünya kaydında tren konumu geçersiz: " + train.trainId);
+                if (train.routePosition < 0 || train.routePosition >= train.routeCityIds.Count ||
+                    (train.direction != -1 && train.direction != 1) ||
+                    double.IsNaN(train.routeProgress) || double.IsInfinity(train.routeProgress) ||
+                    train.routeProgress < 0 || double.IsNaN(train.dwell) || double.IsInfinity(train.dwell) ||
+                    train.touristStock == null || train.touristStock.Length != 2)
+                    throw new InvalidOperationException("Dünya kaydında tren hareket durumu geçersiz: " + train.trainId);
+                for (int routeIndex = 1; routeIndex < train.routeCityIds.Count; routeIndex++)
+                    if (!railPairs.Contains(string.CompareOrdinal(train.routeCityIds[routeIndex - 1], train.routeCityIds[routeIndex]) <= 0
+                        ? train.routeCityIds[routeIndex - 1] + "~" + train.routeCityIds[routeIndex]
+                        : train.routeCityIds[routeIndex] + "~" + train.routeCityIds[routeIndex - 1]))
+                        throw new InvalidOperationException("Tren güzergâhında bağlantısız iki şehir var: " + train.trainId);
                 foreach (var passenger in train.passengers ?? new List<RailineWorldPassengerSave>())
                     if (passenger == null || passenger.boardingStopPosition < 0 ||
                         passenger.boardingStopPosition >= train.routeCityIds.Count ||
@@ -199,8 +226,11 @@ namespace Railine
                         passenger.originalRoutePosition < 0 || passenger.originalRoutePosition >= train.routeCityIds.Count)
                         throw new InvalidOperationException("Dünya kaydında yolcu referansı geçersiz: " + train.trainId);
                 if (train.freightOrder != null &&
-                    (train.freightOrder.destinationCityPosition < 0 || train.freightOrder.destinationCityPosition >= cityIds.Count))
-                    throw new InvalidOperationException("Dünya kaydında yük siparişi hedefi geçersiz: " + train.trainId);
+                    (train.freightOrder.destinationCityPosition < 0 || train.freightOrder.destinationCityPosition >= cityIds.Count ||
+                     train.freightOrder.cargoType < 0 || train.freightOrder.cargoType > 2 ||
+                     train.freightOrder.tons < 0 || double.IsNaN(train.freightOrder.tons) ||
+                     double.IsInfinity(train.freightOrder.tons)))
+                    throw new InvalidOperationException("Dünya kaydında yük siparişi hedefi veya miktarı geçersiz: " + train.trainId);
             }
         }
     }
