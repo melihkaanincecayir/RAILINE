@@ -57,7 +57,7 @@ namespace Railine
                 price = kind == 't' ? ri : 0,
                 sched = (sched ?? new List<int>()).OrderBy(v => v).ToList()
             };
-            if (kind == 't') { t.x = x; t.spec = TSpec(ty, x); t.need = Math.Ceiling(.6 * t.spec.cap); }
+            if (kind == 't' || x != null) { t.x = x; t.spec = kind == 't' ? TSpec(ty, x) : PassengerElectricSpec(x); t.need = Math.Ceiling(.6 * t.spec.cap); }
             Arrive(t);
             return t;
         }
@@ -66,9 +66,9 @@ namespace Railine
         {
             var P = s.P.ToList(); var st = s.st.ToList(); var sc = s.sched == null ? new List<int>() : s.sched.ToList();
             char k = string.IsNullOrEmpty(s.kind) ? 'p' : s.kind[0];
-            TX x = k == 't' ? new TX { cfg = s.cfg, exK = s.exK, exY = s.exY } : null;
+            TX x = (k == 't' || (k == 'p' && s.ty == 2)) ? new TX { cfg = s.cfg, exK = s.exK, exY = s.exY } : null;
             if (k == 't') { var t = MkT(s.ty, s.name, P, st, sc, 't', s.price, x); trains.Add(t); }
-            else trains.Add(MkT(s.ty, s.name, P, st, sc, k, 0, null));
+            else trains.Add(MkT(s.ty, s.name, P, st, sc, k, 0, x));
         }
 
         void Floater_(int c, string s) { fl.Add(new Floater { X = D[c].X, Y = D[c].Y, s = s, t = Now }); }
@@ -76,7 +76,7 @@ namespace Railine
         // ---- Varış / biniş ----
         public void Board(Train t)
         {
-            int i = t.idx, c = t.P[i], n = t.P.Count - 1, N = D.Count; double cp = TT[t.ty].cap;
+            int i = t.idx, c = t.P[i], n = t.P.Count - 1, N = D.Count; double cp = t.spec != null ? t.spec.cap : TT[t.ty].cap;
             double occupied = 0;
             for (int q = 0; q < t.g.Count; q++) occupied += t.g[q].m;
             double free = cp - occupied;
