@@ -184,7 +184,6 @@ namespace Railine
             if (useCountry)
             {
                 var defs = countryCities.cities;
-                countryBorders = CountryBorderFilter.WithoutTinyIslands(countryBorders);
                 var projection = new CountryMapProjection(defs, countryBorders, Data.MapW, Data.MapH, 82);
                 mapProject = (lon, lat) => { var p = projection.Project(lon, lat); return new P2(p.x, p.y); };
                 CountryOutline = countryBorders != null && countryBorders.polygons != null
@@ -254,7 +253,6 @@ namespace Railine
                             var border = borderCatalog.countries.FirstOrDefault(x => x.countryId == neighborId);
                             if (border != null && border.polygons != null)
                             {
-                                border = CountryBorderFilter.WithoutTinyIslands(border);
                                 foreach (var poly in border.polygons)
                                 {
                                     if (poly == null || poly.points == null || poly.points.Length < 8) continue;
