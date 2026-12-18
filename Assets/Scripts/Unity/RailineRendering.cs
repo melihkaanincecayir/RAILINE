@@ -852,7 +852,7 @@ namespace Railine
         {
             CachedWorldRing cached;
             if (activeOutlineCache.TryGetValue(source, out cached)) return cached;
-            P2[] points = SimplifyWorldRing(source, 5000);
+            P2[] points = SimplifyWorldRing(source, 2000);
             cached = new CachedWorldRing { points = points };
             cached.minX = cached.maxX = points[0].X;
             cached.minY = cached.maxY = points[0].Y;
@@ -866,9 +866,6 @@ namespace Railine
             activeOutlineCache[source] = cached;
             return cached;
         }
-
-        readonly Dictionary<WorldMapRing, int[]> neighborTriCache = new Dictionary<WorldMapRing, int[]>();
-        readonly Dictionary<P2[], int[]> activeCountryTriCache = new Dictionary<P2[], int[]>();
 
         void DrawMapShapes(float t)
         {
@@ -1218,6 +1215,10 @@ namespace Railine
             cachedCityLabels.Clear();
             var D = g.D;
             float z = MapScale;
+            // Etiketleri görünür alanın dışına da yerleştirerek pan sırasında
+            // yeni beliren şehirlerin etiketlerini hazır tut.
+            Rect labelBounds = new Rect(mapR.x - mapR.width * .5f, mapR.y - mapR.height * .5f,
+                mapR.width * 2f, mapR.height * 2f);
             var occupied = new List<Rect>(D.Count * 2);
             for (int i = 0; i < D.Count; i++)
             {
@@ -1262,8 +1263,8 @@ namespace Railine
                     Vector2 c = candidates[ci];
                     Rect labelRect = new Rect(c.x - textWidth / 2 - z, c.y - height,
                         textWidth + 2 * z, height + z);
-                    if (labelRect.xMin < mapR.x || labelRect.xMax > mapR.xMax ||
-                        labelRect.yMin < mapR.y || labelRect.yMax > mapR.yMax) continue;
+                    if (labelRect.xMin < labelBounds.x || labelRect.xMax > labelBounds.xMax ||
+                        labelRect.yMin < labelBounds.y || labelRect.yMax > labelBounds.yMax) continue;
                     bool hit = false;
                     for (int q = 0; q < occupied.Count; q++)
                         if (labelRect.Overlaps(occupied[q])) { hit = true; break; }
@@ -1357,11 +1358,17 @@ namespace Railine
             }
             else if (cityLabelOx != ox || cityLabelOy != oy)
             {
-                // Yalnızca kaydırmada etiket çakışmaları değişmez; hazır dikdörtgenleri
-                // kamera farkı kadar taşı, pahalı sıralama/CalcSize/çakışma testini tekrarlama.
-                TranslateCityLabelLayout((float)(ox - cityLabelOx), (float)(oy - cityLabelOy));
-                cityLabelOx = ox;
-                cityLabelOy = oy;
+                float panX = (float)(ox - cityLabelOx), panY = (float)(oy - cityLabelOy);
+                // Küçük sürüklemelerde etiketleri taşımak yeterli; büyük sürüklemelerde
+                // yeni görünür olacak şehirler için yerleşimi geniş alanda yeniden kur.
+                if (Mathf.Abs(panX) > mapR.width * .25f || Mathf.Abs(panY) > mapR.height * .25f)
+                    RebuildCityLabelLayout();
+                else
+                {
+                    TranslateCityLabelLayout(panX, panY);
+                    cityLabelOx = ox;
+                    cityLabelOy = oy;
+                }
             }
 
             for (int i = 0; i < cachedCityLabels.Count; i++)
@@ -1407,7 +1414,7 @@ namespace Railine
             {
                 if (ring == null || string.IsNullOrEmpty(ring.countryId) || ring.points == null || ring.points.Length < 3) continue;
                 WorldMapRing old;
-                if (!largest.TryGetValue(ring.countryId, out old) || old.points == null || ring.points.Length > old.points.Length)
+                if (!largest.TryGetValue(ring.countryId, out old) || old.points == null || CountryRingArea(ring.points) > CountryRingArea(old.points))
                     largest[ring.countryId] = ring;
             }
 
@@ -1444,6 +1451,18 @@ namespace Railine
             worldBadgeLabelStyle.fontStyle = FontStyle.Bold;
             worldBadgeLabelStyle.alignment = TextAnchor.MiddleCenter;
             worldBadgeLabelStyle.wordWrap = false;
+        }
+
+        static double CountryRingArea(P2[] points)
+        {
+            if (points == null || points.Length < 3) return 0;
+            double twiceArea = 0;
+            for (int i = 0; i < points.Length; i++)
+            {
+                P2 a = points[i], b = points[(i + 1) % points.Length];
+                twiceArea += a.X * b.Y - b.X * a.Y;
+            }
+            return Math.Abs(twiceArea) * .5;
         }
 
         static bool CountryPointInRing(P2[] points, double x, double y)
@@ -1524,7 +1543,7 @@ namespace Railine
                 {
                     var ring = g.WorldMap[i];
                     if (ring == null || ring.countryId != countryId || ring.points == null || ring.points.Length < 3) continue;
-                    if (best == null || ring.points.Length > best.points.Length) best = ring;
+                    if (best == null || CountryRingArea(ring.points) > CountryRingArea(best.points)) best = ring;
                 }
                 if (best != null)
                 {
