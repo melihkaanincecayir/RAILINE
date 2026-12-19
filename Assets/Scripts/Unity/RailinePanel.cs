@@ -276,7 +276,7 @@ namespace Railine
             GUI.color = c; GUI.DrawTexture(r, Texture2D.whiteTexture); GUI.color = Color.white;
         }
         // Tüm seçim menüleri dikey açılır liste kullanır.
-        void DrawOptionDropdown(string key, List<int> values, int current, Func<int, string> name, Action<int> set, bool wrapOptions = false)
+        void DrawOptionDropdown(string key, List<int> values, int current, Func<int, string> name, Action<int> set, bool wrapOptions = false, Func<int, bool> isOptionEnabled = null, Func<int, string> disabledReason = null)
         {
             if (openDropdown != key || values == null || values.Count == 0) return;
             GUILayout.BeginVertical(sDropBox);
@@ -287,8 +287,19 @@ namespace Railine
             foreach (int value in values)
             {
                 int selectedValue = value;
+                bool enabled = isOptionEnabled == null || isOptionEnabled(value);
                 string optionText = name(value);
+                if (!enabled && disabledReason != null) optionText += " · " + disabledReason(value);
                 GUIStyle optionStyle = value == current ? sDropOn : sDropItem;
+                if (!enabled)
+                {
+                    optionStyle = new GUIStyle(sDropItem);
+                    Color disabledColor = dark ? C("#718096") : C("#9aa6b2");
+                    optionStyle.normal.textColor = disabledColor;
+                    optionStyle.hover.textColor = disabledColor;
+                    optionStyle.active.textColor = disabledColor;
+                    optionStyle.focused.textColor = disabledColor;
+                }
                 float optionHeight = 32f;
                 if (wrapOptions)
                 {
@@ -298,9 +309,9 @@ namespace Railine
                     optionStyle.padding = new RectOffset(12, 12, 7, 7);
                     optionHeight = Mathf.Max(38f, optionStyle.CalcHeight(new GUIContent(optionText), optionWidth - 30f) + 10f);
                 }
-                if (Btn(optionText, optionStyle, true,
+                if (Btn(optionText, optionStyle, enabled,
                     GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
-                    GUILayout.MaxWidth(optionWidth), GUILayout.Height(optionHeight)))
+                    GUILayout.MaxWidth(optionWidth), GUILayout.Height(optionHeight)) && enabled)
                     Do(() => { set(selectedValue); openDropdown = ""; dropdownScroll = Vector2.zero; });
             }
             GUILayout.EndScrollView();
@@ -371,7 +382,7 @@ namespace Railine
                 ToggleDropdown(key);
             DrawOptionDropdown(key, list, cur, nm, set);
         }
-        void IntSel(string label, int cur, int min, int max, Func<int, string> nm, Action<int> set, bool wrapOptions = false)
+        void IntSel(string label, int cur, int min, int max, Func<int, string> nm, Action<int> set, bool wrapOptions = false, Func<int, bool> isOptionEnabled = null, Func<int, string> disabledReason = null)
         {
             label = Localization.TranslateLegacy(label);
             GUILayout.Label(label, sSmall);
@@ -380,7 +391,7 @@ namespace Railine
                 GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
                 GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)), GUILayout.Height(38)))
                 ToggleDropdown(key);
-            DrawOptionDropdown(key, Enumerable.Range(min, Math.Max(0, max - min + 1)).ToList(), cur, nm, set, wrapOptions);
+            DrawOptionDropdown(key, Enumerable.Range(min, Math.Max(0, max - min + 1)).ToList(), cur, nm, set, wrapOptions, isOptionEnabled, disabledReason);
         }
         bool StopToggle(bool selected, int city)
         {

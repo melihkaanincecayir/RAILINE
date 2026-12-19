@@ -3305,6 +3305,14 @@
     {
       "key": "controls.tabs_help",
       "value": "İstasyonlar, Raylar, Trenler, Yük, Turizm, Raporlar, Başarımlar ve diğer bölümleri tıklayarak aç."
+    },
+    {
+      "key": "game.tier_required",
+      "value": "Önce {0} trenini filona eklemelisin."
+    },
+    {
+      "key": "game.tier_required_short",
+      "value": "Önce {0} gerekli"
     }
   ]
 }

@@ -3305,6 +3305,14 @@
     {
       "key": "controls.tabs_help",
       "value": "Click Stations, Tracks, Trains, Freight, Tourism, Reports, Achievements, and other sections to open them."
+    },
+    {
+      "key": "game.tier_required",
+      "value": "Requires the {0} train first."
+    },
+    {
+      "key": "game.tier_required_short",
+      "value": "Requires {0} first"
     }
   ]
 }
