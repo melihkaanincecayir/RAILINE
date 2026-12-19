@@ -19,6 +19,7 @@ namespace Railine
         GUIStyle sContractButton, sContractButtonOn, sContractTitle, sContractMeta;
         string openDropdown = "";
         Vector2 dropdownScroll;
+        string citySearchText = "";
         Rect tutorialOverlayRect;
         Vector2 tutorialScroll;
         int tutorialAutoTabStep = -1;
@@ -310,7 +311,53 @@ namespace Railine
             if (openDropdown == key) openDropdown = "";
             else { openDropdown = key; dropdownScroll = Vector2.zero; }
         }
-        void CitySel(string label, int cur, List<int> list, Action<int> set) { ListSel(label, cur, list, i => g.D[i].n, set); }
+        void CitySel(string label, int cur, List<int> list, Action<int> set)
+        {
+            label = Localization.TranslateLegacy(label);
+            GUILayout.Label(label, sSmall);
+            string key = "city:" + label;
+            int pos = list != null ? list.IndexOf(cur) : -1;
+            string value = list != null && pos >= 0 ? Localization.TranslateLegacy(g.D[cur].n) : L("common.select");
+            if (Btn(value + "   ▾", openDropdown == key ? sDropOn : sDrop,
+                list != null && list.Count > 0, GUILayout.MinWidth(0f),
+                GUILayout.ExpandWidth(true), GUILayout.MaxWidth(Mathf.Max(140f, panelR.width - 24f)),
+                GUILayout.Height(38)))
+            {
+                if (openDropdown == key) ToggleDropdown(key);
+                else { openDropdown = key; dropdownScroll = Vector2.zero; citySearchText = ""; }
+            }
+            if (openDropdown != key || list == null || list.Count == 0) return;
+
+            GUILayout.BeginVertical(sDropBox);
+            GUILayout.Label(Localization.TranslateLegacy("Şehir ara"), sSmall);
+            citySearchText = GUILayout.TextField(citySearchText ?? "", sNameField,
+                GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true), GUILayout.Height(34f));
+            string query = TrKey(citySearchText.Trim());
+            List<int> filtered = string.IsNullOrEmpty(query)
+                ? list
+                : list.Where(i => TrKey(Localization.TranslateLegacy(g.D[i].n)).Contains(query)).ToList();
+            GUILayout.Label(Localization.TranslateLegacy(filtered.Count + " / " + list.Count + " şehir"), sSmall);
+            if (filtered.Count == 0)
+                GUILayout.Label(Localization.TranslateLegacy("Eşleşen şehir bulunamadı."), sSmall);
+            else
+            {
+                float optionWidth = Mathf.Max(140f, panelR.width - 24f);
+                float height = Mathf.Min(220f, Mathf.Max(34f, filtered.Count * 34f));
+                dropdownScroll = GUILayout.BeginScrollView(dropdownScroll, false, true,
+                    GUIStyle.none, GUI.skin.verticalScrollbar, GUILayout.Height(height));
+                foreach (int cityIndex in filtered)
+                {
+                    int selectedCity = cityIndex;
+                    GUIStyle optionStyle = selectedCity == cur ? sDropOn : sDropItem;
+                    if (Btn(Localization.TranslateLegacy(g.D[selectedCity].n), optionStyle, true,
+                        GUILayout.MinWidth(0f), GUILayout.ExpandWidth(true),
+                        GUILayout.MaxWidth(optionWidth), GUILayout.Height(32f)))
+                        Do(() => { set(selectedCity); openDropdown = ""; dropdownScroll = Vector2.zero; citySearchText = ""; });
+                }
+                GUILayout.EndScrollView();
+            }
+            GUILayout.EndVertical();
+        }
         void ListSel(string label, int cur, List<int> list, Func<int, string> nm, Action<int> set)
         {
             label = Localization.TranslateLegacy(label);
