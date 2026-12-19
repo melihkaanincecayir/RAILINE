@@ -140,7 +140,7 @@ namespace Railine
             {
                 money += earn;
                 foreach (var revenue in countryRevenue) AddCountryRevenue(revenue.Key, revenue.Value);
-                hist.Add(new[] { Now, earn }); Floater_(c, "+" + Fmt(earn));
+                Floater_(c, "+" + Fmt(earn));
             }
             if (i == 0) t.dir = 1; else if (i == n) t.dir = -1;
             if (i == 0 || i == n) { t.next = NextDep(t.sched.Count > 0 ? t.sched : (IList<int>)DEF); t.hold = true; }
@@ -159,7 +159,7 @@ namespace Railine
                     string revenueCountry = string.IsNullOrEmpty(D[c].countryId) ? CountryId : D[c].countryId;
                     AddCountryRevenue(revenueCountry, e);
                     AddCountryTransportTotals(revenueCountry, 0, 0, t.load);
-                    t.rev += e; hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e)); t.load = 0;
+                    t.rev += e; Floater_(c, "+" + Fmt(e)); t.load = 0;
                 }
                 t.dir = i == 0 ? 1 : -1;
             }
@@ -207,7 +207,7 @@ namespace Railine
                 if (t.req.ci >= 0 && t.req.ci < deliveryState.stats.cargo.Length) deliveryState.stats.cargo[t.req.ci] += t.load;
                 if (on) deliveryState.stats.ontime++;
             }
-            hist.Add(new[] { Now, e }); Floater_(c, "+" + Fmt(e));
+            Floater_(c, "+" + Fmt(e));
             string rewardNote = t.req.tier == 1 ? (on ? " (acil sözleşme bonusu +%90)" : " (gecikme indirimi)")
                                : t.req.tier == 2 ? (on ? " (uzun mesafe bonusu +%75)" : " (gecikme indirimi)")
                                : (on ? " (süresinde +%40)" : "");
