@@ -3309,6 +3309,10 @@
     {
       "key": "game.tier_required",
       "value": "Requires the {0} train first."
+    },
+    {
+      "key": "game.tier_required_short",
+      "value": "Requires {0} first"
     }
   ]
 }
