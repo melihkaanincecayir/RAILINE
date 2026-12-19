@@ -46,29 +46,13 @@ namespace Railine
             {
                 RailineWorldCitySave source = save.cities[savedIndex];
                 int target = plan.SavedCityToRuntime[savedIndex];
-                var queue = new double[count];
-                if (source.passengerQueue != null && source.passengerQueue.Count > 0)
-                {
-                    // Sparse entries resolve stable destination IDs into current runtime indices.
-                    foreach (RailineWorldQueueEntry entry in source.passengerQueue)
-                    {
-                        int savedDestination;
-                        if (!savedCityIndexById.TryGetValue(entry.destinationCityId, out savedDestination))
-                            throw new InvalidOperationException("Yolcu hedefi dünya kaydında bulunamadı: " + entry.destinationCityId);
-                        queue[plan.SavedCityToRuntime[savedDestination]] = entry.amount;
-                    }
-                }
-                else if (source.passengerDestinations != null && source.passengerDestinations.Length > 0)
-                {
-                    // Backward compatibility for legacy dense format-v2 profiles.
-                    if (source.passengerDestinations.Length != save.cities.Count)
-                        throw new InvalidOperationException("Yolcu hedef dizisi dünya şehir sayısıyla eşleşmiyor: " + source.cityId);
-                    for (int destination = 0; destination < source.passengerDestinations.Length; destination++)
-                    {
-                        int runtimeDestination = plan.SavedCityToRuntime[destination];
-                        queue[runtimeDestination] = source.passengerDestinations[destination];
-                    }
-                }
+                // Decode in saved-city order, then remap the dense runtime row by stable city identity.
+                double[] savedQueue = RailinePassengerQueueCodec.DecodePassengerQueue(
+                    source.passengerQueue ?? new List<RailineWorldQueueEntry>(),
+                    source.passengerDestinations,
+                    save.cities.Select(city => city.cityId).ToList());
+                for (int destination = 0; destination < savedQueue.Length; destination++)
+                    queue[plan.SavedCityToRuntime[destination]] = savedQueue[destination];
 
                 nextLv[target] = source.stationLevel;
                 nextPlatforms[target] = source.platforms;
