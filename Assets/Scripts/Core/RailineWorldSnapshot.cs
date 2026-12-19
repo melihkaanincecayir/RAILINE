@@ -28,7 +28,8 @@ namespace Railine
             int count = game.D == null ? 0 : game.D.Count;
             if (game.lv == null || game.lv.Length != count ||
                 game.plat == null || game.plat.Length != count ||
-                game.w == null || game.w.Length != count)
+                game.w == null || game.w.Length != count ||
+                game.wq == null || game.wq.Length != count)
                 throw new InvalidOperationException("Dünya şehir dizileri aynı uzunlukta değil; kayıt alınmadı.");
 
             var save = new RailineWorldSessionSave
@@ -55,7 +56,7 @@ namespace Railine
                     isHub = city.h,
                     waitingPassengers = game.w[i],
                     passengerDestinations = new double[0],
-                    passengerQueue = CaptureSparseQueue(game, i, count, cityIds),
+                    passengerQueue = RailinePassengerQueueCodec.EncodePassengerQueue(game.wq[i], cityIds),
                     freightStock = game.stk != null && i < game.stk.Length && game.stk[i] != null
                         ? (double[])game.stk[i].Clone() : new double[0]
                 });
@@ -170,23 +171,6 @@ namespace Railine
             return save;
         }
 
-        static List<RailineWorldQueueEntry> CaptureSparseQueue(Game game, int sourceIndex, int cityCount, string[] cityIds)
-        {
-            var result = new List<RailineWorldQueueEntry>();
-            if (game.wq == null || sourceIndex >= game.wq.Length || game.wq[sourceIndex] == null) return result;
-            double[] row = game.wq[sourceIndex];
-            if (row.Length != cityCount)
-                throw new InvalidOperationException("Yolcu kuyruğu şehir sayısıyla eşleşmiyor (index " + sourceIndex + ").");
-            for (int destination = 0; destination < row.Length; destination++)
-            {
-                double amount = row[destination];
-                if (double.IsNaN(amount) || double.IsInfinity(amount))
-                    throw new InvalidOperationException("Yolcu kuyruğunda sonlu olmayan miktar var (index " + sourceIndex + ").");
-                if (amount > 0)
-                    result.Add(new RailineWorldQueueEntry { destinationCityId = cityIds[destination], amount = amount });
-            }
-            return result;
-        }
 
         public static void Validate(RailineWorldSessionSave save)
         {
