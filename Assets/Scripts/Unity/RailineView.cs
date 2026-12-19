@@ -1060,7 +1060,10 @@ namespace Railine
                     }
                 }
                 if (dm) return;
-                epc.Clear(); int be = -1; float bq = 10;
+                epc.Clear(); int be = -1;
+                // Ray çizgileri ince görünse de seçimi kolaylaştırmak için ekran ölçeğine
+                // uyumlu geniş bir tıklama alanı kullan.
+                float bq = Mathf.Clamp(18f * MapScale, 14f, 30f);
                 for (int j = 0; j < g.E.Count; j++)
                 {
                     var pp = EPoly(j).p;
