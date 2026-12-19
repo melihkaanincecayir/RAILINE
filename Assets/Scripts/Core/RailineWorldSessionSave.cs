@@ -47,7 +47,7 @@ namespace Railine
     [Serializable]
     public sealed class RailineWorldSessionSave
     {
-        public int formatVersion = 2;
+        public int formatVersion = 3;
         public double worldMinutes;
         public double companyBalance;
         public List<RailineWorldCitySave> cities = new List<RailineWorldCitySave>();
@@ -63,8 +63,18 @@ namespace Railine
         public int platforms;
         public bool isHub;
         public double waitingPassengers;
+        // Legacy dense N×N row retained for loading format v2 saves.
         public double[] passengerDestinations = new double[0];
+        // Sparse destination queue keyed by stable world city identity.
+        public List<RailineWorldQueueEntry> passengerQueue = new List<RailineWorldQueueEntry>();
         public double[] freightStock = new double[0];
+    }
+
+    [Serializable]
+    public sealed class RailineWorldQueueEntry
+    {
+        public string destinationCityId;
+        public double amount;
     }
 
     [Serializable]
