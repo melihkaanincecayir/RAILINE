@@ -195,9 +195,9 @@ namespace Railine
             {
                 if (city.stationLevel < 0 || city.platforms < 0 ||
                     double.IsNaN(city.waitingPassengers) || double.IsInfinity(city.waitingPassengers) ||
-                    city.waitingPassengers < 0 || city.passengerDestinations == null ||
-                    (city.passengerDestinations.Length > 0 && city.passengerDestinations.Length != cityCount) ||
-                    city.passengerDestinations.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0) ||
+                    city.waitingPassengers < 0 ||
+                    (city.passengerDestinations != null && city.passengerDestinations.Length > 0 && city.passengerDestinations.Length != cityCount) ||
+                    (city.passengerDestinations != null && city.passengerDestinations.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0)) ||
                     (city.passengerQueue != null && city.passengerQueue.Any(entry => entry == null ||
                         string.IsNullOrWhiteSpace(entry.destinationCityId) || !cityIds.Contains(entry.destinationCityId) ||
                         double.IsNaN(entry.amount) || double.IsInfinity(entry.amount) || entry.amount < 0)) ||
