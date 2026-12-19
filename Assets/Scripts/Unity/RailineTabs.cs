@@ -385,21 +385,18 @@ namespace Railine
             var U = UnlockedSorted(); var F = g.F;
             if (U.Count == 0) return;
 
-            // Passenger endpoints are intentionally empty until the player selects them.
-            // Never inject a country's first/last city as an implicit route default.
-            bool validFrom = F.a >= 0 && F.a < g.D.Count &&
-                (string.IsNullOrEmpty(g.D[F.a].countryId) || string.Equals(g.D[F.a].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
-            bool validTo = F.b >= 0 && F.b < g.D.Count &&
-                (string.IsNullOrEmpty(g.D[F.b].countryId) || string.Equals(g.D[F.b].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
-            if (!validFrom) F.a = -1;
-            if (!validTo) F.b = -1;
-
+            // Keep the player's endpoint indices untouched while the panel is open.
+            // In particular, do not clear a selection just because it is temporarily absent
+            // from the current unlocked list; the dropdown itself only offers valid choices.
             var ed = F.edit >= 0 && F.edit < g.trains.Count && IsActiveCountryRoute(g.trains[F.edit].P)
                 ? g.trains[F.edit] : null;
             if (F.edit >= 0 && ed == null) F.edit = -1;
             if (ed != null) GUILayout.Label(Localization.TranslateLegacy("Düzenleniyor: " + ed.name), sBold);
-            CitySel(Localization.TranslateLegacy("Nereden"), F.a, U, v => { F.a = v; F.on = null; }); CitySel(Localization.TranslateLegacy("Nereye"), F.b, U, v => { F.b = v; F.on = null; });
+            CitySel(Localization.TranslateLegacy("Nereden"), F.a, U, v => { F.a = v; F.on = null; });
+            CitySel(Localization.TranslateLegacy("Nereye"), F.b, U, v => { F.b = v; F.on = null; });
             int rq = Game.RQT[F.ty];
+            bool validFrom = F.a >= 0 && F.a < g.D.Count;
+            bool validTo = F.b >= 0 && F.b < g.D.Count;
             bool endpointsSelected = validFrom && validTo;
             var P = endpointsSelected ? g.PathF(F.a, F.b, rq, g.CountryId) : null;
             var Pa = endpointsSelected ? (P ?? g.PathF(F.a, F.b, -1, g.CountryId)) : null;
