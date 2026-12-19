@@ -938,13 +938,11 @@ namespace Railine
             else
             {
                 RailineCountryRuntimeState ownerState;
-                if (!countryRuntimeStates.TryGetValue(departureCountryId, out ownerState) || ownerState == null)
+                if (countryRuntimeStates.TryGetValue(departureCountryId, out ownerState) && ownerState != null)
                 {
-                    ownerState = new RailineCountryRuntimeState { countryId = departureCountryId, stats = new Stats() };
-                    countryRuntimeStates[departureCountryId] = ownerState;
+                    if (ownerState.stats == null) ownerState.stats = new Stats();
+                    ownerState.stats.trainsBought++;
                 }
-                if (ownerState.stats == null) ownerState.stats = new Stats();
-                ownerState.stats.trainsBought++;
             }
             Toast(name + " uluslararası seferlere başladı");
             Adv(2);
