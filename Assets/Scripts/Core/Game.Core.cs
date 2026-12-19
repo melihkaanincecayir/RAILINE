@@ -388,7 +388,7 @@ namespace Railine
             if (geo != null) geo.SetCountryOutlines(CountryOutline);
 
             // Form varsayılanları yeni ülkenin başlangıç şehirlerine taşınır.
-            F.a = S0[0]; F.b = S0[S0.Length - 1]; F.edit = -1; F.on = null;
+            F.a = -1; F.b = -1; F.edit = -1; F.on = null;
             TF.a = S0[0]; TF.b = S0[S0.Length - 1]; TF.edit = -1; TF.on = null;
             FF.home = S0[0]; FF.req = -1; FF.tr = -1;
             RB.a = S0[S0.Length - 1]; RB.b = S0[0];
@@ -591,7 +591,7 @@ namespace Railine
             CGfi = CG.Select(c => c.from.Select(Ix).Where(i => i >= 0).ToArray()).ToArray();
             CGti = CG.Select(c => c.to.Select(Ix).Where(i => i >= 0).ToArray()).ToArray();
             geo = new Geo(this);
-            F.a = S0[0]; F.b = S0[S0.Length - 1];
+            F.a = -1; F.b = -1;
             TF.a = S0[0]; TF.b = S0[S0.Length - 1];
             FF.home = S0[0]; RB.a = S0[S0.Length - 1]; RB.b = S0[0];
             ApplySave(sv);
