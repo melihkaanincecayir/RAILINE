@@ -28,7 +28,7 @@ namespace Railine
         }
         int MaxTracks() { double m = 0; foreach (var e in E) m = Math.Max(m, eidT[e.a][e.b].Count); return (int)m; }
 
-        const double AchievementRewardScale = .25; // Başarım ödülleri: erken oyunda ekonomiyi şişirmesin.
+        const double AchievementRewardScale = .15; // Başarım ödülleri: erken oyunda ekonomiyi şişirmesin.
         void A(string id, string cat, string n, string d, Func<double[]> fn, double r) { AC.Add(new Ach { id = id, cat = cat, n = Localization.TranslateLegacy(n), d = Localization.TranslateLegacy(d), fn = fn, r = Math.Max(10, Math.Round(r * AchievementRewardScale)) }); }
         public static string N0(double n) { return Grp(Math.Floor(n)); }
 
@@ -203,7 +203,7 @@ namespace Railine
                 var ks = QD.Keys.Where(k => QD[k].av() && !QS.Any(q => q.k == k)).ToList();
                 if (ks.Count == 0) break;
                 string kk = ks[(int)(rng.NextDouble() * ks.Count)]; double tt = QD[kk].t(L);
-                QS.Add(new Quest { k = kk, t = tt, b = QV[kk](), r = Math.Max(10, Math.Round(QD[kk].r(tt) * .35)), u = now + 3 * 1440, d = false });
+                QS.Add(new Quest { k = kk, t = tt, b = QV[kk](), r = Math.Max(10, Math.Round(QD[kk].r(tt) * .20)), u = now + 3 * 1440, d = false });
             }
         }
 
