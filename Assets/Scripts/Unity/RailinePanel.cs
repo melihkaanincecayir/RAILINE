@@ -260,7 +260,7 @@ namespace Railine
             foreach (char ch0 in s.ToLowerInvariant().Replace("i̇", "i")) { int ix = TrOrder.IndexOf(ch0); sb.Append(ix >= 0 ? (char)('a' + ix) : ch0); }
             return sb.ToString();
         }
-        List<int> UnlockedSorted() { return Enumerable.Range(0, g.D.Count).Where(i => g.lv[i] > 0).OrderBy(i => TrKey(g.D[i].n), StringComparer.Ordinal).ToList(); }
+        List<int> UnlockedSorted() { return Enumerable.Range(0, g.D.Count).Where(i => g.lv[i] > 0 && (string.IsNullOrEmpty(g.D[i].countryId) || string.Equals(g.D[i].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase))).OrderBy(i => TrKey(g.D[i].n), StringComparer.Ordinal).ToList(); }
         string Pop(int i) { double p = g.POP[i]; return p >= 1000 ? (p / 1000).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " milyon" : p + " bin"; }
 
         void Bar(float f, Color c)
