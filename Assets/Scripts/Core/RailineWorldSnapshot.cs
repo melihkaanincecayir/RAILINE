@@ -33,7 +33,7 @@ namespace Railine
 
             var save = new RailineWorldSessionSave
             {
-                formatVersion = 2,
+                formatVersion = 3,
                 worldMinutes = game.gT,
                 companyBalance = game.money
             };
@@ -54,8 +54,8 @@ namespace Railine
                     platforms = game.plat[i],
                     isHub = city.h,
                     waitingPassengers = game.w[i],
-                    passengerDestinations = game.wq != null && i < game.wq.Length && game.wq[i] != null
-                        ? (double[])game.wq[i].Clone() : new double[0],
+                    passengerDestinations = new double[0],
+                    passengerQueue = CaptureSparseQueue(game, i, count, cityIds),
                     freightStock = game.stk != null && i < game.stk.Length && game.stk[i] != null
                         ? (double[])game.stk[i].Clone() : new double[0]
                 });
@@ -170,10 +170,28 @@ namespace Railine
             return save;
         }
 
+        static List<RailineWorldQueueEntry> CaptureSparseQueue(Game game, int sourceIndex, int cityCount, string[] cityIds)
+        {
+            var result = new List<RailineWorldQueueEntry>();
+            if (game.wq == null || sourceIndex >= game.wq.Length || game.wq[sourceIndex] == null) return result;
+            double[] row = game.wq[sourceIndex];
+            if (row.Length != cityCount)
+                throw new InvalidOperationException("Yolcu kuyruğu şehir sayısıyla eşleşmiyor (index " + sourceIndex + ").");
+            for (int destination = 0; destination < row.Length; destination++)
+            {
+                double amount = row[destination];
+                if (double.IsNaN(amount) || double.IsInfinity(amount))
+                    throw new InvalidOperationException("Yolcu kuyruğunda sonlu olmayan miktar var (index " + sourceIndex + ").");
+                if (amount > 0)
+                    result.Add(new RailineWorldQueueEntry { destinationCityId = cityIds[destination], amount = amount });
+            }
+            return result;
+        }
+
         public static void Validate(RailineWorldSessionSave save)
         {
             if (save == null) throw new ArgumentNullException("save");
-            if (save.formatVersion != 2) throw new InvalidOperationException("Desteklenmeyen dünya kayıt sürümü.");
+            if (save.formatVersion != 2 && save.formatVersion != 3) throw new InvalidOperationException("Desteklenmeyen dünya kayıt sürümü.");
             if (save.cities == null || save.rails == null || save.trains == null)
                 throw new InvalidOperationException("Dünya kaydının şehir, ray veya tren listesi eksik.");
             var cityIds = new HashSet<string>(StringComparer.Ordinal);
@@ -186,8 +204,11 @@ namespace Railine
                 if (city.stationLevel < 0 || city.platforms < 0 ||
                     double.IsNaN(city.waitingPassengers) || double.IsInfinity(city.waitingPassengers) ||
                     city.waitingPassengers < 0 || city.passengerDestinations == null ||
-                    city.passengerDestinations.Length != cityCount ||
+                    (city.passengerDestinations.Length > 0 && city.passengerDestinations.Length != cityCount) ||
                     city.passengerDestinations.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0) ||
+                    (city.passengerQueue != null && city.passengerQueue.Any(entry => entry == null ||
+                        string.IsNullOrWhiteSpace(entry.destinationCityId) || !cityIds.Contains(entry.destinationCityId) ||
+                        double.IsNaN(entry.amount) || double.IsInfinity(entry.amount) || entry.amount < 0)) ||
                     city.freightStock == null || city.freightStock.Length != 3 ||
                     city.freightStock.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0))
                     throw new InvalidOperationException("Dünya kaydında şehir yolcu/yük verisi geçersiz: " + city.cityId);
