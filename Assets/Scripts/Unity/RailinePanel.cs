@@ -663,20 +663,31 @@ namespace Railine
                 var selectedEdge = g.E[selectedRail];
                 if (selectedEdge != null && selectedEdge.done && selectedEdge.kl == 0)
                 {
-                    float panelW = Mathf.Min(270f, mapR.width - 24f);
-                    float panelH = 76f;
+                    float panelW = Mathf.Min(340f, mapR.width - 24f);
+                    float panelH = 88f;
                     Rect panel = new Rect(mapR.xMax - panelW - 12f, mapR.yMax - panelH - 12f, panelW, panelH);
                     GUI.Box(panel, GUIContent.none, sCard18);
-                    GUI.Label(new Rect(panel.x + 10f, panel.y + 7f, panelW - 20f, 22f),
-                        Localization.TranslateLegacy(g.Rn(selectedRail) + " · Normal hat"), sBold);
+
+                    // Keep the route name on its own high-contrast line so long city pairs
+                    // cannot collide with the action or become unreadable in narrow views.
+                    GUIStyle routeTitle = new GUIStyle(sBold);
+                    routeTitle.fontSize = Mathf.Max(12, sBold.fontSize);
+                    routeTitle.wordWrap = false;
+                    routeTitle.clipping = TextClipping.Clip;
+                    routeTitle.alignment = TextAnchor.MiddleLeft;
+                    GUI.Label(new Rect(panel.x + 12f, panel.y + 7f, panelW - 24f, 23f),
+                        Localization.TranslateLegacy(g.Rn(selectedRail)), routeTitle);
+                    GUI.Label(new Rect(panel.x + 12f, panel.y + 29f, panelW - 24f, 17f),
+                        Localization.TranslateLegacy("Normal hat"), sSmall);
+
                     if (selectedEdge.el)
                     {
-                        GUI.Label(new Rect(panel.x + 10f, panel.y + 34f, panelW - 20f, 30f),
+                        GUI.Label(new Rect(panel.x + 12f, panel.y + 52f, panelW - 24f, 27f),
                             Localization.TranslateLegacy("Elektrifikasyon tamamlandı ⚡"), sSmall);
                     }
                     else if (selectedEdge.HasEE)
                     {
-                        GUI.Label(new Rect(panel.x + 10f, panel.y + 34f, panelW - 20f, 30f),
+                        GUI.Label(new Rect(panel.x + 12f, panel.y + 52f, panelW - 24f, 27f),
                             Localization.TranslateLegacy("Elektrifikasyon sürüyor · " + g.EpText(selectedEdge)), sSmall);
                     }
                     else
@@ -684,8 +695,8 @@ namespace Railine
                         double electrificationCost = Game.Nice(selectedEdge.km * .5);
                         bool wasEnabled = GUI.enabled;
                         GUI.enabled = wasEnabled && g.money >= electrificationCost;
-                        if (GUI.Button(new Rect(panel.x + 10f, panel.y + 34f, panelW - 20f, 32f),
-                            Localization.TranslateLegacy("Elektrifikasyonu yap · " + Game.Fmt(electrificationCost)), sBtn))
+                        if (GUI.Button(new Rect(panel.x + 12f, panel.y + 51f, panelW - 24f, 29f),
+                            Localization.TranslateLegacy("Elektrifikasyon yap · " + Game.Fmt(electrificationCost)), sBtn))
                         {
                             int edgeIndex = selectedRail;
                             Do(() => g.Elec(edgeIndex));
