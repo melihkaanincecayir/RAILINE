@@ -645,8 +645,13 @@ namespace Railine
             }
         }
 
-        public List<int> PathF(int a, int b, int rq)
+        public List<int> PathF(int a, int b, int rq, string countryId = null)
         {
+            if (a < 0 || a >= D.Count || b < 0 || b >= D.Count) return null;
+            if (!string.IsNullOrEmpty(countryId) &&
+                (!string.Equals(D[a].countryId, countryId, StringComparison.OrdinalIgnoreCase) ||
+                 !string.Equals(D[b].countryId, countryId, StringComparison.OrdinalIgnoreCase))) return null;
+
             int N = D.Count; var d = new double[N]; var pv = new int[N]; var dn = new bool[N];
             for (int i = 0; i < N; i++) { d[i] = 1e9; pv[i] = -1; }
             d[a] = 0;
@@ -659,10 +664,16 @@ namespace Railine
                 foreach (var kv in eidT[u])
                 {
                     int j = kv.Key;
+                    if (!string.IsNullOrEmpty(countryId) &&
+                        !string.Equals(D[j].countryId, countryId, StringComparison.OrdinalIgnoreCase)) continue;
                     foreach (int ei in kv.Value)
                     {
                         var e = E[ei];
-                        if (e.done && lv[e.a] > 0 && lv[e.b] > 0 && ClsOk(e, rq) && d[u] + e.km < d[j]) { d[j] = d[u] + e.km; pv[j] = u; }
+                        if (e.done && lv[e.a] > 0 && lv[e.b] > 0 && ClsOk(e, rq) && d[u] + e.km < d[j])
+                        {
+                            d[j] = d[u] + e.km;
+                            pv[j] = u;
+                        }
                     }
                 }
             }
