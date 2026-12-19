@@ -386,10 +386,9 @@ namespace Railine
             if (F.edit >= 0 && ed == null) F.edit = -1;
             if (ed != null) GUILayout.Label(Localization.TranslateLegacy("Düzenleniyor: " + ed.name), sBold);
             CitySel(Localization.TranslateLegacy("Nereden"), F.a, U, v => { F.a = v; F.on = null; }); CitySel(Localization.TranslateLegacy("Nereye"), F.b, U, v => { F.b = v; F.on = null; });
-            int rq = Game.RQT[F.ty]; var P = g.PathF(F.a, F.b, rq);
-            if (!IsActiveCountryRoute(P)) P = null;
-            var Pa = P ?? g.PathF(F.a, F.b, -1);
-            if (!IsActiveCountryRoute(Pa)) Pa = null;
+            int rq = Game.RQT[F.ty];
+            var P = g.PathF(F.a, F.b, rq, g.CountryId);
+            var Pa = P ?? g.PathF(F.a, F.b, -1, g.CountryId);
             if (F.on == null && P != null) { F.on = new HashSet<int>(); foreach (int c in P) if (g.D[c].h) F.on.Add(c); }
             if (P != null)
             {
