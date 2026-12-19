@@ -871,7 +871,7 @@ namespace Railine
 
         public void Buy()
         {
-            var P = PathF(F.a, F.b, RQT[F.ty]); double p = PriceJs(F.ty);
+            var P = PathF(F.a, F.b, RQT[F.ty], CountryId); double p = PriceJs(F.ty);
             if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
             if (money < p) return;
             money -= p;
@@ -942,7 +942,7 @@ namespace Railine
         public void SaveT()
         {
             if (F.edit < 0 || F.edit >= trains.Count) return;
-            var t = trains[F.edit]; var P = PathF(F.a, F.b, RQT[F.ty]);
+            var t = trains[F.edit]; var P = PathF(F.a, F.b, RQT[F.ty], CountryId);
             if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
             int nt = F.ty; double dif = nt != t.ty ? PriceJs(nt) - Nice(TT[t.ty].cost / 2) : 0;
             if (money < dif) { Toast(Localization.Format("game.change_cost", Fmt(dif))); return; }
