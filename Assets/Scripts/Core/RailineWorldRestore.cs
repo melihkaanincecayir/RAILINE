@@ -23,10 +23,6 @@ namespace Railine
                 wq.Any(row => row == null) || stk.Any(row => row == null))
                 throw new InvalidOperationException("Çalışan dünya dizileri geri yükleme için hazır değil.");
 
-            var savedCityIndexById = new Dictionary<string, int>(StringComparer.Ordinal);
-            for (int i = 0; i < save.cities.Count; i++)
-                savedCityIndexById.Add(save.cities[i].cityId, i);
-
             var nextLv = (int[])lv.Clone();
             var nextPlatforms = (int[])plat.Clone();
             var nextWaiting = (double[])w.Clone();
