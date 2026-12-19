@@ -714,7 +714,8 @@ namespace Railine
         {
             if (money < cost[i]) { Toast(Localization.Format("game.need_money", Fmt(cost[i]))); return; }
             money -= cost[i]; lv[i] = 1; ST.unl++; Toast(Localization.Format("game.city_connected", D[i].n));
-            if (tu == 5) Adv(5);
+            // Tutorial city-unlock lesson is complete after the first successful nearby-city purchase.
+            if (tu == 4) Adv(4);
             Struct();
         }
         public void Upgrade(int i)
