@@ -1042,6 +1042,43 @@ namespace Railine
                 float q = Mathf.Sqrt(Mathf.Pow(sx(D[i].X) - pos.x, 2) + Mathf.Pow(sy(D[i].Y) - pos.y, 2));
                 if (q < bd) { bd = q; bi = i; }
             }
+
+            // Near-city rail segments can lie inside the generous city hit circles.
+            // Prefer the rail only when the pointer is clearly closer to its geometry
+            // than to any city marker, leaving city-center clicks unchanged.
+            if (!dm)
+            {
+                epc.Clear();
+                int nearestEdge = -1;
+                float nearestRailDistance = Mathf.Clamp(18f * MapScale, 14f, 30f);
+                for (int edgeIndex = 0; edgeIndex < g.E.Count; edgeIndex++)
+                {
+                    var points = EPoly(edgeIndex).p;
+                    for (int pointIndex = 1; pointIndex < points.Length; pointIndex++)
+                    {
+                        float ax = points[pointIndex - 1].x, ay = points[pointIndex - 1].y;
+                        float dx = points[pointIndex].x - ax, dy = points[pointIndex].y - ay;
+                        float t = Mathf.Clamp01(((pos.x - ax) * dx + (pos.y - ay) * dy) /
+                                                (dx * dx + dy * dy + 1e-9f));
+                        float distance = Mathf.Sqrt(Mathf.Pow(ax + t * dx - pos.x, 2) +
+                                                    Mathf.Pow(ay + t * dy - pos.y, 2));
+                        if (distance < nearestRailDistance)
+                        {
+                            nearestRailDistance = distance;
+                            nearestEdge = edgeIndex;
+                        }
+                    }
+                }
+
+                if (nearestEdge >= 0 && (bi < 0 || nearestRailDistance + 8f < bd))
+                {
+                    g.selT = -1;
+                    g.selE = nearestEdge;
+                    tab = 2;
+                    return;
+                }
+            }
+
             if (bi < 0)
             {
                 // Boş alana değil, komşu ülke silüetine tıklandıysa o ülkeyi görünümün merkezine al.
