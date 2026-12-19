@@ -112,7 +112,7 @@ Older saves do not contain these fields. When loaded, they receive a new train I
 
 `RailineWorldSnapshot.Capture(Game)` creates a version-3 `RailineWorldSessionSave` from the current runtime state without changing the live `Game`. It captures canonical city IDs, station levels/platforms/hubs, waiting passengers and destinations, freight stock, rail construction/electrification/revenue/geometry, and train route and operational fields including passenger manifests, freight order, movement state, breakdown timer and owner country. The capture is validated for duplicate identities, invalid endpoints, missing route cities and invalid passenger/freight references; an invalid snapshot throws and must not be committed.
 
-This is a one-way capture/validation stage only. It is not yet wired to profile persistence or restoration, and the existing country-switch flow still creates a new `Game`. Also, runtime passenger and freight arrays are index-based; a restore adapter must remap those references through the snapshot city-ID table before the world session can safely resume.
+This section records the original capture-only implementation stage. The later profile persistence and startup restore integration described below supersede that historical limitation. Runtime passenger and freight arrays remain index-based and are remapped through the snapshot city-ID table during restore.
 
 
 ## Profile persistence for world snapshots
@@ -152,9 +152,9 @@ The required order is: construct the target country's `Game`, call `RestoreWorld
 
 `RailineView.CreateCountryGameWithWorldSnapshot` now attempts to apply the saved shared-world snapshot after constructing the selected country's legacy game. It first validates the complete city/rail/train mapping, then restores infrastructure and replaces the train list with the side-effect-free reconstructed trains. The same path is used on startup and when opening another unlocked country, so the latest shared network and train fleet are presented in either country context.
 
-If validation or application fails, the partially modified `Game` instance is discarded and recreated from the untouched country `SaveData`; a warning is written to the Unity Console. The world snapshot remains optional, and a missing snapshot continues to use the legacy load path. New careers still start from a clean profile and do not import an old world snapshot.
+If validation or application fails, the partially modified `Game` instance is discarded and recreated from the untouched country `SaveData`; a warning is written to the Unity Console. The world snapshot remains optional, and a missing snapshot continues to use the legacy load path. The current `ResetCareer` behavior clears all country career entries, rather than retaining other country saves.
 
-This integration does not yet create a persistent single `Game` instance across country switches: each switch still constructs a new `Game` and rehydrates it from the same saved world snapshot. It is a safe persistence bridge, not yet continuous background simulation. Unity compilation and runtime tests have not been run in this environment.
+The current country-switch implementation has since moved to `SwitchCountryContext`, which changes the active country context in place instead of constructing a new `Game` on every switch. This document's earlier statements describing per-switch `Game` reconstruction are historical and no longer describe current behavior. Unity compilation and runtime tests have not been run in this environment.
 
 
 ## Sparse passenger destination queues (world snapshot format v3)
