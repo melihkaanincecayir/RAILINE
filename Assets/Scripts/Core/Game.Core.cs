@@ -933,7 +933,19 @@ namespace Railine
             var train = MkT(trainType, name, new List<int>(route), stopFlags, validSchedule, 'p', 0, null);
             train.ownerCountryId = departureCountryId;
             trains.Add(train);
-            ST.trainsBought++;
+            if (string.Equals(departureCountryId, CountryId, StringComparison.OrdinalIgnoreCase))
+                ST.trainsBought++;
+            else
+            {
+                RailineCountryRuntimeState ownerState;
+                if (!countryRuntimeStates.TryGetValue(departureCountryId, out ownerState) || ownerState == null)
+                {
+                    ownerState = new RailineCountryRuntimeState { countryId = departureCountryId, stats = new Stats() };
+                    countryRuntimeStates[departureCountryId] = ownerState;
+                }
+                if (ownerState.stats == null) ownerState.stats = new Stats();
+                ownerState.stats.trainsBought++;
+            }
             Toast(name + " uluslararası seferlere başladı");
             Adv(2);
             Struct();
