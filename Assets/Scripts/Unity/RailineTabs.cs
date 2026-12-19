@@ -393,8 +393,8 @@ namespace Railine
                 (string.IsNullOrEmpty(g.D[F.a].countryId) || string.Equals(g.D[F.a].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
             bool validTo = F.b >= 0 && F.b < g.D.Count &&
                 (string.IsNullOrEmpty(g.D[F.b].countryId) || string.Equals(g.D[F.b].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
-            if (!validFrom || !U.Contains(F.a)) F.a = U[0];
-            if (!validTo || !U.Contains(F.b)) F.b = U[U.Count - 1];
+            if (!validFrom) F.a = U[0];
+            if (!validTo) F.b = U[U.Count - 1];
 
             var ed = F.edit >= 0 && F.edit < g.trains.Count && IsActiveCountryRoute(g.trains[F.edit].P)
                 ? g.trains[F.edit] : null;
