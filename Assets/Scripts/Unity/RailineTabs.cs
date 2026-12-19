@@ -367,20 +367,33 @@ namespace Railine
             }
         }
 
+        bool IsActiveCountryRoute(List<int> route)
+        {
+            return route != null && route.Count > 0 && route.All(city =>
+                city >= 0 && city < g.D.Count &&
+                (string.IsNullOrEmpty(g.D[city].countryId) ||
+                 string.Equals(g.D[city].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase)));
+        }
+
         // ---- Sekme: Trenler ----
         void TabTrains()
         {
             var U = UnlockedSorted(); var F = g.F;
             if (U.Count == 0) return;
             if (!U.Contains(F.a)) F.a = U[0]; if (!U.Contains(F.b)) F.b = U[U.Count - 1];
-            var ed = F.edit >= 0 && F.edit < g.trains.Count ? g.trains[F.edit] : null;
+            var ed = F.edit >= 0 && F.edit < g.trains.Count && IsActiveCountryRoute(g.trains[F.edit].P)
+                ? g.trains[F.edit] : null;
+            if (F.edit >= 0 && ed == null) F.edit = -1;
             if (ed != null) GUILayout.Label(Localization.TranslateLegacy("Düzenleniyor: " + ed.name), sBold);
             CitySel(Localization.TranslateLegacy("Nereden"), F.a, U, v => { F.a = v; F.on = null; }); CitySel(Localization.TranslateLegacy("Nereye"), F.b, U, v => { F.b = v; F.on = null; });
-            int rq = Game.RQT[F.ty]; var P = g.PathF(F.a, F.b, rq); var Pa = P ?? g.PathF(F.a, F.b, -1);
+            int rq = Game.RQT[F.ty]; var P = g.PathF(F.a, F.b, rq);
+            if (!IsActiveCountryRoute(P)) P = null;
+            var Pa = P ?? g.PathF(F.a, F.b, -1);
+            if (!IsActiveCountryRoute(Pa)) Pa = null;
             if (F.on == null && P != null) { F.on = new HashSet<int>(); foreach (int c in P) if (g.D[c].h) F.on.Add(c); }
             if (P != null)
             {
-                double km = 0; for (int i = 1; i < P.Count; i++) km += g.E[g.eid[P[i - 1]][P[i]]].km;
+                double km = g.RouteDistances(P, rq).Last();
                 GUILayout.Label(Localization.TranslateLegacy("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km"), sBold);
                 GUILayout.Label(Localization.TranslateLegacy("Ara durak eklemek veya çıkarmak için şehir satırına tıkla."), sSmall);
                 for (int i = 0; i < P.Count; i++)
@@ -408,10 +421,12 @@ namespace Railine
                 if (Btn(Localization.TranslateLegacy("Vazgeç"), sGhost)) Do(() => { F.edit = -1; F.name = ""; F.on = null; });
             }
             else if (BuyBtn(Localization.TranslateLegacy(P != null ? "Hattı kur · " + Game.Fmt(p) : (Pa != null ? Game.RQN[rq] + " gerekli · Raylar sekmesi" : "Hat yok")), p, P == null)) Do(() => g.Buy());
-            GUILayout.Label(Localization.TranslateLegacy("Trenlerim (" + g.trains.Count(t => t.kind == 'p') + ")"), sBold);
-            for (int ti = 0; ti < g.trains.Count; ti++)
+            var localPassengerTrains = g.trains.Select((train, index) => new { train, index })
+                .Where(x => x.train.kind == 'p' && IsActiveCountryRoute(x.train.P)).ToList();
+            GUILayout.Label(Localization.TranslateLegacy("Trenlerim (" + localPassengerTrains.Count + ")"), sBold);
+            foreach (var entry in localPassengerTrains)
             {
-                var t = g.trains[ti]; if (t.kind != 'p') continue; int tti = ti;
+                var t = entry.train; int tti = entry.index;
                 GUILayout.BeginVertical(g.selT == ti ? sBox : sItem);
                 GUILayout.BeginHorizontal(); Swatch(C(Game.TT[t.ty].col));
                 if (GUILayout.Button(t.name, sBold)) Do(() => { g.selT = tti; g.selE = -1; }); GUILayout.EndHorizontal();
