@@ -568,9 +568,20 @@ namespace Railine
         public int EAt(int a, int b, int rq)
         {
             List<int> L;
-            if (b < 0 || b >= D.Count || !eidT[a].TryGetValue(b, out L)) return -1;
-            foreach (int i in L) if (E[i].done && ClsOk(E[i], rq)) return i;
-            return -1;
+            if (a < 0 || a >= D.Count || b < 0 || b >= D.Count ||
+                !eidT[a].TryGetValue(b, out L)) return -1;
+
+            // Route search considers every parallel rail. Runtime movement and
+            // cumulative route distances must use the same shortest eligible rail.
+            int best = -1;
+            foreach (int i in L)
+            {
+                if (i < 0 || i >= E.Count) continue;
+                Edge edge = E[i];
+                if (!edge.done || !ClsOk(edge, rq)) continue;
+                if (best < 0 || edge.km < E[best].km) best = i;
+            }
+            return best;
         }
 
         // Build cumulative route distances using the same rail class selected by PathF/EAt.
