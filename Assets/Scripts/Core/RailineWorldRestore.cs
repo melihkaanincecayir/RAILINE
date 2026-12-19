@@ -42,6 +42,7 @@ namespace Railine
             {
                 RailineWorldCitySave source = save.cities[savedIndex];
                 int target = plan.SavedCityToRuntime[savedIndex];
+                var queue = new double[count];
                 // Decode in saved-city order, then remap the dense runtime row by stable city identity.
                 double[] savedQueue = RailinePassengerQueueCodec.DecodePassengerQueue(
                     source.passengerQueue ?? new List<RailineWorldQueueEntry>(),
