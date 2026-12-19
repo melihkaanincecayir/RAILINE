@@ -432,14 +432,19 @@ namespace Railine
         public double PriceJs(int ty) { return Nice(TT[ty].cost * Math.Pow(1.15, OwnedJs(ty))); }
         bool CanPurchasePassengerTier(int ty)
         {
-            if (ty <= 0) return true;
-            // Yeni kariyerde teknoloji sırası korunur; mevcut seviyedeki kayıtlı filolar bozulmaz.
-            return trains.Any(t => t.kind == 'p' && (t.ty == ty - 1 || t.ty == ty));
+            return PassengerTierRules.CanPurchase(ty, trains.Where(t => t.kind == 'p').Select(t => t.ty));
+        }
+        public bool IsPassengerTierAvailable(int ty) { return CanPurchasePassengerTier(ty); }
+        public int NextRequiredPassengerTier(int ty)
+        {
+            return PassengerTierRules.NextRequiredTier(ty, trains.Where(t => t.kind == 'p').Select(t => t.ty));
         }
         bool RequirePassengerTier(int ty)
         {
             if (CanPurchasePassengerTier(ty)) return true;
-            Toast("Önce " + TT[ty - 1].n + " trenini filona eklemelisin.");
+            int required = NextRequiredPassengerTier(ty);
+            string tierName = required >= 0 && required < TT.Length ? TT[required].n : "";
+            Toast(Localization.Format("game.tier_required", tierName));
             return false;
         }
         public TInfo TY(Train t) { return t.kind == 'f' ? FR[t.ty] : t.kind == 't' ? t.spec : TT[t.ty]; }
