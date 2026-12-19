@@ -572,6 +572,23 @@ namespace Railine
             foreach (int i in L) if (E[i].done && ClsOk(E[i], rq)) return i;
             return -1;
         }
+
+        // Build cumulative route distances using the same rail class selected by PathF/EAt.
+        // eid stores only the first parallel edge and is not sufficient for typed routes.
+        public List<double> RouteDistances(List<int> route, int requirement)
+        {
+            if (route == null || route.Count == 0)
+                throw new ArgumentException("Tren güzergâhı boş olamaz.", nameof(route));
+            var distances = new List<double>(route.Count) { 0 };
+            for (int i = 1; i < route.Count; i++)
+            {
+                int edgeIndex = EAt(route[i - 1], route[i], requirement);
+                if (edgeIndex < 0)
+                    throw new InvalidOperationException("Tren güzergâhında uygun tamamlanmış ray bulunamadı.");
+                distances.Add(distances[i - 1] + E[edgeIndex].km);
+            }
+            return distances;
+        }
         public int ReqT(Train t) { return t.kind == 'f' ? new[] { 0, 1, 0 }[t.ty] : t.kind == 't' ? (t.ty == 2 ? 1 : 0) : RQT[t.ty]; }
 
         public int AddE(int a, int b, int kl, string col, double bs, double be, int el, double eb, double ee, List<P2> pts, bool seaCrossing = false)
@@ -854,8 +871,7 @@ namespace Railine
             string nm = (F.name ?? "").Trim(); if (nm != "") t.name = nm;
             t.P = P; var on = F.on ?? new HashSet<int>();
             t.st = P.Select((c, i) => i == 0 || i == P.Count - 1 || on.Contains(c)).ToList();
-            t.K = new List<double> { 0 };
-            for (int i = 1; i < P.Count; i++) t.K.Add(t.K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
+            t.K = RouteDistances(P, RQT[nt]);
             t.sched = (F.ty >= 3 ? F.sched.Where(x => x >= 360) : F.sched).OrderBy(x => x).ToList();
             t.idx = 0; t.dir = 1; t.p = 0; t.state = TState.Wait; t.dwell = .3; t.g = new List<Pax>(); t.hold = false;
             Arrive(t); F.edit = -1; F.name = ""; F.on = null; Toast(Localization.Format("game.train_updated", t.name)); Struct();
