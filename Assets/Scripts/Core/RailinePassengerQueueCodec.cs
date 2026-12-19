@@ -32,8 +32,23 @@ namespace Railine
 
         public static double[] DecodePassengerQueue(IList<RailineWorldQueueEntry> sparse, IList<string> cityIds)
         {
+            return DecodePassengerQueue(sparse, null, cityIds);
+        }
+
+        public static double[] DecodePassengerQueue(IList<RailineWorldQueueEntry> sparse, double[] legacyDense, IList<string> cityIds)
+        {
             if (sparse == null) throw new ArgumentNullException("sparse");
             if (cityIds == null) throw new ArgumentNullException("cityIds");
+            if (sparse.Count == 0 && legacyDense != null && legacyDense.Length > 0)
+            {
+                if (legacyDense.Length != cityIds.Count)
+                    throw new ArgumentException("Legacy dense queue and city ID counts must match.", "legacyDense");
+                var legacyCopy = (double[])legacyDense.Clone();
+                for (int i = 0; i < legacyCopy.Length; i++)
+                    if (double.IsNaN(legacyCopy[i]) || double.IsInfinity(legacyCopy[i]) || legacyCopy[i] < 0)
+                        throw new ArgumentOutOfRangeException("legacyDense", "Passenger amounts must be finite and non-negative.");
+                return legacyCopy;
+            }
 
             var indexById = new Dictionary<string, int>(StringComparer.Ordinal);
             for (int i = 0; i < cityIds.Count; i++)
