@@ -227,7 +227,15 @@ namespace Railine
         {
             if (D == null || D.Count == 0) return 0;
 
-            // Başlangıç ülkesindeki açık başlangıç şehirlerine coğrafi olarak en yakın
+            // Türkiye'nin eski eğitim akışındaki üçüncü hedef Kırklareli olarak korunur.
+            if (string.Equals(CountryId, "TR", StringComparison.OrdinalIgnoreCase))
+            {
+                int legacyTarget = Ix("Kırklareli");
+                if (legacyTarget >= 0 && (lv == null || legacyTarget >= lv.Length || lv[legacyTarget] == 0))
+                    return legacyTarget;
+            }
+
+            // Diğer ülkelerde başlangıç şehirlerine coğrafi olarak en yakın kilitli
             // kilitli şehri seç. Veri listesindeki sıraya bağlı seçim uzak bir şehri
             // (ör. Gaziantep) eğitim hedefi yapabiliyordu.
             int best = -1;
