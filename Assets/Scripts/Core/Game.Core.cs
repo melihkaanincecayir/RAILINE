@@ -375,7 +375,8 @@ namespace Railine
 
         public int Ix(string n) { return D.FindIndex(d => d.n == n); }
         public static double JsRound(double x) { return Math.Floor(x + 0.5); }
-        public static double Nice(double x) { double m = Math.Pow(10, Math.Max(0, Math.Floor(Math.Log10(x)) - 1)); return JsRound(x / m) * m; }
+        // Para ve maliyet değerlerini tam birim cinsinden en yakına yuvarla; küsurat gösterme.
+        public static double Nice(double x) { return JsRound(x); }
         // Oyun ekonomisi dahili olarak TL bazında kalır. Seçim yalnızca gösterimi dönüştürür.
         public static string CurrencyCode = "TL";
         public static string Fmt(double n)
