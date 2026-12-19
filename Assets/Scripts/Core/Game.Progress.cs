@@ -227,7 +227,7 @@ namespace Railine
         {
             if (D == null || D.Count == 0) return 0;
 
-            // Türkiye'nin eski eğitim akışındaki üçüncü hedef Kırklareli olarak korunur.
+            // Türkiye'nin eski eğitim akışındaki üçüncü hedef Kırıkkale olarak korunur.
             if (string.Equals(CountryId, "TR", StringComparison.OrdinalIgnoreCase))
             {
                 int legacyTarget = Ix("Kırıkkale");
