@@ -230,7 +230,7 @@ namespace Railine
             // Türkiye'nin eski eğitim akışındaki üçüncü hedef Kırklareli olarak korunur.
             if (string.Equals(CountryId, "TR", StringComparison.OrdinalIgnoreCase))
             {
-                int legacyTarget = Ix("Kırklareli");
+                int legacyTarget = Ix("Kırıkkale");
                 if (legacyTarget >= 0 && (lv == null || legacyTarget >= lv.Length || lv[legacyTarget] == 0))
                     return legacyTarget;
             }
