@@ -34,14 +34,14 @@ namespace Railine
         {
             return Nice((3000 + km * 8) * TLOCO[ty].cost + TCFG[x.cfg].c + (x.exK != 0 ? 800 : 0) + (x.exY != 0 ? 1500 : 0));
         }
-        public double TKm(List<int> P) { double s = 0; for (int i = 1; i < P.Count; i++) s += E[eid[P[i - 1]][P[i]]].km; return s; }
+        public double TKm(List<int> P) { return RouteDistances(P, TF.ty == 2 ? 1 : 0).Last(); }
         public TX TXNow() { return new TX { cfg = TF.cfg, exK = TF.exK, exY = TF.exY }; }
 
         public Train MkT(int ty, string name, List<int> P, List<bool> st, List<int> sched, char kind, double ri, TX x)
         {
             if (kind == 't' && x == null) { x = new TX { cfg = 2 }; ty = ty + 1; }
-            var K = new List<double> { 0 };
-            for (int i = 1; i < P.Count; i++) K.Add(K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
+            int routeRequirement = kind == 'f' ? new[] { 0, 1, 0 }[ty] : kind == 't' ? (ty == 2 ? 1 : 0) : RQT[ty];
+            var K = RouteDistances(P, routeRequirement);
             var t = new Train
             {
                 trainId = Guid.NewGuid().ToString("N"),
@@ -251,7 +251,7 @@ namespace Railine
             money -= dif; t.price = pr; t.ty = TF.ty; t.x = x; t.spec = TSpec(TF.ty, x); t.need = Math.Ceiling(.6 * t.spec.cap);
             string nm = (TF.name ?? "").Trim(); if (nm != "") t.name = nm;
             t.P = P; t.st = TStops(P);
-            t.K = new List<double> { 0 }; for (int i = 1; i < P.Count; i++) t.K.Add(t.K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
+            t.K = RouteDistances(P, TF.ty == 2 ? 1 : 0);
             t.sched = TF.sched.OrderBy(v => v).ToList();
             t.idx = 0; t.dir = 1; t.p = 0; t.state = TState.Wait; t.dwell = .3; t.load = 0; t.hold = false;
             Arrive(t); TF.edit = -1; TF.name = ""; TF.on = null; TF.sched = new List<int>(); Toast(t.name + " güncellendi"); Struct();
@@ -311,7 +311,7 @@ namespace Railine
             var p1 = cur == o ? new List<int> { o } : PathF(cur, o, fq); var p2 = PathF(o, rq.to, fq);
             if (p1 == null || p2 == null) { Toast("Bu yük treni için uygun hat yok" + (fq == 1 ? " (elektrikli yük treni yalnızca elektrifikasyonlu hatta gider)" : "")); return; }
             var P = new List<int>(p1); P.AddRange(p2.Skip(1));
-            var K = new List<double> { 0 }; for (int i = 1; i < P.Count; i++) K.Add(K[i - 1] + E[eid[P[i - 1]][P[i]]].km);
+            var K = RouteDistances(P, fq);
             double ld = Math.Min(FR[t.ty].cap, Math.Min(Math.Floor(stk[o][rq.ci]), rq.tons));
             stk[o][rq.ci] -= ld;
             int l1 = p1.Count;
