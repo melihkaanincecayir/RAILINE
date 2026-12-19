@@ -923,7 +923,7 @@
       "startingCity": false
     },
     {
-      "name": "Sovetsk",
+      "name": "Sovetsk (Kaliningrad)",
       "longitude": 21.881961,
       "latitude": 55.071766,
       "population": 43309,
@@ -1155,7 +1155,7 @@
       "startingCity": false
     },
     {
-      "name": "Rostov",
+      "name": "Rostov (Yaroslavl)",
       "longitude": 39.404303,
       "latitude": 57.189157,
       "population": 33803,
@@ -1171,7 +1171,7 @@
       "startingCity": false
     },
     {
-      "name": "Kirov",
+      "name": "Kirov (Kaluga)",
       "longitude": 34.30482,
       "latitude": 54.085186,
       "population": 39319,
@@ -1235,7 +1235,7 @@
       "startingCity": false
     },
     {
-      "name": "Noginsk",
+      "name": "Noginsk (Moscow Oblast)",
       "longitude": 38.480018,
       "latitude": 55.870426,
       "population": 229731,
@@ -1667,7 +1667,7 @@
       "startingCity": false
     },
     {
-      "name": "Nakhodka",
+      "name": "Nakhodka (Yamalo-Nenets)",
       "longitude": 77.51996,
       "latitude": 67.750398,
       "population": 159551,
@@ -1683,7 +1683,7 @@
       "startingCity": false
     },
     {
-      "name": "Sovetsk",
+      "name": "Sovetsk (Kirov Oblast)",
       "longitude": 48.958086,
       "latitude": 57.578461,
       "population": 17869,
@@ -3115,7 +3115,7 @@
       "startingCity": false
     },
     {
-      "name": "Noginsk",
+      "name": "Noginsk (Siberia)",
       "longitude": 91.233335,
       "latitude": 64.483311,
       "population": 229731,
@@ -3411,7 +3411,7 @@
       "startingCity": false
     },
     {
-      "name": "Nakhodka",
+      "name": "Nakhodka (Primorsky Krai)",
       "longitude": 132.887434,
       "latitude": 42.837449,
       "population": 159551,
@@ -4115,7 +4115,7 @@
       "startingCity": false
     },
     {
-      "name": "Rostov",
+      "name": "Rostov-on-Don",
       "longitude": 39.71071,
       "latitude": 47.236594,
       "population": 1052000,
@@ -4187,7 +4187,7 @@
       "startingCity": false
     },
     {
-      "name": "Kirov",
+      "name": "Kirov (Kirov Oblast)",
       "longitude": 49.669981,
       "latitude": 58.590053,
       "population": 457437,
