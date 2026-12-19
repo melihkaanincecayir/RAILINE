@@ -39,18 +39,26 @@ namespace Railine
                 companyBalance = game.money
             };
             var cityIds = new string[count];
+            var uniqueCityIds = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < count; i++)
             {
                 City city = game.D[i];
                 if (city == null || string.IsNullOrWhiteSpace(city.countryId) || string.IsNullOrWhiteSpace(CityName(city)))
                     throw new InvalidOperationException("Şehir kimliği üretilemedi; kayıt alınmadı (index " + i + ").");
                 string id = WorldCityId.Create(city.countryId, CityName(city));
-                if (Array.IndexOf(cityIds, id, 0, i) >= 0)
+                if (!uniqueCityIds.Add(id))
                     throw new InvalidOperationException("Tekrarlanan dünya şehir kimliği: " + id);
                 cityIds[i] = id;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                City city = game.D[i];
+                if (game.wq[i] == null)
+                    throw new InvalidOperationException("Yolcu kuyruğu satırı eksik (index " + i + ").");
                 save.cities.Add(new RailineWorldCitySave
                 {
-                    cityId = id,
+                    cityId = cityIds[i],
                     stationLevel = game.lv[i],
                     platforms = game.plat[i],
                     isHub = city.h,
