@@ -872,6 +872,61 @@ namespace Railine
             F.name = ""; ST.trainsBought++; Toast(Localization.Format("game.train_departed", nm)); Adv(2); Struct();
         }
 
+        public void BuyInternationalTrain(List<int> route, HashSet<int> selectedStops, int trainType,
+            string trainName, List<int> schedule, string departureCountryId)
+        {
+            if (route == null || route.Count < 2 || trainType < 0 || trainType >= TT.Length)
+            {
+                Toast("Uluslararası tren güzergâhı veya tren tipi geçersiz");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(departureCountryId) ||
+                !string.Equals(D[route[0]].countryId, departureCountryId, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(D[route[0]].countryId, D[route[route.Count - 1]].countryId, StringComparison.OrdinalIgnoreCase))
+            {
+                Toast("Kalkış ve varış farklı ülkelerde olmalı");
+                return;
+            }
+            if (route.Any(i => i < 0 || i >= D.Count || lv[i] <= 0))
+            {
+                Toast("Güzergâhtaki tüm istasyonlar açık olmalı");
+                return;
+            }
+
+            int requirement = RQT[trainType];
+            for (int i = 1; i < route.Count; i++)
+                if (EAt(route[i - 1], route[i], requirement) < 0)
+                {
+                    Toast("Uluslararası güzergâhta tamamlanmamış veya uygun olmayan ray var");
+                    return;
+                }
+
+            double price = PriceJs(trainType);
+            if (money < price)
+            {
+                Toast("Uluslararası tren için " + Fmt(price) + " gerekli");
+                return;
+            }
+
+            var stops = selectedStops ?? new HashSet<int>();
+            var stopFlags = route.Select((city, index) =>
+                index == 0 || index == route.Count - 1 || stops.Contains(city)).ToList();
+            var validSchedule = (schedule ?? new List<int>())
+                .Where(mm => mm >= 0 && mm < 1440 && (trainType < 3 || mm >= 360))
+                .Distinct().OrderBy(mm => mm).ToList();
+            string name = (trainName ?? "").Trim();
+            if (name.Length == 0) name = D[route[0]].n + " – " + D[route[route.Count - 1]].n + " Uluslararası Ekspresi";
+
+            money -= price;
+            var train = MkT(trainType, name, new List<int>(route), stopFlags, validSchedule, 'p', 0, null);
+            train.ownerCountryId = departureCountryId;
+            trains.Add(train);
+            ST.trainsBought++;
+            Toast(name + " uluslararası seferlere başladı");
+            Adv(2);
+            Struct();
+        }
+
         public void SaveT()
         {
             if (F.edit < 0 || F.edit >= trains.Count) return;
