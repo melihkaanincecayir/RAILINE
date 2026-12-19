@@ -886,7 +886,8 @@ namespace Railine
         public void BuyInternationalTrain(List<int> route, HashSet<int> selectedStops, int trainType,
             string trainName, List<int> schedule, string departureCountryId)
         {
-            if (route == null || route.Count < 2 || trainType < 0 || trainType >= TT.Length)
+            if (route == null || route.Count < 2 || trainType < 0 || trainType >= TT.Length ||
+                route.Any(i => i < 0 || i >= D.Count))
             {
                 Toast("Uluslararası tren güzergâhı veya tren tipi geçersiz");
                 return;
@@ -898,7 +899,7 @@ namespace Railine
                 Toast("Kalkış ve varış farklı ülkelerde olmalı");
                 return;
             }
-            if (route.Any(i => i < 0 || i >= D.Count || lv[i] <= 0))
+            if (route.Any(i => lv[i] <= 0))
             {
                 Toast("Güzergâhtaki tüm istasyonlar açık olmalı");
                 return;
