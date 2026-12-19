@@ -385,16 +385,14 @@ namespace Railine
             var U = UnlockedSorted(); var F = g.F;
             if (U.Count == 0) return;
 
-            // Do not overwrite a player's endpoint choice on every IMGUI repaint.
-            // Only repair invalid indices or endpoints belonging to another country.
-            // A valid city index remains selected even if its availability changes while
-            // the panel is open; the route validation below will explain any missing path.
+            // Passenger endpoints are intentionally empty until the player selects them.
+            // Never inject a country's first/last city as an implicit route default.
             bool validFrom = F.a >= 0 && F.a < g.D.Count &&
                 (string.IsNullOrEmpty(g.D[F.a].countryId) || string.Equals(g.D[F.a].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
             bool validTo = F.b >= 0 && F.b < g.D.Count &&
                 (string.IsNullOrEmpty(g.D[F.b].countryId) || string.Equals(g.D[F.b].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
-            if (!validFrom) F.a = U[0];
-            if (!validTo) F.b = U[U.Count - 1];
+            if (!validFrom) F.a = -1;
+            if (!validTo) F.b = -1;
 
             var ed = F.edit >= 0 && F.edit < g.trains.Count && IsActiveCountryRoute(g.trains[F.edit].P)
                 ? g.trains[F.edit] : null;
@@ -402,10 +400,13 @@ namespace Railine
             if (ed != null) GUILayout.Label(Localization.TranslateLegacy("Düzenleniyor: " + ed.name), sBold);
             CitySel(Localization.TranslateLegacy("Nereden"), F.a, U, v => { F.a = v; F.on = null; }); CitySel(Localization.TranslateLegacy("Nereye"), F.b, U, v => { F.b = v; F.on = null; });
             int rq = Game.RQT[F.ty];
-            var P = g.PathF(F.a, F.b, rq, g.CountryId);
-            var Pa = P ?? g.PathF(F.a, F.b, -1, g.CountryId);
+            bool endpointsSelected = validFrom && validTo;
+            var P = endpointsSelected ? g.PathF(F.a, F.b, rq, g.CountryId) : null;
+            var Pa = endpointsSelected ? (P ?? g.PathF(F.a, F.b, -1, g.CountryId)) : null;
             if (F.on == null && P != null) { F.on = new HashSet<int>(); foreach (int c in P) if (g.D[c].h) F.on.Add(c); }
-            if (P != null)
+            if (!endpointsSelected)
+                GUILayout.Label(Localization.TranslateLegacy("Önce kalkış ve varış şehirlerini seç."), sSmall);
+            else if (P != null)
             {
                 double km = g.RouteDistances(P, rq).Last();
                 GUILayout.Label(Localization.TranslateLegacy("GÜZERGÂH DURAKLARI  ·  " + Math.Round(km) + " km"), sBold);
