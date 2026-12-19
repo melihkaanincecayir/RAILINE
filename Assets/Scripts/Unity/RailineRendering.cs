@@ -1270,9 +1270,9 @@ namespace Railine
                 var city = D[i];
                 if (!string.IsNullOrEmpty(city.countryId) && city.countryId != g.CountryId && !IsCountryUnlocked(city.countryId)) continue;
                 float radius = (city.h ? 8f : 4.5f) * z;
-                float x = sx(city.X), y = sy(city.Y), height = (city.h ? 17f : 13f) * z;
+                float x = sx(city.X), y = sy(city.Y), height = (city.h ? 15f : 11f) * z;
                 int style = g.lv[i] > 0 ? (city.h ? 1 : 0) : (city.h ? 4 : 3);
-                lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((city.h ? 16f : 12f) * z), 8, 104);
+                lblS.fontSize = Mathf.Clamp(Mathf.RoundToInt((city.h ? 13f : 10f) * z), 7, 104);
                 lblS.fontStyle = FontStyle.Bold;
                 string displayName = Localization.TranslateLegacy(city.n);
                 float textWidth = lblS.CalcSize(new GUIContent(displayName)).x;
@@ -1346,8 +1346,8 @@ namespace Railine
         void DrawCachedCityLabel(CachedCityLabel label)
         {
             int b = label.style;
-            int baseFs = (b == 4 || b == 1) ? 16 : 12;
-            int fs = Mathf.Clamp(Mathf.RoundToInt(baseFs * MapScale), 8, 104);
+            int baseFs = (b == 4 || b == 1) ? 13 : 10;
+            int fs = Mathf.Clamp(Mathf.RoundToInt(baseFs * MapScale), 7, 104);
             lblS.fontSize = fs;
             lblS.fontStyle = b == 3 ? FontStyle.Normal : FontStyle.Bold;
             Color main = b == 3 ? (dark ? C("#d4e0ec") : C("#465b70"))
