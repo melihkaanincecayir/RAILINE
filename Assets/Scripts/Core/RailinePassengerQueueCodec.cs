@@ -18,8 +18,10 @@ namespace Railine
 
             // Validate the complete ID table once before encoding queue amounts.
             for (int i = 0; i < cityIds.Count; i++)
+            {
                 if (string.IsNullOrWhiteSpace(cityIds[i]))
                     throw new ArgumentException("City IDs cannot be empty.", "cityIds");
+            }
 
             var result = new List<RailineWorldQueueEntry>();
             for (int i = 0; i < dense.Length; i++)
