@@ -384,7 +384,18 @@ namespace Railine
         {
             var U = UnlockedSorted(); var F = g.F;
             if (U.Count == 0) return;
-            if (!U.Contains(F.a)) F.a = U[0]; if (!U.Contains(F.b)) F.b = U[U.Count - 1];
+
+            // Do not overwrite a player's endpoint choice on every IMGUI repaint.
+            // Only repair invalid indices or endpoints belonging to another country.
+            // A valid city index remains selected even if its availability changes while
+            // the panel is open; the route validation below will explain any missing path.
+            bool validFrom = F.a >= 0 && F.a < g.D.Count &&
+                (string.IsNullOrEmpty(g.D[F.a].countryId) || string.Equals(g.D[F.a].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
+            bool validTo = F.b >= 0 && F.b < g.D.Count &&
+                (string.IsNullOrEmpty(g.D[F.b].countryId) || string.Equals(g.D[F.b].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase));
+            if (!validFrom || !U.Contains(F.a)) F.a = U[0];
+            if (!validTo || !U.Contains(F.b)) F.b = U[U.Count - 1];
+
             var ed = F.edit >= 0 && F.edit < g.trains.Count && IsActiveCountryRoute(g.trains[F.edit].P)
                 ? g.trains[F.edit] : null;
             if (F.edit >= 0 && ed == null) F.edit = -1;
