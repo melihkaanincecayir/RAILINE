@@ -975,7 +975,7 @@ namespace Railine
                 var tp = g.trains[g.selT].P;
                 for (int q = 1; q < tp.Count; q++) { int kk = g.EAt(tp[q - 1], tp[q], g.ReqT(g.trains[g.selT])); if (kk >= 0) hs.Add(kk); }
             }
-            foreach (int i in hs) if (i < E.Count && E[i].done) Polyline(new List<Vector2>(EPoly(i).p), 5f, C("#ff2d2d"));
+            foreach (int i in hs) if (i < E.Count && E[i].done) Polyline(new List<Vector2>(EPoly(i).p), 4f, C("#7aa2ff"));
 
             if (demandHeatmap) DrawDemandHeatmap();
 
