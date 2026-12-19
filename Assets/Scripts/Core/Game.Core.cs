@@ -28,7 +28,7 @@ namespace Railine
         // Önceki 0.1 ayarına göre oyun saati dört kat hızlanır.
         public const double SC = .4;
         public static readonly double FM = (2.0 / 3) / SC;
-        public static readonly double FARE = .010 * FM;
+        public static readonly double FARE = .0112 * FM; // Moderate 12% passenger and tourist fare increase.
         public static readonly double GMS = SC * 60;
 
         public static readonly TInfo[] TT = new TInfo[]
