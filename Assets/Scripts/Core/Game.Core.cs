@@ -292,6 +292,10 @@ namespace Railine
             // begin with the capital and the geographically nearest available city.
             if (string.Equals(countryId, "TR", StringComparison.OrdinalIgnoreCase))
             {
+                starts = Data.StartCities
+                    .Select(name => WorldCityId.Create(countryId, name))
+                    .Where(worldCityIndexById.ContainsKey)
+                    .Select(id => worldCityIndexById[id]).ToArray();
                 if (starts.Length == 0) starts = new[] { capital };
             }
             else
@@ -307,7 +311,7 @@ namespace Railine
                         double dy = D[i].Y - D[capital].Y;
                         return dx * dx + dy * dy;
                     })
-                    .FirstOrDefault(-1);
+                    .DefaultIfEmpty(-1).First();
                 starts = nearest >= 0 ? new[] { capital, nearest } : new[] { capital };
             }
 
