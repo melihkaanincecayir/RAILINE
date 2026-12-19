@@ -91,14 +91,6 @@
       "startingCity": false
     },
     {
-      "name": "Stavanger",
-      "longitude": 5.69003,
-      "latitude": 58.845412,
-      "population": 46911,
-      "hub": false,
-      "startingCity": false
-    },
-    {
       "name": "Drammen",
       "longitude": 10.199232,
       "latitude": 59.738481,
