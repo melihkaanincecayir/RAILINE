@@ -277,19 +277,38 @@ namespace Railine
                 .Select(x => WorldCityId.Create(countryId, x.name))
                 .Where(worldCityIndexById.ContainsKey)
                 .Select(x => worldCityIndexById[x]).ToArray();
-            if (starts.Length == 0)
+            int capital = -1;
+            if (!string.IsNullOrWhiteSpace(definition.capital))
+                TryGetWorldCityIndex(WorldCityId.Create(countryId, definition.capital), out capital);
+            if (capital < 0)
             {
-                int capital = -1;
-                if (!string.IsNullOrWhiteSpace(definition.capital))
-                    TryGetWorldCityIndex(WorldCityId.Create(countryId, definition.capital), out capital);
-                if (capital < 0)
-                {
-                    var countryIndices = Enumerable.Range(0, D.Count)
-                        .Where(i => string.Equals(D[i].countryId, countryId, StringComparison.OrdinalIgnoreCase)).ToArray();
-                    if (countryIndices.Length == 0) return false;
-                    capital = countryIndices.OrderByDescending(i => POP[i]).First();
-                }
-                starts = new[] { capital };
+                var countryIndices = Enumerable.Range(0, D.Count)
+                    .Where(i => string.Equals(D[i].countryId, countryId, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (countryIndices.Length == 0) return false;
+                capital = countryIndices.OrderByDescending(i => POP[i]).First();
+            }
+
+            // Türkiye keeps its original Ankara–Eskişehir start. In other countries,
+            // begin with the capital and the geographically nearest available city.
+            if (string.Equals(countryId, "TR", StringComparison.OrdinalIgnoreCase))
+            {
+                if (starts.Length == 0) starts = new[] { capital };
+            }
+            else
+            {
+                var countryIndices = Enumerable.Range(0, D.Count)
+                    .Where(i => string.Equals(D[i].countryId, countryId, StringComparison.OrdinalIgnoreCase) && i != capital)
+                    .ToArray();
+                int nearest = countryIndices
+                    .OrderBy(i =>
+                    {
+                        double meanLat = (D[i].Y + D[capital].Y) * 0.5 * Math.PI / 180.0;
+                        double dx = (D[i].X - D[capital].X) * Math.Cos(meanLat);
+                        double dy = D[i].Y - D[capital].Y;
+                        return dx * dx + dy * dy;
+                    })
+                    .FirstOrDefault(-1);
+                starts = nearest >= 0 ? new[] { capital, nearest } : new[] { capital };
             }
 
             Func<double, double, P2> project = (lon, lat) =>
