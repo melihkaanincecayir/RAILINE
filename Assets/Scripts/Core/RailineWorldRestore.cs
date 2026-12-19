@@ -42,14 +42,34 @@ namespace Railine
             {
                 RailineWorldCitySave source = save.cities[savedIndex];
                 int target = plan.SavedCityToRuntime[savedIndex];
-                if (source.passengerDestinations.Length != save.cities.Count)
-                    throw new InvalidOperationException("Yolcu hedef dizisi dünya şehir sayısıyla eşleşmiyor: " + source.cityId);
-
                 var queue = new double[count];
-                for (int destination = 0; destination < source.passengerDestinations.Length; destination++)
+                if (source.passengerQueue != null && source.passengerQueue.Count > 0)
                 {
-                    int runtimeDestination = plan.SavedCityToRuntime[destination];
-                    queue[runtimeDestination] = source.passengerDestinations[destination];
+                    // Sparse entries resolve stable destination IDs into current runtime indices.
+                    foreach (RailineWorldQueueEntry entry in source.passengerQueue)
+                    {
+                        int savedDestination = -1;
+                        for (int destination = 0; destination < save.cities.Count; destination++)
+                            if (string.Equals(save.cities[destination].cityId, entry.destinationCityId, StringComparison.Ordinal))
+                            {
+                                savedDestination = destination;
+                                break;
+                            }
+                        if (savedDestination < 0)
+                            throw new InvalidOperationException("Yolcu hedefi dünya kaydında bulunamadı: " + entry.destinationCityId);
+                        queue[plan.SavedCityToRuntime[savedDestination]] = entry.amount;
+                    }
+                }
+                else if (source.passengerDestinations != null && source.passengerDestinations.Length > 0)
+                {
+                    // Backward compatibility for legacy dense format-v2 profiles.
+                    if (source.passengerDestinations.Length != save.cities.Count)
+                        throw new InvalidOperationException("Yolcu hedef dizisi dünya şehir sayısıyla eşleşmiyor: " + source.cityId);
+                    for (int destination = 0; destination < source.passengerDestinations.Length; destination++)
+                    {
+                        int runtimeDestination = plan.SavedCityToRuntime[destination];
+                        queue[runtimeDestination] = source.passengerDestinations[destination];
+                    }
                 }
 
                 nextLv[target] = source.stationLevel;
