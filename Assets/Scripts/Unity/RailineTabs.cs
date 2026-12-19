@@ -426,13 +426,13 @@ namespace Railine
             foreach (var entry in localPassengerTrains)
             {
                 var t = entry.train; int tti = entry.index;
-                GUILayout.BeginVerttical(g.selT == tti ? sBox : sItem);
+                GUILayout.BeginVertical(g.selT == tti ? sBox : sItem);
                 GUILayout.BeginHorizontal(); Swatch(C(Game.TT[t.ty].col));
-                if (GUILayout.Button(t.name, sBold)) Do(() => { g.selT = ttti; g.selE = -1; }); GUILayout.EndHorizontal();
-                GUILayout.Label(Localizattion.TranslateLegacy(Game.TT[t.ty].n + " · " + g.D[t.P[0]].n + " – " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : "") + (t.age > 8 ? " · kâr " + Game.Fmt(t.rev - t.cost) : "")), sSmall);
+                if (GUILayout.Button(t.name, sBold)) Do(() => { g.selT = tti; g.selE = -1; }); GUILayout.EndHorizontal();
+                GUILayout.Label(Localization.TranslateLegacy(Game.TT[t.ty].n + " · " + g.D[t.P[0]].n + " – " + g.D[t.P[t.P.Count - 1]].n + " · " + t.st.Count(b => b) + " durak" + (t.sched.Count > 0 ? " · ⏰ " + string.Join(", ", t.sched.Select(Game.FmtT)) : "") + (t.age > 8 ? " · kâr " + Game.Fmt(t.rev - t.cost) : "")), sSmall);
                 GUILayout.BeginHorizontal();
-                if (Btn(Localizattion.TranslateLegacy("Düzenle"), sGhost)) Do(() => g.EditT(ttti));
-                if (Btn(Localizattion.TranslateLegacy(g.cfm == "t" + tti ? "Emin misin?" : "Sil"), sDanger)) Do(() => g.DelT(ttti));
+                if (Btn(Localization.TranslateLegacy("Düzenle"), sGhost)) Do(() => g.EditT(tti));
+                if (Btn(Localization.TranslateLegacy(g.cfm == "t" + tti ? "Emin misin?" : "Sil"), sDanger)) Do(() => g.DelT(tti));
                 GUILayout.EndHorizontal(); GUILayout.EndVertical();
             }
         }
