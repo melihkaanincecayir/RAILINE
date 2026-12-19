@@ -14,6 +14,11 @@ namespace Railine
         int internationalToCountryIndex = -1;
         int internationalFromCity = -1;
         int internationalToCity = -1;
+        int internationalTrainType;
+        string internationalTrainName = "";
+        string internationalRouteKey = "";
+        HashSet<int> internationalStops = new HashSet<int>();
+        List<int> internationalTrainSchedule = new List<int>();
 
         // Tek şirketin tüm açık ülkelerdeki kayıtlarını salt okunur biçimde toplar.
         List<Tuple<string, string, SaveData>> GetCompanyCountrySaves()
@@ -77,11 +82,11 @@ namespace Railine
                 .Where(i => catalog.countries[i] != null && catalog.countries[i].playable && IsCountryUnlocked(catalog.countries[i].id))
                 .ToList();
 
-            GUILayout.Label(Localization.TranslateLegacy("Açtığın ülkeler arasında uluslararası demiryolu bağlantısı kur."), sSmall);
-            GUILayout.Label(Localization.TranslateLegacy("Yalnızca iki ülkede de açılmış istasyonları birbirine bağlayabilirsin. Sınır komşuluğu ve uygun deniz geçişleri oyun tarafından kontrol edilir."), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Uluslararası tren oluştur. Ray bağlantılarını haritadaki Ray çiz aracıyla kurabilirsin."), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Kalkış ve varış istasyonları seçtiğin ülkelerden alınır. Ara duraklar, aradaki açık ülkelerde bulunan ve tamamlanmış ray ağına bağlı şehirlerden seçilebilir."), sSmall);
             if (countryOptions.Count < 2)
             {
-                GUILayout.Label(Localization.TranslateLegacy("Uluslararası hat kurmak için en az iki ülke açmalısın."), sItem);
+                GUILayout.Label(Localization.TranslateLegacy("Uluslararası tren kurmak için en az iki ülke açmalısın."), sItem);
                 return;
             }
 
@@ -93,14 +98,18 @@ namespace Railine
                 internationalToCountryIndex = countryOptions.First(i => i != internationalFromCountryIndex);
 
             ListSel(Localization.TranslateLegacy("Kalkış ülkesi"), internationalFromCountryIndex, countryOptions,
-                i => catalog.countries[i].name, v => { internationalFromCountryIndex = v; internationalFromCity = -1; });
+                i => catalog.countries[i].name, v => { internationalFromCountryIndex = v; internationalFromCity = -1; internationalRouteKey = ""; internationalStops.Clear(); });
             ListSel(Localization.TranslateLegacy("Varış ülkesi"), internationalToCountryIndex, countryOptions.Where(i => i != internationalFromCountryIndex).ToList(),
-                i => catalog.countries[i].name, v => { internationalToCountryIndex = v; internationalToCity = -1; });
+                i => catalog.countries[i].name, v => { internationalToCountryIndex = v; internationalToCity = -1; internationalRouteKey = ""; internationalStops.Clear(); });
 
             string fromId = catalog.countries[internationalFromCountryIndex].id;
             string toId = catalog.countries[internationalToCountryIndex].id;
-            var fromCities = Enumerable.Range(0, g.D.Count).Where(i => g.D[i].countryId == fromId && g.lv[i] > 0).ToList();
-            var toCities = Enumerable.Range(0, g.D.Count).Where(i => g.D[i].countryId == toId && g.lv[i] > 0).ToList();
+            var fromCities = Enumerable.Range(0, g.D.Count)
+                .Where(i => string.Equals(g.D[i].countryId, fromId, StringComparison.OrdinalIgnoreCase) && g.lv[i] > 0)
+                .OrderBy(i => TrKey(g.D[i].n), StringComparer.Ordinal).ToList();
+            var toCities = Enumerable.Range(0, g.D.Count)
+                .Where(i => string.Equals(g.D[i].countryId, toId, StringComparison.OrdinalIgnoreCase) && g.lv[i] > 0)
+                .OrderBy(i => TrKey(g.D[i].n), StringComparer.Ordinal).ToList();
 
             GUILayout.Space(6);
             GUILayout.Label(Localization.TranslateLegacy("İstasyon seçimi"), sBold);
@@ -109,42 +118,99 @@ namespace Railine
                 GUILayout.Label(Localization.TranslateLegacy(fromCities.Count == 0
                     ? catalog.countries[internationalFromCountryIndex].name + " içinde henüz açılmış istasyon yok."
                     : catalog.countries[internationalToCountryIndex].name + " içinde henüz açılmış istasyon yok."), sSmall);
-                GUILayout.Label(Localization.TranslateLegacy("Önce o ülkede en az bir şehirde istasyon kurmalısın."), sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Kalkış ve varış ülkelerinde en az birer açık istasyon bulunmalı."), sSmall);
                 return;
             }
 
             if (!fromCities.Contains(internationalFromCity)) internationalFromCity = fromCities[0];
             if (!toCities.Contains(internationalToCity)) internationalToCity = toCities[0];
-            CitySel(Localization.TranslateLegacy("Kalkış istasyonu"), internationalFromCity, fromCities, v => internationalFromCity = v);
-            CitySel(Localization.TranslateLegacy("Varış istasyonu"), internationalToCity, toCities, v => internationalToCity = v);
-            IntSel(Localization.TranslateLegacy("Hat türü"), g.bt, 0, 2, i => Game.BTN[i], v => g.bt = v);
+            CitySel(Localization.TranslateLegacy("Kalkış istasyonu"), internationalFromCity, fromCities,
+                v => { internationalFromCity = v; internationalRouteKey = ""; internationalStops.Clear(); });
+            CitySel(Localization.TranslateLegacy("Varış istasyonu"), internationalToCity, toCities,
+                v => { internationalToCity = v; internationalRouteKey = ""; internationalStops.Clear(); });
 
-            bool same = internationalFromCity == internationalToCity;
-            bool already = false;
-            List<int> existing;
-            if (!same && g.eidT[internationalFromCity].TryGetValue(internationalToCity, out existing))
-                already = existing.Any(i => g.E[i].kl == g.bt);
-            double price = same ? 0 : Game.Nice(g.Rcost(internationalFromCity, internationalToCity, g.bt) * 1.25);
-            GUILayout.Space(5);
-            GUILayout.Label(Localization.TranslateLegacy("Uluslararası bağlantı"), sBold);
+            IntSel(Localization.TranslateLegacy("Tren tipi"), internationalTrainType, 0, Game.TT.Length - 1,
+                t => Game.TT[t].n + " · " + Game.TT[t].cap + " yolcu · " + Game.TT[t].sp + " km/sa · " + Game.Fmt(g.PriceJs(t))
+                    + (Game.RQT[t] > 0 ? " · " + Game.RQN[Game.RQT[t]] : ""),
+                v => { internationalTrainType = v; internationalRouteKey = ""; internationalStops.Clear(); }, true);
+
+            var route = g.PathF(internationalFromCity, internationalToCity, Game.RQT[internationalTrainType]);
+            if (route == null)
+            {
+                GUILayout.Space(5);
+                GUILayout.Label(Localization.TranslateLegacy("Bu iki istasyon arasında seçilen tren tipine uygun tamamlanmış ray bağlantısı bulunamadı."), sSmall);
+                GUILayout.Label(Localization.TranslateLegacy("Yeni ray inşa etmek için bu sekmeyi değil, haritadaki Ray çiz aracını kullan."), sSmall);
+                return;
+            }
+
+            string routeKey = fromId + "|" + toId + "|" + internationalFromCity + "|" + internationalToCity + "|" + internationalTrainType
+                + "|" + string.Join(",", route);
+            if (internationalRouteKey != routeKey)
+            {
+                internationalRouteKey = routeKey;
+                internationalStops = new HashSet<int>(route.Skip(1).Take(Math.Max(0, route.Count - 2)).Where(c => g.D[c].h));
+            }
+
+            double km = g.RouteDistances(route, Game.RQT[internationalTrainType]).Last();
+            GUILayout.Space(6);
+            GUILayout.Label(Localization.TranslateLegacy("ULUSLARARASI GÜZERGÂH · " + Math.Round(km) + " km"), sBold);
             GUILayout.Label(Localization.TranslateLegacy(catalog.countries[internationalFromCountryIndex].name + " · " + g.D[internationalFromCity].n
                 + "  →  " + catalog.countries[internationalToCountryIndex].name + " · " + g.D[internationalToCity].n), sSmall);
-            GUILayout.Label(Localization.TranslateLegacy("Tahmini maliyet: " + Game.Fmt(price) + " · %25 sınır geçiş bedeli dahil."), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Ara durak eklemek veya çıkarmak için şehir satırına tıkla. Güzergâh yalnızca tamamlanmış rayların geçtiği şehirlerden oluşur."), sSmall);
 
-            bool canBuild = !same && !already && g.money >= price;
-            string buttonText = same ? "Farklı istasyonlar seç" : already ? "Bu türde bağlantı zaten var"
-                : "Uluslararası hattı inşa et · " + Game.Fmt(price);
-            if (BuyBtn(Localization.TranslateLegacy(buttonText), price, !canBuild))
+            for (int i = 0; i < route.Count; i++)
             {
-                int a = internationalFromCity, b = internationalToCity;
-                Do(() => g.Build(a, b));
+                int city = route[i];
+                if (i == 0)
+                    GUILayout.Label(Localization.TranslateLegacy("●  KALKIŞ · " + g.D[city].n + " (" + g.D[city].countryId + ")"), sBold);
+                else if (i == route.Count - 1)
+                    GUILayout.Label(Localization.TranslateLegacy("◆  VARIŞ · " + g.D[city].n + " (" + g.D[city].countryId + ")"), sBold);
+                else
+                {
+                    bool selected = internationalStops.Contains(city);
+                    if (StopToggle(selected, city))
+                    {
+                        if (selected) internationalStops.Remove(city);
+                        else internationalStops.Add(city);
+                    }
+                }
             }
-            GUILayout.Label(Localization.TranslateLegacy("İnşaat tamamlandığında bu bağlantıyı kullanan yolcu trenleri kurabilirsin. Ülkeler komşu olmalı veya oyun tarafından desteklenen bir deniz geçişi bulunmalı."), sSmall);
 
-            // Ülke kayıtları arasında gezerek tüm açık ülkelerin trenlerini tek listede göster.
+            GUILayout.Space(5);
+            internationalTrainName = TrainNameField("railine-international-train-name", internationalTrainName, 28);
+            SchedEditor(internationalTrainSchedule,
+                mm =>
+                {
+                    if (internationalTrainType >= 3 && mm < 360)
+                    {
+                        g.Toast("Hızlı tren ve maglev 00:00–06:00 arasında çalışmaz");
+                        return;
+                    }
+                    if (!internationalTrainSchedule.Contains(mm))
+                    {
+                        internationalTrainSchedule.Add(mm);
+                        internationalTrainSchedule.Sort();
+                    }
+                },
+                mm => internationalTrainSchedule.Remove(mm),
+                Localization.TranslateLegacy("(boş: her 2 saatte bir, 06:00–22:00 arası kalkar)"));
+
+            double price = g.PriceJs(internationalTrainType);
+            GUILayout.Label(Localization.TranslateLegacy("Tahmini tren maliyeti: " + Game.Fmt(price) + " · " + Math.Max(0, route.Count - 2) + " ara şehir"), sSmall);
+            if (BuyBtn(Localization.TranslateLegacy("Uluslararası yolcu trenini oluştur · " + Game.Fmt(price)), price, false))
+            {
+                var selectedRoute = new List<int>(route);
+                var selectedStops = new HashSet<int>(internationalStops);
+                int selectedType = internationalTrainType;
+                string selectedName = internationalTrainName;
+                var selectedSchedule = new List<int>(internationalTrainSchedule);
+                Do(() => g.BuyInternationalTrain(selectedRoute, selectedStops, selectedType, selectedName, selectedSchedule, fromId));
+            }
+
+            // Tüm açık ülkelerdeki trenleri salt okunur biçimde listeler.
             GUILayout.Space(14);
             GUILayout.Label(Localization.TranslateLegacy("Tüm ülkelerdeki trenler"), sBold);
-            GUILayout.Label(Localization.TranslateLegacy("Hangi ülkenin haritasında olursan ol, açılmış ülkelerde kayıtlı trenler burada listelenir."), sSmall);
+            GUILayout.Label(Localization.TranslateLegacy("Uluslararası trenler ve diğer ülkelerdeki filon burada görüntülenir."), sSmall);
             int totalInternational = 0;
             foreach (int countryIndex in countryOptions)
             {
@@ -167,10 +233,10 @@ namespace Railine
                     var stops = train.P == null ? new List<string>() : train.P
                         .Where(index => index >= 0 && index < g.D.Count)
                         .Select(index => g.D[index].n).ToList();
-                    string route = stops.Count > 0 ? string.Join(" → ", stops) : "Güzergâh bilgisi yok";
+                    string routeText = stops.Count > 0 ? string.Join(" → ", stops) : "Güzergâh bilgisi yok";
                     string type = train.kind == "f" ? "Yük" : train.kind == "t" ? "Turistik" : "Yolcu";
                     GUILayout.Label(Localization.TranslateLegacy((string.IsNullOrEmpty(train.name) ? type + " treni" : train.name) + " · " + type), sBold);
-                    GUILayout.Label(Localization.TranslateLegacy(route), sSmall);
+                    GUILayout.Label(Localization.TranslateLegacy(routeText), sSmall);
                     totalInternational++;
                 }
                 GUILayout.EndVertical();
