@@ -177,6 +177,7 @@ namespace Railine
             if (string.Equals(countryId, CountryId, StringComparison.OrdinalIgnoreCase))
             {
                 ST.earn += amount;
+                hist.Add(new[] { Now, amount });
                 return;
             }
 
@@ -188,6 +189,13 @@ namespace Railine
             }
             if (state.stats == null) state.stats = new Stats();
             state.stats.earn += amount;
+
+            // Keep the revenue chart with the country where the delivery occurred,
+            // even when that country is not the currently visible management context.
+            state.history = (state.history ?? Array.Empty<double[]>())
+                .Where(point => point != null && point.Length >= 2 && Now - point[0] < 8)
+                .Concat(new[] { new[] { Now, amount } })
+                .ToArray();
         }
 
         void AddCountryTransportTotals(string countryId, double passengers, double freightTons, double touristPassengers)
