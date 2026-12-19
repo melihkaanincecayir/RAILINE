@@ -28,16 +28,16 @@ namespace Railine
         // Önceki 0.1 ayarına göre oyun saati dört kat hızlanır.
         public const double SC = .4;
         public static readonly double FM = (2.0 / 3) / SC;
-        public static readonly double FARE = .015 * FM;
+        public static readonly double FARE = .010 * FM;
         public static readonly double GMS = SC * 60;
 
         public static readonly TInfo[] TT = new TInfo[]
         {
-            new TInfo{n="Buharlı",cap=20,sp=50,cost=200,ox=.3,col="#ff6b4a"},
-            new TInfo{n="Dizel",cap=45,sp=80,cost=1000,ox=.55,col="#ffb020"},
-            new TInfo{n="Elektrikli",cap=90,sp=120,cost=5000,ox=.7,col="#3b82f6"},
-            new TInfo{n="Hızlı Tren",cap=160,sp=250,cost=25000,ox=1,col="#10b981"},
-            new TInfo{n="Maglev",cap=300,sp=400,cost=100000,ox=1.8,col="#c77dff"}
+            new TInfo{n="Buharlı",cap=20,sp=50,cost=300,ox=.3,col="#ff6b4a"},
+            new TInfo{n="Dizel",cap=45,sp=80,cost=2500,ox=.55,col="#ffb020"},
+            new TInfo{n="Elektrikli",cap=90,sp=120,cost=12000,ox=.7,col="#3b82f6"},
+            new TInfo{n="Hızlı Tren",cap=160,sp=250,cost=60000,ox=1,col="#10b981"},
+            new TInfo{n="Maglev",cap=300,sp=400,cost=250000,ox=1.8,col="#c77dff"}
         };
         public static readonly TInfo[] FR;
         public static readonly TInfo[] TLOCO = new TInfo[]
@@ -430,6 +430,18 @@ namespace Railine
         // JS'te owned() tüm trenleri sayıyordu (kind ayırt etmeden): birebir davranış için:
         public int OwnedJs(int ty) { return trains.Count(t => t.ty == ty); }
         public double PriceJs(int ty) { return Nice(TT[ty].cost * Math.Pow(1.15, OwnedJs(ty))); }
+        bool CanPurchasePassengerTier(int ty)
+        {
+            if (ty <= 0) return true;
+            // Yeni kariyerde teknoloji sırası korunur; mevcut seviyedeki kayıtlı filolar bozulmaz.
+            return trains.Any(t => t.kind == 'p' && (t.ty == ty - 1 || t.ty == ty));
+        }
+        bool RequirePassengerTier(int ty)
+        {
+            if (CanPurchasePassengerTier(ty)) return true;
+            Toast("Önce " + TT[ty - 1].n + " trenini filona eklemelisin.");
+            return false;
+        }
         public TInfo TY(Train t) { return t.kind == 'f' ? FR[t.ty] : t.kind == 't' ? t.spec : TT[t.ty]; }
 
         // ---- Başlatma ----
@@ -871,6 +883,7 @@ namespace Railine
 
         public void Buy()
         {
+            if (!RequirePassengerTier(F.ty)) return;
             var P = PathF(F.a, F.b, RQT[F.ty], CountryId); double p = PriceJs(F.ty);
             if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
             if (money < p) return;
@@ -904,6 +917,8 @@ namespace Railine
                 Toast("Güzergâhtaki tüm istasyonlar açık olmalı");
                 return;
             }
+
+            if (!RequirePassengerTier(trainType)) return;
 
             int requirement = RQT[trainType];
             for (int i = 1; i < route.Count; i++)
@@ -954,7 +969,9 @@ namespace Railine
             if (F.edit < 0 || F.edit >= trains.Count) return;
             var t = trains[F.edit]; var P = PathF(F.a, F.b, RQT[F.ty], CountryId);
             if (P == null) { Toast("Bu tren için uygun hat yok: " + RQN[RQT[F.ty]]); return; }
-            int nt = F.ty; double dif = nt != t.ty ? PriceJs(nt) - Nice(TT[t.ty].cost / 2) : 0;
+            int nt = F.ty;
+            if (nt > t.ty && !RequirePassengerTier(nt)) return;
+            double dif = nt != t.ty ? PriceJs(nt) - Nice(TT[t.ty].cost / 2) : 0;
             if (money < dif) { Toast(Localization.Format("game.change_cost", Fmt(dif))); return; }
             money -= dif; t.ty = nt; t.x = null; t.spec = null; t.need = 0; t.price = 0;
             string nm = (F.name ?? "").Trim(); if (nm != "") t.name = nm;

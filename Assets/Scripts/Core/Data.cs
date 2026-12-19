@@ -26,9 +26,9 @@ namespace Railine
  new CargoDef{n="Tahıl",col="#d4a017",rate=0.005,from=new string[]{"Konya","Şanlıurfa","Edirne","Diyarbakır","Eskişehir","Yozgat","Aksaray"},to=new string[]{"Mersin","İzmir","Hatay","İstanbul","Kocaeli","Samsun"}},
  new CargoDef{n="Konteyner",col="#2563eb",rate=0.008,from=new string[]{"Mersin","İzmir","Hatay","İstanbul","Kocaeli"},to=new string[]{"Ankara","Konya","Kayseri","Eskişehir","Gaziantep","Sivas","Malatya","Adana","Denizli","Bursa"}}};
         public static readonly FreightDef[] FreightTypes = new FreightDef[]{
- new FreightDef{n="Dizel Yük Lokomotifi",cap=400,sp=60,cost=1500,ox=0.9,col="#7c4a1e"},
- new FreightDef{n="Elektrikli Yük Treni",cap=900,sp=90,cost=6000,ox=1.5,col="#8b5cf6"},
- new FreightDef{n="Ağır Yük Treni",cap=1800,sp=110,cost=25000,ox=2.5,col="#0f766e"}};
+ new FreightDef{n="Dizel Yük Lokomotifi",cap=400,sp=60,cost=3000,ox=0.9,col="#7c4a1e"},
+ new FreightDef{n="Elektrikli Yük Treni",cap=900,sp=90,cost=15000,ox=1.5,col="#8b5cf6"},
+ new FreightDef{n="Ağır Yük Treni",cap=1800,sp=110,cost=60000,ox=2.5,col="#0f766e"}};
         public static readonly string[] RegionNames = new string[] { "Marmara", "Ege", "Akdeniz", "İç Anadolu", "Karadeniz", "Doğu Anadolu", "Güneydoğu Anadolu" };
         public static readonly string[][] RegionCities = new string[][]{
  new string[]{"İstanbul","Kocaeli","Sakarya","Yalova","Bursa","Bilecik","Tekirdağ","Edirne","Kırklareli","Çanakkale","Balıkesir"},
