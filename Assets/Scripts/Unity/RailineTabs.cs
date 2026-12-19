@@ -148,7 +148,9 @@ namespace Railine
             if (internationalRouteKey != routeKey)
             {
                 internationalRouteKey = routeKey;
-                internationalStops = new HashSet<int>(route.Skip(1).Take(Math.Max(0, route.Count - 2)).Where(c => g.D[c].h));
+                // Ara duraklar varsayılan olarak kapalıdır. Tren ülkeler arası
+                // güzergâhı durmadan geçer; oyuncu isterse şehirleri tek tek seçer.
+                internationalStops = new HashSet<int>();
             }
 
             double km = g.RouteDistances(route, Game.RQT[internationalTrainType]).Last();
