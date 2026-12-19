@@ -518,6 +518,9 @@ namespace Railine
             ResetGameAudioCounters();
         }
 
+        static string lastWorldSnapshotWarning = "";
+        static float lastWorldSnapshotWarningAt = -99999f;
+
         void CaptureCurrentProfile(Game targetGame, out SaveData current)
         {
             if (profile == null) profile = RailineProfileStore.LoadOrMigrate();
@@ -525,15 +528,36 @@ namespace Railine
             profile.countryRuntimeStates = Game.ExportCountryRuntimeStates().ToList();
             current = targetGame.ToSave();
             RailineProfileStore.SetCountry(profile, targetGame.CountryId, current);
-            // World snapshot is stored alongside untouched country progress. It is not
-            // yet used to restore/simulate the world, so legacy country saves remain authoritative.
-            RailineWorldSessionSave worldSnapshot = RailineWorldSnapshot.Capture(targetGame);
-            RailineProfileStore.SetWorldSave(profile, new RailineWorldSave
+
+            // Dünya anlık görüntüsü yalnızca kurtarma kopyasıdır. Hatalı snapshot,
+            // asıl ülke kaydının yazılmasını veya ülke geçişini hiçbir zaman engellememeli.
+            try
             {
-                cityIds = worldSnapshot.cities.Select(city => city.cityId).ToArray(),
-                snapshot = worldSnapshot,
-                migrationComplete = false
-            });
+                RailineWorldSessionSave worldSnapshot = RailineWorldSnapshot.Capture(targetGame);
+                RailineProfileStore.SetWorldSave(profile, new RailineWorldSave
+                {
+                    cityIds = worldSnapshot.cities.Select(city => city.cityId).ToArray(),
+                    snapshot = worldSnapshot,
+                    migrationComplete = false
+                });
+                lastWorldSnapshotWarning = "";
+                lastWorldSnapshotWarningAt = -99999f;
+            }
+            catch (Exception ex)
+            {
+                // Eski snapshot'ı tutmak daha tehlikeli: açılışta güncel ülke kaydını
+                // eski dünya durumuna geri alabilir. Başarısızlıkta snapshot'ı tamamen temizle.
+                RailineProfileStore.ClearWorldSave(profile);
+                string message = ex.GetType().Name + ": " + ex.Message;
+                if (!string.Equals(message, lastWorldSnapshotWarning, StringComparison.Ordinal) ||
+                    Time.unscaledTime - lastWorldSnapshotWarningAt >= 60f)
+                {
+                    Debug.LogWarning("RAILINE dünya kurtarma kaydı oluşturulamadı; ülke kaydı korunuyor. " + message);
+                    lastWorldSnapshotWarning = message;
+                    lastWorldSnapshotWarningAt = Time.unscaledTime;
+                }
+            }
+
             profile.selectedCountry = targetGame.CountryId;
             profile.companyBalance = targetGame.money;
             profile.language = menuLang;

@@ -232,6 +232,20 @@ namespace Railine
             profile.worldSave = worldSave;
         }
 
+        // Başarısız bir kurtarma kopyası eski dünya durumunu korumamalı.
+        // Null worldSave, açılışta ülke kayıtlarından yükleme yapılmasını sağlar.
+        public static void ClearWorldSave(RailineProfile profile)
+        {
+            if (profile == null) return;
+            profile.worldSave = new RailineWorldSave
+            {
+                cityIds = new string[0],
+                data = null,
+                snapshot = null,
+                migrationComplete = false
+            };
+        }
+
         static readonly object SaveFileLock = new object();
         static long saveSequence;
         static long lastWrittenSequence;

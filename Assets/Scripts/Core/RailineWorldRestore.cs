@@ -42,15 +42,14 @@ namespace Railine
             {
                 RailineWorldCitySave source = save.cities[savedIndex];
                 int target = plan.SavedCityToRuntime[savedIndex];
-                if (source.passengerDestinations.Length != save.cities.Count)
-                    throw new InvalidOperationException("Yolcu hedef dizisi dünya şehir sayısıyla eşleşmiyor: " + source.cityId);
-
                 var queue = new double[count];
-                for (int destination = 0; destination < source.passengerDestinations.Length; destination++)
-                {
-                    int runtimeDestination = plan.SavedCityToRuntime[destination];
-                    queue[runtimeDestination] = source.passengerDestinations[destination];
-                }
+                // Decode in saved-city order, then remap the dense runtime row by stable city identity.
+                double[] savedQueue = RailinePassengerQueueCodec.DecodePassengerQueue(
+                    source.passengerQueue ?? new List<RailineWorldQueueEntry>(),
+                    source.passengerDestinations,
+                    save.cities.Select(city => city.cityId).ToList());
+                for (int destination = 0; destination < savedQueue.Length; destination++)
+                    queue[plan.SavedCityToRuntime[destination]] = savedQueue[destination];
 
                 nextLv[target] = source.stationLevel;
                 nextPlatforms[target] = source.platforms;

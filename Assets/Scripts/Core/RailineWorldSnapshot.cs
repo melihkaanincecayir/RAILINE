@@ -28,34 +28,43 @@ namespace Railine
             int count = game.D == null ? 0 : game.D.Count;
             if (game.lv == null || game.lv.Length != count ||
                 game.plat == null || game.plat.Length != count ||
-                game.w == null || game.w.Length != count)
+                game.w == null || game.w.Length != count ||
+                game.wq == null || game.wq.Length != count)
                 throw new InvalidOperationException("Dünya şehir dizileri aynı uzunlukta değil; kayıt alınmadı.");
 
             var save = new RailineWorldSessionSave
             {
-                formatVersion = 2,
+                formatVersion = 3,
                 worldMinutes = game.gT,
                 companyBalance = game.money
             };
             var cityIds = new string[count];
+            var uniqueCityIds = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < count; i++)
             {
                 City city = game.D[i];
                 if (city == null || string.IsNullOrWhiteSpace(city.countryId) || string.IsNullOrWhiteSpace(CityName(city)))
                     throw new InvalidOperationException("Şehir kimliği üretilemedi; kayıt alınmadı (index " + i + ").");
                 string id = WorldCityId.Create(city.countryId, CityName(city));
-                if (Array.IndexOf(cityIds, id, 0, i) >= 0)
+                if (!uniqueCityIds.Add(id))
                     throw new InvalidOperationException("Tekrarlanan dünya şehir kimliği: " + id);
                 cityIds[i] = id;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                City city = game.D[i];
+                if (game.wq[i] == null)
+                    throw new InvalidOperationException("Yolcu kuyruğu satırı eksik (index " + i + ").");
                 save.cities.Add(new RailineWorldCitySave
                 {
-                    cityId = id,
+                    cityId = cityIds[i],
                     stationLevel = game.lv[i],
                     platforms = game.plat[i],
                     isHub = city.h,
                     waitingPassengers = game.w[i],
-                    passengerDestinations = game.wq != null && i < game.wq.Length && game.wq[i] != null
-                        ? (double[])game.wq[i].Clone() : new double[0],
+                    passengerDestinations = new double[0],
+                    passengerQueue = RailinePassengerQueueCodec.EncodePassengerQueue(game.wq[i], cityIds),
                     freightStock = game.stk != null && i < game.stk.Length && game.stk[i] != null
                         ? (double[])game.stk[i].Clone() : new double[0]
                 });
@@ -170,10 +179,11 @@ namespace Railine
             return save;
         }
 
+
         public static void Validate(RailineWorldSessionSave save)
         {
             if (save == null) throw new ArgumentNullException("save");
-            if (save.formatVersion != 2) throw new InvalidOperationException("Desteklenmeyen dünya kayıt sürümü.");
+            if (save.formatVersion != 2 && save.formatVersion != 3) throw new InvalidOperationException("Desteklenmeyen dünya kayıt sürümü.");
             if (save.cities == null || save.rails == null || save.trains == null)
                 throw new InvalidOperationException("Dünya kaydının şehir, ray veya tren listesi eksik.");
             var cityIds = new HashSet<string>(StringComparer.Ordinal);
@@ -185,9 +195,12 @@ namespace Railine
             {
                 if (city.stationLevel < 0 || city.platforms < 0 ||
                     double.IsNaN(city.waitingPassengers) || double.IsInfinity(city.waitingPassengers) ||
-                    city.waitingPassengers < 0 || city.passengerDestinations == null ||
-                    city.passengerDestinations.Length != cityCount ||
-                    city.passengerDestinations.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0) ||
+                    city.waitingPassengers < 0 ||
+                    (city.passengerDestinations != null && city.passengerDestinations.Length > 0 && city.passengerDestinations.Length != cityCount) ||
+                    (city.passengerDestinations != null && city.passengerDestinations.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0)) ||
+                    (city.passengerQueue != null && city.passengerQueue.Any(entry => entry == null ||
+                        string.IsNullOrWhiteSpace(entry.destinationCityId) || !cityIds.Contains(entry.destinationCityId) ||
+                        double.IsNaN(entry.amount) || double.IsInfinity(entry.amount) || entry.amount < 0)) ||
                     city.freightStock == null || city.freightStock.Length != 3 ||
                     city.freightStock.Any(v => double.IsNaN(v) || double.IsInfinity(v) || v < 0))
                     throw new InvalidOperationException("Dünya kaydında şehir yolcu/yük verisi geçersiz: " + city.cityId);
