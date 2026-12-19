@@ -737,7 +737,7 @@ namespace Railine
                 bool heatOnSegment = EdgeAffectedByCountryEvent(c, nx, activeEvents, "sicak");
                 double sl = (snowOnSegment && (EAST.Contains(c) || EAST.Contains(nx)) ? .45 : 1) * (heatOnSegment ? .75 : 1);
                 var ty = TY(tr);
-                double dk = ty.sp * SC * sl * dt, cc = dk * ty.ox * .90; // Reduce running costs by 10% to improve operating margin.
+                double dk = ty.sp * SC * sl * dt, cc = dk * ty.ox * .81; // Additional 10% reduction over the previous operating-cost adjustment.
                 tr.cost += cc; money -= cc; costAcc += cc; tr.p += dk / ed.km;
                 if (tr.p >= 1) { tr.idx += tr.dir; tr.p = 0; if (tr.st[tr.idx]) tr.state = TState.Queue; }
             }
