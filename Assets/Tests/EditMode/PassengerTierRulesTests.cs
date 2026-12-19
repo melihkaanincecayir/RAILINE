@@ -33,3 +33,19 @@ public class PassengerTierRulesTests
         Assert.AreEqual(1, PassengerTierRules.NextRequiredTier(3, new[] { 0 }));
     }
 }
+
+    [Test]
+    public void EnglishAndTurkishLocalizationHaveMatchingKeys()
+    {
+        string localizationPath = System.IO.Path.Combine(UnityEngine.Application.dataPath, "Resources", "Localization");
+        var english = UnityEngine.JsonUtility.FromJson<LocalizationFile>(
+            System.IO.File.ReadAllText(System.IO.Path.Combine(localizationPath, "en.json")));
+        var turkish = UnityEngine.JsonUtility.FromJson<LocalizationFile>(
+            System.IO.File.ReadAllText(System.IO.Path.Combine(localizationPath, "tr.json")));
+
+        Assert.IsNotNull(english);
+        Assert.IsNotNull(turkish);
+        CollectionAssert.AreEquivalent(
+            System.Array.ConvertAll(english.entries, entry => entry.key),
+            System.Array.ConvertAll(turkish.entries, entry => entry.key));
+    }
