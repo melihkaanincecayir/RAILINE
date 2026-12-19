@@ -23,6 +23,10 @@ namespace Railine
                 wq.Any(row => row == null) || stk.Any(row => row == null))
                 throw new InvalidOperationException("Çalışan dünya dizileri geri yükleme için hazır değil.");
 
+            var savedCityIndexById = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 0; i < save.cities.Count; i++)
+                savedCityIndexById.Add(save.cities[i].cityId, i);
+
             var nextLv = (int[])lv.Clone();
             var nextPlatforms = (int[])plat.Clone();
             var nextWaiting = (double[])w.Clone();
@@ -48,14 +52,8 @@ namespace Railine
                     // Sparse entries resolve stable destination IDs into current runtime indices.
                     foreach (RailineWorldQueueEntry entry in source.passengerQueue)
                     {
-                        int savedDestination = -1;
-                        for (int destination = 0; destination < save.cities.Count; destination++)
-                            if (string.Equals(save.cities[destination].cityId, entry.destinationCityId, StringComparison.Ordinal))
-                            {
-                                savedDestination = destination;
-                                break;
-                            }
-                        if (savedDestination < 0)
+                        int savedDestination;
+                        if (!savedCityIndexById.TryGetValue(entry.destinationCityId, out savedDestination))
                             throw new InvalidOperationException("Yolcu hedefi dünya kaydında bulunamadı: " + entry.destinationCityId);
                         queue[plan.SavedCityToRuntime[savedDestination]] = entry.amount;
                     }
