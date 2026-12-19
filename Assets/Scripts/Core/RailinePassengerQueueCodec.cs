@@ -18,6 +18,8 @@ namespace Railine
 
             // Validate the complete ID table once before encoding queue amounts.
             for (int i = 0; i < cityIds.Count; i++)
+                if (string.IsNullOrWhiteSpace(cityIds[i]))
+                    throw new ArgumentException("City IDs cannot be empty.", "cityIds");
 
             var result = new List<RailineWorldQueueEntry>();
             for (int i = 0; i < dense.Length; i++)
@@ -25,8 +27,6 @@ namespace Railine
                 double amount = dense[i];
                 if (double.IsNaN(amount) || double.IsInfinity(amount) || amount < 0)
                     throw new ArgumentOutOfRangeException("dense", "Passenger amounts must be finite and non-negative.");
-                if (string.IsNullOrWhiteSpace(cityIds[i]))
-                    throw new ArgumentException("City IDs cannot be empty.", "cityIds");
                 if (amount > 0)
                     result.Add(new RailineWorldQueueEntry { destinationCityId = cityIds[i], amount = amount });
             }
