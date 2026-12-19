@@ -123,14 +123,6 @@
       "startingCity": false
     },
     {
-      "name": "Basel",
-      "longitude": 7.737004,
-      "latitude": 47.483001,
-      "population": 12832,
-      "hub": false,
-      "startingCity": false
-    },
-    {
       "name": "Solothurn",
       "longitude": 7.536997,
       "latitude": 47.212002,
