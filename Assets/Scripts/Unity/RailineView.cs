@@ -503,7 +503,12 @@ namespace Railine
             profile.darkMode = PlayerPrefs.GetInt("railine-dark", dark ? 1 : 0);
             profile.currency = Game.CurrencyCode;
             saved = null;
+            // Her yeni kariyer eğitimle başlar. Önceki kariyerde eğitimin
+            // tamamlanmış olması yeni kariyeri otomatik olarak atlatmamalı.
+            PlayerPrefs.DeleteKey(TutorialCompletedPref);
+            PlayerPrefs.Save();
             g = CreateCountryGame(null, countryId);
+            g.tu = 0;
             ApplyTutorialCompletionPreference();
             profile.companyBalance = g.money;
             RailineProfileStore.Save(profile);
