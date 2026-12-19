@@ -590,6 +590,46 @@ namespace Railine
                 string rm = Localization.TranslateLegacy(sel < 0 ? "Ray çiz modu açık · ilk şehri seç" : g.D[sel].n + " → ikinci şehri seç");
                 GUI.Box(PillRect(rm, sPillAcc, mapR.x + 10, mapR.y + 10), rm, sPillAcc);
             }
+
+            // Haritada seçilen tamamlanmış normal ray için hızlı elektrifikasyon paneli.
+            int selectedRail = g.selE;
+            if (!inMenu && !dm && selectedRail >= 0 && selectedRail < g.E.Count)
+            {
+                var selectedEdge = g.E[selectedRail];
+                if (selectedEdge != null && selectedEdge.done && selectedEdge.kl == 0)
+                {
+                    float panelW = Mathf.Min(270f, mapR.width - 24f);
+                    float panelH = 76f;
+                    Rect panel = new Rect(mapR.xMax - panelW - 12f, mapR.yMax - panelH - 12f, panelW, panelH);
+                    GUI.Box(panel, GUIContent.none, sCard18);
+                    GUI.Label(new Rect(panel.x + 10f, panel.y + 7f, panelW - 20f, 22f),
+                        Localization.TranslateLegacy(g.Rn(selectedRail) + " · Normal hat"), sBold);
+                    if (selectedEdge.el)
+                    {
+                        GUI.Label(new Rect(panel.x + 10f, panel.y + 34f, panelW - 20f, 30f),
+                            Localization.TranslateLegacy("Elektrifikasyon tamamlandı ⚡"), sSmall);
+                    }
+                    else if (selectedEdge.HasEE)
+                    {
+                        GUI.Label(new Rect(panel.x + 10f, panel.y + 34f, panelW - 20f, 30f),
+                            Localization.TranslateLegacy("Elektrifikasyon sürüyor · " + g.EpText(selectedEdge)), sSmall);
+                    }
+                    else
+                    {
+                        double electrificationCost = Game.Nice(selectedEdge.km * .5);
+                        bool wasEnabled = GUI.enabled;
+                        GUI.enabled = wasEnabled && g.money >= electrificationCost;
+                        if (GUI.Button(new Rect(panel.x + 10f, panel.y + 34f, panelW - 20f, 32f),
+                            Localization.TranslateLegacy("Elektrifikasyonu yap · " + Game.Fmt(electrificationCost)), sBtn))
+                        {
+                            int edgeIndex = selectedRail;
+                            Do(() => g.Elec(edgeIndex));
+                        }
+                        GUI.enabled = wasEnabled;
+                    }
+                }
+            }
+
             if (g.paused && !inMenu) { string ps = "DURAKLATILDI"; var pr = PillRect(ps, sPillDark, 0, mapR.y + 12); pr.x = mapR.center.x - pr.width / 2; GUI.Box(pr, ps, sPillDark); }
 
             // olaylar: haritanın sağ üstünde kırmızı hap rozetler
