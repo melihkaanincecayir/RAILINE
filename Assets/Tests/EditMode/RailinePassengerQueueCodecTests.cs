@@ -91,6 +91,34 @@ public class RailinePassengerQueueCodecTests
         double[] legacyDense = { 7d, 0d, 19.5d };
         CollectionAssert.AreEqual(legacyDense, Decode(NewSparseList(), legacyDense, ids));
     }
+
+    [Test]
+    public void LargeSparseQueueRoundTripsWithPrebuiltLookup()
+    {
+        const int cityCount = 1500;
+        var ids = new List<string>(cityCount);
+        var dense = new double[cityCount];
+        for (int i = 0; i < cityCount; i++) ids.Add("TEST|CITY_" + i);
+        dense[17] = 125.5d;
+        dense[749] = 42d;
+        dense[1499] = 9.25d;
+
+        object sparse = Encode(dense, ids);
+        var indexById = new Dictionary<string, int>(cityCount, StringComparer.Ordinal);
+        for (int i = 0; i < ids.Count; i++) indexById.Add(ids[i], i);
+
+        Type entryType = FindRuntimeType("Railine.RailineWorldQueueEntry");
+        Type codec = FindRuntimeType("Railine.RailinePassengerQueueCodec");
+        MethodInfo decode = codec.GetMethod("DecodePassengerQueue", new[] {
+            typeof(IList<>).MakeGenericType(entryType),
+            typeof(double[]),
+            typeof(IReadOnlyDictionary<string, int>)
+        });
+        Assert.IsNotNull(decode);
+        double[] restored = (double[])decode.Invoke(null, new object[] { sparse, null, indexById });
+        CollectionAssert.AreEqual(dense, restored);
+    }
+
 }
 
 public class RailineProfileSaveSafetyTests

@@ -38,6 +38,16 @@ namespace Railine
                     throw new InvalidOperationException("Çalışan şehir yolcu/yük dizilerinin boyutu geçersiz.");
             }
 
+            // Build stable-ID lookup once for all city queues (not once per city).
+            var savedCityIds = save.cities.Select(city => city.cityId).ToList();
+            var savedIndexById = new Dictionary<string, int>(savedCityIds.Count, StringComparer.Ordinal);
+            for (int i = 0; i < savedCityIds.Count; i++)
+            {
+                if (string.IsNullOrWhiteSpace(savedCityIds[i]) || savedIndexById.ContainsKey(savedCityIds[i]))
+                    throw new ArgumentException("City IDs must be non-empty and unique.", "save");
+                savedIndexById.Add(savedCityIds[i], i);
+            }
+
             for (int savedIndex = 0; savedIndex < save.cities.Count; savedIndex++)
             {
                 RailineWorldCitySave source = save.cities[savedIndex];
@@ -47,7 +57,7 @@ namespace Railine
                 double[] savedQueue = RailinePassengerQueueCodec.DecodePassengerQueue(
                     source.passengerQueue ?? new List<RailineWorldQueueEntry>(),
                     source.passengerDestinations,
-                    save.cities.Select(city => city.cityId).ToList());
+                    (IReadOnlyDictionary<string, int>)savedIndexById);
                 for (int destination = 0; destination < savedQueue.Length; destination++)
                     queue[plan.SavedCityToRuntime[destination]] = savedQueue[destination];
 

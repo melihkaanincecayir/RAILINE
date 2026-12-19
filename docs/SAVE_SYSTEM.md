@@ -37,11 +37,11 @@ The v1/v2-to-v3 upgrade writes through the existing temporary-file and backup me
 
 ## Runtime behavior
 
-- Switching countries currently saves the active country and then loads the destination country's save. The v3 compatibility migration does not yet change runtime country switching.
+- Switching countries uses `SwitchCountryContext` to change the active country context in place; it does not create a new `Game` for every switch.
 - Company balance is shared across all countries.
 - Country-specific simulation/progression remains isolated in each country's `SaveData`.
 - Unlocks, selected country, language, theme, and game progress are persisted in the unified profile.
-- Starting a new career resets the selected country's progress, company balance, and unlocked-country list. Other country save entries are retained, matching the previous behavior of keeping other country save files.
+- `ResetCareer` starts a completely new career by clearing progress for **all** countries, the shared company balance, and the unlocked-country list. It does not preserve the other country career entries.
 
 ## Validation status
 
@@ -86,7 +86,7 @@ This commit is a data-contract foundation only. It does **not** yet change the l
 
 Until these steps are complete, the previous country saves remain the authoritative recoverable data. Do not delete or overwrite them as part of an intermediate migration.
 
-### World snapshot contract v2
+### World snapshot contract v3
 
 The world-session DTO now describes the operational state needed for a lossless train migration:
 
@@ -110,9 +110,9 @@ Older saves do not contain these fields. When loaded, they receive a new train I
 
 ## Runtime world snapshot capture
 
-`RailineWorldSnapshot.Capture(Game)` now creates a version-2 `RailineWorldSessionSave` from the current runtime state without changing the live `Game`. It captures canonical city IDs, station levels/platforms/hubs, waiting passengers and destinations, freight stock, rail construction/electrification/revenue/geometry, and train route and operational fields including passenger manifests, freight order, movement state, breakdown timer and owner country. The capture is validated for duplicate identities, invalid endpoints, missing route cities and invalid passenger/freight references; an invalid snapshot throws and must not be committed.
+`RailineWorldSnapshot.Capture(Game)` creates a version-3 `RailineWorldSessionSave` from the current runtime state without changing the live `Game`. It captures canonical city IDs, station levels/platforms/hubs, waiting passengers and destinations, freight stock, rail construction/electrification/revenue/geometry, and train route and operational fields including passenger manifests, freight order, movement state, breakdown timer and owner country. The capture is validated for duplicate identities, invalid endpoints, missing route cities and invalid passenger/freight references; an invalid snapshot throws and must not be committed.
 
-This is a one-way capture/validation stage only. It is not yet wired to profile persistence or restoration, and the existing country-switch flow still creates a new `Game`. Also, runtime passenger and freight arrays are index-based; a restore adapter must remap those references through the snapshot city-ID table before the world session can safely resume.
+This section records the original capture-only implementation stage. The later profile persistence and startup restore integration described below supersede that historical limitation. Runtime passenger and freight arrays remain index-based and are remapped through the snapshot city-ID table during restore.
 
 
 ## Profile persistence for world snapshots
@@ -152,6 +152,19 @@ The required order is: construct the target country's `Game`, call `RestoreWorld
 
 `RailineView.CreateCountryGameWithWorldSnapshot` now attempts to apply the saved shared-world snapshot after constructing the selected country's legacy game. It first validates the complete city/rail/train mapping, then restores infrastructure and replaces the train list with the side-effect-free reconstructed trains. The same path is used on startup and when opening another unlocked country, so the latest shared network and train fleet are presented in either country context.
 
-If validation or application fails, the partially modified `Game` instance is discarded and recreated from the untouched country `SaveData`; a warning is written to the Unity Console. The world snapshot remains optional, and a missing snapshot continues to use the legacy load path. New careers still start from a clean profile and do not import an old world snapshot.
+If validation or application fails, the partially modified `Game` instance is discarded and recreated from the untouched country `SaveData`; a warning is written to the Unity Console. The world snapshot remains optional, and a missing snapshot continues to use the legacy load path. The current `ResetCareer` behavior clears all country career entries, rather than retaining other country saves.
 
-This integration does not yet create a persistent single `Game` instance across country switches: each switch still constructs a new `Game` and rehydrates it from the same saved world snapshot. It is a safe persistence bridge, not yet continuous background simulation. Unity compilation and runtime tests have not been run in this environment.
+The current country-switch implementation has since moved to `SwitchCountryContext`, which changes the active country context in place instead of constructing a new `Game` on every switch. This document's earlier statements describing per-switch `Game` reconstruction are historical and no longer describe current behavior. Unity compilation and runtime tests have not been run in this environment.
+
+
+## Sparse passenger destination queues (world snapshot format v3)
+
+`RailineWorldSessionSave.formatVersion` is currently **3**. Each saved city stores passenger destination demand as a sparse `passengerQueue` list. Every entry contains a stable `destinationCityId` and a positive passenger `amount`; zero-valued destinations are omitted. Runtime queues remain dense arrays, and the codec converts between the runtime representation and the sparse snapshot representation.
+
+The reader remains backward-compatible with format v2 snapshots: when a city's sparse queue is empty and its legacy `passengerDestinations` dense array is present, the decoder validates and restores that dense row. New v3 captures leave the legacy dense array empty and write only sparse entries. Unknown destination IDs and invalid amounts abort restoration rather than silently redirecting passengers.
+
+During restore, the saved city ID list and its ID-to-saved-index dictionary are built once and reused for every city's queue. The decoded saved-order queue is then remapped directly through `SavedCityToRuntime` into the runtime city order.
+
+## World snapshot failure fallback
+
+World snapshot capture and profile persistence are isolated from the country profile write. If world snapshot creation fails, `ClearWorldSave(profile)` clears the previous snapshot and its city ID index (`cityIds` becomes empty, `snapshot` becomes null, and `migrationComplete` becomes false). This prevents a stale snapshot from being applied over newer country data. The active country's `SaveData`, selected country, shared balance, and other profile fields remain eligible for the normal profile save; a snapshot failure does not block the country save or a country-context switch.

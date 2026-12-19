@@ -16,6 +16,9 @@ namespace Railine
             if (dense.Length != cityIds.Count)
                 throw new ArgumentException("Passenger queue and city ID counts must match.", "cityIds");
 
+            // Validate the complete ID table once before encoding queue amounts.
+            for (int i = 0; i < cityIds.Count; i++)
+
             var result = new List<RailineWorldQueueEntry>();
             for (int i = 0; i < dense.Length; i++)
             {
@@ -50,15 +53,40 @@ namespace Railine
                 return legacyCopy;
             }
 
-            var indexById = new Dictionary<string, int>(StringComparer.Ordinal);
+            var indexById = new Dictionary<string, int>(cityIds.Count, StringComparer.Ordinal);
             for (int i = 0; i < cityIds.Count; i++)
             {
                 if (string.IsNullOrWhiteSpace(cityIds[i]) || indexById.ContainsKey(cityIds[i]))
                     throw new ArgumentException("City IDs must be non-empty and unique.", "cityIds");
                 indexById.Add(cityIds[i], i);
             }
+            return DecodePassengerQueue(sparse, legacyDense, (IReadOnlyDictionary<string, int>)indexById);
+        }
 
-            var result = new double[cityIds.Count];
+        /// <summary>
+        /// Decodes using a caller-owned, prevalidated stable-ID lookup.
+        /// The lookup must contain contiguous indices from zero to Count - 1.
+        /// </summary>
+        public static double[] DecodePassengerQueue(
+            IList<RailineWorldQueueEntry> sparse,
+            double[] legacyDense,
+            IReadOnlyDictionary<string, int> indexById)
+        {
+            if (sparse == null) throw new ArgumentNullException("sparse");
+            if (indexById == null) throw new ArgumentNullException("indexById");
+            int cityCount = indexById.Count;
+            if (sparse.Count == 0 && legacyDense != null && legacyDense.Length > 0)
+            {
+                if (legacyDense.Length != cityCount)
+                    throw new ArgumentException("Legacy dense queue and city ID counts must match.", "legacyDense");
+                var legacyCopy = (double[])legacyDense.Clone();
+                for (int i = 0; i < legacyCopy.Length; i++)
+                    if (double.IsNaN(legacyCopy[i]) || double.IsInfinity(legacyCopy[i]) || legacyCopy[i] < 0)
+                        throw new ArgumentOutOfRangeException("legacyDense", "Passenger amounts must be finite and non-negative.");
+                return legacyCopy;
+            }
+
+            var result = new double[cityCount];
             foreach (RailineWorldQueueEntry entry in sparse)
             {
                 if (entry == null || string.IsNullOrWhiteSpace(entry.destinationCityId))
