@@ -258,7 +258,7 @@ namespace Railine
         static string TrKey(string s)
         {
             var sb = new System.Text.StringBuilder();
-            foreach (char ch0 in s.ToLowerInvariant().Replace("i̇", "i")) { int ix = TrOrder.IndexOf(ch0); sb.Append(ix >= 0 ? (char)('a' + ix) : ch0); }
+            foreach (char ch0 in s.ToLower(new System.Globalization.CultureInfo("tr-TR"))) { int ix = TrOrder.IndexOf(ch0); sb.Append(ix >= 0 ? (char)('a' + ix) : ch0); }
             return sb.ToString();
         }
         List<int> UnlockedSorted() { return Enumerable.Range(0, g.D.Count).Where(i => g.lv[i] > 0 && (string.IsNullOrEmpty(g.D[i].countryId) || string.Equals(g.D[i].countryId, g.CountryId, StringComparison.OrdinalIgnoreCase))).OrderBy(i => TrKey(g.D[i].n), StringComparer.Ordinal).ToList(); }
