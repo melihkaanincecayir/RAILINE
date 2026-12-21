@@ -252,7 +252,7 @@ namespace Railine
 
         // Aktif ülkenin yönetim bağlamını değiştirir; dünya şehirleri, raylar,
         // trenler, yolcu kuyrukları, saat ve ortak bakiye aynı Game örneğinde kalır.
-        public bool SwitchCountryContext(string countryId)
+        public bool SwitchCountryContext(string countryId, bool resetUiState = true)
         {
             if (string.IsNullOrWhiteSpace(countryId)) return false;
             countryId = countryId.Trim().ToUpperInvariant();
@@ -387,12 +387,16 @@ namespace Railine
 
             if (geo != null) geo.SetCountryOutlines(CountryOutline);
 
-            // Form varsayılanları yeni ülkenin başlangıç şehirlerine taşınır.
-            F.a = -1; F.b = -1; F.edit = -1; F.on = null;
-            TF.a = S0[0]; TF.b = S0[S0.Length - 1]; TF.edit = -1; TF.on = null;
-            FF.home = S0[0]; FF.req = -1; FF.tr = -1;
-            RB.a = S0[S0.Length - 1]; RB.b = S0[0];
-            selE = -1; selT = -1;
+            if (resetUiState)
+            {
+                // Kullanıcı tarafından başlatılan ülke geçişlerinde form varsayılanlarını
+                // yeni ülkenin başlangıç şehirlerine taşı. Arka plan geçişleri UI durumuna dokunmaz.
+                F.a = -1; F.b = -1; F.edit = -1; F.on = null;
+                TF.a = S0[0]; TF.b = S0[S0.Length - 1]; TF.edit = -1; TF.on = null;
+                FF.home = S0[0]; FF.req = -1; FF.tr = -1;
+                RB.a = S0[S0.Length - 1]; RB.b = S0[0];
+                selE = -1; selT = -1;
+            }
             return true;
         }
 

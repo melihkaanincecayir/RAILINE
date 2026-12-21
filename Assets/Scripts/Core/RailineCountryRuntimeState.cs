@@ -45,14 +45,6 @@ namespace Railine
             CaptureCountryRuntimeState();
             string visibleCountryId = CountryId;
 
-            // Background daily processing temporarily switches through every known country.
-            // SwitchCountryContext resets passenger form endpoints for a newly active country,
-            // so preserve the player's in-progress passenger form across those internal switches.
-            int passengerFrom = F.a;
-            int passengerTo = F.b;
-            int passengerEdit = F.edit;
-            HashSet<int> passengerStops = F.on;
-
             var countryIds = countryRuntimeStates.Keys
                 .Where(x => !string.IsNullOrEmpty(x))
                 .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
@@ -67,7 +59,7 @@ namespace Railine
                     if (!countryRuntimeStates.TryGetValue(countryId, out state) || state == null) continue;
                     // Günlük ülke işlemleri o ülkenin gerçek tanımlarıyla yürütülmeli:
                     // kargo türleri, başlangıç şehirleri, turistik rotalar ve ülke etkinlikleri.
-                    if (!SwitchCountryContext(countryId)) continue;
+                    if (!SwitchCountryContext(countryId, resetUiState: false)) continue;
                     if (!RestoreCountryRuntimeState(countryId)) continue;
                     if (state.lastDailyDay >= dayIndex) continue;
 
@@ -81,14 +73,9 @@ namespace Railine
             {
                 processingBackgroundCountryDaily = false;
                 // Görünen ülkenin tanımlarını ve yönetim verilerini geri getir.
-                if (SwitchCountryContext(visibleCountryId))
+                if (SwitchCountryContext(visibleCountryId, resetUiState: false))
                     RestoreCountryRuntimeState(visibleCountryId);
 
-                // Restore the exact passenger editor state after the temporary country switches.
-                F.a = passengerFrom;
-                F.b = passengerTo;
-                F.edit = passengerEdit;
-                F.on = passengerStops;
             }
         }
 
