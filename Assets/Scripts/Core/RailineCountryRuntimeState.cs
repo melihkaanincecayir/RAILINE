@@ -44,6 +44,15 @@ namespace Railine
         {
             CaptureCountryRuntimeState();
             string visibleCountryId = CountryId;
+
+            // Background daily processing temporarily switches through every known country.
+            // SwitchCountryContext resets passenger form endpoints for a newly active country,
+            // so preserve the player's in-progress passenger form across those internal switches.
+            int passengerFrom = F.a;
+            int passengerTo = F.b;
+            int passengerEdit = F.edit;
+            HashSet<int> passengerStops = F.on;
+
             var countryIds = countryRuntimeStates.Keys
                 .Where(x => !string.IsNullOrEmpty(x))
                 .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
@@ -74,6 +83,12 @@ namespace Railine
                 // Görünen ülkenin tanımlarını ve yönetim verilerini geri getir.
                 if (SwitchCountryContext(visibleCountryId))
                     RestoreCountryRuntimeState(visibleCountryId);
+
+                // Restore the exact passenger editor state after the temporary country switches.
+                F.a = passengerFrom;
+                F.b = passengerTo;
+                F.edit = passengerEdit;
+                F.on = passengerStops;
             }
         }
 
